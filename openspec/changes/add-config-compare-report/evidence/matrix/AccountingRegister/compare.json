@@ -1,0 +1,4333 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "AccountingRegister",
+  "objects": 179,
+  "excluded": 29,
+  "delta": [
+    {
+      "file": "AccountingRegisters/AccountingRegister_5ed4eacabdc95967bafe5d914435c50f.xml",
+      "xml_path": "AccountingRegister/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_1a5c23657e085c3785cd2d545344fa1a.xml",
+      "xml_path": "AccountingRegister/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_c79bd8e361fa57308e8e0b13aa181334.xml",
+      "xml_path": "AccountingRegister/Properties/Correspondence",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_c18d1a51f2f356469dcb48f7f6adb9fe.xml",
+      "xml_path": "AccountingRegister/Properties/PeriodAdjustmentLength",
+      "left": "-1",
+      "right": "1"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_869efd18a9ff512180e506ce46525a3c.xml",
+      "xml_path": "AccountingRegister/Properties/DataLockControlMode",
+      "left": "Automatic",
+      "right": "Managed"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_729d1a4c1f1e57bc9ccd8aaa505d2f91.xml",
+      "xml_path": "AccountingRegister/Properties/DataLockControlMode",
+      "left": "Managed",
+      "right": "AutomaticAndManaged"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_cac0ac930c8557aca6a13f28e6796aba.xml",
+      "xml_path": "AccountingRegister/Properties/EnableTotalsSplitting",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_db19d15cf77b5afd82b56a62e873551a.xml",
+      "xml_path": "AccountingRegister/Properties/FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_1cd639d577bb5f60a70e419dcd9bfa80.xml",
+      "xml_path": "AccountingRegister/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7dc65b9d026c5918be817dcbdb056e8d.xml",
+      "xml_path": "AccountingRegister/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_72f203caa6425c4e82a416d8c633cd49.xml",
+      "xml_path": "AccountingRegister/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_39771fe35b65581f9e484f6bd744a78d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_210663e8759d53e3a58caa8c440a3d0d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_cf9975963682584ca196b7be5bbf2e02.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7d760f7ad17c52bd89f7a62aa95545b9.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_9aa1767cff19519fb5c1b7a538c0c6bb.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_c7bab5ce8795585cad9a86b68328008b.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_51907e0fcbb55671982113963b959f2a.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_5e6342d5f56459a0a70173cd00c900e5.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_f8c558da471c5e6db37dbdc790c87f87.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_e2775ba538f55407bd7b8e25b2a54dbc.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_a9d67a5991a55d26ab83f326776f21f3.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_f6f87bec7ea95afb8bbb2b7ae5b8672b.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_92b4534de51f5cdb8772d019fa1c26ff.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_98b47a48ae8c5b6dadf36affee1051e9.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_8de3c46fe0b855bab183ee5d3c3353cb.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_2449e1cd33e751a5bda4e5ea450362fc.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_967f31d5f1cd555b9718cc48c5eb6c27.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_8ba7874fff865c34a5ad8c567e0c07a5.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_31c81969d072560bbcc1f9c2c93a52f1.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_57665f818cc65e6ebaa3187eaa7294f0.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_fbd1b9dac559526594c13008a43e6d76.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7aae66bad26e5047af3394e84c3d49ce.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_4badf4b6f5e654e48256e47b840bb411.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_4c73e9cfb793508e975b41c083c0794b.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_26dd9ca164105f8da8d6d377616a61de.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_9b05a937ead551939e70591140556708.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_15985aa20a875b7b933a809974641d9d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_e7a3f1f1fd855eff9cce60aeeb281949.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Account.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_40160973653e51efbdcb55c3d0d7d164.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_04a58006c907540596cbbabe857a388d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_d9a94421ac40522889d4dc79549ee1e5.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_fc4873463ece5a84ab8c5eeb897060a8.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_6a77980ad0825184ac3aa6c85ec34e0a.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_5785afc8d05857749081fad8c022ce87.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_3701b4214c975432bd13e05fb2ac039d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_231e52bd62e257868acf5d9191a15680.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7041c6f97cd95f7584234b869142e62d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_a350dbc3bb6c52e29d8c881d95e8e22f.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7ca0ee131229523989a165202320f01d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_792db6c7f65058fbaaffedcb8e3f2a1e.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_c85288fd3f875658a365ded36ce67b76.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_809830d3cfaa52058b033426e95d6d8a.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_f29769e8f18d5428a145e2706deb822f.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_e33fa583b4425114825c9a07e498c54f.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_2a8f1582c1f85c6fa9326e5e48ec6baa.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_3e451ce26b8d5d3ab75f0aa62b8bbb11.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7931a196458f5ceaaa0a497352d158d1.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_f79bcf8c1f0d5731a9694ef7f4eb8a2d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_f3f5bef91ac65648bfae77a81fc62291.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_99a7e4809c4454aebb5ce103e3824259.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_1e04cda5f8f45b5baf46e7d077ea0b59.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7ca8821cede752ddb6ba17e29b02aeb9.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_615a804b6c4c5ba19f35a4104c87bdf6.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_4493585ad237568dbf77a2b0fff62313.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_5ae16d7fc4685365b41c27da4e0c78e6.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_303b6f22ed77578abf06721150a4d518.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.RecordType.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_ce86861ee4195f66b22cfba9e5cf576e.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_23194d9e1900583a9740fc2bc5e2c819.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_82c6c46137d65a9b8622d69479a0b212.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_b8f76a711fd15108ada6b7d465928650.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_ae038af23b4051b3a043e8b51c3992f3.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7628f0aaccc85eae8a5dfa0bf539e086.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_5e939aa904ed5ae48d3d4af64b236d0a.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_9cfa54f4bf3b56338279436064d74928.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_95ea2329f8ed50f6b9e152aa472adbf6.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_29adceb2f17552f9a95385fc75de84d6.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7f6954bd18cc5f02a0d5c9cba5e4553a.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_b3e1af07156a5b2dbf32cd27c8eedad6.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_d6bd7de788d65b809da163751945f7b9.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_1f5280a3e8055f1091a402d2803bbfe8.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_31ff5ddf67a85fc080e99b2cee0d5ca4.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_39e7774e392c5d54ab184db153e60139.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_06f9d23af1bd52ebbd4c6496413108e3.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_ed125a1b1dd85dc0bdf7b0fe9e91bec1.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_860d6283e7cf50cc89dca6b9b33da107.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_c00bd5aa9cc359b1b518703acda219f5.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_e3e09e96747451c58189444a209c48f2.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_8e25bb9ba9675dd695e7ac1241a59b69.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_37d44cf0b2c95658a055bf57298f3093.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_eb9f93a7e15b5303a8b7867f0465903b.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_21211f835af25d28b3b591dadb653015.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_4cda1fc958c4530ea293f7e499d69a4b.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_71ed67e7de855d15b3c0c8165126e49b.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_969a04e6b4ec513ca969a4241f464219.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Active.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_10312b1503db5d4985b98026d475f2a5.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_34b06b1bd25d5ff9ace51d7c3283b2fd.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_f69c397a5fe1511da3a41b10cf8c839a.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_900fbe9bd99c54aa8b4c0154efcc8db6.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_26ac946dde645767a5a1f3adfd14655d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_b11ce030a42256ffb37db426ad5c0353.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_5d740d9a76b15ddfaab7150f9ccbfaa0.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_338952d34d77576eaf73a086873c3b4f.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_d71d33b8f2b55830a578c27eef0f906a.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_fdb61d8ee9e6527086ee9b562199b07b.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_5bc29a824f975c04a5330ffda2646335.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_0be30412877f5b099413d1205e747f71.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_9afb1be242055117af2ba8a025454156.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_e9b015a51619577b84dbcd3005c71d98.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_e966172acd095073aad8c649e591594d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_3faadbd7f2da568485f57b23c2016c92.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_61a2450d4238574e8a478c5c93a18098.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_47a9c6c9079a503b957d2622e0ddc036.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_48705c0027ab58019531e45666017628.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_25d48dbcc78055c4bd5af404bbbd0dac.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_65b984d853025234946699f7d41b0eda.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_fa869860292c56c4b525e44cd0a21277.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_cf3d1eb5e1065cdd89296351a3b5789b.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_6378516feb5a51a89b5f6539bdfceddc.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_6c3eb446365e5688adde98756db93d6d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_d7d874ba97aa5a4191f53693463cdfb7.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_1bf5dbce551653b7a32566b6aa68e691.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_b7bf16739f5c5b8387624558b95104f5.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.LineNumber.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7b6502273b7d5f9b9a45a86bdfc78524.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_e21e3f7aab19568eaa7a9d7f27b30448.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_b40733ef1b685e54a66255268fde5a8e.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7f1f6d8eae815070abb5ee6ac5f295f6.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_b546c5f1d87a545092b1502e348d861a.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_8dc6c7e894f0573da5ea065a4a9477db.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_001b815187b85fcc9285e8f7aa9adb5c.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_94373d83a1af5379aeb88aac83704ae2.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_629bf756eae95b159846729b64f816f6.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_e41bfc41319c5ac19a98c48a2c052708.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_a9b4ec021cc85d4aa1b59a8d6ad61d29.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_6a68f046012f54e8b411541099394953.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_e6afb0007f6e55a2abb344a63dfc800d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_dbebc49b2fd55b3a8eeba1cf17439c00.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7a11a45867145ba09bd050e3ee79f5be.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_3a8483b48751536c88f169157197e8d2.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_e0f838c964da58b1bbf8ce3beb8cd075.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_57ac75d152ae5aa988ecef612880173c.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_00a692a9f8f75e409cbe88ab6420ddb5.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_74904a4a32145738951b882a20abc877.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_ee4d764ec6a55dc18f3b5ea270b2d65f.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_b776abe6e20c5206bd25b2bfb9b4aa7e.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_7e0489f816e35b708b51581efd246b57.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_8624853f9b4554c288c3ad8020026f6b.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_0a5cf889227352569ad0eda6a97e7976.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_5f55476ab12354319cd5dd9acfcece5d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_07b079fef23d5efa98c3009fb0cd09c7.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_d4f22b8067d8500d9bb610a6d0129253.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Recorder.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_a0a7a4e0f2115c2c9353ae73c1f0f816.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_12c56f7c9fa65f3582b910e5fe08ad50.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_e48e365563755ff0a57d104cded77348.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_f02d91f38cbf59d1a918048e2c90945f.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_a7dd997fe5a05b6e9ee04bcce1c6302c.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_99f554e1f0425b2cb4805b134a06d253.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_6685b8642c375fe58e1aba56f2238198.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_f7aa085d2b055f619aab54092ce4e6c7.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_bd7f5b9bb92d5e21b064736ec59c593e.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_dee6feb080c2542d8dcaf3b02509be46.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_431a5c624ece53ca8c7344a7e2644de0.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_41af2cb1881452379747681dc53bc1a6.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_a2a308f348c056888cf3ef35d26847c3.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_16c1b166d4c858ca80df05eefbc6a5a4.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_eaa11d893b305620bed22ce25aac93bd.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_4229be2bbcba5ec78e7f1b33a822e2a3.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_256e5f3e1cf951c4b932516c0b84fe90.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_c827e5a3385b53a18d370d2f3d431a79.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_109bc6a819895af2b518af74539ac01d.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_a3b46c4949ed5f24a3fdbc95d85ed5f4.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_a2f5dc7619625042aa04964a0a04b445.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_0d8e9779de53538a88ab6b3a07ea3053.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_72c3cfd1ff6f5d21adb7a140211c84bb.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_827d588ef49c5d0db6ac04f4377e33cc.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_32300e0fdbc85e0b94637c8d4178a4be.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_2552914317a958f1acfc2046ae998f79.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_6d4fec13c5ad5e2d99b3fc76f8451be3.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "AccountingRegisters/AccountingRegister_b2adfd75abf05a2f8a4949ce482714a6.xml",
+      "xml_path": "AccountingRegister/Properties/StandardAttributes.Period.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 179,
+    "properties": [
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_001b815187b85fcc9285e8f7aa9adb5c",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_00a692a9f8f75e409cbe88ab6420ddb5",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_04a58006c907540596cbbabe857a388d",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_06f9d23af1bd52ebbd4c6496413108e3",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_07b079fef23d5efa98c3009fb0cd09c7",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_0a5cf889227352569ad0eda6a97e7976",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_0be30412877f5b099413d1205e747f71",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_0d8e9779de53538a88ab6b3a07ea3053",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_10312b1503db5d4985b98026d475f2a5",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_109bc6a819895af2b518af74539ac01d",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_12c56f7c9fa65f3582b910e5fe08ad50",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_15985aa20a875b7b933a809974641d9d",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_16c1b166d4c858ca80df05eefbc6a5a4",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_1a5c23657e085c3785cd2d545344fa1a",
+        "property": "Включать в содержание справки"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_1bf5dbce551653b7a32566b6aa68e691",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_1cd639d577bb5f60a70e419dcd9bfa80",
+        "property": "Представление списка"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_1e04cda5f8f45b5baf46e7d077ea0b59",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_1f5280a3e8055f1091a402d2803bbfe8",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_210663e8759d53e3a58caa8c440a3d0d",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_21211f835af25d28b3b591dadb653015",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_23194d9e1900583a9740fc2bc5e2c819",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_231e52bd62e257868acf5d9191a15680",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_2449e1cd33e751a5bda4e5ea450362fc",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_2552914317a958f1acfc2046ae998f79",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_256e5f3e1cf951c4b932516c0b84fe90",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_25d48dbcc78055c4bd5af404bbbd0dac",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_26ac946dde645767a5a1f3adfd14655d",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_26dd9ca164105f8da8d6d377616a61de",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_29adceb2f17552f9a95385fc75de84d6",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_2a8f1582c1f85c6fa9326e5e48ec6baa",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_303b6f22ed77578abf06721150a4d518",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_31c81969d072560bbcc1f9c2c93a52f1",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_31ff5ddf67a85fc080e99b2cee0d5ca4",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_32300e0fdbc85e0b94637c8d4178a4be",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_338952d34d77576eaf73a086873c3b4f",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_34b06b1bd25d5ff9ace51d7c3283b2fd",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_3701b4214c975432bd13e05fb2ac039d",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_37d44cf0b2c95658a055bf57298f3093",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_39771fe35b65581f9e484f6bd744a78d",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_39e7774e392c5d54ab184db153e60139",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_3a8483b48751536c88f169157197e8d2",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_3e451ce26b8d5d3ab75f0aa62b8bbb11",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_3faadbd7f2da568485f57b23c2016c92",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_40160973653e51efbdcb55c3d0d7d164",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_41af2cb1881452379747681dc53bc1a6",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_4229be2bbcba5ec78e7f1b33a822e2a3",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_431a5c624ece53ca8c7344a7e2644de0",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_4493585ad237568dbf77a2b0fff62313",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_47a9c6c9079a503b957d2622e0ddc036",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_48705c0027ab58019531e45666017628",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_4badf4b6f5e654e48256e47b840bb411",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_4c73e9cfb793508e975b41c083c0794b",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_4cda1fc958c4530ea293f7e499d69a4b",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_51907e0fcbb55671982113963b959f2a",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_57665f818cc65e6ebaa3187eaa7294f0",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_5785afc8d05857749081fad8c022ce87",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_57ac75d152ae5aa988ecef612880173c",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_5ae16d7fc4685365b41c27da4e0c78e6",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_5bc29a824f975c04a5330ffda2646335",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_5d740d9a76b15ddfaab7150f9ccbfaa0",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_5e6342d5f56459a0a70173cd00c900e5",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_5e939aa904ed5ae48d3d4af64b236d0a",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_5ed4eacabdc95967bafe5d914435c50f",
+        "property": "Использовать стандартные команды"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_5f55476ab12354319cd5dd9acfcece5d",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_615a804b6c4c5ba19f35a4104c87bdf6",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_61a2450d4238574e8a478c5c93a18098",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_629bf756eae95b159846729b64f816f6",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_6378516feb5a51a89b5f6539bdfceddc",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_65b984d853025234946699f7d41b0eda",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_6685b8642c375fe58e1aba56f2238198",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_6a68f046012f54e8b411541099394953",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_6a77980ad0825184ac3aa6c85ec34e0a",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_6c3eb446365e5688adde98756db93d6d",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_6d4fec13c5ad5e2d99b3fc76f8451be3",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7041c6f97cd95f7584234b869142e62d",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_71ed67e7de855d15b3c0c8165126e49b",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_729d1a4c1f1e57bc9ccd8aaa505d2f91",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_72c3cfd1ff6f5d21adb7a140211c84bb",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_72f203caa6425c4e82a416d8c633cd49",
+        "property": "Пояснение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_74904a4a32145738951b882a20abc877",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7628f0aaccc85eae8a5dfa0bf539e086",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_792db6c7f65058fbaaffedcb8e3f2a1e",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7931a196458f5ceaaa0a497352d158d1",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7a11a45867145ba09bd050e3ee79f5be",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7aae66bad26e5047af3394e84c3d49ce",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7b6502273b7d5f9b9a45a86bdfc78524",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7ca0ee131229523989a165202320f01d",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7ca8821cede752ddb6ba17e29b02aeb9",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7d760f7ad17c52bd89f7a62aa95545b9",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7dc65b9d026c5918be817dcbdb056e8d",
+        "property": "Расширенное представление списка"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7e0489f816e35b708b51581efd246b57",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7f1f6d8eae815070abb5ee6ac5f295f6",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_7f6954bd18cc5f02a0d5c9cba5e4553a",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_809830d3cfaa52058b033426e95d6d8a",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_827d588ef49c5d0db6ac04f4377e33cc",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_82c6c46137d65a9b8622d69479a0b212",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_860d6283e7cf50cc89dca6b9b33da107",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_8624853f9b4554c288c3ad8020026f6b",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_869efd18a9ff512180e506ce46525a3c",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_8ba7874fff865c34a5ad8c567e0c07a5",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_8dc6c7e894f0573da5ea065a4a9477db",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_8de3c46fe0b855bab183ee5d3c3353cb",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_8e25bb9ba9675dd695e7ac1241a59b69",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_900fbe9bd99c54aa8b4c0154efcc8db6",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_92b4534de51f5cdb8772d019fa1c26ff",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_94373d83a1af5379aeb88aac83704ae2",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_95ea2329f8ed50f6b9e152aa472adbf6",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_967f31d5f1cd555b9718cc48c5eb6c27",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_969a04e6b4ec513ca969a4241f464219",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_98b47a48ae8c5b6dadf36affee1051e9",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_99a7e4809c4454aebb5ce103e3824259",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_99f554e1f0425b2cb4805b134a06d253",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_9aa1767cff19519fb5c1b7a538c0c6bb",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_9afb1be242055117af2ba8a025454156",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_9b05a937ead551939e70591140556708",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_9cfa54f4bf3b56338279436064d74928",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_a0a7a4e0f2115c2c9353ae73c1f0f816",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_a2a308f348c056888cf3ef35d26847c3",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_a2f5dc7619625042aa04964a0a04b445",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_a350dbc3bb6c52e29d8c881d95e8e22f",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_a3b46c4949ed5f24a3fdbc95d85ed5f4",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_a7dd997fe5a05b6e9ee04bcce1c6302c",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_a9b4ec021cc85d4aa1b59a8d6ad61d29",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_a9d67a5991a55d26ab83f326776f21f3",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_ae038af23b4051b3a043e8b51c3992f3",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_b11ce030a42256ffb37db426ad5c0353",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_b2adfd75abf05a2f8a4949ce482714a6",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_b3e1af07156a5b2dbf32cd27c8eedad6",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_b40733ef1b685e54a66255268fde5a8e",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_b546c5f1d87a545092b1502e348d861a",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_b776abe6e20c5206bd25b2bfb9b4aa7e",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_b7bf16739f5c5b8387624558b95104f5",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_b8f76a711fd15108ada6b7d465928650",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_bd7f5b9bb92d5e21b064736ec59c593e",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_c00bd5aa9cc359b1b518703acda219f5",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_c18d1a51f2f356469dcb48f7f6adb9fe",
+        "property": "Длина уточнения периода"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_c79bd8e361fa57308e8e0b13aa181334",
+        "property": "Корреспонденция"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_c7bab5ce8795585cad9a86b68328008b",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_c827e5a3385b53a18d370d2f3d431a79",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_c85288fd3f875658a365ded36ce67b76",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_cac0ac930c8557aca6a13f28e6796aba",
+        "property": "Разрешить разделение итогов"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_ce86861ee4195f66b22cfba9e5cf576e",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_cf3d1eb5e1065cdd89296351a3b5789b",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_cf9975963682584ca196b7be5bbf2e02",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_d4f22b8067d8500d9bb610a6d0129253",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_d6bd7de788d65b809da163751945f7b9",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_d71d33b8f2b55830a578c27eef0f906a",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_d7d874ba97aa5a4191f53693463cdfb7",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_d9a94421ac40522889d4dc79549ee1e5",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_db19d15cf77b5afd82b56a62e873551a",
+        "property": "Полнотекстовый поиск"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_dbebc49b2fd55b3a8eeba1cf17439c00",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_dee6feb080c2542d8dcaf3b02509be46",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_e0f838c964da58b1bbf8ce3beb8cd075",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_e21e3f7aab19568eaa7a9d7f27b30448",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_e2775ba538f55407bd7b8e25b2a54dbc",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_e33fa583b4425114825c9a07e498c54f",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_e3e09e96747451c58189444a209c48f2",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_e41bfc41319c5ac19a98c48a2c052708",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_e48e365563755ff0a57d104cded77348",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_e6afb0007f6e55a2abb344a63dfc800d",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_e7a3f1f1fd855eff9cce60aeeb281949",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_e966172acd095073aad8c649e591594d",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_e9b015a51619577b84dbcd3005c71d98",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_eaa11d893b305620bed22ce25aac93bd",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_eb9f93a7e15b5303a8b7867f0465903b",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_ed125a1b1dd85dc0bdf7b0fe9e91bec1",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_ee4d764ec6a55dc18f3b5ea270b2d65f",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_f02d91f38cbf59d1a918048e2c90945f",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_f29769e8f18d5428a145e2706deb822f",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_f3f5bef91ac65648bfae77a81fc62291",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_f69c397a5fe1511da3a41b10cf8c839a",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_f6f87bec7ea95afb8bbb2b7ae5b8672b",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_f79bcf8c1f0d5731a9694ef7f4eb8a2d",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_f7aa085d2b055f619aab54092ce4e6c7",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_f8c558da471c5e6db37dbdc790c87f87",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_fa869860292c56c4b525e44cd0a21277",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_fbd1b9dac559526594c13008a43e6d76",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_fc4873463ece5a84ab8c5eeb897060a8",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрБухгалтерии.AccountingRegister_fdb61d8ee9e6527086ee9b562199b07b",
+        "property": "ПараметрыВыбора"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_001b815187b85fcc9285e8f7aa9adb5c",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_001b815187b85fcc9285e8f7aa9adb5c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_00a692a9f8f75e409cbe88ab6420ddb5",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_00a692a9f8f75e409cbe88ab6420ddb5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_04a58006c907540596cbbabe857a388d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_04a58006c907540596cbbabe857a388d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_06f9d23af1bd52ebbd4c6496413108e3",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_06f9d23af1bd52ebbd4c6496413108e3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_07b079fef23d5efa98c3009fb0cd09c7",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_07b079fef23d5efa98c3009fb0cd09c7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_0a5cf889227352569ad0eda6a97e7976",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_0a5cf889227352569ad0eda6a97e7976",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_0be30412877f5b099413d1205e747f71",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_0be30412877f5b099413d1205e747f71",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_0d8e9779de53538a88ab6b3a07ea3053",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_0d8e9779de53538a88ab6b3a07ea3053",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_10312b1503db5d4985b98026d475f2a5",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_10312b1503db5d4985b98026d475f2a5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_109bc6a819895af2b518af74539ac01d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_109bc6a819895af2b518af74539ac01d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_12c56f7c9fa65f3582b910e5fe08ad50",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_12c56f7c9fa65f3582b910e5fe08ad50",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_15985aa20a875b7b933a809974641d9d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_15985aa20a875b7b933a809974641d9d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_16c1b166d4c858ca80df05eefbc6a5a4",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_16c1b166d4c858ca80df05eefbc6a5a4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_1a5c23657e085c3785cd2d545344fa1a",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_1a5c23657e085c3785cd2d545344fa1a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Включать в содержание справки",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_1bf5dbce551653b7a32566b6aa68e691",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_1bf5dbce551653b7a32566b6aa68e691",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_1cd639d577bb5f60a70e419dcd9bfa80",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_1cd639d577bb5f60a70e419dcd9bfa80",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_1e04cda5f8f45b5baf46e7d077ea0b59",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_1e04cda5f8f45b5baf46e7d077ea0b59",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_1f5280a3e8055f1091a402d2803bbfe8",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_1f5280a3e8055f1091a402d2803bbfe8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_210663e8759d53e3a58caa8c440a3d0d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_210663e8759d53e3a58caa8c440a3d0d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_21211f835af25d28b3b591dadb653015",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_21211f835af25d28b3b591dadb653015",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_23194d9e1900583a9740fc2bc5e2c819",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_23194d9e1900583a9740fc2bc5e2c819",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_231e52bd62e257868acf5d9191a15680",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_231e52bd62e257868acf5d9191a15680",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_2449e1cd33e751a5bda4e5ea450362fc",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_2449e1cd33e751a5bda4e5ea450362fc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_2552914317a958f1acfc2046ae998f79",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_2552914317a958f1acfc2046ae998f79",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_256e5f3e1cf951c4b932516c0b84fe90",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_256e5f3e1cf951c4b932516c0b84fe90",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_25d48dbcc78055c4bd5af404bbbd0dac",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_25d48dbcc78055c4bd5af404bbbd0dac",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_26ac946dde645767a5a1f3adfd14655d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_26ac946dde645767a5a1f3adfd14655d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_26dd9ca164105f8da8d6d377616a61de",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_26dd9ca164105f8da8d6d377616a61de",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_29adceb2f17552f9a95385fc75de84d6",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_29adceb2f17552f9a95385fc75de84d6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_2a8f1582c1f85c6fa9326e5e48ec6baa",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_2a8f1582c1f85c6fa9326e5e48ec6baa",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_303b6f22ed77578abf06721150a4d518",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_303b6f22ed77578abf06721150a4d518",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_31c81969d072560bbcc1f9c2c93a52f1",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_31c81969d072560bbcc1f9c2c93a52f1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_31ff5ddf67a85fc080e99b2cee0d5ca4",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_31ff5ddf67a85fc080e99b2cee0d5ca4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_32300e0fdbc85e0b94637c8d4178a4be",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_32300e0fdbc85e0b94637c8d4178a4be",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_338952d34d77576eaf73a086873c3b4f",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_338952d34d77576eaf73a086873c3b4f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_34b06b1bd25d5ff9ace51d7c3283b2fd",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_34b06b1bd25d5ff9ace51d7c3283b2fd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_3701b4214c975432bd13e05fb2ac039d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_3701b4214c975432bd13e05fb2ac039d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_37d44cf0b2c95658a055bf57298f3093",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_37d44cf0b2c95658a055bf57298f3093",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_39771fe35b65581f9e484f6bd744a78d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_39771fe35b65581f9e484f6bd744a78d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_39e7774e392c5d54ab184db153e60139",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_39e7774e392c5d54ab184db153e60139",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_3a8483b48751536c88f169157197e8d2",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_3a8483b48751536c88f169157197e8d2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_3e451ce26b8d5d3ab75f0aa62b8bbb11",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_3e451ce26b8d5d3ab75f0aa62b8bbb11",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_3faadbd7f2da568485f57b23c2016c92",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_3faadbd7f2da568485f57b23c2016c92",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_40160973653e51efbdcb55c3d0d7d164",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_40160973653e51efbdcb55c3d0d7d164",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_41af2cb1881452379747681dc53bc1a6",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_41af2cb1881452379747681dc53bc1a6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_4229be2bbcba5ec78e7f1b33a822e2a3",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_4229be2bbcba5ec78e7f1b33a822e2a3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_431a5c624ece53ca8c7344a7e2644de0",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_431a5c624ece53ca8c7344a7e2644de0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_4493585ad237568dbf77a2b0fff62313",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_4493585ad237568dbf77a2b0fff62313",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_47a9c6c9079a503b957d2622e0ddc036",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_47a9c6c9079a503b957d2622e0ddc036",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_48705c0027ab58019531e45666017628",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_48705c0027ab58019531e45666017628",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_4badf4b6f5e654e48256e47b840bb411",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_4badf4b6f5e654e48256e47b840bb411",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_4c73e9cfb793508e975b41c083c0794b",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_4c73e9cfb793508e975b41c083c0794b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_4cda1fc958c4530ea293f7e499d69a4b",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_4cda1fc958c4530ea293f7e499d69a4b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_51907e0fcbb55671982113963b959f2a",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_51907e0fcbb55671982113963b959f2a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_57665f818cc65e6ebaa3187eaa7294f0",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_57665f818cc65e6ebaa3187eaa7294f0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_5785afc8d05857749081fad8c022ce87",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_5785afc8d05857749081fad8c022ce87",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_57ac75d152ae5aa988ecef612880173c",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_57ac75d152ae5aa988ecef612880173c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_5ae16d7fc4685365b41c27da4e0c78e6",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_5ae16d7fc4685365b41c27da4e0c78e6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_5bc29a824f975c04a5330ffda2646335",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_5bc29a824f975c04a5330ffda2646335",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_5d740d9a76b15ddfaab7150f9ccbfaa0",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_5d740d9a76b15ddfaab7150f9ccbfaa0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_5e6342d5f56459a0a70173cd00c900e5",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_5e6342d5f56459a0a70173cd00c900e5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_5e939aa904ed5ae48d3d4af64b236d0a",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_5e939aa904ed5ae48d3d4af64b236d0a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_5ed4eacabdc95967bafe5d914435c50f",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_5ed4eacabdc95967bafe5d914435c50f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать стандартные команды",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_5f55476ab12354319cd5dd9acfcece5d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_5f55476ab12354319cd5dd9acfcece5d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_615a804b6c4c5ba19f35a4104c87bdf6",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_615a804b6c4c5ba19f35a4104c87bdf6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_61a2450d4238574e8a478c5c93a18098",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_61a2450d4238574e8a478c5c93a18098",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_629bf756eae95b159846729b64f816f6",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_629bf756eae95b159846729b64f816f6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_6378516feb5a51a89b5f6539bdfceddc",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_6378516feb5a51a89b5f6539bdfceddc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_65b984d853025234946699f7d41b0eda",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_65b984d853025234946699f7d41b0eda",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_6685b8642c375fe58e1aba56f2238198",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_6685b8642c375fe58e1aba56f2238198",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_6a68f046012f54e8b411541099394953",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_6a68f046012f54e8b411541099394953",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_6a77980ad0825184ac3aa6c85ec34e0a",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_6a77980ad0825184ac3aa6c85ec34e0a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_6c3eb446365e5688adde98756db93d6d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_6c3eb446365e5688adde98756db93d6d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_6d4fec13c5ad5e2d99b3fc76f8451be3",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_6d4fec13c5ad5e2d99b3fc76f8451be3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7041c6f97cd95f7584234b869142e62d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7041c6f97cd95f7584234b869142e62d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_71ed67e7de855d15b3c0c8165126e49b",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_71ed67e7de855d15b3c0c8165126e49b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_729d1a4c1f1e57bc9ccd8aaa505d2f91",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_729d1a4c1f1e57bc9ccd8aaa505d2f91",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_72c3cfd1ff6f5d21adb7a140211c84bb",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_72c3cfd1ff6f5d21adb7a140211c84bb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_72f203caa6425c4e82a416d8c633cd49",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_72f203caa6425c4e82a416d8c633cd49",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_74904a4a32145738951b882a20abc877",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_74904a4a32145738951b882a20abc877",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7628f0aaccc85eae8a5dfa0bf539e086",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7628f0aaccc85eae8a5dfa0bf539e086",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_792db6c7f65058fbaaffedcb8e3f2a1e",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_792db6c7f65058fbaaffedcb8e3f2a1e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7931a196458f5ceaaa0a497352d158d1",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7931a196458f5ceaaa0a497352d158d1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7a11a45867145ba09bd050e3ee79f5be",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7a11a45867145ba09bd050e3ee79f5be",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7aae66bad26e5047af3394e84c3d49ce",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7aae66bad26e5047af3394e84c3d49ce",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7b6502273b7d5f9b9a45a86bdfc78524",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7b6502273b7d5f9b9a45a86bdfc78524",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7ca0ee131229523989a165202320f01d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7ca0ee131229523989a165202320f01d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7ca8821cede752ddb6ba17e29b02aeb9",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7ca8821cede752ddb6ba17e29b02aeb9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7d760f7ad17c52bd89f7a62aa95545b9",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7d760f7ad17c52bd89f7a62aa95545b9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7dc65b9d026c5918be817dcbdb056e8d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7dc65b9d026c5918be817dcbdb056e8d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7e0489f816e35b708b51581efd246b57",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7e0489f816e35b708b51581efd246b57",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7f1f6d8eae815070abb5ee6ac5f295f6",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7f1f6d8eae815070abb5ee6ac5f295f6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_7f6954bd18cc5f02a0d5c9cba5e4553a",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_7f6954bd18cc5f02a0d5c9cba5e4553a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_809830d3cfaa52058b033426e95d6d8a",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_809830d3cfaa52058b033426e95d6d8a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_827d588ef49c5d0db6ac04f4377e33cc",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_827d588ef49c5d0db6ac04f4377e33cc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_82c6c46137d65a9b8622d69479a0b212",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_82c6c46137d65a9b8622d69479a0b212",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_860d6283e7cf50cc89dca6b9b33da107",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_860d6283e7cf50cc89dca6b9b33da107",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_8624853f9b4554c288c3ad8020026f6b",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_8624853f9b4554c288c3ad8020026f6b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_869efd18a9ff512180e506ce46525a3c",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_869efd18a9ff512180e506ce46525a3c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_8ba7874fff865c34a5ad8c567e0c07a5",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_8ba7874fff865c34a5ad8c567e0c07a5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_8dc6c7e894f0573da5ea065a4a9477db",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_8dc6c7e894f0573da5ea065a4a9477db",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_8de3c46fe0b855bab183ee5d3c3353cb",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_8de3c46fe0b855bab183ee5d3c3353cb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_8e25bb9ba9675dd695e7ac1241a59b69",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_8e25bb9ba9675dd695e7ac1241a59b69",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_900fbe9bd99c54aa8b4c0154efcc8db6",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_900fbe9bd99c54aa8b4c0154efcc8db6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_92b4534de51f5cdb8772d019fa1c26ff",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_92b4534de51f5cdb8772d019fa1c26ff",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_94373d83a1af5379aeb88aac83704ae2",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_94373d83a1af5379aeb88aac83704ae2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_95ea2329f8ed50f6b9e152aa472adbf6",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_95ea2329f8ed50f6b9e152aa472adbf6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_967f31d5f1cd555b9718cc48c5eb6c27",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_967f31d5f1cd555b9718cc48c5eb6c27",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_969a04e6b4ec513ca969a4241f464219",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_969a04e6b4ec513ca969a4241f464219",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_98b47a48ae8c5b6dadf36affee1051e9",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_98b47a48ae8c5b6dadf36affee1051e9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_99a7e4809c4454aebb5ce103e3824259",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_99a7e4809c4454aebb5ce103e3824259",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_99f554e1f0425b2cb4805b134a06d253",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_99f554e1f0425b2cb4805b134a06d253",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_9aa1767cff19519fb5c1b7a538c0c6bb",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_9aa1767cff19519fb5c1b7a538c0c6bb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_9afb1be242055117af2ba8a025454156",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_9afb1be242055117af2ba8a025454156",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_9b05a937ead551939e70591140556708",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_9b05a937ead551939e70591140556708",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_9cfa54f4bf3b56338279436064d74928",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_9cfa54f4bf3b56338279436064d74928",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_a0a7a4e0f2115c2c9353ae73c1f0f816",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_a0a7a4e0f2115c2c9353ae73c1f0f816",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_a2a308f348c056888cf3ef35d26847c3",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_a2a308f348c056888cf3ef35d26847c3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_a2f5dc7619625042aa04964a0a04b445",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_a2f5dc7619625042aa04964a0a04b445",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_a350dbc3bb6c52e29d8c881d95e8e22f",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_a350dbc3bb6c52e29d8c881d95e8e22f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_a3b46c4949ed5f24a3fdbc95d85ed5f4",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_a3b46c4949ed5f24a3fdbc95d85ed5f4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_a7dd997fe5a05b6e9ee04bcce1c6302c",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_a7dd997fe5a05b6e9ee04bcce1c6302c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_a9b4ec021cc85d4aa1b59a8d6ad61d29",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_a9b4ec021cc85d4aa1b59a8d6ad61d29",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_a9d67a5991a55d26ab83f326776f21f3",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_a9d67a5991a55d26ab83f326776f21f3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_ae038af23b4051b3a043e8b51c3992f3",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_ae038af23b4051b3a043e8b51c3992f3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_b11ce030a42256ffb37db426ad5c0353",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_b11ce030a42256ffb37db426ad5c0353",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_b2adfd75abf05a2f8a4949ce482714a6",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_b2adfd75abf05a2f8a4949ce482714a6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_b3e1af07156a5b2dbf32cd27c8eedad6",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_b3e1af07156a5b2dbf32cd27c8eedad6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_b40733ef1b685e54a66255268fde5a8e",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_b40733ef1b685e54a66255268fde5a8e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_b546c5f1d87a545092b1502e348d861a",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_b546c5f1d87a545092b1502e348d861a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_b776abe6e20c5206bd25b2bfb9b4aa7e",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_b776abe6e20c5206bd25b2bfb9b4aa7e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_b7bf16739f5c5b8387624558b95104f5",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_b7bf16739f5c5b8387624558b95104f5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_b8f76a711fd15108ada6b7d465928650",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_b8f76a711fd15108ada6b7d465928650",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_bd7f5b9bb92d5e21b064736ec59c593e",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_bd7f5b9bb92d5e21b064736ec59c593e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_c00bd5aa9cc359b1b518703acda219f5",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_c00bd5aa9cc359b1b518703acda219f5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_c18d1a51f2f356469dcb48f7f6adb9fe",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_c18d1a51f2f356469dcb48f7f6adb9fe",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Длина уточнения периода",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_c79bd8e361fa57308e8e0b13aa181334",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_c79bd8e361fa57308e8e0b13aa181334",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Корреспонденция",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_c7bab5ce8795585cad9a86b68328008b",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_c7bab5ce8795585cad9a86b68328008b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_c827e5a3385b53a18d370d2f3d431a79",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_c827e5a3385b53a18d370d2f3d431a79",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_c85288fd3f875658a365ded36ce67b76",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_c85288fd3f875658a365ded36ce67b76",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_cac0ac930c8557aca6a13f28e6796aba",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_cac0ac930c8557aca6a13f28e6796aba",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Разрешить разделение итогов",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_ce86861ee4195f66b22cfba9e5cf576e",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_ce86861ee4195f66b22cfba9e5cf576e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_cf3d1eb5e1065cdd89296351a3b5789b",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_cf3d1eb5e1065cdd89296351a3b5789b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_cf9975963682584ca196b7be5bbf2e02",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_cf9975963682584ca196b7be5bbf2e02",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_d4f22b8067d8500d9bb610a6d0129253",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_d4f22b8067d8500d9bb610a6d0129253",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_d6bd7de788d65b809da163751945f7b9",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_d6bd7de788d65b809da163751945f7b9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_d71d33b8f2b55830a578c27eef0f906a",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_d71d33b8f2b55830a578c27eef0f906a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_d7d874ba97aa5a4191f53693463cdfb7",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_d7d874ba97aa5a4191f53693463cdfb7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_d9a94421ac40522889d4dc79549ee1e5",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_d9a94421ac40522889d4dc79549ee1e5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_db19d15cf77b5afd82b56a62e873551a",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_db19d15cf77b5afd82b56a62e873551a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Полнотекстовый поиск",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_dbebc49b2fd55b3a8eeba1cf17439c00",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_dbebc49b2fd55b3a8eeba1cf17439c00",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_dee6feb080c2542d8dcaf3b02509be46",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_dee6feb080c2542d8dcaf3b02509be46",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_e0f838c964da58b1bbf8ce3beb8cd075",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_e0f838c964da58b1bbf8ce3beb8cd075",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_e21e3f7aab19568eaa7a9d7f27b30448",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_e21e3f7aab19568eaa7a9d7f27b30448",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_e2775ba538f55407bd7b8e25b2a54dbc",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_e2775ba538f55407bd7b8e25b2a54dbc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_e33fa583b4425114825c9a07e498c54f",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_e33fa583b4425114825c9a07e498c54f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_e3e09e96747451c58189444a209c48f2",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_e3e09e96747451c58189444a209c48f2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_e41bfc41319c5ac19a98c48a2c052708",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_e41bfc41319c5ac19a98c48a2c052708",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_e48e365563755ff0a57d104cded77348",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_e48e365563755ff0a57d104cded77348",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_e6afb0007f6e55a2abb344a63dfc800d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_e6afb0007f6e55a2abb344a63dfc800d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_e7a3f1f1fd855eff9cce60aeeb281949",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_e7a3f1f1fd855eff9cce60aeeb281949",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_e966172acd095073aad8c649e591594d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_e966172acd095073aad8c649e591594d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_e9b015a51619577b84dbcd3005c71d98",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_e9b015a51619577b84dbcd3005c71d98",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_eaa11d893b305620bed22ce25aac93bd",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_eaa11d893b305620bed22ce25aac93bd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_eb9f93a7e15b5303a8b7867f0465903b",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_eb9f93a7e15b5303a8b7867f0465903b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_ed125a1b1dd85dc0bdf7b0fe9e91bec1",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_ed125a1b1dd85dc0bdf7b0fe9e91bec1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_ee4d764ec6a55dc18f3b5ea270b2d65f",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_ee4d764ec6a55dc18f3b5ea270b2d65f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_f02d91f38cbf59d1a918048e2c90945f",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_f02d91f38cbf59d1a918048e2c90945f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_f29769e8f18d5428a145e2706deb822f",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_f29769e8f18d5428a145e2706deb822f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_f3f5bef91ac65648bfae77a81fc62291",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_f3f5bef91ac65648bfae77a81fc62291",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_f69c397a5fe1511da3a41b10cf8c839a",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_f69c397a5fe1511da3a41b10cf8c839a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_f6f87bec7ea95afb8bbb2b7ae5b8672b",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_f6f87bec7ea95afb8bbb2b7ae5b8672b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_f79bcf8c1f0d5731a9694ef7f4eb8a2d",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_f79bcf8c1f0d5731a9694ef7f4eb8a2d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_f7aa085d2b055f619aab54092ce4e6c7",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_f7aa085d2b055f619aab54092ce4e6c7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_f8c558da471c5e6db37dbdc790c87f87",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_f8c558da471c5e6db37dbdc790c87f87",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_fa869860292c56c4b525e44cd0a21277",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_fa869860292c56c4b525e44cd0a21277",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_fbd1b9dac559526594c13008a43e6d76",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_fbd1b9dac559526594c13008a43e6d76",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_fc4873463ece5a84ab8c5eeb897060a8",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_fc4873463ece5a84ab8c5eeb897060a8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрБухгалтерии.AccountingRegister_fdb61d8ee9e6527086ee9b562199b07b",
+        "class_ru": "РегистрБухгалтерии",
+        "kind": "AccountingRegister",
+        "name": "AccountingRegister_fdb61d8ee9e6527086ee9b562199b07b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 179
+    }
+  }
+}

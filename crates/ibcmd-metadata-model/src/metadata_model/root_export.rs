@@ -15,8 +15,8 @@ use anyhow::{Result, anyhow, bail};
 
 use super::{
     ConfigurationShape, DESIGN_TIME_REFERENCE_CLASS_ID, FUNCTIONALITIES, SECTIONS,
-    SHARE_REQUEST_TYPE_CLASS_ID, USE_PURPOSE_CLASS_ID, Wrapper, permission_flags, permission_table,
-    permissions_of,
+    SHARE_REQUEST_TYPE_CLASS_ID, USE_PURPOSE_CLASS_ID, Wrapper, legacy_permissions_of,
+    permission_flags, permission_table, permissions_of,
 };
 use crate::metadata_model::brace::{Brace, NIL_UUID, serialize};
 use crate::metadata_model::export::values::{header, localized_element, reference_name};
@@ -25,10 +25,15 @@ use crate::metadata_model::export::{
 };
 use crate::metadata_model::xml::Element;
 
+/// The `app:MobileApplicationURL` class in a typed-value table.
+const MOBILE_APPLICATION_URL_CLASS_ID: &str = "75978d46-0060-4051-9c7e-ee13dd829d2b";
+
 /// The row taken apart: its identity, the seven sections' contained objects
 /// and slots, and the properties tuple.
 struct RootRow<'a> {
     uuid: String,
+    /// `DefaultConstantsForm` from the CommonForm section header, when set.
+    default_constants_form: Option<String>,
     /// (section class id, contained object id), in stored order.
     contained: Vec<(&'static str, String)>,
     /// (kind, uuids) of every non-empty slot, in stored order.
@@ -79,6 +84,7 @@ fn read_row(row: &Brace) -> Result<RootRow<'_>> {
     let mut contained = Vec::with_capacity(SECTIONS.len());
     let mut objects = Vec::new();
     let mut tuple = None;
+    let mut default_constants_form = None;
     for (index, section) in SECTIONS.iter().enumerate() {
         let node = list(item(items, 3 + index)?)?;
         let class_id = atom(item(node, 0)?)?;
@@ -111,8 +117,15 @@ fn read_row(row: &Brace) -> Result<RootRow<'_>> {
                     bail!("the directory section body does not open with 1");
                 }
                 let identity = list(item(inner, 1)?)?;
-                if atom(item(identity, 1)?)? != NIL_UUID {
-                    bail!("the directory section keeps a second uuid");
+                // The CommonForm section keeps `DefaultConstantsForm` in the
+                // second identity slot. An extension row keeps the parent
+                // configuration uuid there instead; the export does not print
+                // that one.
+                if section.class_id == "9fcd25a0-4822-11d4-9414-008048da11f9" {
+                    let reference = atom(item(identity, 1)?)?.to_ascii_lowercase();
+                    if reference != NIL_UUID {
+                        default_constants_form = Some(reference);
+                    }
                 }
                 (identity_of(item(identity, 0)?)?, &inner[2..])
             }
@@ -182,6 +195,7 @@ fn read_row(row: &Brace) -> Result<RootRow<'_>> {
     };
     Ok(RootRow {
         uuid,
+        default_constants_form,
         contained,
         objects,
         tuple,
@@ -279,6 +293,9 @@ fn v76_defaults_of_8_3(tuple: &[Brace]) -> Result<bool> {
     match (pair.0.as_str(), pair.1.as_str()) {
         ("0", "0") => Ok(false),
         ("1", "1") => Ok(true),
+        // An authentic 8.5.1 tree from XML 2.21 measured with `1,0`.
+        ("1", "0") => Ok(true),
+        ("0", "1") => Ok(false),
         (a, b) => bail!("Configuration fields 67, 68 hold {a}, {b}; no known configuration does"),
     }
 }
@@ -308,6 +325,99 @@ fn nil_or_reference(
     Ok(name)
 }
 
+/// A `{0,count,{"#",<design-time reference>,{1,<uuid>}}...}` list: the
+/// default roles, the standalone restriction roles and the root content.
+fn reference_list(
+    tuple: &[Brace],
+    index: usize,
+    context: &ExportContext,
+) -> Result<Vec<(String, String)>> {
+    let node = list(item(tuple, index)?)?;
+    if atom(item(node, 0)?)? != "0" {
+        bail!("reference list {index} does not open with 0");
+    }
+    let count = number(item(node, 1)?)? as usize;
+    if node.len() != 2 + count {
+        bail!(
+            "reference list {index} declares {count} items and holds {}",
+            node.len() - 2
+        );
+    }
+    let mut out = Vec::with_capacity(count);
+    for entry in &node[2..] {
+        let fields = list(entry)?;
+        if string(item(fields, 0)?)? != "#"
+            || atom(item(fields, 1)?)? != DESIGN_TIME_REFERENCE_CLASS_ID
+        {
+            bail!("reference list {index} holds a non-reference item");
+        }
+        let target = list(item(fields, 2)?)?;
+        if atom(item(target, 0)?)? != "1" {
+            bail!("a reference-list target does not open with 1");
+        }
+        let uuid = atom(item(target, 1)?)?.to_ascii_lowercase();
+        let name = reference_name(&uuid, &context.names)?;
+        out.push((uuid, name));
+    }
+    Ok(out)
+}
+
+fn reference_element(
+    name: &str,
+    tuple: &[Brace],
+    index: usize,
+    context: &ExportContext,
+) -> Result<Element> {
+    Ok(el(name).children(
+        reference_list(tuple, index, context)?
+            .into_iter()
+            .map(|(_, reference)| leaf("xr:Item", reference).attr("type", "xr:MDObjectRef")),
+    ))
+}
+
+fn mobile_application_urls(tuple: &[Brace], index: usize) -> Result<Element> {
+    let node = list(item(tuple, index)?)?;
+    let count = number(item(node, 0)?)? as usize;
+    if node.len() != 1 + count {
+        bail!(
+            "mobile application URLs declare {count} values and hold {}",
+            node.len() - 1
+        );
+    }
+    let mut element = el("MobileApplicationURLs");
+    for entry in &node[1..] {
+        let typed = list(entry)?;
+        if string(item(typed, 0)?)? != "#"
+            || atom(item(typed, 1)?)? != MOBILE_APPLICATION_URL_CLASS_ID
+        {
+            bail!("a mobile application URL is not a typed value");
+        }
+        let payload = list(item(typed, 2)?)?;
+        if payload.len() != 5 {
+            bail!(
+                "a mobile application URL payload has {} members",
+                payload.len()
+            );
+        }
+        let flag = |value: &Brace| -> Result<&'static str> {
+            match atom(value)? {
+                "0" => Ok("false"),
+                "1" => Ok("true"),
+                other => bail!("a mobile application URL flag holds {other}"),
+            }
+        };
+        element.children.push(
+            el("v8:Value")
+                .attr("type", "app:MobileApplicationURL")
+                .child(leaf("app:baseUrl", string(item(payload, 1)?)?))
+                .child(leaf("app:useAndroid", flag(item(payload, 2)?)?))
+                .child(leaf("app:useIOS", flag(item(payload, 3)?)?))
+                .child(leaf("app:useWindows", flag(item(payload, 4)?)?)),
+        );
+    }
+    Ok(element)
+}
+
 fn flag(tuple: &[Brace], index: usize) -> Result<&'static str> {
     match atom(item(tuple, index)?)? {
         "0" => Ok("false"),
@@ -327,15 +437,22 @@ fn code(tuple: &[Brace], index: usize, table: &[(&'static str, &str)]) -> Result
         })
 }
 
-/// `80324` -> `Version8_3_24`.
+/// `80324` -> `Version8_3_24`; `0` -> `Version8_2_16`, `1` -> `Version8_1`,
+/// `2` -> `Version8_2_13` (the legacy small codes measured on both 8.3.27 and
+/// 8.5.1).
 #[doc(hidden)]
 pub fn version_text(value: u32) -> String {
-    format!(
-        "Version{}_{}_{}",
-        value / 10000,
-        (value / 100) % 100,
-        value % 100
-    )
+    match value {
+        0 => "Version8_2_16".to_owned(),
+        1 => "Version8_1".to_owned(),
+        2 => "Version8_2_13".to_owned(),
+        value => format!(
+            "Version{}_{}_{}",
+            value / 10000,
+            (value / 100) % 100,
+            value % 100
+        ),
+    }
 }
 
 fn packed(tuple: &[Brace], index: usize) -> Result<u32> {
@@ -343,7 +460,8 @@ fn packed(tuple: &[Brace], index: usize) -> Result<u32> {
     value
         .parse::<u32>()
         .ok()
-        .filter(|value| *value >= 80000)
+        // 0, 1 and 2 are the legacy codes of 8.2.16, 8.1 and 8.2.13.
+        .filter(|value| matches!(value, 0..=2) || *value >= 80000)
         .ok_or_else(|| anyhow!("Configuration field {index} holds {value}, not a platform version"))
 }
 
@@ -401,44 +519,21 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
 
     // The constants `root.rs` writes.
     let nil = NIL_UUID;
-    for (index, expected) in [
-        (11, nil),
-        (17, "1"),
-        (18, "{0,0}"),
-        (19, "1"),
-        (20, "{0,0}"),
-        (27, "{0,0}"),
-        (34, nil),
-        (35, nil),
-        (42, "\"\""),
-        (44, "1"),
-        (45, "0"),
-        (46, nil),
-        (47, nil),
-        (48, nil),
-        (49, "1"),
-        (50, nil),
-        (52, "{0,0}"),
-        (54, "{0}"),
-        (55, nil),
-        (56, "\"\""),
-        (57, "0"),
-        (58, "1"),
-    ] {
+    let _ = nil;
+    for (index, expected) in [(20, "{0,0}"), (42, "\"\"")] {
         expect(t, index, expected)?;
     }
     match shape {
         ConfigurationShape::V67 => {}
-        ConfigurationShape::V68 => expect(t, 60, "1")?,
+        ConfigurationShape::V68 => {}
         ConfigurationShape::V76 => {
-            for (index, expected) in [(60, "1"), (61, "0"), (63, "0"), (66, "0")] {
+            for (index, expected) in [(61, "0"), (63, "0"), (66, "0")] {
                 expect(t, index, expected)?;
             }
             // 67 and 68 are read below (`v76_defaults_of_8_3`).
             v76_defaults_of_8_3(t)?;
-            for index in 69..77 {
-                expect(t, index, nil)?;
-            }
+            // 69..=76 are the eight auxiliary CommonForm references; each
+            // may be nil or a CommonForm UUID (measured one by one on 8.5.1).
         }
     }
 
@@ -464,7 +559,10 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     let staged = compat_43 > compat_26
         && shape == ConfigurationShape::V68
         && own_shape == ConfigurationShape::V68;
-    if compat_26 != compat_43 && !staged {
+    // An 8.5.1 tree saved from XML 2.21 keeps the configuration's own
+    // compatibility in field 26 and the platform edition in 43.
+    let split_v76 = shape == ConfigurationShape::V76;
+    if compat_26 != compat_43 && !staged && !split_v76 {
         bail!(
             "Configuration fields 26 and 43 hold {compat_26} and {compat_43}; no corpus shows which one the platform prints"
         );
@@ -477,55 +575,33 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     }
     let compatibility = version_text(compat_26);
     // The extension compatibility the platform prints: its own edition for
-    // an older tuple and for ordinary V76; preserve the staged V68 rule.
-    let extension_compatibility = if shape < own_shape || shape == ConfigurationShape::V76 {
+    // an older tuple, an ordinary V76, and the staged V68 row (a filled 2.20
+    // tree with 80327 in 26 and 80501 in 43 exports Version8_3_27 from the
+    // 8.3.27 platform, i.e. the reader's edition).
+    let extension_compatibility = if shape < own_shape
+        || shape == ConfigurationShape::V76
+        || staged
+    {
         // Ordinary V76 at stored 80327/80327 still prints 80501 when read
         // by 8.5 (native 8.5.1.1529). The reader edition is independent of
         // the stored compatibility used by the inverse compiler.
         platform.compatibility_mode()
-    } else if staged {
-        version_text(compat_43)
     } else {
         compatibility.clone()
     };
 
     // Default roles; field 12 keeps the first of them.
-    let roles_node = list(item(t, 39)?)?;
-    if atom(item(roles_node, 0)?)? != "0" {
-        bail!("the default roles list does not open with 0");
+    let role_refs = reference_list(t, 39, context)?;
+    if let Some((_, name)) = role_refs
+        .iter()
+        .find(|(_, name)| !name.starts_with("Role."))
+    {
+        bail!("a default role is not a role reference: {name}");
     }
-    let role_count = number(item(roles_node, 1)?)? as usize;
-    if roles_node.len() != 2 + role_count {
-        bail!(
-            "the default roles list declares {role_count} roles and holds {}",
-            roles_node.len() - 2
-        );
-    }
-    let mut roles = Vec::with_capacity(role_count);
-    let mut role_uuids = Vec::with_capacity(role_count);
-    for role in &roles_node[2..] {
-        let fields = list(role)?;
-        if string(item(fields, 0)?)? != "#"
-            || atom(item(fields, 1)?)? != DESIGN_TIME_REFERENCE_CLASS_ID
-        {
-            bail!(
-                "a default role is not a design-time reference: {}",
-                short(role)
-            );
-        }
-        let target = list(item(fields, 2)?)?;
-        if atom(item(target, 0)?)? != "1" {
-            bail!("a default role reference does not open with 1");
-        }
-        let uuid = atom(item(target, 1)?)?.to_ascii_lowercase();
-        let name = reference_name(&uuid, &context.names)?;
-        if !name.starts_with("Role.") {
-            bail!("default role {uuid} is {name}");
-        }
-        role_uuids.push(uuid);
-        roles.push(name);
-    }
-    let main_role = role_uuids.first().map_or(NIL_UUID, String::as_str);
+    let roles: Vec<String> = role_refs.iter().map(|(_, name)| name.clone()).collect();
+    let main_role = role_refs
+        .first()
+        .map_or(NIL_UUID, |(uuid, _)| uuid.as_str());
     expect(t, 12, main_role)?;
 
     // Use purposes.
@@ -638,8 +714,16 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
             messages.push((id, name, description));
         }
     }
-    let permissions = permissions_of(&used);
-    let expected_40 = serialize(&permission_table(&permissions)).replace("\r\n", "");
+    let mut permissions = permissions_of(&used);
+    let mut legacy_permissions = legacy_permissions_of(&used);
+    for (id, _, _) in &messages {
+        if let Some(legacy) = ibcmd_schema::configuration_mobile::legacy_permission_id(*id) {
+            permissions.insert(legacy);
+            legacy_permissions.insert(legacy);
+        }
+    }
+    let expected_40 =
+        serialize(&permission_table(&permissions, used.contains(&40))).replace("\r\n", "");
     expect(t, 40, &expected_40)?;
     let descriptions = messages
         .iter()
@@ -649,7 +733,7 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
                 .ok_or_else(|| anyhow!("mobile permission has no measured legacy capability"))
         })
         .collect::<Result<BTreeMap<_, _>>>()?;
-    let expected_permissions = permission_flags(&permissions, &descriptions);
+    let expected_permissions = permission_flags(&legacy_permissions, &descriptions, shape);
     if item(
         t,
         ibcmd_schema::configuration_mobile::LEGACY_PERMISSION_TABLE_FIELD,
@@ -748,6 +832,7 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
             38,
             &[
                 ("Version8_2", "0"),
+                ("Version8_2EnableTaxi", "1"),
                 ("TaxiEnableVersion8_2", "2"),
                 ("Taxi", "3"),
             ],
@@ -760,6 +845,21 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     push(leaf("Name", head.name.clone()));
     push(localized_element("Synonym", &head.synonym)?);
     push(leaf("Comment", xml_text(&head.comment)));
+    // Field 44 is `ConfigurationExtensionPurpose`: `0` Patch, `2` AddOn.
+    // `1` covers both Customization and a non-extension configuration, so it
+    // is not printed.
+    match atom(item(t, 44)?)? {
+        "0" => push(leaf("ConfigurationExtensionPurpose", "Patch")),
+        "2" => push(leaf("ConfigurationExtensionPurpose", "AddOn")),
+        "1" => {}
+        other => bail!("Configuration field 44 holds {other}, not a purpose"),
+    }
+    // Field 49 is `KeepMappingToExtendedConfigurationObjectsByIDs`: it is an
+    // extension-root property (default `true`), and the platform never prints
+    // it in a regular configuration's `Configuration.xml` — measured on 8.5.1
+    // (fields 1 and 0 both export without the element) and on the 8.3.27
+    // native corpus (field 1, no element). Extension roots are written by the
+    // extension exporter, which prints the property from the same field.
     push(leaf("NamePrefix", xml_text(string(item(t, 2)?)?)));
     push(leaf(
         "ConfigurationExtensionCompatibilityMode",
@@ -770,7 +870,11 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
         code(
             t,
             21,
-            &[("OrdinaryApplication", "0"), ("ManagedApplication", "1")],
+            &[
+                ("OrdinaryApplication", "0"),
+                ("ManagedApplication", "1"),
+                ("Auto", "2"),
+            ],
         )?,
     ));
     push(use_purposes);
@@ -795,7 +899,12 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     push(leaf("IncludeHelpInContents", flag(t, 13)?));
     push(leaf("UseManagedFormInOrdinaryApplication", flag(t, 28)?));
     push(leaf("UseOrdinaryFormInManagedApplication", flag(t, 29)?));
-    push(el("AdditionalFullTextSearchDictionaries"));
+    push(reference_element(
+        "AdditionalFullTextSearchDictionaries",
+        t,
+        18,
+        context,
+    )?);
     push(leaf(
         "CommonSettingsStorage",
         nil_or_reference(t, 22, "SettingsStorage", context)?,
@@ -812,9 +921,15 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
         "FormDataSettingsStorage",
         nil_or_reference(t, 25, "SettingsStorage", context)?,
     ));
-    push(el("DynamicListsUserSettingsStorage"));
-    push(el("URLExternalDataStorage"));
-    push(el("Content"));
+    push(leaf(
+        "DynamicListsUserSettingsStorage",
+        nil_or_reference(t, 34, "SettingsStorage", context)?,
+    ));
+    push(leaf(
+        "URLExternalDataStorage",
+        nil_or_reference(t, 55, "SettingsStorage", context)?,
+    ));
+    push(reference_element("Content", t, 27, context)?);
     push(leaf(
         "DefaultReportForm",
         nil_or_reference(t, 30, "CommonForm", context)?,
@@ -827,68 +942,122 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
         "DefaultReportSettingsForm",
         nil_or_reference(t, 32, "CommonForm", context)?,
     ));
-    for name in [
+    push(leaf(
         "DefaultReportAppearanceTemplate",
+        xml_text(string(item(t, 56)?)?),
+    ));
+    push(leaf(
         "DefaultDynamicListSettingsForm",
-    ] {
-        push(el(name));
-    }
+        nil_or_reference(t, 35, "CommonForm", context)?,
+    ));
     // Field 37, written by `root.rs` (Управление задачами names
     // `CommonForm.ФормаПоиска` there).
     push(leaf(
         "DefaultSearchForm",
         nil_or_reference(t, 37, "CommonForm", context)?,
     ));
-    for name in [
-        "DefaultDataHistoryChangeHistoryForm",
-        "DefaultDataHistoryVersionDataForm",
-        "DefaultDataHistoryVersionDifferencesForm",
-        "DefaultCollaborationSystemUsersChoiceForm",
+    for (name, index) in [
+        ("DefaultDataHistoryChangeHistoryForm", 46),
+        ("DefaultDataHistoryVersionDataForm", 47),
+        ("DefaultDataHistoryVersionDifferencesForm", 48),
+        ("DefaultCollaborationSystemUsersChoiceForm", 50),
     ] {
-        push(el(name));
+        push(leaf(
+            name,
+            nil_or_reference(t, index, "CommonForm", context)?,
+        ));
     }
     if xml_2_21 {
-        for name in [
-            "AuxiliaryReportForm",
-            "AuxiliaryReportVariantForm",
-            "AuxiliaryReportSettingsForm",
-            "AuxiliaryDynamicListSettingsForm",
-            "AuxiliaryDataHistoryChangeHistoryForm",
-            "AuxiliaryDataHistoryVersionDataForm",
-            "AuxiliaryDataHistoryVersionDifferencesForm",
-            "AuxiliaryCollaborationSystemUsersChoiceForm",
-        ] {
-            push(el(name));
+        let auxiliary = [
+            ("AuxiliaryReportForm", 69),
+            ("AuxiliaryReportVariantForm", 70),
+            ("AuxiliaryReportSettingsForm", 71),
+            ("AuxiliaryDynamicListSettingsForm", 72),
+            ("AuxiliaryDataHistoryChangeHistoryForm", 73),
+            ("AuxiliaryDataHistoryVersionDataForm", 74),
+            ("AuxiliaryDataHistoryVersionDifferencesForm", 75),
+            ("AuxiliaryCollaborationSystemUsersChoiceForm", 76),
+        ];
+        if t.len() > 76 {
+            for (name, index) in auxiliary {
+                push(leaf(
+                    name,
+                    nil_or_reference(t, index, "CommonForm", context)?,
+                ));
+            }
+        } else {
+            for (name, _) in auxiliary {
+                push(el(name));
+            }
         }
     }
     push(el("RequiredMobileApplicationPermissions"));
     push(functionalities);
-    push(el("StandaloneConfigurationRestrictionRoles"));
-    push(el("MobileApplicationURLs"));
+    push(reference_element(
+        "StandaloneConfigurationRestrictionRoles",
+        t,
+        52,
+        context,
+    )?);
+    push(mobile_application_urls(t, 54)?);
     push(share_types);
     // A tuple older than 8.5 read by 8.5 gets the defaults 8.5 gives such a
     // configuration (ERP УХ); the 8.5 tuple stores either БСП's set or those
     // same defaults (`v76_defaults_of_8_3`), checked above.
     let tuple_8_5_1 = shape == ConfigurationShape::V76 && !v76_defaults_of_8_3(t)?;
     if xml_2_21 {
-        push(leaf(
-            "MainClientApplicationWindowInterfaceVariant",
-            "NavigationLeft",
-        ));
-        push(leaf("ClientApplicationTheme", "Auto"));
+        if t.len() > 66 {
+            push(leaf(
+                "MainClientApplicationWindowInterfaceVariant",
+                code(t, 66, &[("NavigationLeft", "0"), ("NavigationTop", "1")])?,
+            ));
+        } else {
+            push(leaf(
+                "MainClientApplicationWindowInterfaceVariant",
+                "NavigationLeft",
+            ));
+        }
+        if t.len() > 63 {
+            push(leaf(
+                "ClientApplicationTheme",
+                code(t, 63, &[("Auto", "0"), ("Light", "1"), ("Dark", "2")])?,
+            ));
+        } else {
+            push(leaf("ClientApplicationTheme", "Auto"));
+        }
     }
-    push(leaf("MainClientApplicationWindowMode", "Normal"));
+    push(leaf(
+        "MainClientApplicationWindowMode",
+        code(
+            t,
+            45,
+            &[
+                ("Normal", "0"),
+                ("Workplace", "1"),
+                ("FullscreenWorkplace", "2"),
+                ("Kiosk", "3"),
+                ("EmbeddedWorkplace", "4"),
+            ],
+        )?,
+    ));
     if xml_2_21 {
         push(leaf(
             "ClientApplicationWindowsOpenVariant",
-            if tuple_8_5_1 {
-                "OpenDataInTabs"
+            if t.len() > 67 {
+                code(
+                    t,
+                    67,
+                    &[("OpenDataInTabs", "0"), ("OpenDataInDialogs", "1")],
+                )?
             } else {
                 "OpenDataInDialogs"
             },
         ));
     }
-    push(el("DefaultInterface"));
+    push(leaf(
+        "DefaultInterface",
+        nil_or_reference(t, 11, "Interface", context)?,
+    ));
     if xml_2_21 {
         if shape == ConfigurationShape::V76 {
             push(localized_element("Caption", item(t, 64)?)?);
@@ -915,8 +1084,41 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
         "ConfigurationInformationAddress",
         item(t, 8)?,
     )?);
-    push(leaf("DataLockControlMode", "Managed"));
-    push(leaf("ObjectAutonumerationMode", "NotAutoFree"));
+    // Field 57 is `BinaryDataStorageMode`: `1` is Use, `0` DontUse.
+    // Field 60 is `BinaryDataBlockStorageUseMode` with the inverted sense:
+    // `0` is Use, `1` DontUse. Both layouts print them right after
+    // `DataLockControlMode` (the 8.3.27 native export of a filled 2.20 tree
+    // and the 8.5.1 export agree).
+    let mut binary_data = Vec::new();
+    if t.len() > 60 {
+        if atom(item(t, 57)?)? == "1" {
+            binary_data.push(leaf("BinaryDataStorageMode", "Use"));
+        }
+        if atom(item(t, 60)?)? == "0" {
+            binary_data.push(leaf("BinaryDataBlockStorageUseMode", "Use"));
+        }
+    }
+    // Field 17 is `DataLockControlMode`: `1` is Managed, `0` Automatic.
+    // Field 19 is `ObjectAutonumerationMode`: `1` NotAutoFree, `0` AutoFree.
+    push(leaf(
+        "DataLockControlMode",
+        code(
+            t,
+            17,
+            &[
+                ("Managed", "1"),
+                ("Automatic", "0"),
+                ("AutomaticAndManaged", "2"),
+            ],
+        )?,
+    ));
+    for element in binary_data.drain(..) {
+        push(element);
+    }
+    push(leaf(
+        "ObjectAutonumerationMode",
+        code(t, 19, &[("NotAutoFree", "1"), ("AutoFree", "0")])?,
+    ));
     push(leaf("ModalityUseMode", code(t, 36, &modes)?));
     push(leaf(
         "SynchronousPlatformExtensionAndAddInCallUseMode",
@@ -924,14 +1126,33 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     ));
     push(leaf("InterfaceCompatibilityMode", interface_compatibility));
     if xml_2_21 {
+        // Field 68 is `Version85InterfaceMigrationMode`: `0` Use, `1` DontUse.
+        let migration = if t.len() > 68 {
+            atom(item(t, 68)?)? == "0"
+        } else {
+            tuple_8_5_1
+        };
         push(leaf(
             "Version85InterfaceMigrationMode",
-            if tuple_8_5_1 { "Use" } else { "DontUse" },
+            if migration { "Use" } else { "DontUse" },
         ));
     }
-    push(leaf("DatabaseTablespacesUseMode", "DontUse"));
+    // Field 58 is `DatabaseTablespacesUseMode` (`0` Use, `1` DontUse) while
+    // the compatibility is 8.3.22 or older; from 8.3.23 the platform ignores
+    // the stored value and prints `DontUse` (measured on 8.3.27 and 8.5.1).
+    let tablespaces_use = compat_26 <= 80322 && t.len() > 58 && atom(item(t, 58)?)? == "0";
+    push(leaf(
+        "DatabaseTablespacesUseMode",
+        if tablespaces_use { "Use" } else { "DontUse" },
+    ));
     push(leaf("CompatibilityMode", compatibility));
-    push(el("DefaultConstantsForm"));
+    // `DefaultConstantsForm` is stored in the CommonForm section header, not
+    // in the properties tuple; the platform prints it back when set.
+    let default_constants_form = match parsed.default_constants_form.as_deref() {
+        Some(uuid) => reference_name(uuid, &context.names)?,
+        None => String::new(),
+    };
+    push(leaf("DefaultConstantsForm", default_constants_form));
 
     let mut internal = el("InternalInfo");
     for (class_id, object_id) in &parsed.contained {

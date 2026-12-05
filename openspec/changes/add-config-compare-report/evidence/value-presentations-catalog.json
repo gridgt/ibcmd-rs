@@ -1,0 +1,2325 @@
+{
+  "schema_version": 1,
+  "source": "XDTO_generator pairs/catalog + platform /CompareCfg",
+  "entries": {
+    "Autonumbering|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Autonumbering|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CheckUnique|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CheckUnique|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChoiceDataGetModeOnInputByString|Background": {
+      "form": "bare",
+      "value": "Фоновый"
+    },
+    "ChoiceDataGetModeOnInputByString|Directly": {
+      "form": "bare",
+      "value": "Непосредственно"
+    },
+    "ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChoiceMode|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "ChoiceMode|FromForm": {
+      "form": "bare",
+      "value": "Из формы"
+    },
+    "ChoiceMode|QuickChoice": {
+      "form": "bare",
+      "value": "Быстрый выбор"
+    },
+    "CodeAllowedLength|Fixed": {
+      "form": "bare",
+      "value": "Фиксированная"
+    },
+    "CodeAllowedLength|Variable": {
+      "form": "bare",
+      "value": "Переменная"
+    },
+    "CodeLength|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "CodeLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "CodeLength|50": {
+      "form": "prefixed",
+      "value": "50"
+    },
+    "CodeLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "CodeSeries|WholeCatalog": {
+      "form": "bare",
+      "value": "Во всем справочнике"
+    },
+    "CodeSeries|WithinOwnerSubordination": {
+      "form": "bare",
+      "value": "В пределах подчинения владельцу"
+    },
+    "CodeSeries|WithinSubordination": {
+      "form": "bare",
+      "value": "В пределах подчинения"
+    },
+    "CodeType|Number": {
+      "form": "bare",
+      "value": "Число"
+    },
+    "CodeType|String": {
+      "form": "bare",
+      "value": "Строка"
+    },
+    "CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "DefaultPresentation|AsCode": {
+      "form": "bare",
+      "value": "В виде кода"
+    },
+    "DefaultPresentation|AsDescription": {
+      "form": "bare",
+      "value": "В виде наименования"
+    },
+    "DescriptionLength|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "DescriptionLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "DescriptionLength|50": {
+      "form": "prefixed",
+      "value": "50"
+    },
+    "DescriptionLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "EditType|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "EditType|InDialog": {
+      "form": "bare",
+      "value": "В диалоге"
+    },
+    "EditType|InList": {
+      "form": "bare",
+      "value": "В списке"
+    },
+    "ExecuteAfterWriteDataHistoryVersionProcessing|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ExecuteAfterWriteDataHistoryVersionProcessing|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ExtendedObjectPresentation|ExtendedObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedObjectPresentation"
+    },
+    "ExtendedObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "FoldersOnTop|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "FoldersOnTop|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "FullTextSearchOnInputByString|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "FullTextSearchOnInputByString|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Hierarchical|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Hierarchical|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "HierarchyType|HierarchyFoldersAndItems": {
+      "form": "bare",
+      "value": "Иерархия групп и элементов"
+    },
+    "HierarchyType|HierarchyOfItems": {
+      "form": "bare",
+      "value": "Иерархия элементов"
+    },
+    "IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "LevelCount|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "LevelCount|10": {
+      "form": "prefixed",
+      "value": "10"
+    },
+    "LevelCount|2": {
+      "form": "prefixed",
+      "value": "2"
+    },
+    "LevelCount|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "LimitLevelCount|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "LimitLevelCount|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ObjectPresentation|ObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ObjectPresentation"
+    },
+    "ObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "PredefinedDataUpdate|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "PredefinedDataUpdate|AutoUpdate": {
+      "form": "bare",
+      "value": "Обновлять автоматически"
+    },
+    "PredefinedDataUpdate|DontAutoUpdate": {
+      "form": "bare",
+      "value": "Не обновлять автоматически"
+    },
+    "QuickChoice|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "QuickChoice|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "SearchStringModeOnInputByString|AnyPart": {
+      "form": "bare",
+      "value": "Любая часть"
+    },
+    "SearchStringModeOnInputByString|Begin": {
+      "form": "bare",
+      "value": "Начало"
+    },
+    "StandardAttributes.Code.ChoiceForm|CommonForm.ОбщаяФорма2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма2_UpdateDBCfg"
+    },
+    "StandardAttributes.Code.ChoiceForm|CommonForm.ОбщаяФорма_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма_UpdateDBCfg"
+    },
+    "StandardAttributes.Code.ChoiceForm|empty": {
+      "form": "bare",
+      "value": "Пустое значение"
+    },
+    "StandardAttributes.Code.ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Code.ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Code.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.ChoiceParameters|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Code.CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Code.CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Code.DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Code.DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Code.EditFormat|EditFormat": {
+      "form": "localized",
+      "value": "\"ru\" - \"EditFormat\""
+    },
+    "StandardAttributes.Code.EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.ExtendedEdit|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Code.ExtendedEdit|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Code.FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "StandardAttributes.Code.FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "StandardAttributes.Code.FillFromFillingValue|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Code.FillFromFillingValue|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Code.FillValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Code.FillValue|Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ПеречислениеСсылка.Перечисление_UpdateDBCfg.Значение_UpdateDBCfg"
+    },
+    "StandardAttributes.Code.FillValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Code.Format|Format": {
+      "form": "localized",
+      "value": "\"ru\" - \"Format\""
+    },
+    "StandardAttributes.Code.Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Code.FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Code.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.MarkNegatives|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Code.MarkNegatives|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Code.Mask|Mask": {
+      "form": "bare",
+      "value": "\"Mask\""
+    },
+    "StandardAttributes.Code.Mask|empty": {
+      "form": "bare",
+      "value": "\"\""
+    },
+    "StandardAttributes.Code.MaxValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Code.MaxValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Code.MinValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Code.MinValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Code.MultiLine|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Code.MultiLine|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Code.PasswordMode|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Code.PasswordMode|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Code.QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Code.QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Code.QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Code.ToolTip|ToolTip": {
+      "form": "localized",
+      "value": "\"ru\" - \"ToolTip\""
+    },
+    "StandardAttributes.Code.ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Code.TypeReductionMode|DeleteData": {
+      "form": "bare",
+      "value": "Удалять данные"
+    },
+    "StandardAttributes.Code.TypeReductionMode|Deny": {
+      "form": "bare",
+      "value": "Запрещать"
+    },
+    "StandardAttributes.Code.TypeReductionMode|TransformValues": {
+      "form": "bare",
+      "value": "Преобразовывать значения"
+    },
+    "StandardAttributes.DeletionMark.ChoiceForm|CommonForm.ОбщаяФорма2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма2_UpdateDBCfg"
+    },
+    "StandardAttributes.DeletionMark.ChoiceForm|CommonForm.ОбщаяФорма_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма_UpdateDBCfg"
+    },
+    "StandardAttributes.DeletionMark.ChoiceForm|empty": {
+      "form": "bare",
+      "value": "Пустое значение"
+    },
+    "StandardAttributes.DeletionMark.ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.DeletionMark.ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.DeletionMark.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.ChoiceParameters|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.DeletionMark.CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.DeletionMark.CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.DeletionMark.DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.DeletionMark.DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.DeletionMark.EditFormat|EditFormat": {
+      "form": "localized",
+      "value": "\"ru\" - \"EditFormat\""
+    },
+    "StandardAttributes.DeletionMark.EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.ExtendedEdit|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.DeletionMark.ExtendedEdit|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.DeletionMark.FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "StandardAttributes.DeletionMark.FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "StandardAttributes.DeletionMark.FillFromFillingValue|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.DeletionMark.FillFromFillingValue|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.DeletionMark.FillValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.DeletionMark.FillValue|Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ПеречислениеСсылка.Перечисление_UpdateDBCfg.Значение_UpdateDBCfg"
+    },
+    "StandardAttributes.DeletionMark.FillValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.DeletionMark.Format|Format": {
+      "form": "localized",
+      "value": "\"ru\" - \"Format\""
+    },
+    "StandardAttributes.DeletionMark.Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.DeletionMark.FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.DeletionMark.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.MarkNegatives|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.DeletionMark.MarkNegatives|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.DeletionMark.Mask|Mask": {
+      "form": "bare",
+      "value": "\"Mask\""
+    },
+    "StandardAttributes.DeletionMark.Mask|empty": {
+      "form": "bare",
+      "value": "\"\""
+    },
+    "StandardAttributes.DeletionMark.MaxValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.DeletionMark.MaxValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.DeletionMark.MinValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.DeletionMark.MinValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.DeletionMark.MultiLine|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.DeletionMark.MultiLine|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.DeletionMark.PasswordMode|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.DeletionMark.PasswordMode|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.DeletionMark.QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.DeletionMark.QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.DeletionMark.QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.DeletionMark.ToolTip|ToolTip": {
+      "form": "localized",
+      "value": "\"ru\" - \"ToolTip\""
+    },
+    "StandardAttributes.DeletionMark.ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.DeletionMark.TypeReductionMode|DeleteData": {
+      "form": "bare",
+      "value": "Удалять данные"
+    },
+    "StandardAttributes.DeletionMark.TypeReductionMode|Deny": {
+      "form": "bare",
+      "value": "Запрещать"
+    },
+    "StandardAttributes.DeletionMark.TypeReductionMode|TransformValues": {
+      "form": "bare",
+      "value": "Преобразовывать значения"
+    },
+    "StandardAttributes.Description.ChoiceForm|CommonForm.ОбщаяФорма2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма2_UpdateDBCfg"
+    },
+    "StandardAttributes.Description.ChoiceForm|CommonForm.ОбщаяФорма_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма_UpdateDBCfg"
+    },
+    "StandardAttributes.Description.ChoiceForm|empty": {
+      "form": "bare",
+      "value": "Пустое значение"
+    },
+    "StandardAttributes.Description.ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Description.ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Description.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.ChoiceParameters|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Description.CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Description.CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Description.DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Description.DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Description.EditFormat|EditFormat": {
+      "form": "localized",
+      "value": "\"ru\" - \"EditFormat\""
+    },
+    "StandardAttributes.Description.EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.ExtendedEdit|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Description.ExtendedEdit|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Description.FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "StandardAttributes.Description.FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "StandardAttributes.Description.FillFromFillingValue|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Description.FillFromFillingValue|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Description.FillValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Description.FillValue|Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ПеречислениеСсылка.Перечисление_UpdateDBCfg.Значение_UpdateDBCfg"
+    },
+    "StandardAttributes.Description.FillValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Description.Format|Format": {
+      "form": "localized",
+      "value": "\"ru\" - \"Format\""
+    },
+    "StandardAttributes.Description.Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Description.FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Description.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.MarkNegatives|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Description.MarkNegatives|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Description.Mask|Mask": {
+      "form": "bare",
+      "value": "\"Mask\""
+    },
+    "StandardAttributes.Description.Mask|empty": {
+      "form": "bare",
+      "value": "\"\""
+    },
+    "StandardAttributes.Description.MaxValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Description.MaxValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Description.MinValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Description.MinValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Description.MultiLine|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Description.MultiLine|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Description.PasswordMode|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Description.PasswordMode|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Description.QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Description.QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Description.QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Description.ToolTip|ToolTip": {
+      "form": "localized",
+      "value": "\"ru\" - \"ToolTip\""
+    },
+    "StandardAttributes.Description.ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Description.TypeReductionMode|DeleteData": {
+      "form": "bare",
+      "value": "Удалять данные"
+    },
+    "StandardAttributes.Description.TypeReductionMode|Deny": {
+      "form": "bare",
+      "value": "Запрещать"
+    },
+    "StandardAttributes.Description.TypeReductionMode|TransformValues": {
+      "form": "bare",
+      "value": "Преобразовывать значения"
+    },
+    "StandardAttributes.IsFolder.ChoiceForm|CommonForm.ОбщаяФорма2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма2_UpdateDBCfg"
+    },
+    "StandardAttributes.IsFolder.ChoiceForm|CommonForm.ОбщаяФорма_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма_UpdateDBCfg"
+    },
+    "StandardAttributes.IsFolder.ChoiceForm|empty": {
+      "form": "bare",
+      "value": "Пустое значение"
+    },
+    "StandardAttributes.IsFolder.ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.IsFolder.ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.IsFolder.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.ChoiceParameters|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.IsFolder.CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.IsFolder.CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.IsFolder.DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.IsFolder.DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.IsFolder.EditFormat|EditFormat": {
+      "form": "localized",
+      "value": "\"ru\" - \"EditFormat\""
+    },
+    "StandardAttributes.IsFolder.EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.ExtendedEdit|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.IsFolder.ExtendedEdit|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.IsFolder.FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "StandardAttributes.IsFolder.FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "StandardAttributes.IsFolder.FillFromFillingValue|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.IsFolder.FillFromFillingValue|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.IsFolder.FillValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.IsFolder.FillValue|Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ПеречислениеСсылка.Перечисление_UpdateDBCfg.Значение_UpdateDBCfg"
+    },
+    "StandardAttributes.IsFolder.FillValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.IsFolder.Format|Format": {
+      "form": "localized",
+      "value": "\"ru\" - \"Format\""
+    },
+    "StandardAttributes.IsFolder.Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.IsFolder.FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.IsFolder.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.MarkNegatives|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.IsFolder.MarkNegatives|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.IsFolder.Mask|Mask": {
+      "form": "bare",
+      "value": "\"Mask\""
+    },
+    "StandardAttributes.IsFolder.Mask|empty": {
+      "form": "bare",
+      "value": "\"\""
+    },
+    "StandardAttributes.IsFolder.MaxValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.IsFolder.MaxValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.IsFolder.MinValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.IsFolder.MinValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.IsFolder.MultiLine|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.IsFolder.MultiLine|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.IsFolder.PasswordMode|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.IsFolder.PasswordMode|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.IsFolder.QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.IsFolder.QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.IsFolder.QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.IsFolder.ToolTip|ToolTip": {
+      "form": "localized",
+      "value": "\"ru\" - \"ToolTip\""
+    },
+    "StandardAttributes.IsFolder.ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.IsFolder.TypeReductionMode|DeleteData": {
+      "form": "bare",
+      "value": "Удалять данные"
+    },
+    "StandardAttributes.IsFolder.TypeReductionMode|Deny": {
+      "form": "bare",
+      "value": "Запрещать"
+    },
+    "StandardAttributes.IsFolder.TypeReductionMode|TransformValues": {
+      "form": "bare",
+      "value": "Преобразовывать значения"
+    },
+    "StandardAttributes.Owner.ChoiceForm|CommonForm.ОбщаяФорма2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма2_UpdateDBCfg"
+    },
+    "StandardAttributes.Owner.ChoiceForm|CommonForm.ОбщаяФорма_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма_UpdateDBCfg"
+    },
+    "StandardAttributes.Owner.ChoiceForm|empty": {
+      "form": "bare",
+      "value": "Пустое значение"
+    },
+    "StandardAttributes.Owner.ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Owner.ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Owner.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.ChoiceParameters|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Owner.CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Owner.CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Owner.DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Owner.DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Owner.EditFormat|EditFormat": {
+      "form": "localized",
+      "value": "\"ru\" - \"EditFormat\""
+    },
+    "StandardAttributes.Owner.EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.ExtendedEdit|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Owner.ExtendedEdit|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Owner.FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "StandardAttributes.Owner.FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "StandardAttributes.Owner.FillFromFillingValue|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Owner.FillFromFillingValue|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Owner.FillValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Owner.FillValue|Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ПеречислениеСсылка.Перечисление_UpdateDBCfg.Значение_UpdateDBCfg"
+    },
+    "StandardAttributes.Owner.FillValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Owner.Format|Format": {
+      "form": "localized",
+      "value": "\"ru\" - \"Format\""
+    },
+    "StandardAttributes.Owner.Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Owner.FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Owner.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.MarkNegatives|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Owner.MarkNegatives|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Owner.Mask|Mask": {
+      "form": "bare",
+      "value": "\"Mask\""
+    },
+    "StandardAttributes.Owner.Mask|empty": {
+      "form": "bare",
+      "value": "\"\""
+    },
+    "StandardAttributes.Owner.MaxValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Owner.MaxValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Owner.MinValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Owner.MinValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Owner.MultiLine|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Owner.MultiLine|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Owner.PasswordMode|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Owner.PasswordMode|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Owner.QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Owner.QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Owner.QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Owner.ToolTip|ToolTip": {
+      "form": "localized",
+      "value": "\"ru\" - \"ToolTip\""
+    },
+    "StandardAttributes.Owner.ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Owner.TypeReductionMode|DeleteData": {
+      "form": "bare",
+      "value": "Удалять данные"
+    },
+    "StandardAttributes.Owner.TypeReductionMode|Deny": {
+      "form": "bare",
+      "value": "Запрещать"
+    },
+    "StandardAttributes.Owner.TypeReductionMode|TransformValues": {
+      "form": "bare",
+      "value": "Преобразовывать значения"
+    },
+    "StandardAttributes.Parent.ChoiceForm|CommonForm.ОбщаяФорма2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма2_UpdateDBCfg"
+    },
+    "StandardAttributes.Parent.ChoiceForm|CommonForm.ОбщаяФорма_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма_UpdateDBCfg"
+    },
+    "StandardAttributes.Parent.ChoiceForm|empty": {
+      "form": "bare",
+      "value": "Пустое значение"
+    },
+    "StandardAttributes.Parent.ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Parent.ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Parent.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.ChoiceParameters|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Parent.CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Parent.CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Parent.DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Parent.DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Parent.EditFormat|EditFormat": {
+      "form": "localized",
+      "value": "\"ru\" - \"EditFormat\""
+    },
+    "StandardAttributes.Parent.EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.ExtendedEdit|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Parent.ExtendedEdit|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Parent.FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "StandardAttributes.Parent.FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "StandardAttributes.Parent.FillFromFillingValue|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Parent.FillFromFillingValue|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Parent.FillValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Parent.FillValue|Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ПеречислениеСсылка.Перечисление_UpdateDBCfg.Значение_UpdateDBCfg"
+    },
+    "StandardAttributes.Parent.FillValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Parent.Format|Format": {
+      "form": "localized",
+      "value": "\"ru\" - \"Format\""
+    },
+    "StandardAttributes.Parent.Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Parent.FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Parent.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.MarkNegatives|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Parent.MarkNegatives|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Parent.Mask|Mask": {
+      "form": "bare",
+      "value": "\"Mask\""
+    },
+    "StandardAttributes.Parent.Mask|empty": {
+      "form": "bare",
+      "value": "\"\""
+    },
+    "StandardAttributes.Parent.MaxValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Parent.MaxValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Parent.MinValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Parent.MinValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Parent.MultiLine|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Parent.MultiLine|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Parent.PasswordMode|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Parent.PasswordMode|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Parent.QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Parent.QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Parent.QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Parent.ToolTip|ToolTip": {
+      "form": "localized",
+      "value": "\"ru\" - \"ToolTip\""
+    },
+    "StandardAttributes.Parent.ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Parent.TypeReductionMode|DeleteData": {
+      "form": "bare",
+      "value": "Удалять данные"
+    },
+    "StandardAttributes.Parent.TypeReductionMode|Deny": {
+      "form": "bare",
+      "value": "Запрещать"
+    },
+    "StandardAttributes.Parent.TypeReductionMode|TransformValues": {
+      "form": "bare",
+      "value": "Преобразовывать значения"
+    },
+    "StandardAttributes.Predefined.ChoiceForm|CommonForm.ОбщаяФорма2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма2_UpdateDBCfg"
+    },
+    "StandardAttributes.Predefined.ChoiceForm|CommonForm.ОбщаяФорма_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма_UpdateDBCfg"
+    },
+    "StandardAttributes.Predefined.ChoiceForm|empty": {
+      "form": "bare",
+      "value": "Пустое значение"
+    },
+    "StandardAttributes.Predefined.ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Predefined.ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Predefined.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.ChoiceParameters|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Predefined.CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Predefined.CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Predefined.DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Predefined.DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Predefined.EditFormat|EditFormat": {
+      "form": "localized",
+      "value": "\"ru\" - \"EditFormat\""
+    },
+    "StandardAttributes.Predefined.EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.ExtendedEdit|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Predefined.ExtendedEdit|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Predefined.FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "StandardAttributes.Predefined.FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "StandardAttributes.Predefined.FillFromFillingValue|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Predefined.FillFromFillingValue|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Predefined.FillValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Predefined.FillValue|Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ПеречислениеСсылка.Перечисление_UpdateDBCfg.Значение_UpdateDBCfg"
+    },
+    "StandardAttributes.Predefined.FillValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Predefined.Format|Format": {
+      "form": "localized",
+      "value": "\"ru\" - \"Format\""
+    },
+    "StandardAttributes.Predefined.Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Predefined.FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Predefined.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.MarkNegatives|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Predefined.MarkNegatives|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Predefined.Mask|Mask": {
+      "form": "bare",
+      "value": "\"Mask\""
+    },
+    "StandardAttributes.Predefined.Mask|empty": {
+      "form": "bare",
+      "value": "\"\""
+    },
+    "StandardAttributes.Predefined.MaxValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Predefined.MaxValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Predefined.MinValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Predefined.MinValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Predefined.MultiLine|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Predefined.MultiLine|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Predefined.PasswordMode|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Predefined.PasswordMode|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Predefined.QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Predefined.QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Predefined.QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Predefined.ToolTip|ToolTip": {
+      "form": "localized",
+      "value": "\"ru\" - \"ToolTip\""
+    },
+    "StandardAttributes.Predefined.ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Predefined.TypeReductionMode|DeleteData": {
+      "form": "bare",
+      "value": "Удалять данные"
+    },
+    "StandardAttributes.Predefined.TypeReductionMode|Deny": {
+      "form": "bare",
+      "value": "Запрещать"
+    },
+    "StandardAttributes.Predefined.TypeReductionMode|TransformValues": {
+      "form": "bare",
+      "value": "Преобразовывать значения"
+    },
+    "StandardAttributes.PredefinedDataName.ChoiceForm|CommonForm.ОбщаяФорма2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма2_UpdateDBCfg"
+    },
+    "StandardAttributes.PredefinedDataName.ChoiceForm|CommonForm.ОбщаяФорма_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма_UpdateDBCfg"
+    },
+    "StandardAttributes.PredefinedDataName.ChoiceForm|empty": {
+      "form": "bare",
+      "value": "Пустое значение"
+    },
+    "StandardAttributes.PredefinedDataName.ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.PredefinedDataName.ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.PredefinedDataName.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.ChoiceParameters|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.PredefinedDataName.CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.PredefinedDataName.CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.PredefinedDataName.DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.PredefinedDataName.DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.PredefinedDataName.EditFormat|EditFormat": {
+      "form": "localized",
+      "value": "\"ru\" - \"EditFormat\""
+    },
+    "StandardAttributes.PredefinedDataName.EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.ExtendedEdit|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.PredefinedDataName.ExtendedEdit|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.PredefinedDataName.FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "StandardAttributes.PredefinedDataName.FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "StandardAttributes.PredefinedDataName.FillFromFillingValue|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.PredefinedDataName.FillFromFillingValue|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.PredefinedDataName.FillValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.PredefinedDataName.FillValue|Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ПеречислениеСсылка.Перечисление_UpdateDBCfg.Значение_UpdateDBCfg"
+    },
+    "StandardAttributes.PredefinedDataName.FillValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.PredefinedDataName.Format|Format": {
+      "form": "localized",
+      "value": "\"ru\" - \"Format\""
+    },
+    "StandardAttributes.PredefinedDataName.Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.PredefinedDataName.FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.PredefinedDataName.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.MarkNegatives|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.PredefinedDataName.MarkNegatives|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.PredefinedDataName.Mask|Mask": {
+      "form": "bare",
+      "value": "\"Mask\""
+    },
+    "StandardAttributes.PredefinedDataName.Mask|empty": {
+      "form": "bare",
+      "value": "\"\""
+    },
+    "StandardAttributes.PredefinedDataName.MaxValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.PredefinedDataName.MaxValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.PredefinedDataName.MinValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.PredefinedDataName.MinValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.PredefinedDataName.MultiLine|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.PredefinedDataName.MultiLine|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.PredefinedDataName.PasswordMode|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.PredefinedDataName.PasswordMode|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.PredefinedDataName.QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.PredefinedDataName.QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.PredefinedDataName.QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.PredefinedDataName.ToolTip|ToolTip": {
+      "form": "localized",
+      "value": "\"ru\" - \"ToolTip\""
+    },
+    "StandardAttributes.PredefinedDataName.ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.PredefinedDataName.TypeReductionMode|DeleteData": {
+      "form": "bare",
+      "value": "Удалять данные"
+    },
+    "StandardAttributes.PredefinedDataName.TypeReductionMode|Deny": {
+      "form": "bare",
+      "value": "Запрещать"
+    },
+    "StandardAttributes.PredefinedDataName.TypeReductionMode|TransformValues": {
+      "form": "bare",
+      "value": "Преобразовывать значения"
+    },
+    "StandardAttributes.Ref.ChoiceForm|CommonForm.ОбщаяФорма2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма2_UpdateDBCfg"
+    },
+    "StandardAttributes.Ref.ChoiceForm|CommonForm.ОбщаяФорма_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма_UpdateDBCfg"
+    },
+    "StandardAttributes.Ref.ChoiceForm|empty": {
+      "form": "bare",
+      "value": "Пустое значение"
+    },
+    "StandardAttributes.Ref.ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Ref.ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Ref.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.ChoiceParameters|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Ref.CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Ref.CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Ref.DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Ref.DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Ref.EditFormat|EditFormat": {
+      "form": "localized",
+      "value": "\"ru\" - \"EditFormat\""
+    },
+    "StandardAttributes.Ref.EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.ExtendedEdit|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Ref.ExtendedEdit|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Ref.FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "StandardAttributes.Ref.FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "StandardAttributes.Ref.FillFromFillingValue|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Ref.FillFromFillingValue|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Ref.FillValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Ref.FillValue|Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ПеречислениеСсылка.Перечисление_UpdateDBCfg.Значение_UpdateDBCfg"
+    },
+    "StandardAttributes.Ref.FillValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Ref.Format|Format": {
+      "form": "localized",
+      "value": "\"ru\" - \"Format\""
+    },
+    "StandardAttributes.Ref.Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Ref.FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Ref.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.MarkNegatives|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Ref.MarkNegatives|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Ref.Mask|Mask": {
+      "form": "bare",
+      "value": "\"Mask\""
+    },
+    "StandardAttributes.Ref.Mask|empty": {
+      "form": "bare",
+      "value": "\"\""
+    },
+    "StandardAttributes.Ref.MaxValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Ref.MaxValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Ref.MinValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "StandardAttributes.Ref.MinValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "StandardAttributes.Ref.MultiLine|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Ref.MultiLine|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Ref.PasswordMode|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "StandardAttributes.Ref.PasswordMode|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "StandardAttributes.Ref.QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "StandardAttributes.Ref.QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "StandardAttributes.Ref.QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "StandardAttributes.Ref.ToolTip|ToolTip": {
+      "form": "localized",
+      "value": "\"ru\" - \"ToolTip\""
+    },
+    "StandardAttributes.Ref.ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "StandardAttributes.Ref.TypeReductionMode|DeleteData": {
+      "form": "bare",
+      "value": "Удалять данные"
+    },
+    "StandardAttributes.Ref.TypeReductionMode|Deny": {
+      "form": "bare",
+      "value": "Запрещать"
+    },
+    "StandardAttributes.Ref.TypeReductionMode|TransformValues": {
+      "form": "bare",
+      "value": "Преобразовывать значения"
+    },
+    "SubordinationUse|ToFolders": {
+      "form": "bare",
+      "value": "Группам"
+    },
+    "SubordinationUse|ToFoldersAndItems": {
+      "form": "bare",
+      "value": "Группам и элементам"
+    },
+    "SubordinationUse|ToItems": {
+      "form": "bare",
+      "value": "Элементам"
+    },
+    "UpdateDataHistoryImmediatelyAfterWrite|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "UpdateDataHistoryImmediatelyAfterWrite|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    }
+  },
+  "conflicts": {},
+  "missing": [
+    [
+      "Catalog_1aaae227d90651fbada8d0ffb663b3e7",
+      "Characteristics"
+    ]
+  ]
+}

@@ -43,6 +43,7 @@ mod root_row;
 mod rule_id;
 pub mod rules;
 pub mod s1;
+pub mod source;
 mod sql;
 mod tree_diff;
 mod trees;
@@ -59,8 +60,12 @@ mod s1h_corpus_tests;
 
 pub use check::{Inputs, RowProvider, check};
 pub use dbtree::check_tree_against_db;
+pub use ibcmd_metadata_model::metadata_model::xml::Element;
 pub use model::{Note, ObjectChange, ObjectOp, Reason, ReasonClass, Stats, Verdict};
 pub use rule_id::RuleId;
 pub use sql::{check_staged, staged_row_count};
-pub use tree_diff::{ChangeOp, Seg};
-pub use trees::check_trees;
+pub use tree_diff::{Change, ChangeOp, Seg};
+pub use trees::{
+    ConfigurationObjects, MappingRule, ObjectDiff, TreeDiff, TreeObject, check_trees, diff_objects,
+    diff_objects_by, diff_trees, read_tree_objects,
+};

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "WSReference",
+  "collection": "WSReferences",
+  "objects": 1,
+  "cases": [
+    {
+      "name": "WSReference_da0db1d622ea5de4ad294c9151744501",
+      "uuid": "da0db1d6-22ea-5de4-ad29-4c9151744501",
+      "marker": "{\"kind\":\"WSReference\",\"property\":\"LocationURL\",\"value\":\"empty->LocationURL\",\"role\":\"pair\"}",
+      "property": "LocationURL",
+      "file": "WSReferences/WSReference_da0db1d622ea5de4ad294c9151744501.xml",
+      "xml_path": "WSReference/Properties/LocationURL",
+      "left": "empty",
+      "right": "LocationURL"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "WSReference",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "WSReference",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "b97a92d2fcc995f84dcfcbeea2198128faf04b0b87dd19d0b1f8714016be7600"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "0fa6d99d448f8ddb61c8a2ec52be58994ab1a7a2a5f2e8be496f800021ae2aad"
+    }
+  }
+}

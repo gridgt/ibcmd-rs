@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "FilterCriterion",
+  "objects": 13,
+  "excluded": 5,
+  "delta": [
+    {
+      "file": "FilterCriteria/FilterCriterion_56b39b0e5c7456dfb6511a7126a8af02.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>xs:string</v8:Type>\n<v8:StringQualifiers>\n<v8:Length>10</v8:Length>\n<v8:AllowedLength>Variable</v8:AllowedLength>\n</v8:StringQualifiers>",
+      "right": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_796b3177937e56d7a3527aebcd19d56d.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>",
+      "right": "<v8:Type>xs:boolean</v8:Type>"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_7ce066409b465c278a991ddb84ff8562.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>xs:boolean</v8:Type>",
+      "right": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_0d7c71f98c7d5d789bbb32f979dde33f.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_8ea6c9f99f4a58899027bee2986dc5f3.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_736de186e6ae58a59766e88bc2e27e72.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_015657dab416523c8fb6694e05175a14.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_ffa1c94cc7ad5a2d9a58d2797680c1cc.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_a74ff735f68d5813abe5ab28715b043d.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_78234ac0cf0b5d1bbe2aa7b5c17554a2.xml",
+      "xml_path": "FilterCriterion/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_def947354f705456808d15e066152e6d.xml",
+      "xml_path": "FilterCriterion/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_62090f2223425cd088c9ab8d108f5a6a.xml",
+      "xml_path": "FilterCriterion/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "file": "FilterCriteria/FilterCriterion_60c8a318cde15f428aead3ea677ee4b1.xml",
+      "xml_path": "FilterCriterion/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 13,
+    "ignored": [
+      "СправочникСписок.Справочник_UpdateDBCfg",
+      "СправочникСсылка.Справочник_UpdateDBCfg",
+      "СправочникВыборка.Справочник_UpdateDBCfg",
+      "СправочникОбъект.Справочник_UpdateDBCfg",
+      "ДокументСсылка.Документ_UpdateDBCfg",
+      "КонстантаМенеджер.Константа_UpdateDBCfg"
+    ],
+    "properties": [
+      {
+        "object": "КритерийОтбора.FilterCriterion_015657dab416523c8fb6694e05175a14",
+        "property": "Тип"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_0d7c71f98c7d5d789bbb32f979dde33f",
+        "property": "Тип"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_56b39b0e5c7456dfb6511a7126a8af02",
+        "property": "Тип"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_60c8a318cde15f428aead3ea677ee4b1",
+        "property": "Пояснение"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_62090f2223425cd088c9ab8d108f5a6a",
+        "property": "Расширенное представление списка"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_736de186e6ae58a59766e88bc2e27e72",
+        "property": "Тип"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_78234ac0cf0b5d1bbe2aa7b5c17554a2",
+        "property": "Использовать стандартные команды"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_796b3177937e56d7a3527aebcd19d56d",
+        "property": "Тип"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_7ce066409b465c278a991ddb84ff8562",
+        "property": "Тип"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_8ea6c9f99f4a58899027bee2986dc5f3",
+        "property": "Тип"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_a74ff735f68d5813abe5ab28715b043d",
+        "property": "Тип"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_def947354f705456808d15e066152e6d",
+        "property": "Представление списка"
+      },
+      {
+        "object": "КритерийОтбора.FilterCriterion_ffa1c94cc7ad5a2d9a58d2797680c1cc",
+        "property": "Тип"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_015657dab416523c8fb6694e05175a14",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_015657dab416523c8fb6694e05175a14",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникВыборка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникВыборка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникСписок.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСписок",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_0d7c71f98c7d5d789bbb32f979dde33f",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_0d7c71f98c7d5d789bbb32f979dde33f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСсылка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСсылка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_56b39b0e5c7456dfb6511a7126a8af02",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_56b39b0e5c7456dfb6511a7126a8af02",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_60c8a318cde15f428aead3ea677ee4b1",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_60c8a318cde15f428aead3ea677ee4b1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_62090f2223425cd088c9ab8d108f5a6a",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_62090f2223425cd088c9ab8d108f5a6a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_736de186e6ae58a59766e88bc2e27e72",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_736de186e6ae58a59766e88bc2e27e72",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникОбъект.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникОбъект",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникВыборка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникВыборка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_78234ac0cf0b5d1bbe2aa7b5c17554a2",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_78234ac0cf0b5d1bbe2aa7b5c17554a2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать стандартные команды",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_796b3177937e56d7a3527aebcd19d56d",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_796b3177937e56d7a3527aebcd19d56d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_7ce066409b465c278a991ddb84ff8562",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_7ce066409b465c278a991ddb84ff8562",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_8ea6c9f99f4a58899027bee2986dc5f3",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_8ea6c9f99f4a58899027bee2986dc5f3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСсылка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСсылка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникОбъект.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникОбъект",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_a74ff735f68d5813abe5ab28715b043d",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_a74ff735f68d5813abe5ab28715b043d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "КонстантаМенеджер.Константа_UpdateDBCfg",
+        "class_ru": "КонстантаМенеджер",
+        "kind": null,
+        "name": "Константа_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "ДокументСсылка.Документ_UpdateDBCfg",
+        "class_ru": "ДокументСсылка",
+        "kind": null,
+        "name": "Документ_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_def947354f705456808d15e066152e6d",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_def947354f705456808d15e066152e6d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "КритерийОтбора.FilterCriterion_ffa1c94cc7ad5a2d9a58d2797680c1cc",
+        "class_ru": "КритерийОтбора",
+        "kind": "FilterCriterion",
+        "name": "FilterCriterion_ffa1c94cc7ad5a2d9a58d2797680c1cc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСписок.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСписок",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "КонстантаМенеджер.Константа_UpdateDBCfg",
+        "class_ru": "КонстантаМенеджер",
+        "kind": null,
+        "name": "Константа_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      }
+    ],
+    "summary": {
+      "changed": 19,
+      "only_in_first": 5
+    }
+  }
+}

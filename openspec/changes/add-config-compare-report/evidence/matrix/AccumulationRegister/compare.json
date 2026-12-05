@@ -1,0 +1,3613 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "AccumulationRegister",
+  "objects": 149,
+  "excluded": 25,
+  "delta": [
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_688bef9f94cd5d38baaaecebab0d71bd.xml",
+      "xml_path": "AccumulationRegister/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a02dfeffacc85b62bf742a76fa880f2a.xml",
+      "xml_path": "AccumulationRegister/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_ff06a196e0b953269a4c0bf6c7b9fba8.xml",
+      "xml_path": "AccumulationRegister/Properties/DataLockControlMode",
+      "left": "Automatic",
+      "right": "Managed"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a33a5318c96f57ee9762e57f1cfee23b.xml",
+      "xml_path": "AccumulationRegister/Properties/DataLockControlMode",
+      "left": "Managed",
+      "right": "AutomaticAndManaged"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_fcec182121625ae2a5821a2b33fd0d6b.xml",
+      "xml_path": "AccumulationRegister/Properties/FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a3e4b8fdbfcd55f9b953126f2a5208c8.xml",
+      "xml_path": "AccumulationRegister/Properties/EnableTotalsSplitting",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_9b2a5e40f7335e22b4c4d0e87ff9155c.xml",
+      "xml_path": "AccumulationRegister/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_1a10a5c264d455c68dbc0d0af50225eb.xml",
+      "xml_path": "AccumulationRegister/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a9e6cdc778c153299b2884a4d59d43ef.xml",
+      "xml_path": "AccumulationRegister/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_bfbdb2ab48615775b68b0290563e99db.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_643e22851848587c8dbe23d9013b4e5e.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_56198a7c2ead5f5ab2f899d1318b5df8.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_8d143f089a6d5ec1b394ab5b5d65187c.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_f28f82a65caf5238be049a856ceacfbd.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_7a21f518d8be5ecb9ad1565bfc27edd6.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_6cfdbb8e3a275381a5c8de4913a47fab.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_7fa8fc23e9545b8b99e6e0200fd444dc.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_fd578d738fb55f618c4fe16ff83ce216.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_e38c11231a895ce9a89776303f0c7ad6.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_d4858af2b6c15be3a3fd692738b2adfe.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_e309715ed6e25785bb27487a60320c24.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a76889c3593c5828a9b207d027457f5f.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_e64e34471cc15729b6931e94bf7e1fa7.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a32dd7e7086c5a229345a41d3e5ad9a7.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_68e66d2bf0ca5efcb0d90fc9d305b628.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a5315ba5bf33587793f87bc33a942b47.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_b3e28b7df2975c519c00e8bb377f8342.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_5871657744ad549cb150368d663ed7e0.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_c529c3550e9e5df4a49cb51a1f3feb15.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_8ae8913465fa5a59bc0ec798c5bc23a0.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_f8e2173299d15bafb03bd4a989e4dec5.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_db23d400df3b5aeab4ff08f92b8b5915.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_d028e81e9a9d53b0a85ec35421528ca0.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_686d8febde17523ba33c232315d46b9d.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_fa55e81e5dcb54988140d9861d28d388.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_52e270d9413a55a2a2af6332b2fd0899.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_9c7757a7b0945287ba605fde81b9bbe0.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.RecordType.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_4c3b8513c7d057ff88be78ff349b1860.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_5966800a84bf537d9ded2f2cbba70faa.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a44730feffa85a6a9ae693279eb94b3f.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_f1fc750fbef65e16ab247d5d1dc6ae44.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_53be192915135e44bb4abafcf88d9429.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_6d4440bcc6b755ab98585c830c177d05.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_c0570785db995d4fa9f41c57671d135f.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_473d3f0040625c5d92d9507e367ea711.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_b45530e99bb550338e15ba223999aa8c.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_7f5b35689b2c5b85816ec1cfc465ee67.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_510e6e4844fd550bbe09b337f92c1740.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_13b8df408a425e6899bc0f6b5f9dc050.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_ffae1575c5ce5414b5d813d82715ecf9.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_3a23399b0a2f5adab75451a9eb27b0f5.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_f74ef7a634c75b8dbb80e8bb4b441771.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_b709c2928a68596f9f6f40d93896cc36.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_2abbd4e8605056b1a3da7e335fe8148e.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_fcf31179cd295405a61a1c79068f2c91.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a4a585fcad9e5ab691fa8e87c89e25a6.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_bdb7dc0eb5ff55c1959c7094e1ef6cd4.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_112cdd93256e55ac9a23cceb6e1e0154.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_511f9a19817a513d80f4ad065a18d7f3.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_2f8a9f9b82fc56e58c146163b4f0cdf9.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_3826431a13385b4c8283c4437354b7d0.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_2810667c359a5610bd788a4573e84a45.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_8229dea9c2a65a1c815c9038b5f5ec79.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_90ebe8f9d35854a282e5704f11769174.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_fae4029f9d985766b3ca832c9ddd856e.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Active.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a2e380f452e15a27bb8053dc16d5981a.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_6cb2ef03cb2556bdb417e0d6b01de336.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_6cfa100661a15ddf91c156fda328264f.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_95183f1bdcb458dab5e2b79afa6f2ca7.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_08df43e9f6625c43957577ab11635bb1.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_11ab31fd96875295a1c2f4d7e471c004.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_98f5567804ff5898b37e8e9fba1ac04a.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_6841eaeb1fe952b59c999e7a8892c92a.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_4101cd72406951e1b4487dbce868fc5d.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_80a93324d1005f4186bbff49975026a5.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_fa7a982dfac652c684f72b07ae09eb2e.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_1e2ac608176a5682931f2cdf1051695a.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_f0650bd12bc05f0788965cc7d8ca41bd.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_d6bc138dbee2591bb816800d4140d9bc.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_9e8fb553982c5bc4a64850252e7560fd.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_c97e61b5de7f51049e1ddefb69bcba0e.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_c0488732d70b55a9a4487e353ff9f3b5.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_533fd82dbe4951229f0e807c2c16f6f9.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_82bacd9473ae546f982abc068a1af1b5.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_27e0f0fdb5065dc0ab7d107647b5a2cb.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_3020ba0a845a558186fd1e4f8a94b92b.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_c0110948edfd5f2d914db605357e250f.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_66f65afe41245282bd6446eb1cc34564.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_bc0f1a3d03e25c29b589a0c4472ceb81.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_220f3566fbc454308290526f954c7be0.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_6f4c0ce083b25fff8c5b4cd2d7883b3e.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_01d8c0a0cada5f65b53f00162472a043.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_b8cae45cbefd5d83b227c4bf9519a620.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.LineNumber.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_b675adc655b958198762a0ec973ae8a3.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_5cd8d39f455e563786fad7f45e715af7.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_5b3a04268dcc5792802c91e2797671a0.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_27289eb82e3f5ee0ae634e280c7f1ce2.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_e97aa118c26e5c98bf48474fb20293a9.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_b464408c77ca56009b4890e9a91d9696.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_ebc3991f50c55db587f5d9fec336a794.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_318bade956b95014924fa55cd72a5f7b.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a2e1163a58e459c4be25f38cb3f6fbad.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a5c00eeb377c5909a21a4accff50c2cc.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_c7152b80f8b05f89bc2870c35576956d.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_2f0cbfaaa4225fef8a336cab7d51f381.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_5178f20768325d988b5d255f24bde1f4.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_1c5a901e1c3950ddb26e5ced2d5a031e.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_703f9ffec2205b2580728ad490b4d299.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_4bf687920f47595ca53bfaf0d0aa86db.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_38a2dbe23bea546ea7b6e21978a24db6.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_dcd76b6711825ebeb67d559aefb0f582.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_29b400bc681f59068fdd70a360a2d2d5.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_e895e327cbbf54f8a78cda74518a8c61.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_ea0f2cd8f7155510a71700dea9e44729.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_54da11d2775c5549aed1718beffbe1e0.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_f44a25683d275550b889900aa20647da.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_0e793f24b1c053aa85414f291c9428bc.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_df32f6ef65535a6785695b4a4c4957e8.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a76a36e5eb835723921dff8c046fc8f8.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_22a09eb1a0b0576eb28c80847157b8fc.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_00d94423a7205b58b6ff42a94f50fc77.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Recorder.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_4cf82559400c51fe924de9e5f5619c57.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_3ac377719ad05df1955a5c540e600d10.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a0978687472f5f7ba29f146fa15164f1.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_f1e65505b76759a4be108cba6cfc0d52.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_5cb10a78d7605f1b92d6b228776b7654.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_3fc59c697a72566c994be4c61540acf9.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_bbd340624715583e9924c5d961951df8.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_c58178b0fc4655ed9744435844a9deda.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_a92917083ab35dae8273c67f6a65d49a.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_25caa2d1e4cd534490f99cf645c75d11.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_6dbc07b9b63a52ca87e01956ea900128.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_ca274fb889045358a930f0bc08c4aa12.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_f82f53227c7656a8a026e79b78ec515c.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_4aa79db88cd353d2823bc50715470e61.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_6c76161a73105c678695dbfc15dc76e9.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_d45e2cb4f7935510a26d57817b26cb19.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_9a0abc91a9e45a06b10017b61070e900.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_95a65a99fdda5918b8fe485a1dc947cc.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_d3310907ab7351e48963d1efd56cc059.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_60bda7bfb945565e84cc0ac5b5a8475b.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_b5b9983893a057cb97b9d363d6bc5f5d.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_8afc817002fd5576825a848b9fd935f8.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_aadf918bf6fc58bea42b6a12c7de877a.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_cda3bebaab765e259c77b8e36b06d8b0.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_dd4829bcfd6a5bf6a0c7dd80361ae2c4.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_345110981acd5e719ef05579855faeea.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_6ee8d7e1f6e357bca4e30f152baa2357.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "AccumulationRegisters/AccumulationRegister_78e730e721c65f369e4264f75769a14b.xml",
+      "xml_path": "AccumulationRegister/Properties/StandardAttributes.Period.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 149,
+    "properties": [
+      {
+        "object": "РегистрНакопления.AccumulationRegister_00d94423a7205b58b6ff42a94f50fc77",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_01d8c0a0cada5f65b53f00162472a043",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_08df43e9f6625c43957577ab11635bb1",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_0e793f24b1c053aa85414f291c9428bc",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_112cdd93256e55ac9a23cceb6e1e0154",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_11ab31fd96875295a1c2f4d7e471c004",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_13b8df408a425e6899bc0f6b5f9dc050",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_1a10a5c264d455c68dbc0d0af50225eb",
+        "property": "Расширенное представление списка"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_1c5a901e1c3950ddb26e5ced2d5a031e",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_1e2ac608176a5682931f2cdf1051695a",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_220f3566fbc454308290526f954c7be0",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_22a09eb1a0b0576eb28c80847157b8fc",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_25caa2d1e4cd534490f99cf645c75d11",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_27289eb82e3f5ee0ae634e280c7f1ce2",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_27e0f0fdb5065dc0ab7d107647b5a2cb",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_2810667c359a5610bd788a4573e84a45",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_29b400bc681f59068fdd70a360a2d2d5",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_2abbd4e8605056b1a3da7e335fe8148e",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_2f0cbfaaa4225fef8a336cab7d51f381",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_2f8a9f9b82fc56e58c146163b4f0cdf9",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_3020ba0a845a558186fd1e4f8a94b92b",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_318bade956b95014924fa55cd72a5f7b",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_345110981acd5e719ef05579855faeea",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_3826431a13385b4c8283c4437354b7d0",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_38a2dbe23bea546ea7b6e21978a24db6",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_3a23399b0a2f5adab75451a9eb27b0f5",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_3ac377719ad05df1955a5c540e600d10",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_3fc59c697a72566c994be4c61540acf9",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_4101cd72406951e1b4487dbce868fc5d",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_473d3f0040625c5d92d9507e367ea711",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_4aa79db88cd353d2823bc50715470e61",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_4bf687920f47595ca53bfaf0d0aa86db",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_4c3b8513c7d057ff88be78ff349b1860",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_4cf82559400c51fe924de9e5f5619c57",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_510e6e4844fd550bbe09b337f92c1740",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_511f9a19817a513d80f4ad065a18d7f3",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_5178f20768325d988b5d255f24bde1f4",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_52e270d9413a55a2a2af6332b2fd0899",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_533fd82dbe4951229f0e807c2c16f6f9",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_53be192915135e44bb4abafcf88d9429",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_54da11d2775c5549aed1718beffbe1e0",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_56198a7c2ead5f5ab2f899d1318b5df8",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_5871657744ad549cb150368d663ed7e0",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_5966800a84bf537d9ded2f2cbba70faa",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_5b3a04268dcc5792802c91e2797671a0",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_5cb10a78d7605f1b92d6b228776b7654",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_5cd8d39f455e563786fad7f45e715af7",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_60bda7bfb945565e84cc0ac5b5a8475b",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_643e22851848587c8dbe23d9013b4e5e",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_66f65afe41245282bd6446eb1cc34564",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_6841eaeb1fe952b59c999e7a8892c92a",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_686d8febde17523ba33c232315d46b9d",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_688bef9f94cd5d38baaaecebab0d71bd",
+        "property": "Использовать стандартные команды"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_68e66d2bf0ca5efcb0d90fc9d305b628",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_6c76161a73105c678695dbfc15dc76e9",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_6cb2ef03cb2556bdb417e0d6b01de336",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_6cfa100661a15ddf91c156fda328264f",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_6cfdbb8e3a275381a5c8de4913a47fab",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_6d4440bcc6b755ab98585c830c177d05",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_6dbc07b9b63a52ca87e01956ea900128",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_6ee8d7e1f6e357bca4e30f152baa2357",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_6f4c0ce083b25fff8c5b4cd2d7883b3e",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_703f9ffec2205b2580728ad490b4d299",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_78e730e721c65f369e4264f75769a14b",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_7a21f518d8be5ecb9ad1565bfc27edd6",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_7f5b35689b2c5b85816ec1cfc465ee67",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_7fa8fc23e9545b8b99e6e0200fd444dc",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_80a93324d1005f4186bbff49975026a5",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_8229dea9c2a65a1c815c9038b5f5ec79",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_82bacd9473ae546f982abc068a1af1b5",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_8ae8913465fa5a59bc0ec798c5bc23a0",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_8afc817002fd5576825a848b9fd935f8",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_8d143f089a6d5ec1b394ab5b5d65187c",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_90ebe8f9d35854a282e5704f11769174",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_95183f1bdcb458dab5e2b79afa6f2ca7",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_95a65a99fdda5918b8fe485a1dc947cc",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_98f5567804ff5898b37e8e9fba1ac04a",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_9a0abc91a9e45a06b10017b61070e900",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_9b2a5e40f7335e22b4c4d0e87ff9155c",
+        "property": "Представление списка"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_9c7757a7b0945287ba605fde81b9bbe0",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_9e8fb553982c5bc4a64850252e7560fd",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a02dfeffacc85b62bf742a76fa880f2a",
+        "property": "Включать в содержание справки"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a0978687472f5f7ba29f146fa15164f1",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a2e1163a58e459c4be25f38cb3f6fbad",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a2e380f452e15a27bb8053dc16d5981a",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a32dd7e7086c5a229345a41d3e5ad9a7",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a33a5318c96f57ee9762e57f1cfee23b",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a3e4b8fdbfcd55f9b953126f2a5208c8",
+        "property": "Разрешить разделение итогов"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a44730feffa85a6a9ae693279eb94b3f",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a4a585fcad9e5ab691fa8e87c89e25a6",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a5315ba5bf33587793f87bc33a942b47",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a5c00eeb377c5909a21a4accff50c2cc",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a76889c3593c5828a9b207d027457f5f",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a76a36e5eb835723921dff8c046fc8f8",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a92917083ab35dae8273c67f6a65d49a",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_a9e6cdc778c153299b2884a4d59d43ef",
+        "property": "Пояснение"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_aadf918bf6fc58bea42b6a12c7de877a",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_b3e28b7df2975c519c00e8bb377f8342",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_b45530e99bb550338e15ba223999aa8c",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_b464408c77ca56009b4890e9a91d9696",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_b5b9983893a057cb97b9d363d6bc5f5d",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_b675adc655b958198762a0ec973ae8a3",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_b709c2928a68596f9f6f40d93896cc36",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_b8cae45cbefd5d83b227c4bf9519a620",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_bbd340624715583e9924c5d961951df8",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_bc0f1a3d03e25c29b589a0c4472ceb81",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_bdb7dc0eb5ff55c1959c7094e1ef6cd4",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_bfbdb2ab48615775b68b0290563e99db",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_c0110948edfd5f2d914db605357e250f",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_c0488732d70b55a9a4487e353ff9f3b5",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_c0570785db995d4fa9f41c57671d135f",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_c529c3550e9e5df4a49cb51a1f3feb15",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_c58178b0fc4655ed9744435844a9deda",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_c7152b80f8b05f89bc2870c35576956d",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_c97e61b5de7f51049e1ddefb69bcba0e",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_ca274fb889045358a930f0bc08c4aa12",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_cda3bebaab765e259c77b8e36b06d8b0",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_d028e81e9a9d53b0a85ec35421528ca0",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_d3310907ab7351e48963d1efd56cc059",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_d45e2cb4f7935510a26d57817b26cb19",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_d4858af2b6c15be3a3fd692738b2adfe",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_d6bc138dbee2591bb816800d4140d9bc",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_db23d400df3b5aeab4ff08f92b8b5915",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_dcd76b6711825ebeb67d559aefb0f582",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_dd4829bcfd6a5bf6a0c7dd80361ae2c4",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_df32f6ef65535a6785695b4a4c4957e8",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_e309715ed6e25785bb27487a60320c24",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_e38c11231a895ce9a89776303f0c7ad6",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_e64e34471cc15729b6931e94bf7e1fa7",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_e895e327cbbf54f8a78cda74518a8c61",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_e97aa118c26e5c98bf48474fb20293a9",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_ea0f2cd8f7155510a71700dea9e44729",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_ebc3991f50c55db587f5d9fec336a794",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_f0650bd12bc05f0788965cc7d8ca41bd",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_f1e65505b76759a4be108cba6cfc0d52",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_f1fc750fbef65e16ab247d5d1dc6ae44",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_f28f82a65caf5238be049a856ceacfbd",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_f44a25683d275550b889900aa20647da",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_f74ef7a634c75b8dbb80e8bb4b441771",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_f82f53227c7656a8a026e79b78ec515c",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_f8e2173299d15bafb03bd4a989e4dec5",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_fa55e81e5dcb54988140d9861d28d388",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_fa7a982dfac652c684f72b07ae09eb2e",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_fae4029f9d985766b3ca832c9ddd856e",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_fcec182121625ae2a5821a2b33fd0d6b",
+        "property": "Полнотекстовый поиск"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_fcf31179cd295405a61a1c79068f2c91",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_fd578d738fb55f618c4fe16ff83ce216",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_ff06a196e0b953269a4c0bf6c7b9fba8",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "РегистрНакопления.AccumulationRegister_ffae1575c5ce5414b5d813d82715ecf9",
+        "property": "Формат"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_00d94423a7205b58b6ff42a94f50fc77",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_00d94423a7205b58b6ff42a94f50fc77",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_01d8c0a0cada5f65b53f00162472a043",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_01d8c0a0cada5f65b53f00162472a043",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_08df43e9f6625c43957577ab11635bb1",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_08df43e9f6625c43957577ab11635bb1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_0e793f24b1c053aa85414f291c9428bc",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_0e793f24b1c053aa85414f291c9428bc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_112cdd93256e55ac9a23cceb6e1e0154",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_112cdd93256e55ac9a23cceb6e1e0154",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_11ab31fd96875295a1c2f4d7e471c004",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_11ab31fd96875295a1c2f4d7e471c004",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_13b8df408a425e6899bc0f6b5f9dc050",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_13b8df408a425e6899bc0f6b5f9dc050",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_1a10a5c264d455c68dbc0d0af50225eb",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_1a10a5c264d455c68dbc0d0af50225eb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_1c5a901e1c3950ddb26e5ced2d5a031e",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_1c5a901e1c3950ddb26e5ced2d5a031e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_1e2ac608176a5682931f2cdf1051695a",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_1e2ac608176a5682931f2cdf1051695a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_220f3566fbc454308290526f954c7be0",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_220f3566fbc454308290526f954c7be0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_22a09eb1a0b0576eb28c80847157b8fc",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_22a09eb1a0b0576eb28c80847157b8fc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_25caa2d1e4cd534490f99cf645c75d11",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_25caa2d1e4cd534490f99cf645c75d11",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_27289eb82e3f5ee0ae634e280c7f1ce2",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_27289eb82e3f5ee0ae634e280c7f1ce2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_27e0f0fdb5065dc0ab7d107647b5a2cb",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_27e0f0fdb5065dc0ab7d107647b5a2cb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_2810667c359a5610bd788a4573e84a45",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_2810667c359a5610bd788a4573e84a45",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_29b400bc681f59068fdd70a360a2d2d5",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_29b400bc681f59068fdd70a360a2d2d5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_2abbd4e8605056b1a3da7e335fe8148e",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_2abbd4e8605056b1a3da7e335fe8148e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_2f0cbfaaa4225fef8a336cab7d51f381",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_2f0cbfaaa4225fef8a336cab7d51f381",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_2f8a9f9b82fc56e58c146163b4f0cdf9",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_2f8a9f9b82fc56e58c146163b4f0cdf9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_3020ba0a845a558186fd1e4f8a94b92b",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_3020ba0a845a558186fd1e4f8a94b92b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_318bade956b95014924fa55cd72a5f7b",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_318bade956b95014924fa55cd72a5f7b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_345110981acd5e719ef05579855faeea",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_345110981acd5e719ef05579855faeea",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_3826431a13385b4c8283c4437354b7d0",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_3826431a13385b4c8283c4437354b7d0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_38a2dbe23bea546ea7b6e21978a24db6",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_38a2dbe23bea546ea7b6e21978a24db6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_3a23399b0a2f5adab75451a9eb27b0f5",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_3a23399b0a2f5adab75451a9eb27b0f5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_3ac377719ad05df1955a5c540e600d10",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_3ac377719ad05df1955a5c540e600d10",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_3fc59c697a72566c994be4c61540acf9",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_3fc59c697a72566c994be4c61540acf9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_4101cd72406951e1b4487dbce868fc5d",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_4101cd72406951e1b4487dbce868fc5d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_473d3f0040625c5d92d9507e367ea711",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_473d3f0040625c5d92d9507e367ea711",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_4aa79db88cd353d2823bc50715470e61",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_4aa79db88cd353d2823bc50715470e61",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_4bf687920f47595ca53bfaf0d0aa86db",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_4bf687920f47595ca53bfaf0d0aa86db",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_4c3b8513c7d057ff88be78ff349b1860",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_4c3b8513c7d057ff88be78ff349b1860",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_4cf82559400c51fe924de9e5f5619c57",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_4cf82559400c51fe924de9e5f5619c57",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_510e6e4844fd550bbe09b337f92c1740",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_510e6e4844fd550bbe09b337f92c1740",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_511f9a19817a513d80f4ad065a18d7f3",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_511f9a19817a513d80f4ad065a18d7f3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_5178f20768325d988b5d255f24bde1f4",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_5178f20768325d988b5d255f24bde1f4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_52e270d9413a55a2a2af6332b2fd0899",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_52e270d9413a55a2a2af6332b2fd0899",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_533fd82dbe4951229f0e807c2c16f6f9",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_533fd82dbe4951229f0e807c2c16f6f9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_53be192915135e44bb4abafcf88d9429",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_53be192915135e44bb4abafcf88d9429",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_54da11d2775c5549aed1718beffbe1e0",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_54da11d2775c5549aed1718beffbe1e0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_56198a7c2ead5f5ab2f899d1318b5df8",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_56198a7c2ead5f5ab2f899d1318b5df8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_5871657744ad549cb150368d663ed7e0",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_5871657744ad549cb150368d663ed7e0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_5966800a84bf537d9ded2f2cbba70faa",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_5966800a84bf537d9ded2f2cbba70faa",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_5b3a04268dcc5792802c91e2797671a0",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_5b3a04268dcc5792802c91e2797671a0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_5cb10a78d7605f1b92d6b228776b7654",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_5cb10a78d7605f1b92d6b228776b7654",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_5cd8d39f455e563786fad7f45e715af7",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_5cd8d39f455e563786fad7f45e715af7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_60bda7bfb945565e84cc0ac5b5a8475b",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_60bda7bfb945565e84cc0ac5b5a8475b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_643e22851848587c8dbe23d9013b4e5e",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_643e22851848587c8dbe23d9013b4e5e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_66f65afe41245282bd6446eb1cc34564",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_66f65afe41245282bd6446eb1cc34564",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_6841eaeb1fe952b59c999e7a8892c92a",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_6841eaeb1fe952b59c999e7a8892c92a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_686d8febde17523ba33c232315d46b9d",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_686d8febde17523ba33c232315d46b9d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_688bef9f94cd5d38baaaecebab0d71bd",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_688bef9f94cd5d38baaaecebab0d71bd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать стандартные команды",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_68e66d2bf0ca5efcb0d90fc9d305b628",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_68e66d2bf0ca5efcb0d90fc9d305b628",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_6c76161a73105c678695dbfc15dc76e9",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_6c76161a73105c678695dbfc15dc76e9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_6cb2ef03cb2556bdb417e0d6b01de336",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_6cb2ef03cb2556bdb417e0d6b01de336",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_6cfa100661a15ddf91c156fda328264f",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_6cfa100661a15ddf91c156fda328264f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_6cfdbb8e3a275381a5c8de4913a47fab",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_6cfdbb8e3a275381a5c8de4913a47fab",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_6d4440bcc6b755ab98585c830c177d05",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_6d4440bcc6b755ab98585c830c177d05",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_6dbc07b9b63a52ca87e01956ea900128",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_6dbc07b9b63a52ca87e01956ea900128",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_6ee8d7e1f6e357bca4e30f152baa2357",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_6ee8d7e1f6e357bca4e30f152baa2357",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_6f4c0ce083b25fff8c5b4cd2d7883b3e",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_6f4c0ce083b25fff8c5b4cd2d7883b3e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_703f9ffec2205b2580728ad490b4d299",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_703f9ffec2205b2580728ad490b4d299",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_78e730e721c65f369e4264f75769a14b",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_78e730e721c65f369e4264f75769a14b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_7a21f518d8be5ecb9ad1565bfc27edd6",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_7a21f518d8be5ecb9ad1565bfc27edd6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_7f5b35689b2c5b85816ec1cfc465ee67",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_7f5b35689b2c5b85816ec1cfc465ee67",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_7fa8fc23e9545b8b99e6e0200fd444dc",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_7fa8fc23e9545b8b99e6e0200fd444dc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_80a93324d1005f4186bbff49975026a5",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_80a93324d1005f4186bbff49975026a5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_8229dea9c2a65a1c815c9038b5f5ec79",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_8229dea9c2a65a1c815c9038b5f5ec79",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_82bacd9473ae546f982abc068a1af1b5",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_82bacd9473ae546f982abc068a1af1b5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_8ae8913465fa5a59bc0ec798c5bc23a0",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_8ae8913465fa5a59bc0ec798c5bc23a0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_8afc817002fd5576825a848b9fd935f8",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_8afc817002fd5576825a848b9fd935f8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_8d143f089a6d5ec1b394ab5b5d65187c",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_8d143f089a6d5ec1b394ab5b5d65187c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_90ebe8f9d35854a282e5704f11769174",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_90ebe8f9d35854a282e5704f11769174",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_95183f1bdcb458dab5e2b79afa6f2ca7",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_95183f1bdcb458dab5e2b79afa6f2ca7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_95a65a99fdda5918b8fe485a1dc947cc",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_95a65a99fdda5918b8fe485a1dc947cc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_98f5567804ff5898b37e8e9fba1ac04a",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_98f5567804ff5898b37e8e9fba1ac04a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_9a0abc91a9e45a06b10017b61070e900",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_9a0abc91a9e45a06b10017b61070e900",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_9b2a5e40f7335e22b4c4d0e87ff9155c",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_9b2a5e40f7335e22b4c4d0e87ff9155c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_9c7757a7b0945287ba605fde81b9bbe0",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_9c7757a7b0945287ba605fde81b9bbe0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_9e8fb553982c5bc4a64850252e7560fd",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_9e8fb553982c5bc4a64850252e7560fd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a02dfeffacc85b62bf742a76fa880f2a",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a02dfeffacc85b62bf742a76fa880f2a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Включать в содержание справки",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a0978687472f5f7ba29f146fa15164f1",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a0978687472f5f7ba29f146fa15164f1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a2e1163a58e459c4be25f38cb3f6fbad",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a2e1163a58e459c4be25f38cb3f6fbad",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a2e380f452e15a27bb8053dc16d5981a",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a2e380f452e15a27bb8053dc16d5981a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a32dd7e7086c5a229345a41d3e5ad9a7",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a32dd7e7086c5a229345a41d3e5ad9a7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a33a5318c96f57ee9762e57f1cfee23b",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a33a5318c96f57ee9762e57f1cfee23b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a3e4b8fdbfcd55f9b953126f2a5208c8",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a3e4b8fdbfcd55f9b953126f2a5208c8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Разрешить разделение итогов",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a44730feffa85a6a9ae693279eb94b3f",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a44730feffa85a6a9ae693279eb94b3f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a4a585fcad9e5ab691fa8e87c89e25a6",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a4a585fcad9e5ab691fa8e87c89e25a6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a5315ba5bf33587793f87bc33a942b47",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a5315ba5bf33587793f87bc33a942b47",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a5c00eeb377c5909a21a4accff50c2cc",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a5c00eeb377c5909a21a4accff50c2cc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a76889c3593c5828a9b207d027457f5f",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a76889c3593c5828a9b207d027457f5f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a76a36e5eb835723921dff8c046fc8f8",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a76a36e5eb835723921dff8c046fc8f8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a92917083ab35dae8273c67f6a65d49a",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a92917083ab35dae8273c67f6a65d49a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_a9e6cdc778c153299b2884a4d59d43ef",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_a9e6cdc778c153299b2884a4d59d43ef",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_aadf918bf6fc58bea42b6a12c7de877a",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_aadf918bf6fc58bea42b6a12c7de877a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_b3e28b7df2975c519c00e8bb377f8342",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_b3e28b7df2975c519c00e8bb377f8342",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_b45530e99bb550338e15ba223999aa8c",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_b45530e99bb550338e15ba223999aa8c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_b464408c77ca56009b4890e9a91d9696",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_b464408c77ca56009b4890e9a91d9696",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_b5b9983893a057cb97b9d363d6bc5f5d",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_b5b9983893a057cb97b9d363d6bc5f5d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_b675adc655b958198762a0ec973ae8a3",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_b675adc655b958198762a0ec973ae8a3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_b709c2928a68596f9f6f40d93896cc36",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_b709c2928a68596f9f6f40d93896cc36",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_b8cae45cbefd5d83b227c4bf9519a620",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_b8cae45cbefd5d83b227c4bf9519a620",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_bbd340624715583e9924c5d961951df8",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_bbd340624715583e9924c5d961951df8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_bc0f1a3d03e25c29b589a0c4472ceb81",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_bc0f1a3d03e25c29b589a0c4472ceb81",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_bdb7dc0eb5ff55c1959c7094e1ef6cd4",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_bdb7dc0eb5ff55c1959c7094e1ef6cd4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_bfbdb2ab48615775b68b0290563e99db",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_bfbdb2ab48615775b68b0290563e99db",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_c0110948edfd5f2d914db605357e250f",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_c0110948edfd5f2d914db605357e250f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_c0488732d70b55a9a4487e353ff9f3b5",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_c0488732d70b55a9a4487e353ff9f3b5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_c0570785db995d4fa9f41c57671d135f",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_c0570785db995d4fa9f41c57671d135f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_c529c3550e9e5df4a49cb51a1f3feb15",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_c529c3550e9e5df4a49cb51a1f3feb15",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_c58178b0fc4655ed9744435844a9deda",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_c58178b0fc4655ed9744435844a9deda",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_c7152b80f8b05f89bc2870c35576956d",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_c7152b80f8b05f89bc2870c35576956d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_c97e61b5de7f51049e1ddefb69bcba0e",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_c97e61b5de7f51049e1ddefb69bcba0e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_ca274fb889045358a930f0bc08c4aa12",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_ca274fb889045358a930f0bc08c4aa12",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_cda3bebaab765e259c77b8e36b06d8b0",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_cda3bebaab765e259c77b8e36b06d8b0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_d028e81e9a9d53b0a85ec35421528ca0",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_d028e81e9a9d53b0a85ec35421528ca0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_d3310907ab7351e48963d1efd56cc059",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_d3310907ab7351e48963d1efd56cc059",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_d45e2cb4f7935510a26d57817b26cb19",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_d45e2cb4f7935510a26d57817b26cb19",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_d4858af2b6c15be3a3fd692738b2adfe",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_d4858af2b6c15be3a3fd692738b2adfe",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_d6bc138dbee2591bb816800d4140d9bc",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_d6bc138dbee2591bb816800d4140d9bc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_db23d400df3b5aeab4ff08f92b8b5915",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_db23d400df3b5aeab4ff08f92b8b5915",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_dcd76b6711825ebeb67d559aefb0f582",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_dcd76b6711825ebeb67d559aefb0f582",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_dd4829bcfd6a5bf6a0c7dd80361ae2c4",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_dd4829bcfd6a5bf6a0c7dd80361ae2c4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_df32f6ef65535a6785695b4a4c4957e8",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_df32f6ef65535a6785695b4a4c4957e8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_e309715ed6e25785bb27487a60320c24",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_e309715ed6e25785bb27487a60320c24",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_e38c11231a895ce9a89776303f0c7ad6",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_e38c11231a895ce9a89776303f0c7ad6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_e64e34471cc15729b6931e94bf7e1fa7",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_e64e34471cc15729b6931e94bf7e1fa7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_e895e327cbbf54f8a78cda74518a8c61",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_e895e327cbbf54f8a78cda74518a8c61",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_e97aa118c26e5c98bf48474fb20293a9",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_e97aa118c26e5c98bf48474fb20293a9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_ea0f2cd8f7155510a71700dea9e44729",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_ea0f2cd8f7155510a71700dea9e44729",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_ebc3991f50c55db587f5d9fec336a794",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_ebc3991f50c55db587f5d9fec336a794",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_f0650bd12bc05f0788965cc7d8ca41bd",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_f0650bd12bc05f0788965cc7d8ca41bd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_f1e65505b76759a4be108cba6cfc0d52",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_f1e65505b76759a4be108cba6cfc0d52",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_f1fc750fbef65e16ab247d5d1dc6ae44",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_f1fc750fbef65e16ab247d5d1dc6ae44",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_f28f82a65caf5238be049a856ceacfbd",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_f28f82a65caf5238be049a856ceacfbd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_f44a25683d275550b889900aa20647da",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_f44a25683d275550b889900aa20647da",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_f74ef7a634c75b8dbb80e8bb4b441771",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_f74ef7a634c75b8dbb80e8bb4b441771",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_f82f53227c7656a8a026e79b78ec515c",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_f82f53227c7656a8a026e79b78ec515c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_f8e2173299d15bafb03bd4a989e4dec5",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_f8e2173299d15bafb03bd4a989e4dec5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_fa55e81e5dcb54988140d9861d28d388",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_fa55e81e5dcb54988140d9861d28d388",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_fa7a982dfac652c684f72b07ae09eb2e",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_fa7a982dfac652c684f72b07ae09eb2e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_fae4029f9d985766b3ca832c9ddd856e",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_fae4029f9d985766b3ca832c9ddd856e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_fcec182121625ae2a5821a2b33fd0d6b",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_fcec182121625ae2a5821a2b33fd0d6b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Полнотекстовый поиск",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_fcf31179cd295405a61a1c79068f2c91",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_fcf31179cd295405a61a1c79068f2c91",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_fd578d738fb55f618c4fe16ff83ce216",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_fd578d738fb55f618c4fe16ff83ce216",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_ff06a196e0b953269a4c0bf6c7b9fba8",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_ff06a196e0b953269a4c0bf6c7b9fba8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрНакопления.AccumulationRegister_ffae1575c5ce5414b5d813d82715ecf9",
+        "class_ru": "РегистрНакопления",
+        "kind": "AccumulationRegister",
+        "name": "AccumulationRegister_ffae1575c5ce5414b5d813d82715ecf9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 149
+    }
+  }
+}

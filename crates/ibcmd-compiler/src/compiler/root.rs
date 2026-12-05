@@ -177,8 +177,8 @@ pub enum ConfigurationScriptVariant {
 impl ConfigurationScriptVariant {
     const fn native_code(self) -> &'static str {
         match self {
-            Self::Russian => "0",
-            Self::English => "1",
+            Self::Russian => "1",
+            Self::English => "0",
         }
     }
 }
@@ -218,6 +218,27 @@ pub struct ConfigurationBodyProperties {
     pub comment: String,
     /// Optional object-name prefix.
     pub name_prefix: String,
+    /// Whether extended-configuration objects are mapped by internal IDs.
+    pub keep_mapping_to_extended_configuration_objects_by_ids: bool,
+    /// `BinaryDataStorageMode`: `true` is Use (field 57 = 1).
+    pub binary_data_storage_use_mode: bool,
+    /// `BinaryDataBlockStorageUseMode`: `true` is Use (field 60 = 0).
+    pub binary_data_block_storage_use_mode: bool,
+    /// `DatabaseTablespacesUseMode`: `true` is Use (field 58 = 0), honoured
+    /// only at compatibility 8.3.22 and older.
+    pub database_tablespaces_use_mode: bool,
+    /// `ConfigurationExtensionPurpose`: 0 Patch, 1 Customization, 2 AddOn.
+    pub configuration_extension_purpose: u32,
+    /// `MainClientApplicationWindowMode`: 0 Normal .. 4 EmbeddedWorkplace.
+    pub main_client_application_window_mode: u32,
+    /// `DefaultDataHistoryChangeHistoryForm` (field 46).
+    pub default_data_history_change_history_form: Option<ObjectUuid>,
+    /// `DefaultDataHistoryVersionDataForm` (field 47).
+    pub default_data_history_version_data_form: Option<ObjectUuid>,
+    /// `DefaultDataHistoryVersionDifferencesForm` (field 48).
+    pub default_data_history_version_differences_form: Option<ObjectUuid>,
+    /// `DefaultCollaborationSystemUsersChoiceForm` (field 50).
+    pub default_collaboration_system_users_choice_form: Option<ObjectUuid>,
     /// Startup mode.
     pub default_run_mode: ConfigurationRunMode,
     /// Localized brief information.
@@ -244,6 +265,8 @@ pub struct ConfigurationBodyProperties {
     pub update_catalog_address: String,
     /// Four optional SettingsStorage references in native slot order.
     pub settings_storages: [Option<ObjectUuid>; 4],
+    /// `AdditionalFullTextSearchDictionaries` (field 18), in XML order.
+    pub additional_full_text_search_dictionaries: Vec<ObjectUuid>,
     /// Exact numeric ConfigurationExtensionCompatibilityMode selector.
     pub extension_compatibility_mode: u32,
     /// Exact numeric CompatibilityMode selector.
@@ -297,6 +320,16 @@ impl ConfigurationBodyProperties {
             synonyms: Vec::new(),
             comment: String::new(),
             name_prefix: String::new(),
+            keep_mapping_to_extended_configuration_objects_by_ids: true,
+            binary_data_storage_use_mode: false,
+            binary_data_block_storage_use_mode: false,
+            database_tablespaces_use_mode: false,
+            configuration_extension_purpose: 1,
+            main_client_application_window_mode: 0,
+            default_data_history_change_history_form: None,
+            default_data_history_version_data_form: None,
+            default_data_history_version_differences_form: None,
+            default_collaboration_system_users_choice_form: None,
             default_run_mode: ConfigurationRunMode::ManagedApplication,
             brief_information: Vec::new(),
             detailed_information: Vec::new(),
@@ -310,6 +343,7 @@ impl ConfigurationBodyProperties {
             version: String::new(),
             update_catalog_address: String::new(),
             settings_storages: [None; 4],
+            additional_full_text_search_dictionaries: Vec::new(),
             extension_compatibility_mode: compatibility,
             compatibility_mode: compatibility,
             use_platform_application: true,
@@ -836,16 +870,6 @@ fn validate_evidenced_property_digits(
         }
     }
 
-    if let Some(digit) = digits.include_help_in_contents
-        && digit != properties.script_variant.native_code().as_bytes()[0]
-    {
-        return invalid_configuration(
-            "Properties/IncludeHelpInContents and Properties/ScriptVariant both project onto \
-             config-body tuple field 13 (the corpus-proven IncludeHelpInContents coordinate) \
-             and disagree on its byte; ScriptVariant has no separately proven coordinate, so \
-             this pair cannot be compiled",
-        );
-    }
     Ok(())
 }
 
@@ -986,7 +1010,9 @@ fn push_configuration_properties(
         configuration_header(object_id, properties)
     ));
     fields.push(quoted_1c(&properties.name_prefix));
-    fields.push(properties.default_run_mode.native_code().to_owned());
+    // Tuple field 3 is `ScriptVariant` (Russian 1, English 0); the run mode
+    // lives in field 21.
+    fields.push(properties.script_variant.native_code().to_owned());
     fields.push(localized_1c(&properties.brief_information));
     fields.push(localized_1c(&properties.detailed_information));
     fields.push(localized_1c(&properties.copyright));
@@ -996,25 +1022,24 @@ fn push_configuration_properties(
     fields.push(uuid_or_nil(properties.default_language));
     fields.push(NIL_UUID.to_owned());
     fields.push(NIL_UUID.to_owned());
-    // Tuple field 13. Corpus-proven to carry `IncludeHelpInContents`; this
-    // compiler has always written `ScriptVariant`'s legacy code here, so the
-    // legacy byte only survives when no evidenced value was supplied (and
-    // `validate_configuration_properties` has already refused any input where
-    // the two projections would disagree on this byte).
+    // Tuple field 13 is `IncludeHelpInContents`; its platform default is 0.
     fields.push(digit_or(
         properties
             .evidenced_property_digits
             .include_help_in_contents,
-        properties.script_variant.native_code(),
+        "0",
     ));
     fields.push(quoted_1c(&properties.vendor));
     fields.push(quoted_1c(&properties.version));
     fields.push(quoted_1c(&properties.update_catalog_address));
     fields.push("1".to_owned());
-    fields.push("{0,0}".to_owned());
+    // Field 18: `AdditionalFullTextSearchDictionaries` (a reference list).
+    fields.push(configuration_default_roles(
+        &properties.additional_full_text_search_dictionaries,
+    ));
     fields.push("1".to_owned());
     fields.push("{0,0}".to_owned());
-    fields.push("1".to_owned());
+    fields.push(properties.default_run_mode.native_code().to_owned());
     fields.extend(
         properties
             .settings_storages
@@ -1078,13 +1103,31 @@ fn push_configuration_properties(
     ));
     fields.push(quoted_1c(""));
     fields.push(properties.extension_compatibility_mode.to_string());
-    fields.push("1".to_owned());
-    fields.push("0".to_owned());
-    fields.push(NIL_UUID.to_owned());
-    fields.push(NIL_UUID.to_owned());
-    fields.push(NIL_UUID.to_owned());
-    fields.push("1".to_owned());
-    fields.push(NIL_UUID.to_owned());
+    // Field 44: `ConfigurationExtensionPurpose` (0 Patch, 1 Customization,
+    // 2 AddOn). Field 45: `MainClientApplicationWindowMode` (0 Normal ..
+    // 4 EmbeddedWorkplace).
+    fields.push(properties.configuration_extension_purpose.to_string());
+    fields.push(properties.main_client_application_window_mode.to_string());
+    fields.push(uuid_or_nil(
+        properties.default_data_history_change_history_form,
+    ));
+    fields.push(uuid_or_nil(
+        properties.default_data_history_version_data_form,
+    ));
+    fields.push(uuid_or_nil(
+        properties.default_data_history_version_differences_form,
+    ));
+    fields.push(
+        if properties.keep_mapping_to_extended_configuration_objects_by_ids {
+            "1"
+        } else {
+            "0"
+        }
+        .to_owned(),
+    );
+    fields.push(uuid_or_nil(
+        properties.default_collaboration_system_users_choice_form,
+    ));
     fields.push(configuration_client_capabilities(
         &properties.mobile_permission_messages,
     ));
@@ -1096,10 +1139,35 @@ fn push_configuration_properties(
     fields.push("{0}".to_owned());
     fields.push(NIL_UUID.to_owned());
     fields.push(quoted_1c(""));
-    fields.push("0".to_owned());
-    fields.push("1".to_owned());
+    // Field 57: `BinaryDataStorageMode` (`0` DontUse, `1` Use).
+    fields.push(
+        if properties.binary_data_storage_use_mode {
+            "1"
+        } else {
+            "0"
+        }
+        .to_owned(),
+    );
+    // Field 58: `DatabaseTablespacesUseMode` (`0` Use, `1` DontUse) only at
+    // compatibility 8.3.22 and older; from 8.3.23 the platform ignores it.
+    fields.push(
+        if properties.compatibility_mode <= 80322 && properties.database_tablespaces_use_mode {
+            "0"
+        } else {
+            "1"
+        }
+        .to_owned(),
+    );
     fields.push("{0}".to_owned());
-    fields.push("1".to_owned());
+    // Field 60: `BinaryDataBlockStorageUseMode` (`0` Use, `1` DontUse).
+    fields.push(
+        if properties.binary_data_block_storage_use_mode {
+            "0"
+        } else {
+            "1"
+        }
+        .to_owned(),
+    );
     debug_assert_eq!(fields.len(), 61);
 
     output.push('{');
@@ -1707,6 +1775,65 @@ mod tests {
         }
     }
 
+    /// The purpose, window mode and the four default CommonForm references
+    /// fill tuple fields 44..=50 (measured on 8.5.1.1150, each probe changing
+    /// exactly those fields).
+    #[test]
+    fn purpose_window_and_default_forms_fill_fields_44_to_50() {
+        let (identities, graph) = fixture(&ALL_ROOT_FAMILIES);
+        let form = identities
+            .objects()
+            .iter()
+            .find(|object| object.kind().as_str() == "CommonForm")
+            .expect("the fixture carries a CommonForm")
+            .uuid();
+        let mut properties = ConfigurationBodyProperties::minimal("DefaultSlots", 80_327);
+        properties.configuration_extension_purpose = 2;
+        properties.main_client_application_window_mode = 4;
+        properties.default_data_history_change_history_form = Some(form);
+        properties.default_data_history_version_data_form = Some(form);
+        properties.default_data_history_version_differences_form = Some(form);
+        properties.default_collaboration_system_users_choice_form = Some(form);
+        let compiled =
+            compile_configuration_body(&identities, &graph, &profile(), &properties).unwrap();
+        let plain = inflate_for_test(compiled.outcome().compiled_payload().unwrap().bytes());
+        let fields = properties_tuple_fields(std::str::from_utf8(&plain).unwrap());
+        assert_eq!(fields[44], "2");
+        assert_eq!(fields[45], "4");
+        for index in 46..=48 {
+            assert_eq!(fields[index], form.to_string(), "field {index}");
+        }
+        assert_eq!(fields[50], form.to_string());
+    }
+
+    /// Field 3 is `ScriptVariant` (Russian 1, English 0) and field 21 is
+    /// `DefaultRunMode` (Ordinary 0, Managed 1), not the other way round.
+    #[test]
+    fn script_variant_and_run_mode_fill_fields_3_and_21() {
+        let (identities, graph) = fixture(&ALL_ROOT_FAMILIES);
+        let fields_for = |script, run| {
+            let mut properties = ConfigurationBodyProperties::minimal("Variants", 80_327);
+            properties.script_variant = script;
+            properties.default_run_mode = run;
+            let compiled =
+                compile_configuration_body(&identities, &graph, &profile(), &properties).unwrap();
+            let plain = inflate_for_test(compiled.outcome().compiled_payload().unwrap().bytes());
+            properties_tuple_fields(std::str::from_utf8(&plain).unwrap())
+        };
+        let fields = fields_for(
+            ConfigurationScriptVariant::English,
+            ConfigurationRunMode::OrdinaryApplication,
+        );
+        assert_eq!(fields[3], "0");
+        assert_eq!(fields[21], "0");
+        let fields = fields_for(
+            ConfigurationScriptVariant::Russian,
+            ConfigurationRunMode::ManagedApplication,
+        );
+        assert_eq!(fields[3], "1");
+        assert_eq!(fields[21], "1");
+    }
+
     /// The three non-default evidenced enum values of the
     /// `configuration-properties-enum-group` corpus must land as exactly
     /// three changed bytes, in the proven tuple fields and nowhere else.
@@ -1766,27 +1893,28 @@ mod tests {
         assert_eq!(changed[policy.modality_use_mode_tuple_field()], "0");
     }
 
-    /// Tuple field 13 is corpus-proven to be `IncludeHelpInContents`, but this
-    /// compiler's legacy projection writes `ScriptVariant` into the same
-    /// field. A source tree that needs both bytes at once has no honest
-    /// encoding and must fail closed rather than silently lose one.
+    /// Tuple field 3 is `ScriptVariant` (Russian 1, English 0) and field 13
+    /// is `IncludeHelpInContents`; the two are independent.
     #[test]
-    fn the_unresolved_tuple_field_13_collision_fails_closed() {
+    fn script_variant_and_include_help_fill_fields_3_and_13() {
         let (identities, graph) = fixture(&ALL_ROOT_FAMILIES);
-        let mut properties = ConfigurationBodyProperties::minimal("DcsEvidence", 80_327);
-        properties.script_variant = ConfigurationScriptVariant::English;
-        properties
-            .evidenced_property_digits
-            .include_help_in_contents = Some(b'0');
-        assert!(matches!(
-            compile_configuration_body(&identities, &graph, &profile(), &properties),
-            Err(SpecialEntryBuildError::InvalidConfigurationModel { reason })
-                if reason.contains("tuple field 13")
-        ));
-
-        // The agreeing pair every evidenced corpus actually carries compiles.
-        properties.script_variant = ConfigurationScriptVariant::Russian;
-        assert!(compile_configuration_body(&identities, &graph, &profile(), &properties).is_ok());
+        let fields_for = |script, help| {
+            let mut properties = ConfigurationBodyProperties::minimal("Slots", 80_327);
+            properties.script_variant = script;
+            properties
+                .evidenced_property_digits
+                .include_help_in_contents = Some(help);
+            let compiled =
+                compile_configuration_body(&identities, &graph, &profile(), &properties).unwrap();
+            let plain = inflate_for_test(compiled.outcome().compiled_payload().unwrap().bytes());
+            properties_tuple_fields(std::str::from_utf8(&plain).unwrap())
+        };
+        let fields = fields_for(ConfigurationScriptVariant::English, b'1');
+        assert_eq!(fields[3], "0");
+        assert_eq!(fields[13], "1");
+        let fields = fields_for(ConfigurationScriptVariant::Russian, b'0');
+        assert_eq!(fields[3], "1");
+        assert_eq!(fields[13], "0");
     }
 
     /// A byte no evidenced value map produces can never reach the tuple.

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "Bot",
+  "collection": "Bots",
+  "objects": 7,
+  "cases": [
+    {
+      "name": "Bot_027e577cf21753d1bf9b970afdd42aa0",
+      "uuid": "027e577c-f217-53d1-bf9b-970afdd42aa0",
+      "marker": "{\"kind\":\"Bot\",\"property\":\"Predefined\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "Predefined",
+      "file": "Bots/Bot_027e577cf21753d1bf9b970afdd42aa0.xml",
+      "xml_path": "Bot/Properties/Predefined",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Bot_5f90dbb30cd153d7bee8d5f483dc06dd",
+      "uuid": "5f90dbb3-0cd1-53d7-bee8-d5f483dc06dd",
+      "marker": "{\"kind\":\"Bot\",\"property\":\"Picture\",\"value\":\"empty-><xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Bots/Bot_5f90dbb30cd153d7bee8d5f483dc06dd.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "empty",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "Bot_1127348d16f256afa006df09b4d7cbd5",
+      "uuid": "1127348d-16f2-56af-a006-df09b4d7cbd5",
+      "marker": "{\"kind\":\"Bot\",\"property\":\"Picture\",\"value\":\"<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Bots/Bot_1127348d16f256afa006df09b4d7cbd5.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "Bot_77981364887e5bc59978306d6d17230e",
+      "uuid": "77981364-887e-5bc5-9978-306d6d17230e",
+      "marker": "{\"kind\":\"Bot\",\"property\":\"Picture\",\"value\":\"<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Bots/Bot_77981364887e5bc59978306d6d17230e.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "Bot_5c7e425a4108500ca5015385a7e5a502",
+      "uuid": "5c7e425a-4108-500c-a501-5385a7e5a502",
+      "marker": "{\"kind\":\"Bot\",\"property\":\"Picture\",\"value\":\"<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Bots/Bot_5c7e425a4108500ca5015385a7e5a502.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "Bot_e3cf571adee25fd3adfbeee064a66e0e",
+      "uuid": "e3cf571a-dee2-5fd3-adfb-eee064a66e0e",
+      "marker": "{\"kind\":\"Bot\",\"property\":\"Picture\",\"value\":\"<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Bots/Bot_e3cf571adee25fd3adfbeee064a66e0e.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "Bot_7531aa73a42252ccb25bf9df2e08500f",
+      "uuid": "7531aa73-a422-52cc-b25b-f9df2e08500f",
+      "marker": "{\"kind\":\"Bot\",\"property\":\"Picture\",\"value\":\"<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Bots/Bot_7531aa73a42252ccb25bf9df2e08500f.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "Bot",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "Bot",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "3e3f6bfae3f072ba378a53b03f3c87b745219e283e5688e9678912057e8a9862"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "eefa3e40f7e38b8100dfa3b2592a4f66cbe66c0822c509db6cc4d7e472b624a8"
+    }
+  }
+}

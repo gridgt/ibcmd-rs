@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "IntegrationService",
+  "objects": 1,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "IntegrationServices/IntegrationService_d34991e01632502593a281be3a40dd5b.xml",
+      "xml_path": "IntegrationService/Properties/ExternalIntegrationServiceAddress",
+      "left": "empty",
+      "right": "ExternalIntegrationServiceAddress"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 1,
+    "properties": [
+      {
+        "object": "СервисИнтеграции.IntegrationService_d34991e01632502593a281be3a40dd5b",
+        "property": "Адрес внешнего сервиса интеграции"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "СервисИнтеграции.IntegrationService_d34991e01632502593a281be3a40dd5b",
+        "class_ru": "СервисИнтеграции",
+        "kind": "IntegrationService",
+        "name": "IntegrationService_d34991e01632502593a281be3a40dd5b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Адрес внешнего сервиса интеграции",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 1
+    }
+  }
+}

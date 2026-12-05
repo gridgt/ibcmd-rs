@@ -1,0 +1,740 @@
+[
+  {
+    "kind": "AccountingRegister",
+    "file": "pairs.json",
+    "bytes": 122810,
+    "sha256": "ee32dfc5f43d3429e419d238e6bfc26461b57018ebede8bfb1b88056e2d831d1"
+  },
+  {
+    "kind": "AccountingRegister",
+    "file": "compare.report.txt",
+    "bytes": 89662,
+    "sha256": "b1d9a827dd6e83574a3980db30d9879f1930e4e17dfeeb3d14888c823ac709fc"
+  },
+  {
+    "kind": "AccountingRegister",
+    "file": "compare.json",
+    "bytes": 181442,
+    "sha256": "19e53d6d57d75c33f45154697e1dcfe1d645e1e3882c5b9443e98a3cd46227c2"
+  },
+  {
+    "kind": "AccumulationRegister",
+    "file": "pairs.json",
+    "bytes": 104116,
+    "sha256": "a24c53d7dd1309f30863852e9f374781c493c8cfdd3cfff301f6faa8b3fa9c97"
+  },
+  {
+    "kind": "AccumulationRegister",
+    "file": "compare.report.txt",
+    "bytes": 75286,
+    "sha256": "d4c54ec87f53f399eb25ee079a625dfa201d21bc8fabbb1691194d4146fd0af5"
+  },
+  {
+    "kind": "AccumulationRegister",
+    "file": "compare.json",
+    "bytes": 152456,
+    "sha256": "3eab5df9dcc5c95226fe14fe325aacf8fae6e14f434df5d217a9414b9ebd1cce"
+  },
+  {
+    "kind": "Bot",
+    "file": "pairs.json",
+    "bytes": 5719,
+    "sha256": "f99ca48608e34fe01237e2f40d6aa0ae7c2953b8cd5678a897ffe42ad80608c0"
+  },
+  {
+    "kind": "Bot",
+    "file": "compare.report.txt",
+    "bytes": 2786,
+    "sha256": "753f15750353bad0282608859fd346b2d133ffdf55c1694a89803466bcc1ddc3"
+  },
+  {
+    "kind": "Bot",
+    "file": "compare.json",
+    "bytes": 6874,
+    "sha256": "590b091d2f5e8a5624ce3840940f9ce7341f868469e06c94dbd2cfd2e973d54d"
+  },
+  {
+    "kind": "BusinessProcess",
+    "file": "pairs.json",
+    "bytes": 185327,
+    "sha256": "32aa34779bc9e449020b65508f7c9e917b29d823def9dec645febd22d13c16ed"
+  },
+  {
+    "kind": "BusinessProcess",
+    "file": "compare.report.txt",
+    "bytes": 121708,
+    "sha256": "f2dae27f4d497fdd63015f29827805ad7da6dbaf92639fc4da81ed3ffe4e1d59"
+  },
+  {
+    "kind": "BusinessProcess",
+    "file": "compare.json",
+    "bytes": 257081,
+    "sha256": "5d2abd32f33da36cf74573871e08db15061ffdf014d09c09dac782156334af30"
+  },
+  {
+    "kind": "CalculationRegister",
+    "file": "pairs.json",
+    "bytes": 227700,
+    "sha256": "1b181d6b44d93ef8b55d23aef40fce2982acbe10f5bfa750c47b97db59dc4a02"
+  },
+  {
+    "kind": "CalculationRegister",
+    "file": "compare.report.txt",
+    "bytes": 161522,
+    "sha256": "bc5c61569fdb0577019cd59a7915c56c4f0499102057ca5d92112bffd2f2a822"
+  },
+  {
+    "kind": "CalculationRegister",
+    "file": "compare.json",
+    "bytes": 319930,
+    "sha256": "394eff7134bf2e93733e95ce484ec72160cb1f07f71bebcd5b578e265efc839a"
+  },
+  {
+    "kind": "Catalog",
+    "file": "pairs.json",
+    "bytes": 227228,
+    "sha256": "adc94ab50ac41ffc9a215a3271d2904a69b0a7200359f3d3790e9c7fa6285e15"
+  },
+  {
+    "kind": "Catalog",
+    "file": "compare.report.txt",
+    "bytes": 152610,
+    "sha256": "30ae0838401d98a2539de9d9446631e640de0e5e13b9cfd439fdbda17f35df51"
+  },
+  {
+    "kind": "Catalog",
+    "file": "compare.json",
+    "bytes": 309304,
+    "sha256": "8b1cb0b743ba8d8875a70c2f3cbb57acf07fd5b5466537f38ca5faa6815a72e2"
+  },
+  {
+    "kind": "ChartOfAccounts",
+    "file": "pairs.json",
+    "bytes": 360475,
+    "sha256": "30a678b3d9360a28113e435f3ee0a673113920a6315dae72590ffa9e9a761c04"
+  },
+  {
+    "kind": "ChartOfAccounts",
+    "file": "compare.report.txt",
+    "bytes": 230180,
+    "sha256": "a02353471b7b6081b36f656f7146eef8cc1b8d4b4d24a411e98f538a19e965af"
+  },
+  {
+    "kind": "ChartOfAccounts",
+    "file": "compare.json",
+    "bytes": 466582,
+    "sha256": "81d180cf6e2d55c6b644dbb403e39bcbf3db103f58ba5687674bca0f990b4799"
+  },
+  {
+    "kind": "ChartOfCalculationTypes",
+    "file": "pairs.json",
+    "bytes": 470837,
+    "sha256": "483dad087125a3afcc3195414bb6786c96acea2ef6eee58c498fc8fb121f0f6f"
+  },
+  {
+    "kind": "ChartOfCalculationTypes",
+    "file": "compare.report.txt",
+    "bytes": 300986,
+    "sha256": "a022057d8288fd79f244f6e5b065d0cacd1c7380cdd12545963f52d1a7979b09"
+  },
+  {
+    "kind": "ChartOfCalculationTypes",
+    "file": "compare.json",
+    "bytes": 606102,
+    "sha256": "a4339d6192f0d871fedbd1ac9955d0c0bd4338f300411dec293892eb893e4bbd"
+  },
+  {
+    "kind": "ChartOfCharacteristicTypes",
+    "file": "pairs.json",
+    "bytes": 257350,
+    "sha256": "871b3339dd353d36f72ca705e820e5edbb07c8e23cb95681a322df64b0e4cd0b"
+  },
+  {
+    "kind": "ChartOfCharacteristicTypes",
+    "file": "compare.report.txt",
+    "bytes": 169816,
+    "sha256": "3edd988378a6fc1ae74a65a328cfde585af4b21e4ed8a98c5c56f1888727ef72"
+  },
+  {
+    "kind": "ChartOfCharacteristicTypes",
+    "file": "compare.json",
+    "bytes": 370711,
+    "sha256": "05fa1d4f9fa224e03052bb45b08529ba2c20701d82973e598905228e93cc6226"
+  },
+  {
+    "kind": "CommandGroup",
+    "file": "pairs.json",
+    "bytes": 9098,
+    "sha256": "5184d7908c0b84d4d4270e93d4747d157f37c2f52432e86a27dbe1188ac1541b"
+  },
+  {
+    "kind": "CommandGroup",
+    "file": "compare.report.txt",
+    "bytes": 5270,
+    "sha256": "541ad9d0c702cd15d67f3ee79e257df480e29e829e45e291bdf65feb8383b57e"
+  },
+  {
+    "kind": "CommandGroup",
+    "file": "compare.json",
+    "bytes": 12717,
+    "sha256": "8333bc4685639624344e9407013290ca1b2c677d1c83f624a499d986c027a094"
+  },
+  {
+    "kind": "CommonAttribute",
+    "file": "pairs.json",
+    "bytes": 29550,
+    "sha256": "849aa3c4ab1817d20ce0003a9c32cf327c0cb6176610e6f8a37b3a223257cfb2"
+  },
+  {
+    "kind": "CommonAttribute",
+    "file": "compare.report.txt",
+    "bytes": 17684,
+    "sha256": "98fa8c8c1f7c32ad58b0e7f7a1e14a4350d91a2e7c589f9fbb006958a8c77a29"
+  },
+  {
+    "kind": "CommonAttribute",
+    "file": "compare.json",
+    "bytes": 46929,
+    "sha256": "9bd7d7a0823e7005ed3c4b84c7a5df28e3dc75e49f86370d8c19b407eb4cf0e8"
+  },
+  {
+    "kind": "CommonCommand",
+    "file": "pairs.json",
+    "bytes": 26479,
+    "sha256": "58b97c782e26a08fda5e6403b28ea59ace1b41403ca2f29d8faaffaff4a10e38"
+  },
+  {
+    "kind": "CommonCommand",
+    "file": "compare.report.txt",
+    "bytes": 16634,
+    "sha256": "26679e6f8bedc3011686533c6797c76c58379539812b0fc39c28ed1c8b8e722c"
+  },
+  {
+    "kind": "CommonCommand",
+    "file": "compare.json",
+    "bytes": 43708,
+    "sha256": "86d883174e795ae5f7d101fea5482fe0e6fc62f5ca82766b3ced1f3cf35c5d25"
+  },
+  {
+    "kind": "CommonForm",
+    "file": "pairs.json",
+    "bytes": 4183,
+    "sha256": "86e9a374b1f4042f22b65c559c2007c6eb8cfe8d5470174b7aa752e59209f7f1"
+  },
+  {
+    "kind": "CommonForm",
+    "file": "compare.report.txt",
+    "bytes": 2694,
+    "sha256": "c732d8f7b720caf249cc49624f18b037d867d38f7e988ca4359590000bb650d8"
+  },
+  {
+    "kind": "CommonForm",
+    "file": "compare.json",
+    "bytes": 6246,
+    "sha256": "de1c1ef26dc064fee0b1d6a6dca0bba4b3b986695a1492809c32caacc815b0fc"
+  },
+  {
+    "kind": "CommonModule",
+    "file": "pairs.json",
+    "bytes": 5227,
+    "sha256": "b23465e1bd4340cfd827dcf2fa059ade757ca831a8b34da8475592ef15a70322"
+  },
+  {
+    "kind": "CommonModule",
+    "file": "compare.report.txt",
+    "bytes": 3938,
+    "sha256": "7a60ae09e80543941126c15b7abe6cb63f1bd0d5ebef038790364a1e1b0f68df"
+  },
+  {
+    "kind": "CommonModule",
+    "file": "compare.json",
+    "bytes": 8808,
+    "sha256": "4f8af2060cd55c15fe02ddabe2b1cd748a9b6e0f956d46394f9172fb920c6d25"
+  },
+  {
+    "kind": "CommonPicture",
+    "file": "pairs.json",
+    "bytes": 1823,
+    "sha256": "fa289519a4486c3effbb771e82b596e63a121fed83b293cc0279e3ffcad1ce03"
+  },
+  {
+    "kind": "CommonPicture",
+    "file": "compare.report.txt",
+    "bytes": 1194,
+    "sha256": "5f4556401b16d4676507a29297cc889eadebed250e015b71df9ad614f2ec07f0"
+  },
+  {
+    "kind": "CommonPicture",
+    "file": "compare.json",
+    "bytes": 2647,
+    "sha256": "f93af537a9124f85aea953b4bb8ec205252def1b9ecb6bfee9198e8d241124c3"
+  },
+  {
+    "kind": "Constant",
+    "file": "pairs.json",
+    "bytes": 22888,
+    "sha256": "0d5d2dedb32073ad5c6e015b6f42e63938e3bb1ea471a0af84476f9009f5fabc"
+  },
+  {
+    "kind": "Constant",
+    "file": "compare.report.txt",
+    "bytes": 13690,
+    "sha256": "02f2fc9b849e9d1e3ff90ea0cad5d762f25db79eabac6e7b5cca8e9567b2ce79"
+  },
+  {
+    "kind": "Constant",
+    "file": "compare.json",
+    "bytes": 36340,
+    "sha256": "cfb550ed709a2d7acc7932007a300753c1cdd1a7672531644fac6090660356df"
+  },
+  {
+    "kind": "DataProcessor",
+    "file": "pairs.json",
+    "bytes": 3204,
+    "sha256": "215e1d65ee4a8384ce16c876c4db99377ab39c5695da73e932e6d2bd3626a504"
+  },
+  {
+    "kind": "DataProcessor",
+    "file": "compare.report.txt",
+    "bytes": 2034,
+    "sha256": "00d9cefd1e0afea9cb11d1e6c3c6d6ecf5086f13a13d5bfe6a9d070a2737217b"
+  },
+  {
+    "kind": "DataProcessor",
+    "file": "compare.json",
+    "bytes": 4421,
+    "sha256": "91b15c5e67e71a27b42327b3cb2d1756562b49e8b72e06a55c33004fef700167"
+  },
+  {
+    "kind": "DefinedType",
+    "file": "pairs.json",
+    "bytes": 6490,
+    "sha256": "2f2285cb81241645646bcfb7ec86ffcfd9c717e8c8e1219787674d965352b5e4"
+  },
+  {
+    "kind": "DefinedType",
+    "file": "compare.report.txt",
+    "bytes": 2370,
+    "sha256": "9a2ea6a6fb11ce377e4715485c87ce969990932ccb930307351ff6a77ed6d835"
+  },
+  {
+    "kind": "DefinedType",
+    "file": "compare.json",
+    "bytes": 9753,
+    "sha256": "c22cb9f3b3c5820a9ecc3be8bc3a756e4f293b59096f0c8c7b3e70398c1f5805"
+  },
+  {
+    "kind": "Document",
+    "file": "pairs.json",
+    "bytes": 133173,
+    "sha256": "d9818a5edc019258445a007892d9580d9b070da59d39bb07d2c9416fdf766460"
+  },
+  {
+    "kind": "Document",
+    "file": "compare.report.txt",
+    "bytes": 88082,
+    "sha256": "d65a9cbab2e1a29b1bee92acef56a363ef307f40bf275dbd7d6deb3193553f18"
+  },
+  {
+    "kind": "Document",
+    "file": "compare.json",
+    "bytes": 181454,
+    "sha256": "c6de00a9b1ecb1751c933e2dc473ac04b271d0a6864eea8fe74b23002c18bcb6"
+  },
+  {
+    "kind": "DocumentJournal",
+    "file": "pairs.json",
+    "bytes": 143463,
+    "sha256": "641ae4e6e82a34fe3a9232ab5aea5ed1825ae9119543d9f8af0a1d31df7bdd7c"
+  },
+  {
+    "kind": "DocumentJournal",
+    "file": "compare.report.txt",
+    "bytes": 95252,
+    "sha256": "99538e5791f894af6c51c64e41cd163102ae61d9082dbb40ea9fe05b65b43b05"
+  },
+  {
+    "kind": "DocumentJournal",
+    "file": "compare.json",
+    "bytes": 200553,
+    "sha256": "00405c1b2a99ba81a97e0aeae39c9c2725c3d2d9f35811e0e8f3ee2f37e67fd3"
+  },
+  {
+    "kind": "DocumentNumerator",
+    "file": "pairs.json",
+    "bytes": 5916,
+    "sha256": "cbc8e2de730a8466a6b1c3d417118d53f2e93ce59ae0c5fb8181dfb30e6877d7"
+  },
+  {
+    "kind": "DocumentNumerator",
+    "file": "compare.report.txt",
+    "bytes": 4386,
+    "sha256": "a4072b5e18b208fabd44167a4576fd164cb72faa3af63e80e94409accc3fd4be"
+  },
+  {
+    "kind": "DocumentNumerator",
+    "file": "compare.json",
+    "bytes": 10097,
+    "sha256": "d818e6df54f5a30d6b6c3160f0fa887876fe02f02d5ac96bebae73a6536816ca"
+  },
+  {
+    "kind": "Enum",
+    "file": "pairs.json",
+    "bytes": 45041,
+    "sha256": "5cfa0cbe9a5fb6734de985afe6fdc515d6b09e844fca96b7737de3c022b48284"
+  },
+  {
+    "kind": "Enum",
+    "file": "compare.report.txt",
+    "bytes": 31708,
+    "sha256": "6612fc3a94cc0a82e3c3ca5e0bca03b522f62233188916319566cb331b1c87ca"
+  },
+  {
+    "kind": "Enum",
+    "file": "compare.json",
+    "bytes": 63796,
+    "sha256": "5f0bffbf7d2ffd8c8f06a0e613058e4ed15b96f4f20ca2f9686f6f00420247b9"
+  },
+  {
+    "kind": "EventSubscription",
+    "file": "pairs.json",
+    "bytes": 6483,
+    "sha256": "f3851bb5cea5da045828b48472e353d6495514fa332f9b416e161190ccbdf581"
+  },
+  {
+    "kind": "EventSubscription",
+    "file": "compare.report.txt",
+    "bytes": 6268,
+    "sha256": "a0cc27ef51d9842daa5aebaf86f92b3b53fa8fe498f682fbf6ab1282bd5f41c0"
+  },
+  {
+    "kind": "EventSubscription",
+    "file": "compare.json",
+    "bytes": 11989,
+    "sha256": "a77d28b2173a7847f0f72d01449378103fa0782061a4673f413975fd16050ef3"
+  },
+  {
+    "kind": "ExchangePlan",
+    "file": "pairs.json",
+    "bytes": 204664,
+    "sha256": "3500008d750fcfb450cacc5cdd884997f59abce0875faa1ab9537b5a17054e37"
+  },
+  {
+    "kind": "ExchangePlan",
+    "file": "compare.report.txt",
+    "bytes": 134684,
+    "sha256": "f3ca4050a3f3aefa7709193ac4441b2349740559036201d1db862ef4e1b7b2bd"
+  },
+  {
+    "kind": "ExchangePlan",
+    "file": "compare.json",
+    "bytes": 277580,
+    "sha256": "d77b421dc7ded01436c50533708d82898c4902e5c634124d262ac23f7923c718"
+  },
+  {
+    "kind": "ExternalDataSource",
+    "file": "pairs.json",
+    "bytes": 1917,
+    "sha256": "25e5865e08a7214ff45260b2c8b4759939f52b4c93db1b490e8b82128c19e028"
+  },
+  {
+    "kind": "ExternalDataSource",
+    "file": "compare.report.txt",
+    "bytes": 1298,
+    "sha256": "c36db091ba496b1095dff60d89bc462176741364743516777056aef718124063"
+  },
+  {
+    "kind": "ExternalDataSource",
+    "file": "compare.json",
+    "bytes": 2940,
+    "sha256": "0ffa1da033ed2e7dec0d31a69069e8052d92ef6700f60268dc6357b67fa12fe3"
+  },
+  {
+    "kind": "FilterCriterion",
+    "file": "pairs.json",
+    "bytes": 10633,
+    "sha256": "3bfcc31647ce6b85b402d3fff1129b62d1fdaa860e4b210a3177968d87012689"
+  },
+  {
+    "kind": "FilterCriterion",
+    "file": "compare.report.txt",
+    "bytes": 5002,
+    "sha256": "5529cb0efa743f52473387eef6a4d124e5f83590981fba12ce2b4bd10577f208"
+  },
+  {
+    "kind": "FilterCriterion",
+    "file": "compare.json",
+    "bytes": 17168,
+    "sha256": "47031e33fc4ce9d7c5577da6ee8b0ed908d2f9724f94635a432ddc4a77bfc324"
+  },
+  {
+    "kind": "FunctionalOption",
+    "file": "pairs.json",
+    "bytes": 2468,
+    "sha256": "87cc64628ad8d3b05c01e02b10df14097438ae06f37f327e898391a138cd0421"
+  },
+  {
+    "kind": "FunctionalOption",
+    "file": "compare.report.txt",
+    "bytes": 1450,
+    "sha256": "ce8b1a02c8d85f7fcd60d63ed1cba5cfa7b33eec0659a3392ace8b7ce88a875b"
+  },
+  {
+    "kind": "FunctionalOption",
+    "file": "compare.json",
+    "bytes": 4448,
+    "sha256": "a53015ed950f9763e416ab71884caabb48ad4975f7c01f3b243ac115329582ad"
+  },
+  {
+    "kind": "HTTPService",
+    "file": "pairs.json",
+    "bytes": 3611,
+    "sha256": "e12a7fd34ef736771ff7a1866fb68be3de265984cca4a1245547967ec3abbd5a"
+  },
+  {
+    "kind": "HTTPService",
+    "file": "compare.report.txt",
+    "bytes": 2726,
+    "sha256": "5494d083fa5ccee9be8ba04fe3d44ad57424aca7aa5ff1b63f3698b99f3fe781"
+  },
+  {
+    "kind": "HTTPService",
+    "file": "compare.json",
+    "bytes": 5954,
+    "sha256": "4b4cf85374ad5115fa2bdfdc1cc83f0e57a1db3d07fceb6f28917d6515607c4d"
+  },
+  {
+    "kind": "InformationRegister",
+    "file": "pairs.json",
+    "bytes": 91806,
+    "sha256": "eec1d154eef2461f4cf34069122b464bc4704ab36b1c91bd7af8a45abab67424"
+  },
+  {
+    "kind": "InformationRegister",
+    "file": "compare.report.txt",
+    "bytes": 65880,
+    "sha256": "6ca821535a2de8348613a9b66bd5975b5667c149865ff05bb0475cab7e81bb4b"
+  },
+  {
+    "kind": "InformationRegister",
+    "file": "compare.json",
+    "bytes": 134349,
+    "sha256": "363dabac9fcf1cd0e6206400548eb959e97ab99b1d59b7deaddc2085366fe610"
+  },
+  {
+    "kind": "IntegrationService",
+    "file": "pairs.json",
+    "bytes": 1439,
+    "sha256": "5b4f3cc8ff91d0a26de60a0b11b1ed8d38c86563cf67cc33365e53cfc31bd004"
+  },
+  {
+    "kind": "IntegrationService",
+    "file": "compare.report.txt",
+    "bytes": 874,
+    "sha256": "c75e15cb78fc535bfae65cabdbba387b12ca0a805956337167b01a5282703491"
+  },
+  {
+    "kind": "IntegrationService",
+    "file": "compare.json",
+    "bytes": 1877,
+    "sha256": "741e2ef841c135504ca0a313f51b7c6c94ebb5fca6a26f16ed61e2ef8de9a690"
+  },
+  {
+    "kind": "Report",
+    "file": "pairs.json",
+    "bytes": 3960,
+    "sha256": "bd460295d3629c93c56871ccf07dd72258ac6c599f31b9c0d572b9e85a9af4f8"
+  },
+  {
+    "kind": "Report",
+    "file": "compare.report.txt",
+    "bytes": 1946,
+    "sha256": "eba386304852f2ce7e824610d1118c347401ec1af2ada65d8735e591944ea91b"
+  },
+  {
+    "kind": "Report",
+    "file": "compare.json",
+    "bytes": 4122,
+    "sha256": "755a4e92bf454542fdaa45a327d13046ce4462c942de55f3f0a3872b66cb56d8"
+  },
+  {
+    "kind": "ScheduledJob",
+    "file": "pairs.json",
+    "bytes": 6505,
+    "sha256": "da5ae828959c45492a3999ecfff0a01b2c4e989e7ba3f4486acdce175ebe2a82"
+  },
+  {
+    "kind": "ScheduledJob",
+    "file": "compare.report.txt",
+    "bytes": 5130,
+    "sha256": "a11afcd81a041adcba854b91717acadf2ad71130ad468b97b1fe170772223d22"
+  },
+  {
+    "kind": "ScheduledJob",
+    "file": "compare.json",
+    "bytes": 11449,
+    "sha256": "33f47adad5fc18c1ce01e098fc7275cab913178663f512a746c9fdbc975fcac4"
+  },
+  {
+    "kind": "Sequence",
+    "file": "pairs.json",
+    "bytes": 2623,
+    "sha256": "6dbaa3d3ae12526920ded6a7ebe588ef53c4a1385572a7980e7952dd3347dc08"
+  },
+  {
+    "kind": "Sequence",
+    "file": "compare.report.txt",
+    "bytes": 1660,
+    "sha256": "b8f939a875aeaab56600e41f5b3905623c7744ec6f1dfb0384a26c268dd3e1b4"
+  },
+  {
+    "kind": "Sequence",
+    "file": "compare.json",
+    "bytes": 3711,
+    "sha256": "97048c63d1f2aaea491793211dc7e4fd0430be7e049815c176965090a186f38f"
+  },
+  {
+    "kind": "SessionParameter",
+    "file": "pairs.json",
+    "bytes": 8042,
+    "sha256": "654b42e67d91ed5975a0722a92cfca714c462f69824b8ae24d0ed2233478c3b4"
+  },
+  {
+    "kind": "SessionParameter",
+    "file": "compare.report.txt",
+    "bytes": 3274,
+    "sha256": "a735260406be2cee78218eae1454525a3cfeca4ca531e032e749e2ea6dac253e"
+  },
+  {
+    "kind": "SessionParameter",
+    "file": "compare.json",
+    "bytes": 13473,
+    "sha256": "0005349ff1ca1a7316c8406b41af893c62d1de087b710666c83f7f522e8c0c95"
+  },
+  {
+    "kind": "StyleItem",
+    "file": "pairs.json",
+    "bytes": 1807,
+    "sha256": "abfa3b2239229d90e7a72d97f3a7a2fb482265663acfd2bcf33eccfdd2113363"
+  },
+  {
+    "kind": "StyleItem",
+    "file": "compare.report.txt",
+    "bytes": 1008,
+    "sha256": "71addce28fe84524816097cbf9a172858f08010082a306349fd4f00d670e16a1"
+  },
+  {
+    "kind": "StyleItem",
+    "file": "compare.json",
+    "bytes": 2400,
+    "sha256": "ba88c9da04e71f1905695f509e6bbd0e59ef80f40b4b626683f12d4574cea549"
+  },
+  {
+    "kind": "Subsystem",
+    "file": "pairs.json",
+    "bytes": 7605,
+    "sha256": "e3523e7721853cce3ea1fea6e56f44d599fa5b07d4888d376dc55e842704ffbd"
+  },
+  {
+    "kind": "Subsystem",
+    "file": "compare.report.txt",
+    "bytes": 4184,
+    "sha256": "7b44f1256f0e19342eba3fc054de0ca4d9a71487c1522da5c814a44dd9b29892"
+  },
+  {
+    "kind": "Subsystem",
+    "file": "compare.json",
+    "bytes": 10129,
+    "sha256": "2556af3cb67fe48851bb352b2cb567d0a9c85be21a363b77f6b35765a0e56389"
+  },
+  {
+    "kind": "Task",
+    "file": "pairs.json",
+    "bytes": 192198,
+    "sha256": "e306728697ffdb7f5f9e5fee35d39a2aa4ec75597c68ba4d01d7f353100b4095"
+  },
+  {
+    "kind": "Task",
+    "file": "compare.report.txt",
+    "bytes": 127144,
+    "sha256": "442a78b7e11c17849eb1f4d9b89a9d2e186a847c3200099339091a47cc498c2e"
+  },
+  {
+    "kind": "Task",
+    "file": "compare.json",
+    "bytes": 253918,
+    "sha256": "29e4c5377ea636b0e59e8313fdb95c4bae1187da95338a99b701525a25cf1421"
+  },
+  {
+    "kind": "WebService",
+    "file": "pairs.json",
+    "bytes": 5333,
+    "sha256": "ced31096b24ab54f5bd5d3d3b4141894f1dfb309fb0378ec0a0eecfdedfb0739"
+  },
+  {
+    "kind": "WebService",
+    "file": "compare.report.txt",
+    "bytes": 3418,
+    "sha256": "db7873dc8eff990b7341b0720e1e57793cb801cc4a014b1342cd5e42fa6bc97b"
+  },
+  {
+    "kind": "WebService",
+    "file": "compare.json",
+    "bytes": 8221,
+    "sha256": "4470666cc11003e250e75ffda1388c83ac0a240a798b60836dee62cecacb12ce"
+  },
+  {
+    "kind": "WebSocketClient",
+    "file": "pairs.json",
+    "bytes": 5642,
+    "sha256": "9d6a4c77e23f349171923721d447d84b1e3c216b215a19f5240b9821a4a3afc4"
+  },
+  {
+    "kind": "WebSocketClient",
+    "file": "compare.report.txt",
+    "bytes": 4366,
+    "sha256": "65183979a98cf8927cf21115568655ab9fe5f30e798cc9f29d428ff9dbdb696b"
+  },
+  {
+    "kind": "WebSocketClient",
+    "file": "compare.json",
+    "bytes": 9514,
+    "sha256": "3c316bf512ec5bf7094e793f96f70a7ed9c97834c45e754e005eaa26573b1d49"
+  },
+  {
+    "kind": "WSReference",
+    "file": "pairs.json",
+    "bytes": 1266,
+    "sha256": "048fe11ffe5efe5deb358614c06ad482a621f688a53b4651229e8c4eb4065635"
+  },
+  {
+    "kind": "WSReference",
+    "file": "compare.report.txt",
+    "bytes": 760,
+    "sha256": "8688c450c072071d8b87af82f8bbf6149b34606987302a7b6c6b2ca563757381"
+  },
+  {
+    "kind": "WSReference",
+    "file": "compare.json",
+    "bytes": 1652,
+    "sha256": "3b262b6e47b4714074ac08d8123707487c6f32fb62b13605ee20bc890d53b01b"
+  },
+  {
+    "kind": "XDTOPackage",
+    "file": "pairs.json",
+    "bytes": 1266,
+    "sha256": "395cbbcc5771f127fac10b7a5103e660296101bbea602e1998f2934cdd3f142d"
+  },
+  {
+    "kind": "XDTOPackage",
+    "file": "compare.report.txt",
+    "bytes": 794,
+    "sha256": "2e9b8ec1d257ac29459156327cba67c99923ef645d1481a70c4b7dbd72f1c33e"
+  },
+  {
+    "kind": "XDTOPackage",
+    "file": "compare.json",
+    "bytes": 1692,
+    "sha256": "82e9e12e0c7c4721b62d7d049cabd790ab830b20898cf6a115ec48fb32e1e6e7"
+  }
+]

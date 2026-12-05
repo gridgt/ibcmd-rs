@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "CommonAttribute",
+  "collection": "CommonAttributes",
+  "objects": 43,
+  "cases": [
+    {
+      "name": "CommonAttribute_ff03dac8f8b95459a90a54c6ec6de00c",
+      "uuid": "ff03dac8-f8b9-5459-a90a-54c6ec6de00c",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:string</v8:Type>\\n<v8:StringQualifiers>\\n<v8:Length>10</v8:Length>\\n<v8:AllowedLength>Variable</v8:AllowedLength>\\n</v8:StringQualifiers>-><v8:Type>xs:decimal</v8:Type>\\n<v8:NumberQualifiers>\\n<v8:Digits>10</v8:Digits>\\n<v8:FractionDigits>0</v8:FractionDigits>\\n<v8:AllowedSign>Any</v8:AllowedSign>\\n</v8:NumberQualifiers>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "CommonAttributes/CommonAttribute_ff03dac8f8b95459a90a54c6ec6de00c.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>xs:string</v8:Type>\n<v8:StringQualifiers>\n<v8:Length>10</v8:Length>\n<v8:AllowedLength>Variable</v8:AllowedLength>\n</v8:StringQualifiers>",
+      "right": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>"
+    },
+    {
+      "name": "CommonAttribute_3a09b63d43445eff8f0ee5540f508b64",
+      "uuid": "3a09b63d-4344-5eff-8f0e-e5540f508b64",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:decimal</v8:Type>\\n<v8:NumberQualifiers>\\n<v8:Digits>10</v8:Digits>\\n<v8:FractionDigits>0</v8:FractionDigits>\\n<v8:AllowedSign>Any</v8:AllowedSign>\\n</v8:NumberQualifiers>-><v8:Type>xs:boolean</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "CommonAttributes/CommonAttribute_3a09b63d43445eff8f0ee5540f508b64.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>",
+      "right": "<v8:Type>xs:boolean</v8:Type>"
+    },
+    {
+      "name": "CommonAttribute_09bda3aa6177510b8edc6b2d15ef43ee",
+      "uuid": "09bda3aa-6177-510b-8edc-6b2d15ef43ee",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:boolean</v8:Type>-><v8:Type>xs:dateTime</v8:Type>\\n<v8:DateQualifiers>\\n<v8:DateFractions>Date</v8:DateFractions>\\n</v8:DateQualifiers>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "CommonAttributes/CommonAttribute_09bda3aa6177510b8edc6b2d15ef43ee.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>xs:boolean</v8:Type>",
+      "right": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>"
+    },
+    {
+      "name": "CommonAttribute_e3e3e19f68ea5a199985fa0533072dcf",
+      "uuid": "e3e3e19f-68ea-5a19-9985-fa0533072dcf",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:dateTime</v8:Type>\\n<v8:DateQualifiers>\\n<v8:DateFractions>Date</v8:DateFractions>\\n</v8:DateQualifiers>-><v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "CommonAttributes/CommonAttribute_e3e3e19f68ea5a199985fa0533072dcf.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonAttribute_834fdcd967eb5c89bc41149b778276bf",
+      "uuid": "834fdcd9-67eb-5c89-bc41-149b778276bf",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "CommonAttributes/CommonAttribute_834fdcd967eb5c89bc41149b778276bf.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonAttribute_666315a9f8db50698bb855931276a442",
+      "uuid": "666315a9-f8db-5069-8bb8-55931276a442",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "CommonAttributes/CommonAttribute_666315a9f8db50698bb855931276a442.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonAttribute_b73cc89349105e8dbda8453ae227743f",
+      "uuid": "b73cc893-4910-5e8d-bda8-453ae227743f",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "CommonAttributes/CommonAttribute_b73cc89349105e8dbda8453ae227743f.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonAttribute_8ab692085d4f5f7bbe3967c30c6bec14",
+      "uuid": "8ab69208-5d4f-5f7b-be39-67c30c6bec14",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "CommonAttributes/CommonAttribute_8ab692085d4f5f7bbe3967c30c6bec14.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonAttribute_bc5d3a86b21b5dbaa41b68d5954c3acc",
+      "uuid": "bc5d3a86-b21b-5dba-a41b-68d5954c3acc",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>-><v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "CommonAttributes/CommonAttribute_bc5d3a86b21b5dbaa41b68d5954c3acc.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonAttribute_7760e65d31a65335b81bbcbb39aee747",
+      "uuid": "7760e65d-31a6-5335-b81b-bcbb39aee747",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "PasswordMode",
+      "file": "CommonAttributes/CommonAttribute_7760e65d31a65335b81bbcbb39aee747.xml",
+      "xml_path": "CommonAttribute/Properties/PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonAttribute_077174f79ae952e49626db824d93c32b",
+      "uuid": "077174f7-9ae9-52e4-9626-db824d93c32b",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "Format",
+      "file": "CommonAttributes/CommonAttribute_077174f79ae952e49626db824d93c32b.xml",
+      "xml_path": "CommonAttribute/Properties/Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "CommonAttribute_0056e0152b4954228f538098139a352b",
+      "uuid": "0056e015-2b49-5422-8f53-8098139a352b",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "EditFormat",
+      "file": "CommonAttributes/CommonAttribute_0056e0152b4954228f538098139a352b.xml",
+      "xml_path": "CommonAttribute/Properties/EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "CommonAttribute_dbb5bb0c22415aa284a1bd063f6ca75a",
+      "uuid": "dbb5bb0c-2241-5aa2-84a1-bd063f6ca75a",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "ToolTip",
+      "file": "CommonAttributes/CommonAttribute_dbb5bb0c22415aa284a1bd063f6ca75a.xml",
+      "xml_path": "CommonAttribute/Properties/ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "CommonAttribute_dc695976743f566ea2b973fcb468366d",
+      "uuid": "dc695976-743f-566e-a2b9-73fcb468366d",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "MarkNegatives",
+      "file": "CommonAttributes/CommonAttribute_dc695976743f566ea2b973fcb468366d.xml",
+      "xml_path": "CommonAttribute/Properties/MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonAttribute_5035c6a5c74c56f1a6119e397a781afe",
+      "uuid": "5035c6a5-c74c-56f1-a611-9e397a781afe",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "Mask",
+      "file": "CommonAttributes/CommonAttribute_5035c6a5c74c56f1a6119e397a781afe.xml",
+      "xml_path": "CommonAttribute/Properties/Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "CommonAttribute_4093f9177d7055d1ac31daf0defe0c64",
+      "uuid": "4093f917-7d70-55d1-ac31-daf0defe0c64",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "MultiLine",
+      "file": "CommonAttributes/CommonAttribute_4093f9177d7055d1ac31daf0defe0c64.xml",
+      "xml_path": "CommonAttribute/Properties/MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonAttribute_07a18474f44155848d5e3a2338ae1f58",
+      "uuid": "07a18474-f441-5584-8d5e-3a2338ae1f58",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "ExtendedEdit",
+      "file": "CommonAttributes/CommonAttribute_07a18474f44155848d5e3a2338ae1f58.xml",
+      "xml_path": "CommonAttribute/Properties/ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonAttribute_d5d260c85f6b5eb4bd4089a0bafc545f",
+      "uuid": "d5d260c8-5f6b-5eb4-bd40-89a0bafc545f",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "MinValue",
+      "file": "CommonAttributes/CommonAttribute_d5d260c85f6b5eb4bd4089a0bafc545f.xml",
+      "xml_path": "CommonAttribute/Properties/MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "CommonAttribute_50eff087d6985dfe9a5ed5f20e3dd956",
+      "uuid": "50eff087-d698-5dfe-9a5e-d5f20e3dd956",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "MaxValue",
+      "file": "CommonAttributes/CommonAttribute_50eff087d6985dfe9a5ed5f20e3dd956.xml",
+      "xml_path": "CommonAttribute/Properties/MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "CommonAttribute_d2db29e2b15656ddb2a32d8c16f2dc2e",
+      "uuid": "d2db29e2-b156-56dd-b2a3-2d8c16f2dc2e",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "FillFromFillingValue",
+      "file": "CommonAttributes/CommonAttribute_d2db29e2b15656ddb2a32d8c16f2dc2e.xml",
+      "xml_path": "CommonAttribute/Properties/FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonAttribute_3cb194d3fe1c5d9c83c2f8f3eb07684a",
+      "uuid": "3cb194d3-fe1c-5d9c-83c2-f8f3eb07684a",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "FillValue",
+      "file": "CommonAttributes/CommonAttribute_3cb194d3fe1c5d9c83c2f8f3eb07684a.xml",
+      "xml_path": "CommonAttribute/Properties/FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "CommonAttribute_5d5bbd04187b5365b4bba740c19ddbdd",
+      "uuid": "5d5bbd04-187b-5365-b4bb-a740c19ddbdd",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "FillValue",
+      "file": "CommonAttributes/CommonAttribute_5d5bbd04187b5365b4bba740c19ddbdd.xml",
+      "xml_path": "CommonAttribute/Properties/FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "CommonAttribute_46fdadf707bd53f9a8ea21302f01051d",
+      "uuid": "46fdadf7-07bd-53f9-a8ea-21302f01051d",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "FillChecking",
+      "file": "CommonAttributes/CommonAttribute_46fdadf707bd53f9a8ea21302f01051d.xml",
+      "xml_path": "CommonAttribute/Properties/FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "CommonAttribute_c8ea81d1bb345abba69daf396567c106",
+      "uuid": "c8ea81d1-bb34-5abb-a69d-af396567c106",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"ChoiceFoldersAndItems\",\"value\":\"Items->Folders\",\"role\":\"pair\"}",
+      "property": "ChoiceFoldersAndItems",
+      "file": "CommonAttributes/CommonAttribute_c8ea81d1bb345abba69daf396567c106.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceFoldersAndItems",
+      "left": "Items",
+      "right": "Folders"
+    },
+    {
+      "name": "CommonAttribute_66a608031ab65233aad6050166372aae",
+      "uuid": "66a60803-1ab6-5233-aad6-050166372aae",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"ChoiceFoldersAndItems\",\"value\":\"Folders->FoldersAndItems\",\"role\":\"pair\"}",
+      "property": "ChoiceFoldersAndItems",
+      "file": "CommonAttributes/CommonAttribute_66a608031ab65233aad6050166372aae.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceFoldersAndItems",
+      "left": "Folders",
+      "right": "FoldersAndItems"
+    },
+    {
+      "name": "CommonAttribute_c2e7ff04b46c5d498c623aa19ea6c662",
+      "uuid": "c2e7ff04-b46c-5d49-8c62-3aa19ea6c662",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "ChoiceParameters",
+      "file": "CommonAttributes/CommonAttribute_c2e7ff04b46c5d498c623aa19ea6c662.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "CommonAttribute_95feb3ef242155cf99567d675d9bd6f3",
+      "uuid": "95feb3ef-2421-55cf-9956-7d675d9bd6f3",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "ChoiceParameters",
+      "file": "CommonAttributes/CommonAttribute_95feb3ef242155cf99567d675d9bd6f3.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "CommonAttribute_2ef03af213dd547c9b1835a03f5d61fb",
+      "uuid": "2ef03af2-13dd-547c-9b18-35a03f5d61fb",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "ChoiceParameters",
+      "file": "CommonAttributes/CommonAttribute_2ef03af213dd547c9b1835a03f5d61fb.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "CommonAttribute_71be71c8c53d5f70a03f13c0e0cd3d74",
+      "uuid": "71be71c8-c53d-5f70-a03f-13c0e0cd3d74",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "QuickChoice",
+      "file": "CommonAttributes/CommonAttribute_71be71c8c53d5f70a03f13c0e0cd3d74.xml",
+      "xml_path": "CommonAttribute/Properties/QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "CommonAttribute_4d48b05af9c75f5bac8715018261e2ca",
+      "uuid": "4d48b05a-f9c7-5f5b-ac87-15018261e2ca",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "QuickChoice",
+      "file": "CommonAttributes/CommonAttribute_4d48b05af9c75f5bac8715018261e2ca.xml",
+      "xml_path": "CommonAttribute/Properties/QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "CommonAttribute_1d3d64d0c72e50bbaf2aeabb2e0b0983",
+      "uuid": "1d3d64d0-c72e-50bb-af2a-eabb2e0b0983",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "CreateOnInput",
+      "file": "CommonAttributes/CommonAttribute_1d3d64d0c72e50bbaf2aeabb2e0b0983.xml",
+      "xml_path": "CommonAttribute/Properties/CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "CommonAttribute_6533755db3445490bda3379c4e5bc4a5",
+      "uuid": "6533755d-b344-5490-bda3-379c4e5bc4a5",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "CreateOnInput",
+      "file": "CommonAttributes/CommonAttribute_6533755db3445490bda3379c4e5bc4a5.xml",
+      "xml_path": "CommonAttribute/Properties/CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "CommonAttribute_192301b5d5a85965bd16f386b5d2a6d3",
+      "uuid": "192301b5-d5a8-5965-bd16-f386b5d2a6d3",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "ChoiceHistoryOnInput",
+      "file": "CommonAttributes/CommonAttribute_192301b5d5a85965bd16f386b5d2a6d3.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "CommonAttribute_ccf35f7b7abb56ff867ebb62f01cecbd",
+      "uuid": "ccf35f7b-7abb-56ff-867e-bb62f01cecbd",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Content\",\"value\":\"empty-><xr:Metadata>Catalog.Справочник_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>|<xr:Metadata>Catalog.Справочник2_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>|<xr:Metadata>Document.Документ_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>|<xr:Metadata>Document.Документ2_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>\",\"role\":\"pair\"}",
+      "property": "Content",
+      "file": "CommonAttributes/CommonAttribute_ccf35f7b7abb56ff867ebb62f01cecbd.xml",
+      "xml_path": "CommonAttribute/Properties/Content",
+      "left": "empty",
+      "right": "<xr:Metadata>Catalog.Справочник_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>|<xr:Metadata>Catalog.Справочник2_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>|<xr:Metadata>Document.Документ_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>|<xr:Metadata>Document.Документ2_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>"
+    },
+    {
+      "name": "CommonAttribute_dc64c58a49445474ab63d1e7605110f9",
+      "uuid": "dc64c58a-4944-5474-ab63-d1e7605110f9",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"AutoUse\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "AutoUse",
+      "file": "CommonAttributes/CommonAttribute_dc64c58a49445474ab63d1e7605110f9.xml",
+      "xml_path": "CommonAttribute/Properties/AutoUse",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "CommonAttribute_8f4ca70bb8b95cc3bb090497772da0a4",
+      "uuid": "8f4ca70b-b8b9-5cc3-bb09-0497772da0a4",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"SeparatedDataUse\",\"value\":\"Independently->IndependentlyAndSimultaneously\",\"role\":\"pair\"}",
+      "property": "SeparatedDataUse",
+      "file": "CommonAttributes/CommonAttribute_8f4ca70bb8b95cc3bb090497772da0a4.xml",
+      "xml_path": "CommonAttribute/Properties/SeparatedDataUse",
+      "left": "Independently",
+      "right": "IndependentlyAndSimultaneously"
+    },
+    {
+      "name": "CommonAttribute_b66d742e8f01520ebb7c78bfb8fb1b27",
+      "uuid": "b66d742e-8f01-520e-bb7c-78bfb8fb1b27",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"UsersSeparation\",\"value\":\"Separate->DontUse\",\"role\":\"pair\"}",
+      "property": "UsersSeparation",
+      "file": "CommonAttributes/CommonAttribute_b66d742e8f01520ebb7c78bfb8fb1b27.xml",
+      "xml_path": "CommonAttribute/Properties/UsersSeparation",
+      "left": "Separate",
+      "right": "DontUse"
+    },
+    {
+      "name": "CommonAttribute_2b88ff77605353ba99ead546abe6a0e5",
+      "uuid": "2b88ff77-6053-53ba-99ea-d546abe6a0e5",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"AuthenticationSeparation\",\"value\":\"Separate->DontUse\",\"role\":\"pair\"}",
+      "property": "AuthenticationSeparation",
+      "file": "CommonAttributes/CommonAttribute_2b88ff77605353ba99ead546abe6a0e5.xml",
+      "xml_path": "CommonAttribute/Properties/AuthenticationSeparation",
+      "left": "Separate",
+      "right": "DontUse"
+    },
+    {
+      "name": "CommonAttribute_ed6b0ef92e6b58419da9f7e838088f7f",
+      "uuid": "ed6b0ef9-2e6b-5841-9da9-f7e838088f7f",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"ConfigurationExtensionsSeparation\",\"value\":\"Separate->DontUse\",\"role\":\"pair\"}",
+      "property": "ConfigurationExtensionsSeparation",
+      "file": "CommonAttributes/CommonAttribute_ed6b0ef92e6b58419da9f7e838088f7f.xml",
+      "xml_path": "CommonAttribute/Properties/ConfigurationExtensionsSeparation",
+      "left": "Separate",
+      "right": "DontUse"
+    },
+    {
+      "name": "CommonAttribute_56fbfa177ed655f9b6afcda117678485",
+      "uuid": "56fbfa17-7ed6-55f9-b6af-cda117678485",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Indexing\",\"value\":\"DontIndex->Index\",\"role\":\"pair\"}",
+      "property": "Indexing",
+      "file": "CommonAttributes/CommonAttribute_56fbfa177ed655f9b6afcda117678485.xml",
+      "xml_path": "CommonAttribute/Properties/Indexing",
+      "left": "DontIndex",
+      "right": "Index"
+    },
+    {
+      "name": "CommonAttribute_bf9ad8dcb14b5e9bb782ddd3a8e26a91",
+      "uuid": "bf9ad8dc-b14b-5e9b-b782-ddd3a8e26a91",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"Indexing\",\"value\":\"Index->IndexWithAdditionalOrder\",\"role\":\"pair\"}",
+      "property": "Indexing",
+      "file": "CommonAttributes/CommonAttribute_bf9ad8dcb14b5e9bb782ddd3a8e26a91.xml",
+      "xml_path": "CommonAttribute/Properties/Indexing",
+      "left": "Index",
+      "right": "IndexWithAdditionalOrder"
+    },
+    {
+      "name": "CommonAttribute_04676b6dfcb25166bdf2e4ab35cc3ecc",
+      "uuid": "04676b6d-fcb2-5166-bdf2-e4ab35cc3ecc",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "FullTextSearch",
+      "file": "CommonAttributes/CommonAttribute_04676b6dfcb25166bdf2e4ab35cc3ecc.xml",
+      "xml_path": "CommonAttribute/Properties/FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "CommonAttribute_5e6ff757101851d086c3effe690674cb",
+      "uuid": "5e6ff757-1018-51d0-86c3-effe690674cb",
+      "marker": "{\"kind\":\"CommonAttribute\",\"property\":\"DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "DataHistory",
+      "file": "CommonAttributes/CommonAttribute_5e6ff757101851d086c3effe690674cb.xml",
+      "xml_path": "CommonAttribute/Properties/DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "CommonAttribute",
+      "property": "ChoiceForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "CommonAttribute",
+      "property": "ConditionalSeparation",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "CommonAttribute",
+      "property": "DataSeparationUse",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "CommonAttribute",
+      "property": "DataSeparationValue",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "CommonAttribute",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "CommonAttribute",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "CommonAttribute",
+      "property": "ChoiceParameterLinks",
+      "reason": "нет стандартного реквизита: DeletionMark, Ref"
+    },
+    {
+      "kind": "CommonAttribute",
+      "property": "LinkByType",
+      "reason": "нет стандартного реквизита: Ref"
+    },
+    {
+      "kind": "CommonAttribute",
+      "property": "LinkByType",
+      "reason": "нет стандартного реквизита: Ref"
+    },
+    {
+      "kind": "CommonAttribute",
+      "property": "LinkByType",
+      "reason": "нет стандартного реквизита: Ref"
+    },
+    {
+      "kind": "CommonAttribute",
+      "property": "DataSeparation",
+      "reason": "значения требуют разных парных свойств ({'DataSeparationValue': 'SessionParameter.ПараметрСеансаЗначение_UpdateDBCfg', 'DataSeparationUse': 'SessionParameter.ПараметрСеансаИспользование_UpdateDBCfg', 'SeparatedDataUse': 'IndependentlyAndSimultaneously'} vs {}): пара не может отличаться только проверяемым свойством"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "326bf2e323251e562d7a98fc6adbb2c95a0c455de5054017bba836de98439526"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "5d3d7b4d32751c68bbb589861aea52f568a794790fd5efac8644429953282ee0"
+    }
+  }
+}

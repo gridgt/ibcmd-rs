@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "Report",
+  "collection": "Reports",
+  "objects": 4,
+  "cases": [
+    {
+      "name": "Report_ddb98163d986533f87b35057f9458bb3",
+      "uuid": "ddb98163-d986-533f-87b3-5057f9458bb3",
+      "marker": "{\"kind\":\"Report\",\"property\":\"UseStandardCommands\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UseStandardCommands",
+      "file": "Reports/Report_ddb98163d986533f87b35057f9458bb3.xml",
+      "xml_path": "Report/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Report_508995e49ebe5ac3af34ada1b06eb8b9",
+      "uuid": "508995e4-9ebe-5ac3-af34-ada1b06eb8b9",
+      "marker": "{\"kind\":\"Report\",\"property\":\"IncludeHelpInContents\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "IncludeHelpInContents",
+      "file": "Reports/Report_508995e49ebe5ac3af34ada1b06eb8b9.xml",
+      "xml_path": "Report/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Report_79404d0eb3a25074aaa81e28ede4263a",
+      "uuid": "79404d0e-b3a2-5074-aaa8-1e28ede4263a",
+      "marker": "{\"kind\":\"Report\",\"property\":\"ExtendedPresentation\",\"value\":\"empty->ExtendedPresentation\",\"role\":\"pair\"}",
+      "property": "ExtendedPresentation",
+      "file": "Reports/Report_79404d0eb3a25074aaa81e28ede4263a.xml",
+      "xml_path": "Report/Properties/ExtendedPresentation",
+      "left": "empty",
+      "right": "ExtendedPresentation"
+    },
+    {
+      "name": "Report_c149a1867e7b5742afa3dc2d6aaf72b2",
+      "uuid": "c149a186-7e7b-5742-afa3-dc2d6aaf72b2",
+      "marker": "{\"kind\":\"Report\",\"property\":\"Explanation\",\"value\":\"empty->Explanation\",\"role\":\"pair\"}",
+      "property": "Explanation",
+      "file": "Reports/Report_c149a1867e7b5742afa3dc2d6aaf72b2.xml",
+      "xml_path": "Report/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "Report",
+      "property": "AuxiliaryForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Report",
+      "property": "AuxiliarySettingsForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Report",
+      "property": "DefaultForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Report",
+      "property": "DefaultSettingsForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Report",
+      "property": "DefaultVariantForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Report",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "Report",
+      "property": "MainDataCompositionSchema",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Report",
+      "property": "SettingsStorage",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Report",
+      "property": "VariantsStorage",
+      "reason": "значение-ссылка: строится от имени варианта"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "eb7f4d152ebbd06463a57280763c565497210ac327d9e32b5b0bfd2fe74cc874"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "7668978f8bb4138298e6b3304ff6ee9006265a69e38c7a384d11f4dff865edd5"
+    }
+  }
+}

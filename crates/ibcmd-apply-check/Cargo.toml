@@ -16,6 +16,10 @@ ibcmd-1c-text = { path = "../ibcmd-1c-text" }
 # The descriptor model: the stored rows' brace trees, their export to XML and
 # the source tree's index.
 ibcmd-metadata-model = { path = "../ibcmd-metadata-model" }
+# The packed CF archive: the in-memory source of a file comparison.
+ibcmd-cf = { path = "../ibcmd-cf" }
+# The input-derived limits and storage profile of the CF reader.
+ibcmd-core = { path = "../ibcmd-core" }
 # The stored rows' raw deflate.
 ibcmd-module-blob = { path = "../ibcmd-module-blob" }
 # The process-wide worker pools the tree and database checks run on.

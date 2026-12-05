@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "DataProcessor",
+  "collection": "DataProcessors",
+  "objects": 4,
+  "cases": [
+    {
+      "name": "DataProcessor_3fd19d5bce415e8c84f1bf189dbd7c89",
+      "uuid": "3fd19d5b-ce41-5e8c-84f1-bf189dbd7c89",
+      "marker": "{\"kind\":\"DataProcessor\",\"property\":\"UseStandardCommands\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UseStandardCommands",
+      "file": "DataProcessors/DataProcessor_3fd19d5bce415e8c84f1bf189dbd7c89.xml",
+      "xml_path": "DataProcessor/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DataProcessor_e852bd35399257628819a903a27595bd",
+      "uuid": "e852bd35-3992-5762-8819-a903a27595bd",
+      "marker": "{\"kind\":\"DataProcessor\",\"property\":\"IncludeHelpInContents\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "IncludeHelpInContents",
+      "file": "DataProcessors/DataProcessor_e852bd35399257628819a903a27595bd.xml",
+      "xml_path": "DataProcessor/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DataProcessor_c7c58fe4853453f6adb3362939852aa1",
+      "uuid": "c7c58fe4-8534-53f6-adb3-362939852aa1",
+      "marker": "{\"kind\":\"DataProcessor\",\"property\":\"ExtendedPresentation\",\"value\":\"empty->ExtendedPresentation\",\"role\":\"pair\"}",
+      "property": "ExtendedPresentation",
+      "file": "DataProcessors/DataProcessor_c7c58fe4853453f6adb3362939852aa1.xml",
+      "xml_path": "DataProcessor/Properties/ExtendedPresentation",
+      "left": "empty",
+      "right": "ExtendedPresentation"
+    },
+    {
+      "name": "DataProcessor_e26c0302283257d5a81022695dd8639a",
+      "uuid": "e26c0302-2832-57d5-a810-22695dd8639a",
+      "marker": "{\"kind\":\"DataProcessor\",\"property\":\"Explanation\",\"value\":\"empty->Explanation\",\"role\":\"pair\"}",
+      "property": "Explanation",
+      "file": "DataProcessors/DataProcessor_e26c0302283257d5a81022695dd8639a.xml",
+      "xml_path": "DataProcessor/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "DataProcessor",
+      "property": "AuxiliaryForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "DataProcessor",
+      "property": "DefaultForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "DataProcessor",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "DataProcessor",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "ae0299f432940c8103b1af07b5c0e811498a0d6ed18af7a253b9cb182b41c327"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "bbddd778ddd0c64e55ae83457e68267faf5cce3dcbf718c9a2da76ab829f1256"
+    }
+  }
+}

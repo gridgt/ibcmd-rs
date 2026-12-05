@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "FunctionalOption",
+  "collection": "FunctionalOptions",
+  "objects": 2,
+  "cases": [
+    {
+      "name": "FunctionalOption_343f748c98305524aa003506761c7ad0",
+      "uuid": "343f748c-9830-5524-aa00-3506761c7ad0",
+      "marker": "{\"kind\":\"FunctionalOption\",\"property\":\"PrivilegedGetMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "PrivilegedGetMode",
+      "file": "FunctionalOptions/FunctionalOption_343f748c98305524aa003506761c7ad0.xml",
+      "xml_path": "FunctionalOption/Properties/PrivilegedGetMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "FunctionalOption_6d5e174016e55268aebc40dc2e4c21c6",
+      "uuid": "6d5e1740-16e5-5268-aebc-40dc2e4c21c6",
+      "marker": "{\"kind\":\"FunctionalOption\",\"property\":\"Content\",\"value\":\"empty-><xr:Object>Catalog.Справочник_UpdateDBCfg</xr:Object><xr:Object>Catalog.Справочник2_UpdateDBCfg</xr:Object><xr:Object>Document.Документ_UpdateDBCfg</xr:Object><xr:Object>Document.Документ2_UpdateDBCfg</xr:Object>\",\"role\":\"pair\"}",
+      "property": "Content",
+      "file": "FunctionalOptions/FunctionalOption_6d5e174016e55268aebc40dc2e4c21c6.xml",
+      "xml_path": "FunctionalOption/Properties/Content",
+      "left": "empty",
+      "right": "<xr:Object>Catalog.Справочник_UpdateDBCfg</xr:Object><xr:Object>Catalog.Справочник2_UpdateDBCfg</xr:Object><xr:Object>Document.Документ_UpdateDBCfg</xr:Object><xr:Object>Document.Документ2_UpdateDBCfg</xr:Object>"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "FunctionalOption",
+      "property": "Location",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "FunctionalOption",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "FunctionalOption",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "f98554c21b9be163ccb675085aff37a4ae0c0fadad8a4e5fc0bc14e41a294307"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "01412d5022f8a3be45ea01005a745206e3c855b1d7f3aef1f1df2355f6ecb191"
+    }
+  }
+}

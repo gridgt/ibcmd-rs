@@ -1,0 +1,1741 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "Enum",
+  "objects": 71,
+  "excluded": 8,
+  "delta": [
+    {
+      "file": "Enums/Enum_971253ec54355198a5f962798024cb67.xml",
+      "xml_path": "Enum/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_7e12e0deab0b5f4a8ccbfd728bdc9cd6.xml",
+      "xml_path": "Enum/Properties/Characteristics",
+      "left": "empty",
+      "right": "<xr:Characteristic><xr:CharacteristicTypes from=\"\"><xr:KeyField>-1</xr:KeyField><xr:TypesFilterField>-1</xr:TypesFilterField><xr:TypesFilterValue xsi:nil=\"true\"/><xr:DataPathField>-1</xr:DataPathField><xr:MultipleValuesUseField>-1</xr:MultipleValuesUseField></xr:CharacteristicTypes><xr:CharacteristicValues from=\"\"><xr:ObjectField>-1</xr:ObjectField><xr:TypeField>-1</xr:TypeField><xr:ValueField>-1</xr:ValueField><xr:MultipleValuesKeyField>-1</xr:MultipleValuesKeyField><xr:MultipleValuesOrderField>-1</xr:MultipleValuesOrderField></xr:CharacteristicValues></xr:Characteristic>"
+    },
+    {
+      "file": "Enums/Enum_a8444723abb258adad5bdbc2d00ab9b4.xml",
+      "xml_path": "Enum/Properties/QuickChoice",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_57cc05e5e3ee57bfb6e5b31c4d5ddf79.xml",
+      "xml_path": "Enum/Properties/ChoiceMode",
+      "left": "FromForm",
+      "right": "QuickChoice"
+    },
+    {
+      "file": "Enums/Enum_dc7eb557b9525f8f8c832d6effebd5aa.xml",
+      "xml_path": "Enum/Properties/ChoiceMode",
+      "left": "QuickChoice",
+      "right": "BothWays"
+    },
+    {
+      "file": "Enums/Enum_5a12d59b67a0592287dbc08f0c992d0d.xml",
+      "xml_path": "Enum/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "file": "Enums/Enum_d6962d366b3a584b854e51db006cecb6.xml",
+      "xml_path": "Enum/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "file": "Enums/Enum_2b88137bd0c35cbcb5d0edb71c4149cc.xml",
+      "xml_path": "Enum/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "file": "Enums/Enum_b9a215019c775b8391c1ddf281357ac3.xml",
+      "xml_path": "Enum/Properties/ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Enums/Enum_c205b32229695b098943c7c5357d7811.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "Enums/Enum_34599767dadf503d9fb4cbfa33f42424.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "Enums/Enum_bb75abfe1f8d5826b8f1076a85725e78.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "Enums/Enum_c904216d720354d087c4f56164345309.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "Enums/Enum_678df8c34ef55a6abc73174d03bb4804.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Enums/Enum_32403ad387695096be8eb237d42ef0da.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "Enums/Enum_1f54d8a730b55126846245c5d75d3546.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_4ccdf99b69605a629f278d94df0cfbc8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "Enums/Enum_2822a97b50c75c558234911b57df02cb.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "Enums/Enum_25f69a329af45422b69c6cc148b98b5d.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "Enums/Enum_e6be6b5bc85057d0a9ce3c3127a7e72b.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "Enums/Enum_6d3cca221b755730842a2a26b3a3b1a1.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "Enums/Enum_ddc235815e2b521caa3c404621cd864f.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "Enums/Enum_4663789481495bcc9173f04f334abce2.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Enums/Enum_c800fd9283a051029440ea56f5c8da0c.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_c1250d9514765e7b8d517709604146a1.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "Enums/Enum_a261dc7adde55ef8b58797cb89f9a10a.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "Enums/Enum_0c77f1f68be3588c9403dcc57bf3538f.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "Enums/Enum_7f7a28ebe03d5692b394317b0bcadd71.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_60adc2aff0295fa98f03f887eb428a91.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_47c6f645920e569297265eb1ea28b3b5.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Enums/Enum_8c3a1db60c145328b9ba7905f623cc6a.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Enums/Enum_eebded99095b55c3bb611655fb326a68.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_4e9e415eac9c5ab1802657a22d038bc8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "Enums/Enum_896f69e45c305aa685b0a47fb07eee76.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "Enums/Enum_587b9a84eb8455289dedfe4e8ddf4ad2.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Enums/Enum_82275c41a6ad5e3d9ed4eb2862faa58c.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Enums/Enum_60e1d8578cfe553583b45dee8659736f.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Enums/Enum_cbb8ea28f250515995a7b1bc3b2365d8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Enums/Enum_09b15c1aff4c516fbc7beefe456a6049.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "Enums/Enum_6141940291665c04996b0153bfeff47d.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "Enums/Enum_5921e2237bc85e39989362ea0b4d5fff.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "Enums/Enum_eeef1e8bfe9c5a118552b60b04c5fb61.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "Enums/Enum_66248fe0bba45589808d70916ff9f499.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "Enums/Enum_b8fdcef22ddc5b90b83cf18842d07487.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "Enums/Enum_8c65cddba3475ee7af14cb88102f40c3.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Enums/Enum_3162f38dace55913937cf0d4253663c8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "Enums/Enum_fcbccbfc4ad0505cadf2838305db949b.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_a1c244b1440b5fcb9f64b21f2c60fc16.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "Enums/Enum_42cff05e054f52949098f5da4739aeb7.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "Enums/Enum_e6bfee05d96f5dc6a6d5bb3f7d581ceb.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "Enums/Enum_00178786af7e5413b921d045c9a47fd8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "Enums/Enum_6abf262ca4af5d27921c71e15c007925.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "Enums/Enum_0c5dcf33b705574dbcf91e9e042b7ebd.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "Enums/Enum_78eb18f0df83527982cfcf84f2a2bb55.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Enums/Enum_a46ee96d2b0e5e768f1d1b4a18b0ebae.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_2d25944c3bfa5aa28ac240f066078f24.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "Enums/Enum_0b0e9563460b5fd68f7dc8bd86493975.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "Enums/Enum_0ec38ca3ea8a5d459f65b8b7f6dab113.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "Enums/Enum_9de836a52c4051698ac9dad35e280ba9.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_71ebb00d1e2655dea9bdd788d030dd07.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_33926d1c997f5ca29ebcb4b677d654d8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Enums/Enum_e31538e5000a55b28aae6b004f20087c.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Enums/Enum_e7fc50271682556d977f869dd5498d80.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Enums/Enum_bca133b9794a58a093b7e3cc600e480d.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "Enums/Enum_94ebd14f315e54a29adb9d3fb9c8f20b.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "Enums/Enum_df82c5c8082f50be87d75c67477a620b.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Enums/Enum_1e6f6afe7d9a5899becc47c107845d45.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Enums/Enum_d084f2b5940a5b528ab04a01876a1834.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Enums/Enum_da81a7a874df5666bb7aea6864acdb1a.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Enums/Enum_63e49b72c7de54f79297d40c8c0e583f.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "Enums/Enum_88e2cba600f251609b063ec7cb5a51f1.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 71,
+    "properties": [
+      {
+        "object": "Перечисление.Enum_00178786af7e5413b921d045c9a47fd8",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Перечисление.Enum_09b15c1aff4c516fbc7beefe456a6049",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Перечисление.Enum_0b0e9563460b5fd68f7dc8bd86493975",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "Перечисление.Enum_0c5dcf33b705574dbcf91e9e042b7ebd",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Перечисление.Enum_0c77f1f68be3588c9403dcc57bf3538f",
+        "property": "Маска"
+      },
+      {
+        "object": "Перечисление.Enum_0ec38ca3ea8a5d459f65b8b7f6dab113",
+        "property": "Маска"
+      },
+      {
+        "object": "Перечисление.Enum_1e6f6afe7d9a5899becc47c107845d45",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Перечисление.Enum_1f54d8a730b55126846245c5d75d3546",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "Перечисление.Enum_25f69a329af45422b69c6cc148b98b5d",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Перечисление.Enum_2822a97b50c75c558234911b57df02cb",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Перечисление.Enum_2b88137bd0c35cbcb5d0edb71c4149cc",
+        "property": "Пояснение"
+      },
+      {
+        "object": "Перечисление.Enum_2d25944c3bfa5aa28ac240f066078f24",
+        "property": "Формат"
+      },
+      {
+        "object": "Перечисление.Enum_3162f38dace55913937cf0d4253663c8",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Перечисление.Enum_32403ad387695096be8eb237d42ef0da",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Перечисление.Enum_33926d1c997f5ca29ebcb4b677d654d8",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "Перечисление.Enum_34599767dadf503d9fb4cbfa33f42424",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Перечисление.Enum_42cff05e054f52949098f5da4739aeb7",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Перечисление.Enum_4663789481495bcc9173f04f334abce2",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "Перечисление.Enum_47c6f645920e569297265eb1ea28b3b5",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "Перечисление.Enum_4ccdf99b69605a629f278d94df0cfbc8",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Перечисление.Enum_4e9e415eac9c5ab1802657a22d038bc8",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Перечисление.Enum_57cc05e5e3ee57bfb6e5b31c4d5ddf79",
+        "property": "Способ выбора"
+      },
+      {
+        "object": "Перечисление.Enum_587b9a84eb8455289dedfe4e8ddf4ad2",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Перечисление.Enum_5921e2237bc85e39989362ea0b4d5fff",
+        "property": "Подсказка"
+      },
+      {
+        "object": "Перечисление.Enum_5a12d59b67a0592287dbc08f0c992d0d",
+        "property": "Представление списка"
+      },
+      {
+        "object": "Перечисление.Enum_60adc2aff0295fa98f03f887eb428a91",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "Перечисление.Enum_60e1d8578cfe553583b45dee8659736f",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "Перечисление.Enum_6141940291665c04996b0153bfeff47d",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Перечисление.Enum_63e49b72c7de54f79297d40c8c0e583f",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Перечисление.Enum_66248fe0bba45589808d70916ff9f499",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Перечисление.Enum_678df8c34ef55a6abc73174d03bb4804",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Перечисление.Enum_6abf262ca4af5d27921c71e15c007925",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Перечисление.Enum_6d3cca221b755730842a2a26b3a3b1a1",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Перечисление.Enum_71ebb00d1e2655dea9bdd788d030dd07",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "Перечисление.Enum_78eb18f0df83527982cfcf84f2a2bb55",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "Перечисление.Enum_7e12e0deab0b5f4a8ccbfd728bdc9cd6",
+        "property": "Характеристики"
+      },
+      {
+        "object": "Перечисление.Enum_7f7a28ebe03d5692b394317b0bcadd71",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "Перечисление.Enum_82275c41a6ad5e3d9ed4eb2862faa58c",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Перечисление.Enum_88e2cba600f251609b063ec7cb5a51f1",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Перечисление.Enum_896f69e45c305aa685b0a47fb07eee76",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Перечисление.Enum_8c3a1db60c145328b9ba7905f623cc6a",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "Перечисление.Enum_8c65cddba3475ee7af14cb88102f40c3",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Перечисление.Enum_94ebd14f315e54a29adb9d3fb9c8f20b",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Перечисление.Enum_971253ec54355198a5f962798024cb67",
+        "property": "Использовать стандартные команды"
+      },
+      {
+        "object": "Перечисление.Enum_9de836a52c4051698ac9dad35e280ba9",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "Перечисление.Enum_a1c244b1440b5fcb9f64b21f2c60fc16",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Перечисление.Enum_a261dc7adde55ef8b58797cb89f9a10a",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "Перечисление.Enum_a46ee96d2b0e5e768f1d1b4a18b0ebae",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "Перечисление.Enum_a8444723abb258adad5bdbc2d00ab9b4",
+        "property": "Быстрый выбор"
+      },
+      {
+        "object": "Перечисление.Enum_b8fdcef22ddc5b90b83cf18842d07487",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "Перечисление.Enum_b9a215019c775b8391c1ddf281357ac3",
+        "property": "История выбора при вводе"
+      },
+      {
+        "object": "Перечисление.Enum_bb75abfe1f8d5826b8f1076a85725e78",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Перечисление.Enum_bca133b9794a58a093b7e3cc600e480d",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Перечисление.Enum_c1250d9514765e7b8d517709604146a1",
+        "property": "Формат"
+      },
+      {
+        "object": "Перечисление.Enum_c205b32229695b098943c7c5357d7811",
+        "property": "Подсказка"
+      },
+      {
+        "object": "Перечисление.Enum_c800fd9283a051029440ea56f5c8da0c",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "Перечисление.Enum_c904216d720354d087c4f56164345309",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "Перечисление.Enum_cbb8ea28f250515995a7b1bc3b2365d8",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "Перечисление.Enum_d084f2b5940a5b528ab04a01876a1834",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "Перечисление.Enum_d6962d366b3a584b854e51db006cecb6",
+        "property": "Расширенное представление списка"
+      },
+      {
+        "object": "Перечисление.Enum_da81a7a874df5666bb7aea6864acdb1a",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "Перечисление.Enum_dc7eb557b9525f8f8c832d6effebd5aa",
+        "property": "Способ выбора"
+      },
+      {
+        "object": "Перечисление.Enum_ddc235815e2b521caa3c404621cd864f",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Перечисление.Enum_df82c5c8082f50be87d75c67477a620b",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Перечисление.Enum_e31538e5000a55b28aae6b004f20087c",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "Перечисление.Enum_e6be6b5bc85057d0a9ce3c3127a7e72b",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Перечисление.Enum_e6bfee05d96f5dc6a6d5bb3f7d581ceb",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Перечисление.Enum_e7fc50271682556d977f869dd5498d80",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "Перечисление.Enum_eebded99095b55c3bb611655fb326a68",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "Перечисление.Enum_eeef1e8bfe9c5a118552b60b04c5fb61",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Перечисление.Enum_fcbccbfc4ad0505cadf2838305db949b",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "Перечисление.Enum_00178786af7e5413b921d045c9a47fd8",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_00178786af7e5413b921d045c9a47fd8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_09b15c1aff4c516fbc7beefe456a6049",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_09b15c1aff4c516fbc7beefe456a6049",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_0b0e9563460b5fd68f7dc8bd86493975",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_0b0e9563460b5fd68f7dc8bd86493975",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_0c5dcf33b705574dbcf91e9e042b7ebd",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_0c5dcf33b705574dbcf91e9e042b7ebd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_0c77f1f68be3588c9403dcc57bf3538f",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_0c77f1f68be3588c9403dcc57bf3538f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_0ec38ca3ea8a5d459f65b8b7f6dab113",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_0ec38ca3ea8a5d459f65b8b7f6dab113",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_1e6f6afe7d9a5899becc47c107845d45",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_1e6f6afe7d9a5899becc47c107845d45",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_1f54d8a730b55126846245c5d75d3546",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_1f54d8a730b55126846245c5d75d3546",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_25f69a329af45422b69c6cc148b98b5d",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_25f69a329af45422b69c6cc148b98b5d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_2822a97b50c75c558234911b57df02cb",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_2822a97b50c75c558234911b57df02cb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_2b88137bd0c35cbcb5d0edb71c4149cc",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_2b88137bd0c35cbcb5d0edb71c4149cc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_2d25944c3bfa5aa28ac240f066078f24",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_2d25944c3bfa5aa28ac240f066078f24",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_3162f38dace55913937cf0d4253663c8",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_3162f38dace55913937cf0d4253663c8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_32403ad387695096be8eb237d42ef0da",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_32403ad387695096be8eb237d42ef0da",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_33926d1c997f5ca29ebcb4b677d654d8",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_33926d1c997f5ca29ebcb4b677d654d8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_34599767dadf503d9fb4cbfa33f42424",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_34599767dadf503d9fb4cbfa33f42424",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_42cff05e054f52949098f5da4739aeb7",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_42cff05e054f52949098f5da4739aeb7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_4663789481495bcc9173f04f334abce2",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_4663789481495bcc9173f04f334abce2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_47c6f645920e569297265eb1ea28b3b5",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_47c6f645920e569297265eb1ea28b3b5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_4ccdf99b69605a629f278d94df0cfbc8",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_4ccdf99b69605a629f278d94df0cfbc8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_4e9e415eac9c5ab1802657a22d038bc8",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_4e9e415eac9c5ab1802657a22d038bc8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_57cc05e5e3ee57bfb6e5b31c4d5ddf79",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_57cc05e5e3ee57bfb6e5b31c4d5ddf79",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Способ выбора",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_587b9a84eb8455289dedfe4e8ddf4ad2",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_587b9a84eb8455289dedfe4e8ddf4ad2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_5921e2237bc85e39989362ea0b4d5fff",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_5921e2237bc85e39989362ea0b4d5fff",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_5a12d59b67a0592287dbc08f0c992d0d",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_5a12d59b67a0592287dbc08f0c992d0d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_60adc2aff0295fa98f03f887eb428a91",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_60adc2aff0295fa98f03f887eb428a91",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_60e1d8578cfe553583b45dee8659736f",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_60e1d8578cfe553583b45dee8659736f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_6141940291665c04996b0153bfeff47d",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_6141940291665c04996b0153bfeff47d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_63e49b72c7de54f79297d40c8c0e583f",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_63e49b72c7de54f79297d40c8c0e583f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_66248fe0bba45589808d70916ff9f499",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_66248fe0bba45589808d70916ff9f499",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_678df8c34ef55a6abc73174d03bb4804",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_678df8c34ef55a6abc73174d03bb4804",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_6abf262ca4af5d27921c71e15c007925",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_6abf262ca4af5d27921c71e15c007925",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_6d3cca221b755730842a2a26b3a3b1a1",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_6d3cca221b755730842a2a26b3a3b1a1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_71ebb00d1e2655dea9bdd788d030dd07",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_71ebb00d1e2655dea9bdd788d030dd07",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_78eb18f0df83527982cfcf84f2a2bb55",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_78eb18f0df83527982cfcf84f2a2bb55",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_7e12e0deab0b5f4a8ccbfd728bdc9cd6",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_7e12e0deab0b5f4a8ccbfd728bdc9cd6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Характеристики",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_7f7a28ebe03d5692b394317b0bcadd71",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_7f7a28ebe03d5692b394317b0bcadd71",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_82275c41a6ad5e3d9ed4eb2862faa58c",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_82275c41a6ad5e3d9ed4eb2862faa58c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_88e2cba600f251609b063ec7cb5a51f1",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_88e2cba600f251609b063ec7cb5a51f1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_896f69e45c305aa685b0a47fb07eee76",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_896f69e45c305aa685b0a47fb07eee76",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_8c3a1db60c145328b9ba7905f623cc6a",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_8c3a1db60c145328b9ba7905f623cc6a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_8c65cddba3475ee7af14cb88102f40c3",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_8c65cddba3475ee7af14cb88102f40c3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_94ebd14f315e54a29adb9d3fb9c8f20b",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_94ebd14f315e54a29adb9d3fb9c8f20b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_971253ec54355198a5f962798024cb67",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_971253ec54355198a5f962798024cb67",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать стандартные команды",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_9de836a52c4051698ac9dad35e280ba9",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_9de836a52c4051698ac9dad35e280ba9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_a1c244b1440b5fcb9f64b21f2c60fc16",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_a1c244b1440b5fcb9f64b21f2c60fc16",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_a261dc7adde55ef8b58797cb89f9a10a",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_a261dc7adde55ef8b58797cb89f9a10a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_a46ee96d2b0e5e768f1d1b4a18b0ebae",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_a46ee96d2b0e5e768f1d1b4a18b0ebae",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_a8444723abb258adad5bdbc2d00ab9b4",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_a8444723abb258adad5bdbc2d00ab9b4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Быстрый выбор",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_b8fdcef22ddc5b90b83cf18842d07487",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_b8fdcef22ddc5b90b83cf18842d07487",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_b9a215019c775b8391c1ddf281357ac3",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_b9a215019c775b8391c1ddf281357ac3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "История выбора при вводе",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_bb75abfe1f8d5826b8f1076a85725e78",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_bb75abfe1f8d5826b8f1076a85725e78",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_bca133b9794a58a093b7e3cc600e480d",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_bca133b9794a58a093b7e3cc600e480d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_c1250d9514765e7b8d517709604146a1",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_c1250d9514765e7b8d517709604146a1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_c205b32229695b098943c7c5357d7811",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_c205b32229695b098943c7c5357d7811",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_c800fd9283a051029440ea56f5c8da0c",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_c800fd9283a051029440ea56f5c8da0c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_c904216d720354d087c4f56164345309",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_c904216d720354d087c4f56164345309",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_cbb8ea28f250515995a7b1bc3b2365d8",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_cbb8ea28f250515995a7b1bc3b2365d8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_d084f2b5940a5b528ab04a01876a1834",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_d084f2b5940a5b528ab04a01876a1834",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_d6962d366b3a584b854e51db006cecb6",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_d6962d366b3a584b854e51db006cecb6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_da81a7a874df5666bb7aea6864acdb1a",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_da81a7a874df5666bb7aea6864acdb1a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_dc7eb557b9525f8f8c832d6effebd5aa",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_dc7eb557b9525f8f8c832d6effebd5aa",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Способ выбора",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_ddc235815e2b521caa3c404621cd864f",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_ddc235815e2b521caa3c404621cd864f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_df82c5c8082f50be87d75c67477a620b",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_df82c5c8082f50be87d75c67477a620b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_e31538e5000a55b28aae6b004f20087c",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_e31538e5000a55b28aae6b004f20087c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_e6be6b5bc85057d0a9ce3c3127a7e72b",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_e6be6b5bc85057d0a9ce3c3127a7e72b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_e6bfee05d96f5dc6a6d5bb3f7d581ceb",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_e6bfee05d96f5dc6a6d5bb3f7d581ceb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_e7fc50271682556d977f869dd5498d80",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_e7fc50271682556d977f869dd5498d80",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_eebded99095b55c3bb611655fb326a68",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_eebded99095b55c3bb611655fb326a68",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_eeef1e8bfe9c5a118552b60b04c5fb61",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_eeef1e8bfe9c5a118552b60b04c5fb61",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Перечисление.Enum_fcbccbfc4ad0505cadf2838305db949b",
+        "class_ru": "Перечисление",
+        "kind": "Enum",
+        "name": "Enum_fcbccbfc4ad0505cadf2838305db949b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 71
+    }
+  }
+}

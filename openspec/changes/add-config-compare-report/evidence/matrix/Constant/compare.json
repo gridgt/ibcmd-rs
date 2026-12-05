@@ -1,0 +1,998 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "Constant",
+  "objects": 36,
+  "excluded": 8,
+  "delta": [
+    {
+      "file": "Constants/Constant_b266cbeee5935caa89f0977bdbe1d01a.xml",
+      "xml_path": "Constant/Properties/Type",
+      "left": "<v8:Type>xs:string</v8:Type>\n<v8:StringQualifiers>\n<v8:Length>10</v8:Length>\n<v8:AllowedLength>Variable</v8:AllowedLength>\n</v8:StringQualifiers>",
+      "right": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>"
+    },
+    {
+      "file": "Constants/Constant_08d9b9ab1bb350db8022eec477f10d74.xml",
+      "xml_path": "Constant/Properties/Type",
+      "left": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>",
+      "right": "<v8:Type>xs:boolean</v8:Type>"
+    },
+    {
+      "file": "Constants/Constant_aa43c42f8557524f89b934043c336268.xml",
+      "xml_path": "Constant/Properties/Type",
+      "left": "<v8:Type>xs:boolean</v8:Type>",
+      "right": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>"
+    },
+    {
+      "file": "Constants/Constant_0aa3e5e1675451c8a6d8ed214bda842e.xml",
+      "xml_path": "Constant/Properties/Type",
+      "left": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "Constants/Constant_03145b4156945bf18ff2dfdfef3984f6.xml",
+      "xml_path": "Constant/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "Constants/Constant_737339d01f47573f8795ad1697c7fcb2.xml",
+      "xml_path": "Constant/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "Constants/Constant_b6950ceecd635922bc9bc62d7de11897.xml",
+      "xml_path": "Constant/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "Constants/Constant_c16b7623d42153cab84e27707ddb212b.xml",
+      "xml_path": "Constant/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "Constants/Constant_c61d61c8819b5b9f93292876f37eef6a.xml",
+      "xml_path": "Constant/Properties/Type",
+      "left": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "Constants/Constant_6d6bc8bab9e950e9afb99271c770195e.xml",
+      "xml_path": "Constant/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Constants/Constant_1997e83b2b7958c0bb1d88a71ab181e8.xml",
+      "xml_path": "Constant/Properties/ExtendedPresentation",
+      "left": "empty",
+      "right": "ExtendedPresentation"
+    },
+    {
+      "file": "Constants/Constant_fc75d499c2d2531b9173e3271fc35382.xml",
+      "xml_path": "Constant/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "file": "Constants/Constant_38a6b3b000915348822e900cc00bc059.xml",
+      "xml_path": "Constant/Properties/PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Constants/Constant_c8fd5b8f43de55a6b16aeabd41cb8dee.xml",
+      "xml_path": "Constant/Properties/Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "Constants/Constant_e3a4d4d591ef532a9244e5f440479dc5.xml",
+      "xml_path": "Constant/Properties/EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "Constants/Constant_9521f2c5da0150ba93c52968081c5246.xml",
+      "xml_path": "Constant/Properties/ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "Constants/Constant_312635a497dc5ae19251ba82b9da6602.xml",
+      "xml_path": "Constant/Properties/MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Constants/Constant_cc491cfc47515b1d98870260932b28f8.xml",
+      "xml_path": "Constant/Properties/Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "Constants/Constant_d1adaadcc6b85afe884103d9ef0af4f3.xml",
+      "xml_path": "Constant/Properties/MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Constants/Constant_d48e21a27b70551fbcdf28d25ba40ce6.xml",
+      "xml_path": "Constant/Properties/ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Constants/Constant_e692b94159055e3282ad44fd721a4494.xml",
+      "xml_path": "Constant/Properties/MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Constants/Constant_b275930202005ebcb149f76478b3d151.xml",
+      "xml_path": "Constant/Properties/MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Constants/Constant_45b108430a6b5e52a32683c401d31896.xml",
+      "xml_path": "Constant/Properties/FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "Constants/Constant_77a8494835485c50a345d4575abdf338.xml",
+      "xml_path": "Constant/Properties/ChoiceFoldersAndItems",
+      "left": "Items",
+      "right": "Folders"
+    },
+    {
+      "file": "Constants/Constant_d3b816471e8053fba0021c96700574fd.xml",
+      "xml_path": "Constant/Properties/ChoiceFoldersAndItems",
+      "left": "Folders",
+      "right": "FoldersAndItems"
+    },
+    {
+      "file": "Constants/Constant_16b0d0cdcc485f5eab9adb1db82a4af3.xml",
+      "xml_path": "Constant/Properties/ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "Constants/Constant_b0cf9fcc75675d89adbff486c77dd49a.xml",
+      "xml_path": "Constant/Properties/ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "Constants/Constant_0d33076488ec51adb044a1a1f036b7dd.xml",
+      "xml_path": "Constant/Properties/ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "Constants/Constant_0a1ab0537e325c2d9b46ebcad38980c3.xml",
+      "xml_path": "Constant/Properties/QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "Constants/Constant_a7d6aac5df69540ea2a6ff001ec64ff3.xml",
+      "xml_path": "Constant/Properties/QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "Constants/Constant_960e2f727292505584f81ebeb4667dff.xml",
+      "xml_path": "Constant/Properties/ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Constants/Constant_7f1903eeedec586499cbcf5bc066fae3.xml",
+      "xml_path": "Constant/Properties/DataLockControlMode",
+      "left": "Automatic",
+      "right": "Managed"
+    },
+    {
+      "file": "Constants/Constant_e6e2052f680e579c97489af100b70f41.xml",
+      "xml_path": "Constant/Properties/DataLockControlMode",
+      "left": "Managed",
+      "right": "AutomaticAndManaged"
+    },
+    {
+      "file": "Constants/Constant_d7ad5f3492da5763a5469a49dd102c3e.xml",
+      "xml_path": "Constant/Properties/DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Constants/Constant_b9b56eb10e815bdcb393abb7af22cb2a.xml",
+      "xml_path": "Constant/Properties/UpdateDataHistoryImmediatelyAfterWrite",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Constants/Constant_f0eee14b11fb5738b4759b6785583f0f.xml",
+      "xml_path": "Constant/Properties/ExecuteAfterWriteDataHistoryVersionProcessing",
+      "left": "true",
+      "right": "false"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 36,
+    "ignored": [
+      "СправочникОбъект.Справочник_UpdateDBCfg",
+      "СправочникСсылка.Справочник_UpdateDBCfg",
+      "СправочникВыборка.Справочник_UpdateDBCfg",
+      "СправочникСписок.Справочник_UpdateDBCfg",
+      "КонстантаМенеджер.Константа_UpdateDBCfg",
+      "ДокументСсылка.Документ_UpdateDBCfg"
+    ],
+    "properties": [
+      {
+        "object": "Константа.Constant_03145b4156945bf18ff2dfdfef3984f6",
+        "property": "Тип"
+      },
+      {
+        "object": "Константа.Constant_08d9b9ab1bb350db8022eec477f10d74",
+        "property": "Тип"
+      },
+      {
+        "object": "Константа.Constant_0a1ab0537e325c2d9b46ebcad38980c3",
+        "property": "Быстрый выбор"
+      },
+      {
+        "object": "Константа.Constant_0aa3e5e1675451c8a6d8ed214bda842e",
+        "property": "Тип"
+      },
+      {
+        "object": "Константа.Constant_0d33076488ec51adb044a1a1f036b7dd",
+        "property": "Параметры выбора"
+      },
+      {
+        "object": "Константа.Constant_16b0d0cdcc485f5eab9adb1db82a4af3",
+        "property": "Параметры выбора"
+      },
+      {
+        "object": "Константа.Constant_1997e83b2b7958c0bb1d88a71ab181e8",
+        "property": "Расширенное представление"
+      },
+      {
+        "object": "Константа.Constant_312635a497dc5ae19251ba82b9da6602",
+        "property": "Выделять отрицательные"
+      },
+      {
+        "object": "Константа.Constant_38a6b3b000915348822e900cc00bc059",
+        "property": "Режим пароля"
+      },
+      {
+        "object": "Константа.Constant_45b108430a6b5e52a32683c401d31896",
+        "property": "Проверка заполнения"
+      },
+      {
+        "object": "Константа.Constant_6d6bc8bab9e950e9afb99271c770195e",
+        "property": "Использовать стандартные команды"
+      },
+      {
+        "object": "Константа.Constant_737339d01f47573f8795ad1697c7fcb2",
+        "property": "Тип"
+      },
+      {
+        "object": "Константа.Constant_77a8494835485c50a345d4575abdf338",
+        "property": "Выбор групп и элементов"
+      },
+      {
+        "object": "Константа.Constant_7f1903eeedec586499cbcf5bc066fae3",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "Константа.Constant_9521f2c5da0150ba93c52968081c5246",
+        "property": "Подсказка"
+      },
+      {
+        "object": "Константа.Constant_960e2f727292505584f81ebeb4667dff",
+        "property": "История выбора при вводе"
+      },
+      {
+        "object": "Константа.Constant_a7d6aac5df69540ea2a6ff001ec64ff3",
+        "property": "Быстрый выбор"
+      },
+      {
+        "object": "Константа.Constant_aa43c42f8557524f89b934043c336268",
+        "property": "Тип"
+      },
+      {
+        "object": "Константа.Constant_b0cf9fcc75675d89adbff486c77dd49a",
+        "property": "Параметры выбора"
+      },
+      {
+        "object": "Константа.Constant_b266cbeee5935caa89f0977bdbe1d01a",
+        "property": "Тип"
+      },
+      {
+        "object": "Константа.Constant_b275930202005ebcb149f76478b3d151",
+        "property": "Максимальное значение"
+      },
+      {
+        "object": "Константа.Constant_b6950ceecd635922bc9bc62d7de11897",
+        "property": "Тип"
+      },
+      {
+        "object": "Константа.Constant_b9b56eb10e815bdcb393abb7af22cb2a",
+        "property": "Обновлять историю данных сразу после записи"
+      },
+      {
+        "object": "Константа.Constant_c16b7623d42153cab84e27707ddb212b",
+        "property": "Тип"
+      },
+      {
+        "object": "Константа.Constant_c61d61c8819b5b9f93292876f37eef6a",
+        "property": "Тип"
+      },
+      {
+        "object": "Константа.Constant_c8fd5b8f43de55a6b16aeabd41cb8dee",
+        "property": "Формат"
+      },
+      {
+        "object": "Константа.Constant_cc491cfc47515b1d98870260932b28f8",
+        "property": "Маска"
+      },
+      {
+        "object": "Константа.Constant_d1adaadcc6b85afe884103d9ef0af4f3",
+        "property": "Многострочный режим"
+      },
+      {
+        "object": "Константа.Constant_d3b816471e8053fba0021c96700574fd",
+        "property": "Выбор групп и элементов"
+      },
+      {
+        "object": "Константа.Constant_d48e21a27b70551fbcdf28d25ba40ce6",
+        "property": "Расширенное редактирование"
+      },
+      {
+        "object": "Константа.Constant_d7ad5f3492da5763a5469a49dd102c3e",
+        "property": "История данных"
+      },
+      {
+        "object": "Константа.Constant_e3a4d4d591ef532a9244e5f440479dc5",
+        "property": "Формат редактирования"
+      },
+      {
+        "object": "Константа.Constant_e692b94159055e3282ad44fd721a4494",
+        "property": "Минимальное значение"
+      },
+      {
+        "object": "Константа.Constant_e6e2052f680e579c97489af100b70f41",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "Константа.Constant_f0eee14b11fb5738b4759b6785583f0f",
+        "property": "Выполнять обработку после записи версии истории данных"
+      },
+      {
+        "object": "Константа.Constant_fc75d499c2d2531b9173e3271fc35382",
+        "property": "Пояснение"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "Константа.Constant_03145b4156945bf18ff2dfdfef3984f6",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_03145b4156945bf18ff2dfdfef3984f6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСсылка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСсылка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникОбъект.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникОбъект",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Константа.Constant_08d9b9ab1bb350db8022eec477f10d74",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_08d9b9ab1bb350db8022eec477f10d74",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_0a1ab0537e325c2d9b46ebcad38980c3",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_0a1ab0537e325c2d9b46ebcad38980c3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Быстрый выбор",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_0aa3e5e1675451c8a6d8ed214bda842e",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_0aa3e5e1675451c8a6d8ed214bda842e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСсылка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСсылка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Константа.Constant_0d33076488ec51adb044a1a1f036b7dd",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_0d33076488ec51adb044a1a1f036b7dd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Параметры выбора",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_16b0d0cdcc485f5eab9adb1db82a4af3",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_16b0d0cdcc485f5eab9adb1db82a4af3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Параметры выбора",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_1997e83b2b7958c0bb1d88a71ab181e8",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_1997e83b2b7958c0bb1d88a71ab181e8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_312635a497dc5ae19251ba82b9da6602",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_312635a497dc5ae19251ba82b9da6602",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Выделять отрицательные",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_38a6b3b000915348822e900cc00bc059",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_38a6b3b000915348822e900cc00bc059",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим пароля",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_45b108430a6b5e52a32683c401d31896",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_45b108430a6b5e52a32683c401d31896",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Проверка заполнения",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_6d6bc8bab9e950e9afb99271c770195e",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_6d6bc8bab9e950e9afb99271c770195e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать стандартные команды",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_737339d01f47573f8795ad1697c7fcb2",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_737339d01f47573f8795ad1697c7fcb2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникОбъект.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникОбъект",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникВыборка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникВыборка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Константа.Constant_77a8494835485c50a345d4575abdf338",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_77a8494835485c50a345d4575abdf338",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Выбор групп и элементов",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_7f1903eeedec586499cbcf5bc066fae3",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_7f1903eeedec586499cbcf5bc066fae3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_9521f2c5da0150ba93c52968081c5246",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_9521f2c5da0150ba93c52968081c5246",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_960e2f727292505584f81ebeb4667dff",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_960e2f727292505584f81ebeb4667dff",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "История выбора при вводе",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_a7d6aac5df69540ea2a6ff001ec64ff3",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_a7d6aac5df69540ea2a6ff001ec64ff3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Быстрый выбор",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_aa43c42f8557524f89b934043c336268",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_aa43c42f8557524f89b934043c336268",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_b0cf9fcc75675d89adbff486c77dd49a",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_b0cf9fcc75675d89adbff486c77dd49a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Параметры выбора",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_b266cbeee5935caa89f0977bdbe1d01a",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_b266cbeee5935caa89f0977bdbe1d01a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_b275930202005ebcb149f76478b3d151",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_b275930202005ebcb149f76478b3d151",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Максимальное значение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_b6950ceecd635922bc9bc62d7de11897",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_b6950ceecd635922bc9bc62d7de11897",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникВыборка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникВыборка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникСписок.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСписок",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Константа.Constant_b9b56eb10e815bdcb393abb7af22cb2a",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_b9b56eb10e815bdcb393abb7af22cb2a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Обновлять историю данных сразу после записи",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_c16b7623d42153cab84e27707ddb212b",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_c16b7623d42153cab84e27707ddb212b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСписок.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСписок",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "КонстантаМенеджер.Константа_UpdateDBCfg",
+        "class_ru": "КонстантаМенеджер",
+        "kind": null,
+        "name": "Константа_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Константа.Constant_c61d61c8819b5b9f93292876f37eef6a",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_c61d61c8819b5b9f93292876f37eef6a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "КонстантаМенеджер.Константа_UpdateDBCfg",
+        "class_ru": "КонстантаМенеджер",
+        "kind": null,
+        "name": "Константа_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "ДокументСсылка.Документ_UpdateDBCfg",
+        "class_ru": "ДокументСсылка",
+        "kind": null,
+        "name": "Документ_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Константа.Constant_c8fd5b8f43de55a6b16aeabd41cb8dee",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_c8fd5b8f43de55a6b16aeabd41cb8dee",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_cc491cfc47515b1d98870260932b28f8",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_cc491cfc47515b1d98870260932b28f8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_d1adaadcc6b85afe884103d9ef0af4f3",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_d1adaadcc6b85afe884103d9ef0af4f3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Многострочный режим",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_d3b816471e8053fba0021c96700574fd",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_d3b816471e8053fba0021c96700574fd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Выбор групп и элементов",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_d48e21a27b70551fbcdf28d25ba40ce6",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_d48e21a27b70551fbcdf28d25ba40ce6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное редактирование",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_d7ad5f3492da5763a5469a49dd102c3e",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_d7ad5f3492da5763a5469a49dd102c3e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "История данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_e3a4d4d591ef532a9244e5f440479dc5",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_e3a4d4d591ef532a9244e5f440479dc5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат редактирования",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_e692b94159055e3282ad44fd721a4494",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_e692b94159055e3282ad44fd721a4494",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Минимальное значение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_e6e2052f680e579c97489af100b70f41",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_e6e2052f680e579c97489af100b70f41",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_f0eee14b11fb5738b4759b6785583f0f",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_f0eee14b11fb5738b4759b6785583f0f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Выполнять обработку после записи версии истории данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Константа.Constant_fc75d499c2d2531b9173e3271fc35382",
+        "class_ru": "Константа",
+        "kind": "Constant",
+        "name": "Constant_fc75d499c2d2531b9173e3271fc35382",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 42,
+      "only_in_first": 5
+    }
+  }
+}

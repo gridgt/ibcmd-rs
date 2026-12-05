@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "EventSubscription",
+  "objects": 10,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "EventSubscriptions/EventSubscription_a6f90df4505e51e081399ca0651672b6.xml",
+      "xml_path": "EventSubscription/Properties/Source",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentObject.Документ_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "EventSubscriptions/EventSubscription_15395b12fc3b579baba7b7fa6ded7056.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "BeforeWrite",
+      "right": "BeforeDelete"
+    },
+    {
+      "file": "EventSubscriptions/EventSubscription_8b57c4242c645fa9acf94af606b84653.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "BeforeDelete",
+      "right": "FillCheckProcessing"
+    },
+    {
+      "file": "EventSubscriptions/EventSubscription_5b6bef725c465631bd2f991e7cbad6ac.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "FillCheckProcessing",
+      "right": "Filling"
+    },
+    {
+      "file": "EventSubscriptions/EventSubscription_4d30877143e1580c800f6a6f9e61ac20.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "Filling",
+      "right": "OnCopy"
+    },
+    {
+      "file": "EventSubscriptions/EventSubscription_8b0c9980a0cc53819a5ab576a8f90caa.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "OnCopy",
+      "right": "OnSetNewNumber"
+    },
+    {
+      "file": "EventSubscriptions/EventSubscription_6ca45232c1775ddb937831b97ce3035e.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "OnSetNewNumber",
+      "right": "OnWrite"
+    },
+    {
+      "file": "EventSubscriptions/EventSubscription_5d061c38039e5b65ae3550f7b88076e1.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "OnWrite",
+      "right": "Posting"
+    },
+    {
+      "file": "EventSubscriptions/EventSubscription_5218178c93b45639bda55ac4c45acbf9.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "Posting",
+      "right": "UndoPosting"
+    },
+    {
+      "file": "EventSubscriptions/EventSubscription_a7434f06bce95a9f95368ccefe02f20c.xml",
+      "xml_path": "EventSubscription/Properties/Handler",
+      "left": "CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПриЗаписи",
+      "right": "CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПередЗаписью"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 10,
+    "ignored": [
+      "ДокументОбъект.Документ_UpdateDBCfg"
+    ],
+    "platform_delta": [],
+    "properties": [
+      {
+        "object": "ПодпискаНаСобытие.EventSubscription_15395b12fc3b579baba7b7fa6ded7056",
+        "property": "Событие"
+      },
+      {
+        "object": "ПодпискаНаСобытие.EventSubscription_4d30877143e1580c800f6a6f9e61ac20",
+        "property": "Событие"
+      },
+      {
+        "object": "ПодпискаНаСобытие.EventSubscription_5218178c93b45639bda55ac4c45acbf9",
+        "property": "Событие"
+      },
+      {
+        "object": "ПодпискаНаСобытие.EventSubscription_5b6bef725c465631bd2f991e7cbad6ac",
+        "property": "Событие"
+      },
+      {
+        "object": "ПодпискаНаСобытие.EventSubscription_5d061c38039e5b65ae3550f7b88076e1",
+        "property": "Событие"
+      },
+      {
+        "object": "ПодпискаНаСобытие.EventSubscription_6ca45232c1775ddb937831b97ce3035e",
+        "property": "Событие"
+      },
+      {
+        "object": "ПодпискаНаСобытие.EventSubscription_8b0c9980a0cc53819a5ab576a8f90caa",
+        "property": "Событие"
+      },
+      {
+        "object": "ПодпискаНаСобытие.EventSubscription_8b57c4242c645fa9acf94af606b84653",
+        "property": "Событие"
+      },
+      {
+        "object": "ПодпискаНаСобытие.EventSubscription_a6f90df4505e51e081399ca0651672b6",
+        "property": "Источник"
+      },
+      {
+        "object": "ПодпискаНаСобытие.EventSubscription_a7434f06bce95a9f95368ccefe02f20c",
+        "property": "Обработчик"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ПодпискаНаСобытие.EventSubscription_15395b12fc3b579baba7b7fa6ded7056",
+        "class_ru": "ПодпискаНаСобытие",
+        "kind": null,
+        "name": "EventSubscription_15395b12fc3b579baba7b7fa6ded7056",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          },
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ПодпискаНаСобытие.EventSubscription_4d30877143e1580c800f6a6f9e61ac20",
+        "class_ru": "ПодпискаНаСобытие",
+        "kind": null,
+        "name": "EventSubscription_4d30877143e1580c800f6a6f9e61ac20",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          },
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ПодпискаНаСобытие.EventSubscription_5218178c93b45639bda55ac4c45acbf9",
+        "class_ru": "ПодпискаНаСобытие",
+        "kind": null,
+        "name": "EventSubscription_5218178c93b45639bda55ac4c45acbf9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          },
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ПодпискаНаСобытие.EventSubscription_5b6bef725c465631bd2f991e7cbad6ac",
+        "class_ru": "ПодпискаНаСобытие",
+        "kind": null,
+        "name": "EventSubscription_5b6bef725c465631bd2f991e7cbad6ac",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          },
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ПодпискаНаСобытие.EventSubscription_5d061c38039e5b65ae3550f7b88076e1",
+        "class_ru": "ПодпискаНаСобытие",
+        "kind": null,
+        "name": "EventSubscription_5d061c38039e5b65ae3550f7b88076e1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          },
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ПодпискаНаСобытие.EventSubscription_6ca45232c1775ddb937831b97ce3035e",
+        "class_ru": "ПодпискаНаСобытие",
+        "kind": null,
+        "name": "EventSubscription_6ca45232c1775ddb937831b97ce3035e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          },
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ПодпискаНаСобытие.EventSubscription_8b0c9980a0cc53819a5ab576a8f90caa",
+        "class_ru": "ПодпискаНаСобытие",
+        "kind": null,
+        "name": "EventSubscription_8b0c9980a0cc53819a5ab576a8f90caa",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          },
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ПодпискаНаСобытие.EventSubscription_8b57c4242c645fa9acf94af606b84653",
+        "class_ru": "ПодпискаНаСобытие",
+        "kind": null,
+        "name": "EventSubscription_8b57c4242c645fa9acf94af606b84653",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          },
+          {
+            "name": "Событие",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ПодпискаНаСобытие.EventSubscription_a6f90df4505e51e081399ca0651672b6",
+        "class_ru": "ПодпискаНаСобытие",
+        "kind": null,
+        "name": "EventSubscription_a6f90df4505e51e081399ca0651672b6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Источник",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникОбъект.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникОбъект",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "ДокументОбъект.Документ_UpdateDBCfg",
+        "class_ru": "ДокументОбъект",
+        "kind": null,
+        "name": "Документ_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ПодпискаНаСобытие.EventSubscription_a7434f06bce95a9f95368ccefe02f20c",
+        "class_ru": "ПодпискаНаСобытие",
+        "kind": null,
+        "name": "EventSubscription_a7434f06bce95a9f95368ccefe02f20c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Обработчик",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 11,
+      "only_in_first": 1
+    }
+  }
+}

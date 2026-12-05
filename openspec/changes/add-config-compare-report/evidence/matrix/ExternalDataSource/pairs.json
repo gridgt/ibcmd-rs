@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "ExternalDataSource",
+  "collection": "ExternalDataSources",
+  "objects": 2,
+  "cases": [
+    {
+      "name": "ExternalDataSource_8b42a4317f765e30b0856fef01c8f4d0",
+      "uuid": "8b42a431-7f76-5e30-b085-6fef01c8f4d0",
+      "marker": "{\"kind\":\"ExternalDataSource\",\"property\":\"DataLockControlMode\",\"value\":\"Automatic->Managed\",\"role\":\"pair\"}",
+      "property": "DataLockControlMode",
+      "file": "ExternalDataSources/ExternalDataSource_8b42a4317f765e30b0856fef01c8f4d0.xml",
+      "xml_path": "ExternalDataSource/Properties/DataLockControlMode",
+      "left": "Automatic",
+      "right": "Managed"
+    },
+    {
+      "name": "ExternalDataSource_b24c8780998356aeb4fdbb40ec65ac08",
+      "uuid": "b24c8780-9983-56ae-b4fd-bb40ec65ac08",
+      "marker": "{\"kind\":\"ExternalDataSource\",\"property\":\"DataLockControlMode\",\"value\":\"Managed->AutomaticAndManaged\",\"role\":\"pair\"}",
+      "property": "DataLockControlMode",
+      "file": "ExternalDataSources/ExternalDataSource_b24c8780998356aeb4fdbb40ec65ac08.xml",
+      "xml_path": "ExternalDataSource/Properties/DataLockControlMode",
+      "left": "Managed",
+      "right": "AutomaticAndManaged"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "ExternalDataSource",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "ExternalDataSource",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "e79e5d37095a2ec5930cace8134c77f32446a4008526bb83bdd7b2fed0cf72d1"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "6bb083d8a9eecf43f5b5e17c6338dad6d5a1be814b99fcd2694f56e990ff0dc1"
+    }
+  }
+}

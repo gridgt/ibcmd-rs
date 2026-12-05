@@ -1,0 +1,50 @@
+﻿kind,status,objects,excluded,detail
+AccountingRegister,proven,179,29,
+AccumulationRegister,proven,149,25,
+Bot,proven,7,2,
+BusinessProcess,proven,258,12,
+CalculationRegister,proven,320,53,
+Catalog,proven,337,20,
+ChartOfAccounts,proven,469,13,
+ChartOfCalculationTypes,proven,550,14,
+ChartOfCharacteristicTypes,proven,328,16,
+CommandGroup,proven,13,2,
+CommonAttribute,proven,43,11,
+CommonCommand,proven,42,2,
+CommonForm,proven,6,2,
+CommonModule,proven,9,2,
+CommonPicture,proven,2,2,
+CommonTemplate,not_applicable,0,0,парная матрица не собралась: нет пригодных свойств для пары: CommonTemplate
+Constant,proven,36,8,
+Cube,not_applicable,0,0,парная матрица не собралась: Cube не входит в ConfigurationChildObjects: это не корневой вид
+DataProcessor,proven,4,4,
+DefinedType,proven,7,2,
+DimensionTable,not_applicable,0,0,парная матрица не собралась: DimensionTable не входит в ConfigurationChildObjects: это не корневой вид
+Document,proven,199,13,
+DocumentJournal,proven,197,5,
+DocumentNumerator,proven,10,2,
+Enum,proven,71,8,
+EventSubscription,proven,10,2,
+ExchangePlan,proven,290,12,
+ExternalDataSource,proven,2,2,
+FilterCriterion,proven,13,5,
+FunctionalOption,proven,2,3,
+FunctionalOptionsParameter,not_applicable,0,0,парная матрица не собралась: нет пригодных свойств для пары: FunctionalOptionsParameter
+HTTPService,proven,6,2,
+InformationRegister,proven,134,24,
+IntegrationService,proven,1,2,
+Report,proven,4,9,
+Role,not_applicable,0,0,парная матрица не собралась: нет пригодных свойств для пары: Role
+ScheduledJob,proven,11,2,
+Sequence,proven,3,4,
+SessionParameter,proven,9,2,
+SettingsStorage,not_applicable,0,0,парная матрица не собралась: нет пригодных свойств для пары: SettingsStorage
+Style,not_applicable,0,0,парная матрица не собралась: нет пригодных свойств для пары: Style
+StyleItem,proven,2,3,
+Subsystem,proven,10,3,
+Table,not_applicable,0,0,парная матрица не собралась: Table не входит в ConfigurationChildObjects: это не корневой вид
+Task,proven,290,13,
+WSReference,proven,1,2,
+WebService,proven,8,2,
+WebSocketClient,proven,10,2,
+XDTOPackage,proven,1,2,

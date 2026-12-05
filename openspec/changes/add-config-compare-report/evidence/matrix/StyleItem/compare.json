@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "StyleItem",
+  "objects": 2,
+  "excluded": 3,
+  "delta": [
+    {
+      "file": "StyleItems/StyleItem_f56afd50efe95a31b4c98d216b8803fa.xml",
+      "xml_path": "StyleItem/Properties/Type",
+      "left": "Color",
+      "right": "Font"
+    },
+    {
+      "file": "StyleItems/StyleItem_842b340d28a25a37b7dd5b9e48f9a77a.xml",
+      "xml_path": "StyleItem/Properties/Type",
+      "left": "Font",
+      "right": "Border"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 2,
+    "properties": [
+      {
+        "object": "ЭлементСтиля.StyleItem_842b340d28a25a37b7dd5b9e48f9a77a",
+        "property": "Вид"
+      },
+      {
+        "object": "ЭлементСтиля.StyleItem_f56afd50efe95a31b4c98d216b8803fa",
+        "property": "Вид"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ЭлементСтиля.StyleItem_842b340d28a25a37b7dd5b9e48f9a77a",
+        "class_ru": "ЭлементСтиля",
+        "kind": "StyleItem",
+        "name": "StyleItem_842b340d28a25a37b7dd5b9e48f9a77a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Вид",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ЭлементСтиля.StyleItem_f56afd50efe95a31b4c98d216b8803fa",
+        "class_ru": "ЭлементСтиля",
+        "kind": "StyleItem",
+        "name": "StyleItem_f56afd50efe95a31b4c98d216b8803fa",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Вид",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 2
+    }
+  }
+}

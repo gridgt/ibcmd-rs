@@ -1,0 +1,4813 @@
+{
+  "schema_version": 1,
+  "names": {
+    "AccountingRegister|Correspondence": "Корреспонденция",
+    "AccountingRegister|DataLockControlMode": "Режим управления блокировкой данных",
+    "AccountingRegister|EnableTotalsSplitting": "Разрешить разделение итогов",
+    "AccountingRegister|Explanation": "Пояснение",
+    "AccountingRegister|ExtendedListPresentation": "Расширенное представление списка",
+    "AccountingRegister|FullTextSearch": "Полнотекстовый поиск",
+    "AccountingRegister|IncludeHelpInContents": "Включать в содержание справки",
+    "AccountingRegister|ListPresentation": "Представление списка",
+    "AccountingRegister|PeriodAdjustmentLength": "Длина уточнения периода",
+    "AccountingRegister|UseStandardCommands": "Использовать стандартные команды",
+    "AccumulationRegister|DataLockControlMode": "Режим управления блокировкой данных",
+    "AccumulationRegister|EnableTotalsSplitting": "Разрешить разделение итогов",
+    "AccumulationRegister|Explanation": "Пояснение",
+    "AccumulationRegister|ExtendedListPresentation": "Расширенное представление списка",
+    "AccumulationRegister|FullTextSearch": "Полнотекстовый поиск",
+    "AccumulationRegister|IncludeHelpInContents": "Включать в содержание справки",
+    "AccumulationRegister|ListPresentation": "Представление списка",
+    "AccumulationRegister|UseStandardCommands": "Использовать стандартные команды",
+    "Attribute|ChoiceForm": "ФормаВыбора",
+    "Attribute|ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "Attribute|ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "Attribute|ChoiceParameters": "ПараметрыВыбора",
+    "Attribute|CreateOnInput": "СозданиеПриВводе",
+    "Attribute|DataHistory": "ИсторияДанных",
+    "Attribute|EditFormat": "ФорматРедактирования",
+    "Attribute|ExtendedEdit": "РасширенноеРедактирование",
+    "Attribute|FillChecking": "ПроверкаЗаполнения",
+    "Attribute|FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "Attribute|FillValue": "ЗначениеЗаполнения",
+    "Attribute|Format": "Формат",
+    "Attribute|FullTextSearch": "ПолнотекстовыйПоиск",
+    "Attribute|LinkByType": "СвязьПоТипу",
+    "Attribute|MarkNegatives": "ВыделятьОтрицательные",
+    "Attribute|Mask": "Маска",
+    "Attribute|MaxValue": "МаксимальноеЗначение",
+    "Attribute|MinValue": "МинимальноеЗначение",
+    "Attribute|MultiLine": "МногострочныйРежим",
+    "Attribute|PasswordMode": "РежимПароля",
+    "Attribute|QuickChoice": "БыстрыйВыбор",
+    "Attribute|ToolTip": "Подсказка",
+    "Attribute|TypeReductionMode": "РежимСокращенияТипа",
+    "Bot|Picture": "Картинка",
+    "Bot|Predefined": "Предопределенный",
+    "BusinessProcess|Autonumbering": "Автонумерация",
+    "BusinessProcess|CheckUnique": "Контроль уникальности",
+    "BusinessProcess|ChoiceDataGetModeOnInputByString": "Режим получения данных выбора при вводе по строке",
+    "BusinessProcess|ChoiceHistoryOnInput": "История выбора при вводе",
+    "BusinessProcess|CreateOnInput": "Создание при вводе",
+    "BusinessProcess|CreateTaskInPrivilegedMode": "Прив. режим при создании задач",
+    "BusinessProcess|DataHistory": "История данных",
+    "BusinessProcess|DataLockControlMode": "Режим управления блокировкой данных",
+    "BusinessProcess|EditType": "Способ редактирования",
+    "BusinessProcess|ExecuteAfterWriteDataHistoryVersionProcessing": "Выполнять обработку после записи версии истории данных",
+    "BusinessProcess|Explanation": "Пояснение",
+    "BusinessProcess|ExtendedListPresentation": "Расширенное представление списка",
+    "BusinessProcess|ExtendedObjectPresentation": "Расширенное представление объекта",
+    "BusinessProcess|FullTextSearch": "Полнотекстовый поиск",
+    "BusinessProcess|FullTextSearchOnInputByString": "Полнотекстовый поиск при вводе по строке",
+    "BusinessProcess|IncludeHelpInContents": "Включать в содержание справки",
+    "BusinessProcess|ListPresentation": "Представление списка",
+    "BusinessProcess|NumberAllowedLength": "Допустимая длина номера",
+    "BusinessProcess|NumberLength": "Длина номера",
+    "BusinessProcess|NumberPeriodicity": "Периодичность",
+    "BusinessProcess|NumberType": "Тип номера",
+    "BusinessProcess|ObjectPresentation": "Представление объекта",
+    "BusinessProcess|SearchStringModeOnInputByString": "Способ поиска строки при вводе по строке",
+    "BusinessProcess|UpdateDataHistoryImmediatelyAfterWrite": "Обновлять историю данных сразу после записи",
+    "BusinessProcess|UseStandardCommands": "Использовать стандартные команды",
+    "CalculationRegister|BasePeriod": "Базовый период",
+    "CalculationRegister|DataLockControlMode": "Режим управления блокировкой данных",
+    "CalculationRegister|Explanation": "Пояснение",
+    "CalculationRegister|ExtendedListPresentation": "Расширенное представление списка",
+    "CalculationRegister|FullTextSearch": "Полнотекстовый поиск",
+    "CalculationRegister|IncludeHelpInContents": "Включать в содержание справки",
+    "CalculationRegister|ListPresentation": "Представление списка",
+    "CalculationRegister|Periodicity": "Периодичность",
+    "CalculationRegister|UseStandardCommands": "Использовать стандартные команды",
+    "Catalog|Autonumbering": "Автонумерация",
+    "Catalog|CheckUnique": "Контроль уникальности",
+    "Catalog|ChoiceDataGetModeOnInputByString": "Режим получения данных выбора при вводе по строке",
+    "Catalog|ChoiceHistoryOnInput": "История выбора при вводе",
+    "Catalog|ChoiceMode": "Способ выбора",
+    "Catalog|CodeAllowedLength": "Допустимая длина кода",
+    "Catalog|CodeLength": "Длина кода",
+    "Catalog|CodeSeries": "Серии кодов",
+    "Catalog|CodeType": "Тип кода",
+    "Catalog|CreateOnInput": "Создание при вводе",
+    "Catalog|DataHistory": "История данных",
+    "Catalog|DataLockControlMode": "Режим управления блокировкой данных",
+    "Catalog|DefaultPresentation": "Основное представление",
+    "Catalog|DescriptionLength": "Длина наименования",
+    "Catalog|EditType": "Способ редактирования",
+    "Catalog|ExecuteAfterWriteDataHistoryVersionProcessing": "Выполнять обработку после записи версии истории данных",
+    "Catalog|Explanation": "Пояснение",
+    "Catalog|ExtendedListPresentation": "Расширенное представление списка",
+    "Catalog|ExtendedObjectPresentation": "Расширенное представление объекта",
+    "Catalog|FoldersOnTop": "Размещать группы сверху",
+    "Catalog|FullTextSearch": "Полнотекстовый поиск",
+    "Catalog|FullTextSearchOnInputByString": "Полнотекстовый поиск при вводе по строке",
+    "Catalog|Hierarchical": "Иерархический",
+    "Catalog|HierarchyType": "Вид иерархии",
+    "Catalog|IncludeHelpInContents": "Включать в содержание справки",
+    "Catalog|LevelCount": "Количество уровней",
+    "Catalog|LimitLevelCount": "Ограничивать кол-во уровней",
+    "Catalog|ListPresentation": "Представление списка",
+    "Catalog|ObjectPresentation": "Представление объекта",
+    "Catalog|PredefinedDataUpdate": "Обновление предопределенных данных",
+    "Catalog|QuickChoice": "Быстрый выбор",
+    "Catalog|SearchStringModeOnInputByString": "Способ поиска строки при вводе по строке",
+    "Catalog|SubordinationUse": "Использование подчинения",
+    "Catalog|UpdateDataHistoryImmediatelyAfterWrite": "Обновлять историю данных сразу после записи",
+    "Catalog|UseStandardCommands": "Использовать стандартные команды",
+    "ChartOfAccounts|AutoOrderByCode": "Автопорядок по коду",
+    "ChartOfAccounts|CheckUnique": "Контроль уникальности",
+    "ChartOfAccounts|ChoiceDataGetModeOnInputByString": "Режим получения данных выбора при вводе по строке",
+    "ChartOfAccounts|ChoiceHistoryOnInput": "История выбора при вводе",
+    "ChartOfAccounts|ChoiceMode": "Способ выбора",
+    "ChartOfAccounts|CodeLength": "Длина кода",
+    "ChartOfAccounts|CodeMask": "Маска кода",
+    "ChartOfAccounts|CodeSeries": "Серии кодов",
+    "ChartOfAccounts|CreateOnInput": "Создание при вводе",
+    "ChartOfAccounts|DataHistory": "История данных",
+    "ChartOfAccounts|DataLockControlMode": "Режим управления блокировкой данных",
+    "ChartOfAccounts|DefaultPresentation": "Основное представление",
+    "ChartOfAccounts|DescriptionLength": "Длина наименования",
+    "ChartOfAccounts|EditType": "Способ редактирования",
+    "ChartOfAccounts|ExecuteAfterWriteDataHistoryVersionProcessing": "Выполнять обработку после записи версии истории данных",
+    "ChartOfAccounts|Explanation": "Пояснение",
+    "ChartOfAccounts|ExtendedListPresentation": "Расширенное представление списка",
+    "ChartOfAccounts|ExtendedObjectPresentation": "Расширенное представление объекта",
+    "ChartOfAccounts|FullTextSearch": "Полнотекстовый поиск",
+    "ChartOfAccounts|FullTextSearchOnInputByString": "Полнотекстовый поиск при вводе по строке",
+    "ChartOfAccounts|IncludeHelpInContents": "Включать в содержание справки",
+    "ChartOfAccounts|ListPresentation": "Представление списка",
+    "ChartOfAccounts|MaxExtDimensionCount": "Макс. количество субконто",
+    "ChartOfAccounts|ObjectPresentation": "Представление объекта",
+    "ChartOfAccounts|OrderLength": "Длина порядка",
+    "ChartOfAccounts|PredefinedDataUpdate": "Обновление предопределенных данных",
+    "ChartOfAccounts|QuickChoice": "Быстрый выбор",
+    "ChartOfAccounts|SearchStringModeOnInputByString": "Способ поиска строки при вводе по строке",
+    "ChartOfAccounts|UpdateDataHistoryImmediatelyAfterWrite": "Обновлять историю данных сразу после записи",
+    "ChartOfAccounts|UseStandardCommands": "Использовать стандартные команды",
+    "ChartOfCalculationTypes|ActionPeriodUse": "Использует период действия",
+    "ChartOfCalculationTypes|ChoiceDataGetModeOnInputByString": "Режим получения данных выбора при вводе по строке",
+    "ChartOfCalculationTypes|ChoiceHistoryOnInput": "История выбора при вводе",
+    "ChartOfCalculationTypes|ChoiceMode": "Способ выбора",
+    "ChartOfCalculationTypes|CodeAllowedLength": "Допустимая длина кода",
+    "ChartOfCalculationTypes|CodeLength": "Длина кода",
+    "ChartOfCalculationTypes|CodeType": "Тип кода",
+    "ChartOfCalculationTypes|CreateOnInput": "Создание при вводе",
+    "ChartOfCalculationTypes|DataHistory": "История данных",
+    "ChartOfCalculationTypes|DataLockControlMode": "Режим управления блокировкой данных",
+    "ChartOfCalculationTypes|DefaultPresentation": "Основное представление",
+    "ChartOfCalculationTypes|DependenceOnCalculationTypes": "Зависимость от базы",
+    "ChartOfCalculationTypes|DescriptionLength": "Длина наименования",
+    "ChartOfCalculationTypes|EditType": "Способ редактирования",
+    "ChartOfCalculationTypes|ExecuteAfterWriteDataHistoryVersionProcessing": "Выполнять обработку после записи версии истории данных",
+    "ChartOfCalculationTypes|Explanation": "Пояснение",
+    "ChartOfCalculationTypes|ExtendedListPresentation": "Расширенное представление списка",
+    "ChartOfCalculationTypes|ExtendedObjectPresentation": "Расширенное представление объекта",
+    "ChartOfCalculationTypes|FullTextSearch": "Полнотекстовый поиск",
+    "ChartOfCalculationTypes|FullTextSearchOnInputByString": "Полнотекстовый поиск при вводе по строке",
+    "ChartOfCalculationTypes|IncludeHelpInContents": "Включать в содержание справки",
+    "ChartOfCalculationTypes|ListPresentation": "Представление списка",
+    "ChartOfCalculationTypes|ObjectPresentation": "Представление объекта",
+    "ChartOfCalculationTypes|PredefinedDataUpdate": "Обновление предопределенных данных",
+    "ChartOfCalculationTypes|QuickChoice": "Быстрый выбор",
+    "ChartOfCalculationTypes|SearchStringModeOnInputByString": "Способ поиска строки при вводе по строке",
+    "ChartOfCalculationTypes|UpdateDataHistoryImmediatelyAfterWrite": "Обновлять историю данных сразу после записи",
+    "ChartOfCalculationTypes|UseStandardCommands": "Использовать стандартные команды",
+    "ChartOfCharacteristicTypes|Autonumbering": "Автонумерация",
+    "ChartOfCharacteristicTypes|CheckUnique": "Контроль уникальности",
+    "ChartOfCharacteristicTypes|ChoiceDataGetModeOnInputByString": "Режим получения данных выбора при вводе по строке",
+    "ChartOfCharacteristicTypes|ChoiceHistoryOnInput": "История выбора при вводе",
+    "ChartOfCharacteristicTypes|ChoiceMode": "Способ выбора",
+    "ChartOfCharacteristicTypes|CodeAllowedLength": "Допустимая длина кода",
+    "ChartOfCharacteristicTypes|CodeLength": "Длина кода",
+    "ChartOfCharacteristicTypes|CodeSeries": "Серии кодов",
+    "ChartOfCharacteristicTypes|CreateOnInput": "Создание при вводе",
+    "ChartOfCharacteristicTypes|DataHistory": "История данных",
+    "ChartOfCharacteristicTypes|DataLockControlMode": "Режим управления блокировкой данных",
+    "ChartOfCharacteristicTypes|DefaultPresentation": "Основное представление",
+    "ChartOfCharacteristicTypes|DescriptionLength": "Длина наименования",
+    "ChartOfCharacteristicTypes|EditType": "Способ редактирования",
+    "ChartOfCharacteristicTypes|ExecuteAfterWriteDataHistoryVersionProcessing": "Выполнять обработку после записи версии истории данных",
+    "ChartOfCharacteristicTypes|Explanation": "Пояснение",
+    "ChartOfCharacteristicTypes|ExtendedListPresentation": "Расширенное представление списка",
+    "ChartOfCharacteristicTypes|ExtendedObjectPresentation": "Расширенное представление объекта",
+    "ChartOfCharacteristicTypes|FoldersOnTop": "Размещать группы сверху",
+    "ChartOfCharacteristicTypes|FullTextSearch": "Полнотекстовый поиск",
+    "ChartOfCharacteristicTypes|FullTextSearchOnInputByString": "Полнотекстовый поиск при вводе по строке",
+    "ChartOfCharacteristicTypes|Hierarchical": "Иерархический",
+    "ChartOfCharacteristicTypes|IncludeHelpInContents": "Включать в содержание справки",
+    "ChartOfCharacteristicTypes|ListPresentation": "Представление списка",
+    "ChartOfCharacteristicTypes|ObjectPresentation": "Представление объекта",
+    "ChartOfCharacteristicTypes|PredefinedDataUpdate": "Обновление предопределенных данных",
+    "ChartOfCharacteristicTypes|QuickChoice": "Быстрый выбор",
+    "ChartOfCharacteristicTypes|SearchStringModeOnInputByString": "Способ поиска строки при вводе по строке",
+    "ChartOfCharacteristicTypes|UpdateDataHistoryImmediatelyAfterWrite": "Обновлять историю данных сразу после записи",
+    "ChartOfCharacteristicTypes|UseStandardCommands": "Использовать стандартные команды",
+    "CommandGroup|Category": "Категория",
+    "CommandGroup|Picture": "Картинка",
+    "CommandGroup|Representation": "Отображение",
+    "CommandGroup|ToolTip": "Подсказка",
+    "CommonAttribute|AuthenticationSeparation": "Разделение аутентификации",
+    "CommonAttribute|AutoUse": "Автоиспользование",
+    "CommonAttribute|ChoiceFoldersAndItems": "Выбор групп и элементов",
+    "CommonAttribute|ChoiceHistoryOnInput": "История выбора при вводе",
+    "CommonAttribute|ConfigurationExtensionsSeparation": "Разделение расширений конфигурации",
+    "CommonAttribute|CreateOnInput": "Создание при вводе",
+    "CommonAttribute|DataHistory": "История данных",
+    "CommonAttribute|EditFormat": "Формат редактирования",
+    "CommonAttribute|ExtendedEdit": "Расширенное редактирование",
+    "CommonAttribute|FillChecking": "Проверка заполнения",
+    "CommonAttribute|FillFromFillingValue": "Заполнять из данных заполнения",
+    "CommonAttribute|FillValue": "Значение заполнения",
+    "CommonAttribute|Format": "Формат",
+    "CommonAttribute|FullTextSearch": "Полнотекстовый поиск",
+    "CommonAttribute|Indexing": "Индексировать",
+    "CommonAttribute|MarkNegatives": "Выделять отрицательные",
+    "CommonAttribute|Mask": "Маска",
+    "CommonAttribute|MaxValue": "Максимальное значение",
+    "CommonAttribute|MinValue": "Минимальное значение",
+    "CommonAttribute|MultiLine": "Многострочный режим",
+    "CommonAttribute|PasswordMode": "Режим пароля",
+    "CommonAttribute|QuickChoice": "Быстрый выбор",
+    "CommonAttribute|SeparatedDataUse": "Использование разделяемых данных",
+    "CommonAttribute|ToolTip": "Подсказка",
+    "CommonAttribute|UsersSeparation": "Разделение пользователей",
+    "CommonCommand|IncludeHelpInContents": "Включать в содержание справки",
+    "CommonCommand|ModifiesData": "Изменяет данные",
+    "CommonCommand|OnMainServerUnavalableBehavior": "Поведение при недоступности основного сервера",
+    "CommonCommand|ParameterUseMode": "Режим использования параметра",
+    "CommonCommand|Picture": "Картинка",
+    "CommonCommand|Representation": "Отображение",
+    "CommonCommand|ToolTip": "Подсказка",
+    "CommonForm|Explanation": "Пояснение",
+    "CommonForm|ExtendedPresentation": "Расширенное представление",
+    "CommonForm|FormType": "Форма",
+    "CommonForm|IncludeHelpInContents": "Включать в содержание справки",
+    "CommonForm|UsePurposes": "Назначения использования",
+    "CommonForm|UseStandardCommands": "Использовать стандартные команды",
+    "CommonModule|ClientManagedApplication": "Клиент",
+    "CommonModule|ClientOrdinaryApplication": "Клиент (обычное приложение)",
+    "CommonModule|ExternalConnection": "Внешнее соединение",
+    "CommonModule|Global": "Глобальный",
+    "CommonModule|Privileged": "Привилегированный",
+    "CommonModule|ReturnValuesReuse": "Повторное использование возвращаемых значений",
+    "CommonModule|Server": "Сервер",
+    "CommonModule|ServerCall": "Вызов сервера",
+    "CommonPicture|AvailabilityForAppearance": "Доступность для оформления",
+    "CommonPicture|AvailabilityForChoice": "Доступность для выбора",
+    "Constant|ChoiceFoldersAndItems": "Выбор групп и элементов",
+    "Constant|ChoiceHistoryOnInput": "История выбора при вводе",
+    "Constant|DataHistory": "История данных",
+    "Constant|DataLockControlMode": "Режим управления блокировкой данных",
+    "Constant|EditFormat": "Формат редактирования",
+    "Constant|ExecuteAfterWriteDataHistoryVersionProcessing": "Выполнять обработку после записи версии истории данных",
+    "Constant|Explanation": "Пояснение",
+    "Constant|ExtendedEdit": "Расширенное редактирование",
+    "Constant|ExtendedPresentation": "Расширенное представление",
+    "Constant|FillChecking": "Проверка заполнения",
+    "Constant|Format": "Формат",
+    "Constant|MarkNegatives": "Выделять отрицательные",
+    "Constant|Mask": "Маска",
+    "Constant|MaxValue": "Максимальное значение",
+    "Constant|MinValue": "Минимальное значение",
+    "Constant|MultiLine": "Многострочный режим",
+    "Constant|PasswordMode": "Режим пароля",
+    "Constant|QuickChoice": "Быстрый выбор",
+    "Constant|ToolTip": "Подсказка",
+    "Constant|UpdateDataHistoryImmediatelyAfterWrite": "Обновлять историю данных сразу после записи",
+    "Constant|UseStandardCommands": "Использовать стандартные команды",
+    "DataProcessor|Explanation": "Пояснение",
+    "DataProcessor|ExtendedPresentation": "Расширенное представление",
+    "DataProcessor|IncludeHelpInContents": "Включать в содержание справки",
+    "DataProcessor|UseStandardCommands": "Использовать стандартные команды",
+    "DocumentJournal|Explanation": "Пояснение",
+    "DocumentJournal|ExtendedListPresentation": "Расширенное представление списка",
+    "DocumentJournal|IncludeHelpInContents": "Включать в содержание справки",
+    "DocumentJournal|ListPresentation": "Представление списка",
+    "DocumentJournal|UseStandardCommands": "Использовать стандартные команды",
+    "DocumentNumerator|CheckUnique": "Контроль уникальности",
+    "DocumentNumerator|NumberAllowedLength": "Допустимая длина номера",
+    "DocumentNumerator|NumberLength": "Длина номера",
+    "DocumentNumerator|NumberPeriodicity": "Периодичность",
+    "DocumentNumerator|NumberType": "Тип номера",
+    "Document|Autonumbering": "Автонумерация",
+    "Document|CheckUnique": "Контроль уникальности",
+    "Document|ChoiceDataGetModeOnInputByString": "Режим получения данных выбора при вводе по строке",
+    "Document|ChoiceHistoryOnInput": "История выбора при вводе",
+    "Document|CreateOnInput": "Создание при вводе",
+    "Document|DataHistory": "История данных",
+    "Document|DataLockControlMode": "Режим управления блокировкой данных",
+    "Document|ExecuteAfterWriteDataHistoryVersionProcessing": "Выполнять обработку после записи версии истории данных",
+    "Document|Explanation": "Пояснение",
+    "Document|ExtendedListPresentation": "Расширенное представление списка",
+    "Document|ExtendedObjectPresentation": "Расширенное представление объекта",
+    "Document|FullTextSearch": "Полнотекстовый поиск",
+    "Document|FullTextSearchOnInputByString": "Полнотекстовый поиск при вводе по строке",
+    "Document|IncludeHelpInContents": "Включать в содержание справки",
+    "Document|ListPresentation": "Представление списка",
+    "Document|NumberAllowedLength": "Допустимая длина номера",
+    "Document|NumberLength": "Длина номера",
+    "Document|NumberPeriodicity": "Периодичность",
+    "Document|NumberType": "Тип номера",
+    "Document|ObjectPresentation": "Представление объекта",
+    "Document|PostInPrivilegedMode": "Прив. режим при проведении",
+    "Document|Posting": "Проведение",
+    "Document|RealTimePosting": "Оперативное проведение",
+    "Document|RegisterRecordsDeletion": "Удаление движений",
+    "Document|RegisterRecordsWritingOnPost": "Запись движений при проведении",
+    "Document|SearchStringModeOnInputByString": "Способ поиска строки при вводе по строке",
+    "Document|SequenceFilling": "Заполнение последовательностей",
+    "Document|UnpostInPrivilegedMode": "Прив. режим при отмене проведения",
+    "Document|UpdateDataHistoryImmediatelyAfterWrite": "Обновлять историю данных сразу после записи",
+    "Document|UseStandardCommands": "Использовать стандартные команды",
+    "Enum|ChoiceHistoryOnInput": "История выбора при вводе",
+    "Enum|ChoiceMode": "Способ выбора",
+    "Enum|Explanation": "Пояснение",
+    "Enum|ExtendedListPresentation": "Расширенное представление списка",
+    "Enum|ListPresentation": "Представление списка",
+    "Enum|QuickChoice": "Быстрый выбор",
+    "Enum|UseStandardCommands": "Использовать стандартные команды",
+    "EventSubscription|Handler": "Обработчик",
+    "ExchangePlan|ChoiceDataGetModeOnInputByString": "Режим получения данных выбора при вводе по строке",
+    "ExchangePlan|ChoiceHistoryOnInput": "История выбора при вводе",
+    "ExchangePlan|ChoiceMode": "Способ выбора",
+    "ExchangePlan|CodeAllowedLength": "Допустимая длина кода",
+    "ExchangePlan|CodeLength": "Длина кода",
+    "ExchangePlan|CreateOnInput": "Создание при вводе",
+    "ExchangePlan|DataHistory": "История данных",
+    "ExchangePlan|DataLockControlMode": "Режим управления блокировкой данных",
+    "ExchangePlan|DefaultPresentation": "Основное представление плана обмена",
+    "ExchangePlan|DescriptionLength": "Длина наименования",
+    "ExchangePlan|DistributedInfoBase": "Распределенная ИБ",
+    "ExchangePlan|EditType": "Способ редактирования",
+    "ExchangePlan|ExecuteAfterWriteDataHistoryVersionProcessing": "Выполнять обработку после записи версии истории данных",
+    "ExchangePlan|Explanation": "Пояснение",
+    "ExchangePlan|ExtendedListPresentation": "Расширенное представление списка",
+    "ExchangePlan|ExtendedObjectPresentation": "Расширенное представление объекта",
+    "ExchangePlan|FullTextSearch": "Полнотекстовый поиск",
+    "ExchangePlan|FullTextSearchOnInputByString": "Полнотекстовый поиск при вводе по строке",
+    "ExchangePlan|IncludeHelpInContents": "Включать в содержание справки",
+    "ExchangePlan|ListPresentation": "Представление списка",
+    "ExchangePlan|ObjectPresentation": "Представление объекта",
+    "ExchangePlan|QuickChoice": "Быстрый выбор",
+    "ExchangePlan|SearchStringModeOnInputByString": "Способ поиска строки при вводе по строке",
+    "ExchangePlan|UpdateDataHistoryImmediatelyAfterWrite": "Обновлять историю данных сразу после записи",
+    "ExchangePlan|UseStandardCommands": "Использовать стандартные команды",
+    "ExternalDataSource|DataLockControlMode": "Режим управления блокировкой данных",
+    "FilterCriterion|Explanation": "Пояснение",
+    "FilterCriterion|ExtendedListPresentation": "Расширенное представление списка",
+    "FilterCriterion|ListPresentation": "Представление списка",
+    "FilterCriterion|UseStandardCommands": "Использовать стандартные команды",
+    "FunctionalOption|PrivilegedGetMode": "Привилегированный режим при получении",
+    "HTTPService|ReuseSessions": "Повторное использование сеансов",
+    "HTTPService|RootURL": "Корневой URL",
+    "HTTPService|SessionMaxAge": "Время жизни сеанса",
+    "InformationRegister|DataHistory": "История данных",
+    "InformationRegister|DataLockControlMode": "Режим управления блокировкой данных",
+    "InformationRegister|EditType": "Способ редактирования",
+    "InformationRegister|EnableTotalsSliceFirst": "Разрешить итоги: срез первых",
+    "InformationRegister|EnableTotalsSliceLast": "Разрешить итоги: срез последних",
+    "InformationRegister|ExecuteAfterWriteDataHistoryVersionProcessing": "Выполнять обработку после записи версии истории данных",
+    "InformationRegister|Explanation": "Пояснение",
+    "InformationRegister|ExtendedListPresentation": "Расширенное представление списка",
+    "InformationRegister|ExtendedRecordPresentation": "Расширенное представление записи",
+    "InformationRegister|FullTextSearch": "Полнотекстовый поиск",
+    "InformationRegister|IncludeHelpInContents": "Включать в содержание справки",
+    "InformationRegister|InformationRegisterPeriodicity": "Периодичность",
+    "InformationRegister|ListPresentation": "Представление списка",
+    "InformationRegister|RecordPresentation": "Представление записи",
+    "InformationRegister|UpdateDataHistoryImmediatelyAfterWrite": "Обновлять историю данных сразу после записи",
+    "InformationRegister|UseStandardCommands": "Использовать стандартные команды",
+    "IntegrationService|ExternalIntegrationServiceAddress": "Адрес внешнего сервиса интеграции",
+    "Report|Explanation": "Пояснение",
+    "Report|ExtendedPresentation": "Расширенное представление",
+    "Report|IncludeHelpInContents": "Включать в содержание справки",
+    "Report|UseStandardCommands": "Использовать стандартные команды",
+    "ScheduledJob|Description": "Наименование",
+    "ScheduledJob|Key": "Ключ",
+    "ScheduledJob|MethodName": "Имя метода",
+    "ScheduledJob|Predefined": "Предопределенное",
+    "ScheduledJob|RestartCountOnFailure": "Количество повторов при аварийном завершении",
+    "ScheduledJob|RestartIntervalOnFailure": "Интервал повтора при аварийном завершении",
+    "ScheduledJob|Use": "Использование",
+    "Sequence|DataLockControlMode": "Режим управления блокировкой данных",
+    "Sequence|MoveBoundaryOnPosting": "Перемещение границы при проведении",
+    "Subsystem|Explanation": "Пояснение",
+    "Subsystem|IncludeHelpInContents": "Включать в содержание справки",
+    "Subsystem|IncludeInCommandInterface": "Включать в командный интерфейс",
+    "Subsystem|Picture": "Картинка",
+    "Subsystem|UseOneCommand": "Подсистема с одной командой",
+    "Task|Autonumbering": "Автонумерация",
+    "Task|CheckUnique": "Контроль уникальности",
+    "Task|ChoiceDataGetModeOnInputByString": "Режим получения данных выбора при вводе по строке",
+    "Task|ChoiceHistoryOnInput": "История выбора при вводе",
+    "Task|CreateOnInput": "Создание при вводе",
+    "Task|DataHistory": "История данных",
+    "Task|DataLockControlMode": "Режим управления блокировкой данных",
+    "Task|DefaultPresentation": "Основное представление",
+    "Task|DescriptionLength": "Длина наименования",
+    "Task|EditType": "Способ редактирования",
+    "Task|ExecuteAfterWriteDataHistoryVersionProcessing": "Выполнять обработку после записи версии истории данных",
+    "Task|Explanation": "Пояснение",
+    "Task|ExtendedListPresentation": "Расширенное представление списка",
+    "Task|ExtendedObjectPresentation": "Расширенное представление объекта",
+    "Task|FullTextSearch": "Полнотекстовый поиск",
+    "Task|FullTextSearchOnInputByString": "Полнотекстовый поиск при вводе по строке",
+    "Task|IncludeHelpInContents": "Включать в содержание справки",
+    "Task|ListPresentation": "Представление списка",
+    "Task|NumberAllowedLength": "Допустимая длина номера",
+    "Task|NumberLength": "Длина номера",
+    "Task|NumberType": "Тип номера",
+    "Task|ObjectPresentation": "Представление объекта",
+    "Task|SearchStringModeOnInputByString": "Способ поиска строки при вводе по строке",
+    "Task|TaskNumberAutoPrefix": "Авто префикс",
+    "Task|UpdateDataHistoryImmediatelyAfterWrite": "Обновлять историю данных сразу после записи",
+    "Task|UseStandardCommands": "Использовать стандартные команды",
+    "WSReference|LocationURL": "URL источника",
+    "WebService|DescriptorFileName": "Имя файла публикации",
+    "WebService|Namespace": "URI пространства имен",
+    "WebService|ReuseSessions": "Повторное использование сеансов",
+    "WebService|SessionMaxAge": "Время жизни сеанса",
+    "WebSocketClient|AutoConnect": "Подключать автоматически",
+    "WebSocketClient|Password": "Пароль",
+    "WebSocketClient|Predefined": "Предопределенный",
+    "WebSocketClient|ServerURL": "URL сервера",
+    "WebSocketClient|Timeout": "Таймаут (секунд)",
+    "WebSocketClient|UseOSAuthentication": "Использовать аутентификацию ОС",
+    "WebSocketClient|UseOSProxy": "Использовать прокси ОС",
+    "WebSocketClient|User": "Пользователь",
+    "XDTOPackage|Namespace": "URI пространства имен"
+  },
+  "values": {
+    "AccountingRegister|Correspondence|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "AccountingRegister|Correspondence|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "AccountingRegister|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "AccountingRegister|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "AccountingRegister|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "AccountingRegister|EnableTotalsSplitting|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "AccountingRegister|EnableTotalsSplitting|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "AccountingRegister|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "AccountingRegister|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "AccountingRegister|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "AccountingRegister|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "AccountingRegister|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "AccountingRegister|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "AccountingRegister|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "AccountingRegister|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "AccountingRegister|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "AccountingRegister|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "AccountingRegister|PeriodAdjustmentLength|-1": {
+      "form": "prefixed",
+      "value": "0"
+    },
+    "AccountingRegister|PeriodAdjustmentLength|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "AccountingRegister|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "AccountingRegister|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "AccumulationRegister|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "AccumulationRegister|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "AccumulationRegister|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "AccumulationRegister|EnableTotalsSplitting|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "AccumulationRegister|EnableTotalsSplitting|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "AccumulationRegister|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "AccumulationRegister|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "AccumulationRegister|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "AccumulationRegister|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "AccumulationRegister|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "AccumulationRegister|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "AccumulationRegister|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "AccumulationRegister|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "AccumulationRegister|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "AccumulationRegister|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "AccumulationRegister|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "AccumulationRegister|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Attribute|ChoiceForm|CommonForm.ОбщаяФорма2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма2_UpdateDBCfg"
+    },
+    "Attribute|ChoiceForm|CommonForm.ОбщаяФорма_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяФорма_UpdateDBCfg"
+    },
+    "Attribute|ChoiceForm|empty": {
+      "form": "bare",
+      "value": "Пустое значение"
+    },
+    "Attribute|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Attribute|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Catalog.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ChartOfAccounts.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ChartOfAccounts.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ChartOfAccounts.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ChartOfCalculationTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ChartOfCalculationTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ChartOfCalculationTypes.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ChartOfCharacteristicTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ChartOfCharacteristicTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ChartOfCharacteristicTypes.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ExchangePlan.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ExchangePlan.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">ExchangePlan.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameterLinks|<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameters|<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ChoiceParameters|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Attribute|CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Attribute|CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Attribute|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Attribute|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Attribute|EditFormat|EditFormat": {
+      "form": "localized",
+      "value": "\"ru\" - \"EditFormat\""
+    },
+    "Attribute|EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|ExtendedEdit|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "Attribute|ExtendedEdit|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "Attribute|FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "Attribute|FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "Attribute|FillFromFillingValue|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "Attribute|FillFromFillingValue|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "Attribute|FillValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "Attribute|FillValue|Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ПеречислениеСсылка.Перечисление_UpdateDBCfg.Значение_UpdateDBCfg"
+    },
+    "Attribute|FillValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "Attribute|Format|Format": {
+      "form": "localized",
+      "value": "\"ru\" - \"Format\""
+    },
+    "Attribute|Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Attribute|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Attribute|LinkByType|<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Catalog.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfAccounts.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfAccounts.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfAccounts.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfAccounts.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfCalculationTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfCalculationTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfCalculationTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfCalculationTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfCharacteristicTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfCharacteristicTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfCharacteristicTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ChartOfCharacteristicTypes.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ExchangePlan.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ExchangePlan.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ExchangePlan.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>ExchangePlan.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|LinkByType|<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|MarkNegatives|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "Attribute|MarkNegatives|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "Attribute|Mask|Mask": {
+      "form": "bare",
+      "value": "\"Mask\""
+    },
+    "Attribute|Mask|empty": {
+      "form": "bare",
+      "value": "\"\""
+    },
+    "Attribute|MaxValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "Attribute|MaxValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "Attribute|MinValue|A": {
+      "form": "bare",
+      "value": "\"A\""
+    },
+    "Attribute|MinValue|empty": {
+      "form": "bare",
+      "value": "Ошибочное значение"
+    },
+    "Attribute|MultiLine|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "Attribute|MultiLine|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "Attribute|PasswordMode|false": {
+      "form": "bare",
+      "value": "Ложь"
+    },
+    "Attribute|PasswordMode|true": {
+      "form": "bare",
+      "value": "Истина"
+    },
+    "Attribute|QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Attribute|QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Attribute|QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Attribute|ToolTip|ToolTip": {
+      "form": "localized",
+      "value": "\"ru\" - \"ToolTip\""
+    },
+    "Attribute|ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Attribute|TypeReductionMode|DeleteData": {
+      "form": "bare",
+      "value": "Удалять данные"
+    },
+    "Attribute|TypeReductionMode|Deny": {
+      "form": "bare",
+      "value": "Запрещать"
+    },
+    "Attribute|TypeReductionMode|TransformValues": {
+      "form": "bare",
+      "value": "Преобразовывать значения"
+    },
+    "Bot|Picture|<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ОбщаяКартинка2_UpdateDBCfg"
+    },
+    "Bot|Picture|<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ОбщаяКартинка_UpdateDBCfg"
+    },
+    "Bot|Picture|<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогИнформация"
+    },
+    "Bot|Picture|<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогВопрос"
+    },
+    "Bot|Picture|<xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогСтоп"
+    },
+    "Bot|Picture|<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "Информация"
+    },
+    "Bot|Picture|CommonPicture.ОбщаяКартинка2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяКартинка2_UpdateDBCfg"
+    },
+    "Bot|Picture|CommonPicture.ОбщаяКартинка_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяКартинка_UpdateDBCfg"
+    },
+    "Bot|Picture|StdPicture.DialogInformation": {
+      "form": "bare",
+      "value": "ДиалогИнформация"
+    },
+    "Bot|Picture|StdPicture.DialogQuestion": {
+      "form": "bare",
+      "value": "ДиалогВопрос"
+    },
+    "Bot|Picture|StdPicture.DialogStop": {
+      "form": "bare",
+      "value": "ДиалогСтоп"
+    },
+    "Bot|Picture|StdPicture.Information": {
+      "form": "bare",
+      "value": "Информация"
+    },
+    "Bot|Picture|empty": {
+      "form": "bare",
+      "value": "Нет картинки"
+    },
+    "Bot|Predefined|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Bot|Predefined|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "BusinessProcess|Autonumbering|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "BusinessProcess|Autonumbering|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "BusinessProcess|CheckUnique|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "BusinessProcess|CheckUnique|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "BusinessProcess|ChoiceDataGetModeOnInputByString|Background": {
+      "form": "bare",
+      "value": "Фоновый"
+    },
+    "BusinessProcess|ChoiceDataGetModeOnInputByString|Directly": {
+      "form": "bare",
+      "value": "Непосредственно"
+    },
+    "BusinessProcess|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "BusinessProcess|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "BusinessProcess|CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "BusinessProcess|CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "BusinessProcess|CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "BusinessProcess|CreateTaskInPrivilegedMode|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "BusinessProcess|CreateTaskInPrivilegedMode|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "BusinessProcess|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "BusinessProcess|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "BusinessProcess|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "BusinessProcess|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "BusinessProcess|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "BusinessProcess|EditType|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "BusinessProcess|EditType|InDialog": {
+      "form": "bare",
+      "value": "В диалоге"
+    },
+    "BusinessProcess|EditType|InList": {
+      "form": "bare",
+      "value": "В списке"
+    },
+    "BusinessProcess|ExecuteAfterWriteDataHistoryVersionProcessing|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "BusinessProcess|ExecuteAfterWriteDataHistoryVersionProcessing|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "BusinessProcess|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "BusinessProcess|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "BusinessProcess|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "BusinessProcess|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "BusinessProcess|ExtendedObjectPresentation|ExtendedObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedObjectPresentation"
+    },
+    "BusinessProcess|ExtendedObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "BusinessProcess|FullTextSearchOnInputByString|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "BusinessProcess|FullTextSearchOnInputByString|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "BusinessProcess|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "BusinessProcess|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "BusinessProcess|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "BusinessProcess|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "BusinessProcess|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "BusinessProcess|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "BusinessProcess|NumberAllowedLength|Fixed": {
+      "form": "bare",
+      "value": "Фиксированная"
+    },
+    "BusinessProcess|NumberAllowedLength|Variable": {
+      "form": "bare",
+      "value": "Переменная"
+    },
+    "BusinessProcess|NumberLength|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "BusinessProcess|NumberLength|100": {
+      "form": "prefixed",
+      "value": "100"
+    },
+    "BusinessProcess|NumberLength|634": {
+      "form": "prefixed",
+      "value": "634"
+    },
+    "BusinessProcess|NumberLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "BusinessProcess|NumberPeriodicity|Day": {
+      "form": "bare",
+      "value": "В пределах дня"
+    },
+    "BusinessProcess|NumberPeriodicity|Month": {
+      "form": "bare",
+      "value": "В пределах месяца"
+    },
+    "BusinessProcess|NumberPeriodicity|Nonperiodical": {
+      "form": "bare",
+      "value": "Непериодический"
+    },
+    "BusinessProcess|NumberPeriodicity|Quarter": {
+      "form": "bare",
+      "value": "В пределах квартала"
+    },
+    "BusinessProcess|NumberPeriodicity|Year": {
+      "form": "bare",
+      "value": "В пределах года"
+    },
+    "BusinessProcess|NumberType|Number": {
+      "form": "bare",
+      "value": "Число"
+    },
+    "BusinessProcess|NumberType|String": {
+      "form": "bare",
+      "value": "Строка"
+    },
+    "BusinessProcess|ObjectPresentation|ObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ObjectPresentation"
+    },
+    "BusinessProcess|ObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "BusinessProcess|SearchStringModeOnInputByString|AnyPart": {
+      "form": "bare",
+      "value": "Любая часть"
+    },
+    "BusinessProcess|SearchStringModeOnInputByString|Begin": {
+      "form": "bare",
+      "value": "Начало"
+    },
+    "BusinessProcess|UpdateDataHistoryImmediatelyAfterWrite|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "BusinessProcess|UpdateDataHistoryImmediatelyAfterWrite|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "BusinessProcess|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "BusinessProcess|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CalculationRegister|BasePeriod|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CalculationRegister|BasePeriod|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CalculationRegister|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "CalculationRegister|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "CalculationRegister|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "CalculationRegister|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "CalculationRegister|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "CalculationRegister|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "CalculationRegister|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "CalculationRegister|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CalculationRegister|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "CalculationRegister|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CalculationRegister|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CalculationRegister|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "CalculationRegister|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "CalculationRegister|Periodicity|Day": {
+      "form": "bare",
+      "value": "День"
+    },
+    "CalculationRegister|Periodicity|Month": {
+      "form": "bare",
+      "value": "Месяц"
+    },
+    "CalculationRegister|Periodicity|Quarter": {
+      "form": "bare",
+      "value": "Квартал"
+    },
+    "CalculationRegister|Periodicity|Year": {
+      "form": "bare",
+      "value": "Год"
+    },
+    "CalculationRegister|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CalculationRegister|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Catalog|Autonumbering|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Catalog|Autonumbering|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Catalog|CheckUnique|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Catalog|CheckUnique|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Catalog|ChoiceDataGetModeOnInputByString|Background": {
+      "form": "bare",
+      "value": "Фоновый"
+    },
+    "Catalog|ChoiceDataGetModeOnInputByString|Directly": {
+      "form": "bare",
+      "value": "Непосредственно"
+    },
+    "Catalog|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Catalog|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Catalog|ChoiceMode|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "Catalog|ChoiceMode|FromForm": {
+      "form": "bare",
+      "value": "Из формы"
+    },
+    "Catalog|ChoiceMode|QuickChoice": {
+      "form": "bare",
+      "value": "Быстрый выбор"
+    },
+    "Catalog|CodeAllowedLength|Fixed": {
+      "form": "bare",
+      "value": "Фиксированная"
+    },
+    "Catalog|CodeAllowedLength|Variable": {
+      "form": "bare",
+      "value": "Переменная"
+    },
+    "Catalog|CodeLength|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "Catalog|CodeLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "Catalog|CodeLength|50": {
+      "form": "prefixed",
+      "value": "50"
+    },
+    "Catalog|CodeLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "Catalog|CodeSeries|WholeCatalog": {
+      "form": "bare",
+      "value": "Во всем справочнике"
+    },
+    "Catalog|CodeSeries|WithinOwnerSubordination": {
+      "form": "bare",
+      "value": "В пределах подчинения владельцу"
+    },
+    "Catalog|CodeSeries|WithinSubordination": {
+      "form": "bare",
+      "value": "В пределах подчинения"
+    },
+    "Catalog|CodeType|Number": {
+      "form": "bare",
+      "value": "Число"
+    },
+    "Catalog|CodeType|String": {
+      "form": "bare",
+      "value": "Строка"
+    },
+    "Catalog|CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Catalog|CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Catalog|CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Catalog|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Catalog|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Catalog|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "Catalog|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "Catalog|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "Catalog|DefaultPresentation|AsCode": {
+      "form": "bare",
+      "value": "В виде кода"
+    },
+    "Catalog|DefaultPresentation|AsDescription": {
+      "form": "bare",
+      "value": "В виде наименования"
+    },
+    "Catalog|DescriptionLength|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "Catalog|DescriptionLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "Catalog|DescriptionLength|50": {
+      "form": "prefixed",
+      "value": "50"
+    },
+    "Catalog|DescriptionLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "Catalog|EditType|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "Catalog|EditType|InDialog": {
+      "form": "bare",
+      "value": "В диалоге"
+    },
+    "Catalog|EditType|InList": {
+      "form": "bare",
+      "value": "В списке"
+    },
+    "Catalog|ExecuteAfterWriteDataHistoryVersionProcessing|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Catalog|ExecuteAfterWriteDataHistoryVersionProcessing|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Catalog|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "Catalog|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Catalog|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "Catalog|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Catalog|ExtendedObjectPresentation|ExtendedObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedObjectPresentation"
+    },
+    "Catalog|ExtendedObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Catalog|FoldersOnTop|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Catalog|FoldersOnTop|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Catalog|FullTextSearchOnInputByString|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Catalog|FullTextSearchOnInputByString|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Catalog|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Catalog|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Catalog|Hierarchical|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Catalog|Hierarchical|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Catalog|HierarchyType|HierarchyFoldersAndItems": {
+      "form": "bare",
+      "value": "Иерархия групп и элементов"
+    },
+    "Catalog|HierarchyType|HierarchyOfItems": {
+      "form": "bare",
+      "value": "Иерархия элементов"
+    },
+    "Catalog|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Catalog|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Catalog|LevelCount|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "Catalog|LevelCount|10": {
+      "form": "prefixed",
+      "value": "10"
+    },
+    "Catalog|LevelCount|2": {
+      "form": "prefixed",
+      "value": "2"
+    },
+    "Catalog|LevelCount|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "Catalog|LimitLevelCount|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Catalog|LimitLevelCount|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Catalog|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "Catalog|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Catalog|ObjectPresentation|ObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ObjectPresentation"
+    },
+    "Catalog|ObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Catalog|PredefinedDataUpdate|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Catalog|PredefinedDataUpdate|AutoUpdate": {
+      "form": "bare",
+      "value": "Обновлять автоматически"
+    },
+    "Catalog|PredefinedDataUpdate|DontAutoUpdate": {
+      "form": "bare",
+      "value": "Не обновлять автоматически"
+    },
+    "Catalog|QuickChoice|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Catalog|QuickChoice|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Catalog|SearchStringModeOnInputByString|AnyPart": {
+      "form": "bare",
+      "value": "Любая часть"
+    },
+    "Catalog|SearchStringModeOnInputByString|Begin": {
+      "form": "bare",
+      "value": "Начало"
+    },
+    "Catalog|SubordinationUse|ToFolders": {
+      "form": "bare",
+      "value": "Группам"
+    },
+    "Catalog|SubordinationUse|ToFoldersAndItems": {
+      "form": "bare",
+      "value": "Группам и элементам"
+    },
+    "Catalog|SubordinationUse|ToItems": {
+      "form": "bare",
+      "value": "Элементам"
+    },
+    "Catalog|UpdateDataHistoryImmediatelyAfterWrite|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Catalog|UpdateDataHistoryImmediatelyAfterWrite|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Catalog|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Catalog|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfAccounts|AutoOrderByCode|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfAccounts|AutoOrderByCode|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfAccounts|CheckUnique|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfAccounts|CheckUnique|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfAccounts|ChoiceDataGetModeOnInputByString|Background": {
+      "form": "bare",
+      "value": "Фоновый"
+    },
+    "ChartOfAccounts|ChoiceDataGetModeOnInputByString|Directly": {
+      "form": "bare",
+      "value": "Непосредственно"
+    },
+    "ChartOfAccounts|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ChartOfAccounts|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfAccounts|ChoiceMode|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "ChartOfAccounts|ChoiceMode|FromForm": {
+      "form": "bare",
+      "value": "Из формы"
+    },
+    "ChartOfAccounts|ChoiceMode|QuickChoice": {
+      "form": "bare",
+      "value": "Быстрый выбор"
+    },
+    "ChartOfAccounts|CodeLength|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "ChartOfAccounts|CodeLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "ChartOfAccounts|CodeLength|50": {
+      "form": "prefixed",
+      "value": "50"
+    },
+    "ChartOfAccounts|CodeLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "ChartOfAccounts|CodeMask|CodeMask": {
+      "form": "quoted",
+      "value": "CodeMask"
+    },
+    "ChartOfAccounts|CodeMask|empty": {
+      "form": "quoted",
+      "value": ""
+    },
+    "ChartOfAccounts|CodeSeries|WholeChartOfAccounts": {
+      "form": "bare",
+      "value": "Во всем плане счетов"
+    },
+    "ChartOfAccounts|CodeSeries|WithinSubordination": {
+      "form": "bare",
+      "value": "В пределах подчинения"
+    },
+    "ChartOfAccounts|CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ChartOfAccounts|CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfAccounts|CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfAccounts|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfAccounts|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfAccounts|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "ChartOfAccounts|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "ChartOfAccounts|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "ChartOfAccounts|DefaultPresentation|AsCode": {
+      "form": "bare",
+      "value": "В виде кода"
+    },
+    "ChartOfAccounts|DefaultPresentation|AsDescription": {
+      "form": "bare",
+      "value": "В виде наименования"
+    },
+    "ChartOfAccounts|DescriptionLength|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "ChartOfAccounts|DescriptionLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "ChartOfAccounts|DescriptionLength|50": {
+      "form": "prefixed",
+      "value": "50"
+    },
+    "ChartOfAccounts|DescriptionLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "ChartOfAccounts|EditType|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "ChartOfAccounts|EditType|InDialog": {
+      "form": "bare",
+      "value": "В диалоге"
+    },
+    "ChartOfAccounts|EditType|InList": {
+      "form": "bare",
+      "value": "В списке"
+    },
+    "ChartOfAccounts|ExecuteAfterWriteDataHistoryVersionProcessing|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfAccounts|ExecuteAfterWriteDataHistoryVersionProcessing|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfAccounts|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "ChartOfAccounts|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfAccounts|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "ChartOfAccounts|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfAccounts|ExtendedObjectPresentation|ExtendedObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedObjectPresentation"
+    },
+    "ChartOfAccounts|ExtendedObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfAccounts|FullTextSearchOnInputByString|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfAccounts|FullTextSearchOnInputByString|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfAccounts|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfAccounts|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfAccounts|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfAccounts|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfAccounts|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "ChartOfAccounts|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfAccounts|MaxExtDimensionCount|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "ChartOfAccounts|MaxExtDimensionCount|2": {
+      "form": "prefixed",
+      "value": "2"
+    },
+    "ChartOfAccounts|MaxExtDimensionCount|2147483647": {
+      "form": "prefixed",
+      "value": "2147483647"
+    },
+    "ChartOfAccounts|ObjectPresentation|ObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ObjectPresentation"
+    },
+    "ChartOfAccounts|ObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfAccounts|OrderLength|-1": {
+      "form": "prefixed",
+      "value": "-1"
+    },
+    "ChartOfAccounts|OrderLength|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "ChartOfAccounts|PredefinedDataUpdate|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ChartOfAccounts|PredefinedDataUpdate|AutoUpdate": {
+      "form": "bare",
+      "value": "Обновлять автоматически"
+    },
+    "ChartOfAccounts|PredefinedDataUpdate|DontAutoUpdate": {
+      "form": "bare",
+      "value": "Не обновлять автоматически"
+    },
+    "ChartOfAccounts|QuickChoice|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfAccounts|QuickChoice|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfAccounts|SearchStringModeOnInputByString|AnyPart": {
+      "form": "bare",
+      "value": "Любая часть"
+    },
+    "ChartOfAccounts|SearchStringModeOnInputByString|Begin": {
+      "form": "bare",
+      "value": "Начало"
+    },
+    "ChartOfAccounts|UpdateDataHistoryImmediatelyAfterWrite|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfAccounts|UpdateDataHistoryImmediatelyAfterWrite|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfAccounts|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfAccounts|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCalculationTypes|ActionPeriodUse|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCalculationTypes|ActionPeriodUse|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCalculationTypes|ChoiceDataGetModeOnInputByString|Background": {
+      "form": "bare",
+      "value": "Фоновый"
+    },
+    "ChartOfCalculationTypes|ChoiceDataGetModeOnInputByString|Directly": {
+      "form": "bare",
+      "value": "Непосредственно"
+    },
+    "ChartOfCalculationTypes|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ChartOfCalculationTypes|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfCalculationTypes|ChoiceMode|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "ChartOfCalculationTypes|ChoiceMode|FromForm": {
+      "form": "bare",
+      "value": "Из формы"
+    },
+    "ChartOfCalculationTypes|ChoiceMode|QuickChoice": {
+      "form": "bare",
+      "value": "Быстрый выбор"
+    },
+    "ChartOfCalculationTypes|CodeAllowedLength|Fixed": {
+      "form": "bare",
+      "value": "Фиксированная"
+    },
+    "ChartOfCalculationTypes|CodeAllowedLength|Variable": {
+      "form": "bare",
+      "value": "Переменная"
+    },
+    "ChartOfCalculationTypes|CodeLength|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "ChartOfCalculationTypes|CodeLength|40": {
+      "form": "prefixed",
+      "value": "40"
+    },
+    "ChartOfCalculationTypes|CodeLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "ChartOfCalculationTypes|CodeLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "ChartOfCalculationTypes|CodeType|Number": {
+      "form": "bare",
+      "value": "Число"
+    },
+    "ChartOfCalculationTypes|CodeType|String": {
+      "form": "bare",
+      "value": "Строка"
+    },
+    "ChartOfCalculationTypes|CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ChartOfCalculationTypes|CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfCalculationTypes|CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfCalculationTypes|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfCalculationTypes|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfCalculationTypes|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "ChartOfCalculationTypes|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "ChartOfCalculationTypes|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "ChartOfCalculationTypes|DefaultPresentation|AsCode": {
+      "form": "bare",
+      "value": "В виде кода"
+    },
+    "ChartOfCalculationTypes|DefaultPresentation|AsDescription": {
+      "form": "bare",
+      "value": "В виде наименования"
+    },
+    "ChartOfCalculationTypes|DependenceOnCalculationTypes|OnActionPeriod": {
+      "form": "bare",
+      "value": "По периоду действия"
+    },
+    "ChartOfCalculationTypes|DependenceOnCalculationTypes|OnRegistrationPeriod": {
+      "form": "bare",
+      "value": "По периоду регистрации"
+    },
+    "ChartOfCalculationTypes|DescriptionLength|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "ChartOfCalculationTypes|DescriptionLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "ChartOfCalculationTypes|DescriptionLength|50": {
+      "form": "prefixed",
+      "value": "50"
+    },
+    "ChartOfCalculationTypes|DescriptionLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "ChartOfCalculationTypes|EditType|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "ChartOfCalculationTypes|EditType|InDialog": {
+      "form": "bare",
+      "value": "В диалоге"
+    },
+    "ChartOfCalculationTypes|EditType|InList": {
+      "form": "bare",
+      "value": "В списке"
+    },
+    "ChartOfCalculationTypes|ExecuteAfterWriteDataHistoryVersionProcessing|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCalculationTypes|ExecuteAfterWriteDataHistoryVersionProcessing|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCalculationTypes|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "ChartOfCalculationTypes|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfCalculationTypes|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "ChartOfCalculationTypes|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfCalculationTypes|ExtendedObjectPresentation|ExtendedObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedObjectPresentation"
+    },
+    "ChartOfCalculationTypes|ExtendedObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfCalculationTypes|FullTextSearchOnInputByString|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfCalculationTypes|FullTextSearchOnInputByString|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfCalculationTypes|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfCalculationTypes|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfCalculationTypes|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCalculationTypes|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCalculationTypes|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "ChartOfCalculationTypes|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfCalculationTypes|ObjectPresentation|ObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ObjectPresentation"
+    },
+    "ChartOfCalculationTypes|ObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfCalculationTypes|PredefinedDataUpdate|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ChartOfCalculationTypes|PredefinedDataUpdate|AutoUpdate": {
+      "form": "bare",
+      "value": "Обновлять автоматически"
+    },
+    "ChartOfCalculationTypes|PredefinedDataUpdate|DontAutoUpdate": {
+      "form": "bare",
+      "value": "Не обновлять автоматически"
+    },
+    "ChartOfCalculationTypes|QuickChoice|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCalculationTypes|QuickChoice|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCalculationTypes|SearchStringModeOnInputByString|AnyPart": {
+      "form": "bare",
+      "value": "Любая часть"
+    },
+    "ChartOfCalculationTypes|SearchStringModeOnInputByString|Begin": {
+      "form": "bare",
+      "value": "Начало"
+    },
+    "ChartOfCalculationTypes|UpdateDataHistoryImmediatelyAfterWrite|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCalculationTypes|UpdateDataHistoryImmediatelyAfterWrite|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCalculationTypes|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCalculationTypes|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCharacteristicTypes|Autonumbering|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCharacteristicTypes|Autonumbering|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCharacteristicTypes|CheckUnique|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCharacteristicTypes|CheckUnique|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCharacteristicTypes|ChoiceDataGetModeOnInputByString|Background": {
+      "form": "bare",
+      "value": "Фоновый"
+    },
+    "ChartOfCharacteristicTypes|ChoiceDataGetModeOnInputByString|Directly": {
+      "form": "bare",
+      "value": "Непосредственно"
+    },
+    "ChartOfCharacteristicTypes|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ChartOfCharacteristicTypes|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfCharacteristicTypes|ChoiceMode|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "ChartOfCharacteristicTypes|ChoiceMode|FromForm": {
+      "form": "bare",
+      "value": "Из формы"
+    },
+    "ChartOfCharacteristicTypes|ChoiceMode|QuickChoice": {
+      "form": "bare",
+      "value": "Быстрый выбор"
+    },
+    "ChartOfCharacteristicTypes|CodeAllowedLength|Fixed": {
+      "form": "bare",
+      "value": "Фиксированная"
+    },
+    "ChartOfCharacteristicTypes|CodeAllowedLength|Variable": {
+      "form": "bare",
+      "value": "Переменная"
+    },
+    "ChartOfCharacteristicTypes|CodeLength|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "ChartOfCharacteristicTypes|CodeLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "ChartOfCharacteristicTypes|CodeLength|50": {
+      "form": "prefixed",
+      "value": "50"
+    },
+    "ChartOfCharacteristicTypes|CodeLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "ChartOfCharacteristicTypes|CodeSeries|WholeCharacteristicKind": {
+      "form": "bare",
+      "value": "Во всем плане видов характеристик"
+    },
+    "ChartOfCharacteristicTypes|CodeSeries|WithinSubordination": {
+      "form": "bare",
+      "value": "В пределах подчинения"
+    },
+    "ChartOfCharacteristicTypes|CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ChartOfCharacteristicTypes|CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfCharacteristicTypes|CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfCharacteristicTypes|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfCharacteristicTypes|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfCharacteristicTypes|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "ChartOfCharacteristicTypes|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "ChartOfCharacteristicTypes|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "ChartOfCharacteristicTypes|DefaultPresentation|AsCode": {
+      "form": "bare",
+      "value": "В виде кода"
+    },
+    "ChartOfCharacteristicTypes|DefaultPresentation|AsDescription": {
+      "form": "bare",
+      "value": "В виде наименования"
+    },
+    "ChartOfCharacteristicTypes|DescriptionLength|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "ChartOfCharacteristicTypes|DescriptionLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "ChartOfCharacteristicTypes|DescriptionLength|50": {
+      "form": "prefixed",
+      "value": "50"
+    },
+    "ChartOfCharacteristicTypes|DescriptionLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "ChartOfCharacteristicTypes|EditType|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "ChartOfCharacteristicTypes|EditType|InDialog": {
+      "form": "bare",
+      "value": "В диалоге"
+    },
+    "ChartOfCharacteristicTypes|EditType|InList": {
+      "form": "bare",
+      "value": "В списке"
+    },
+    "ChartOfCharacteristicTypes|ExecuteAfterWriteDataHistoryVersionProcessing|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCharacteristicTypes|ExecuteAfterWriteDataHistoryVersionProcessing|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCharacteristicTypes|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "ChartOfCharacteristicTypes|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfCharacteristicTypes|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "ChartOfCharacteristicTypes|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfCharacteristicTypes|ExtendedObjectPresentation|ExtendedObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedObjectPresentation"
+    },
+    "ChartOfCharacteristicTypes|ExtendedObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfCharacteristicTypes|FoldersOnTop|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCharacteristicTypes|FoldersOnTop|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCharacteristicTypes|FullTextSearchOnInputByString|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfCharacteristicTypes|FullTextSearchOnInputByString|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfCharacteristicTypes|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ChartOfCharacteristicTypes|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ChartOfCharacteristicTypes|Hierarchical|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCharacteristicTypes|Hierarchical|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCharacteristicTypes|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCharacteristicTypes|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCharacteristicTypes|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "ChartOfCharacteristicTypes|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfCharacteristicTypes|ObjectPresentation|ObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ObjectPresentation"
+    },
+    "ChartOfCharacteristicTypes|ObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ChartOfCharacteristicTypes|PredefinedDataUpdate|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ChartOfCharacteristicTypes|PredefinedDataUpdate|AutoUpdate": {
+      "form": "bare",
+      "value": "Обновлять автоматически"
+    },
+    "ChartOfCharacteristicTypes|PredefinedDataUpdate|DontAutoUpdate": {
+      "form": "bare",
+      "value": "Не обновлять автоматически"
+    },
+    "ChartOfCharacteristicTypes|QuickChoice|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCharacteristicTypes|QuickChoice|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCharacteristicTypes|SearchStringModeOnInputByString|AnyPart": {
+      "form": "bare",
+      "value": "Любая часть"
+    },
+    "ChartOfCharacteristicTypes|SearchStringModeOnInputByString|Begin": {
+      "form": "bare",
+      "value": "Начало"
+    },
+    "ChartOfCharacteristicTypes|UpdateDataHistoryImmediatelyAfterWrite|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCharacteristicTypes|UpdateDataHistoryImmediatelyAfterWrite|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ChartOfCharacteristicTypes|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ChartOfCharacteristicTypes|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommandGroup|Category|ActionsPanel": {
+      "form": "bare",
+      "value": "Панель действий"
+    },
+    "CommandGroup|Category|FormCommandBar": {
+      "form": "bare",
+      "value": "Командная панель формы"
+    },
+    "CommandGroup|Category|FormNavigationPanel": {
+      "form": "bare",
+      "value": "Панель навигации формы"
+    },
+    "CommandGroup|Category|NavigationPanel": {
+      "form": "bare",
+      "value": "Панель навигации"
+    },
+    "CommandGroup|Picture|<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ОбщаяКартинка2_UpdateDBCfg"
+    },
+    "CommandGroup|Picture|<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ОбщаяКартинка_UpdateDBCfg"
+    },
+    "CommandGroup|Picture|<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогИнформация"
+    },
+    "CommandGroup|Picture|<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогВопрос"
+    },
+    "CommandGroup|Picture|<xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогСтоп"
+    },
+    "CommandGroup|Picture|<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "Информация"
+    },
+    "CommandGroup|Picture|CommonPicture.ОбщаяКартинка2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяКартинка2_UpdateDBCfg"
+    },
+    "CommandGroup|Picture|CommonPicture.ОбщаяКартинка_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяКартинка_UpdateDBCfg"
+    },
+    "CommandGroup|Picture|StdPicture.DialogInformation": {
+      "form": "bare",
+      "value": "ДиалогИнформация"
+    },
+    "CommandGroup|Picture|StdPicture.DialogQuestion": {
+      "form": "bare",
+      "value": "ДиалогВопрос"
+    },
+    "CommandGroup|Picture|StdPicture.DialogStop": {
+      "form": "bare",
+      "value": "ДиалогСтоп"
+    },
+    "CommandGroup|Picture|StdPicture.Information": {
+      "form": "bare",
+      "value": "Информация"
+    },
+    "CommandGroup|Picture|empty": {
+      "form": "bare",
+      "value": "Нет картинки"
+    },
+    "CommandGroup|Representation|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "CommandGroup|Representation|Picture": {
+      "form": "bare",
+      "value": "Картинка"
+    },
+    "CommandGroup|Representation|PictureAndText": {
+      "form": "bare",
+      "value": "Картинка и текст"
+    },
+    "CommandGroup|Representation|Text": {
+      "form": "bare",
+      "value": "Текст"
+    },
+    "CommandGroup|ToolTip|ToolTip": {
+      "form": "quoted",
+      "value": "ru\" - \"ToolTip"
+    },
+    "CommandGroup|ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "CommonAttribute|AuthenticationSeparation|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CommonAttribute|AuthenticationSeparation|Separate": {
+      "form": "bare",
+      "value": "Разделять"
+    },
+    "CommonAttribute|AutoUse|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CommonAttribute|AutoUse|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "CommonAttribute|ChoiceFoldersAndItems|Folders": {
+      "form": "bare",
+      "value": "Группы"
+    },
+    "CommonAttribute|ChoiceFoldersAndItems|FoldersAndItems": {
+      "form": "bare",
+      "value": "Группы и элементы"
+    },
+    "CommonAttribute|ChoiceFoldersAndItems|Items": {
+      "form": "bare",
+      "value": "Элементы"
+    },
+    "CommonAttribute|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "CommonAttribute|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CommonAttribute|ConfigurationExtensionsSeparation|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CommonAttribute|ConfigurationExtensionsSeparation|Separate": {
+      "form": "bare",
+      "value": "Разделять"
+    },
+    "CommonAttribute|CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "CommonAttribute|CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CommonAttribute|CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "CommonAttribute|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CommonAttribute|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "CommonAttribute|EditFormat|EditFormat": {
+      "form": "quoted",
+      "value": "ru\" - \"EditFormat"
+    },
+    "CommonAttribute|EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "CommonAttribute|ExtendedEdit|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonAttribute|ExtendedEdit|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonAttribute|FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "CommonAttribute|FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "CommonAttribute|FillFromFillingValue|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonAttribute|FillFromFillingValue|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonAttribute|FillValue|A": {
+      "form": "quoted",
+      "value": "A"
+    },
+    "CommonAttribute|FillValue|Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg": {
+      "form": "prefixed",
+      "value": "ПеречислениеСсылка.Перечисление_UpdateDBCfg.Значение_UpdateDBCfg"
+    },
+    "CommonAttribute|FillValue|empty": {
+      "form": "prefixed",
+      "value": "Ошибочное значение"
+    },
+    "CommonAttribute|Format|Format": {
+      "form": "quoted",
+      "value": "ru\" - \"Format"
+    },
+    "CommonAttribute|Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "CommonAttribute|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CommonAttribute|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "CommonAttribute|Indexing|DontIndex": {
+      "form": "bare",
+      "value": "Не индексировать"
+    },
+    "CommonAttribute|Indexing|Index": {
+      "form": "bare",
+      "value": "Индексировать"
+    },
+    "CommonAttribute|Indexing|IndexWithAdditionalOrder": {
+      "form": "bare",
+      "value": "Индексировать с доп. упорядочиванием"
+    },
+    "CommonAttribute|MarkNegatives|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonAttribute|MarkNegatives|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonAttribute|Mask|Mask": {
+      "form": "quoted",
+      "value": "Mask"
+    },
+    "CommonAttribute|Mask|empty": {
+      "form": "quoted",
+      "value": ""
+    },
+    "CommonAttribute|MaxValue|A": {
+      "form": "quoted",
+      "value": "A"
+    },
+    "CommonAttribute|MaxValue|empty": {
+      "form": "prefixed",
+      "value": "Ошибочное значение"
+    },
+    "CommonAttribute|MinValue|A": {
+      "form": "quoted",
+      "value": "A"
+    },
+    "CommonAttribute|MinValue|empty": {
+      "form": "prefixed",
+      "value": "Ошибочное значение"
+    },
+    "CommonAttribute|MultiLine|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonAttribute|MultiLine|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonAttribute|PasswordMode|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonAttribute|PasswordMode|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonAttribute|QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "CommonAttribute|QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CommonAttribute|QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "CommonAttribute|SeparatedDataUse|Independently": {
+      "form": "bare",
+      "value": "Независимо"
+    },
+    "CommonAttribute|SeparatedDataUse|IndependentlyAndSimultaneously": {
+      "form": "bare",
+      "value": "Независимо и совместно"
+    },
+    "CommonAttribute|ToolTip|ToolTip": {
+      "form": "quoted",
+      "value": "ru\" - \"ToolTip"
+    },
+    "CommonAttribute|ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "CommonAttribute|UsersSeparation|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CommonAttribute|UsersSeparation|Separate": {
+      "form": "bare",
+      "value": "Разделять"
+    },
+    "CommonCommand|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonCommand|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonCommand|ModifiesData|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonCommand|ModifiesData|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonCommand|OnMainServerUnavalableBehavior|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "CommonCommand|OnMainServerUnavalableBehavior|DontChangeBehavior": {
+      "form": "bare",
+      "value": "Не изменять поведение"
+    },
+    "CommonCommand|OnMainServerUnavalableBehavior|MakeDisable": {
+      "form": "bare",
+      "value": "Отключать доступность"
+    },
+    "CommonCommand|ParameterUseMode|Multiple": {
+      "form": "bare",
+      "value": "Множественный"
+    },
+    "CommonCommand|ParameterUseMode|Single": {
+      "form": "bare",
+      "value": "Одиночный"
+    },
+    "CommonCommand|Picture|<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ОбщаяКартинка2_UpdateDBCfg"
+    },
+    "CommonCommand|Picture|<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ОбщаяКартинка_UpdateDBCfg"
+    },
+    "CommonCommand|Picture|<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогИнформация"
+    },
+    "CommonCommand|Picture|<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогВопрос"
+    },
+    "CommonCommand|Picture|<xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогСтоп"
+    },
+    "CommonCommand|Picture|<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "Информация"
+    },
+    "CommonCommand|Picture|CommonPicture.ОбщаяКартинка2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяКартинка2_UpdateDBCfg"
+    },
+    "CommonCommand|Picture|CommonPicture.ОбщаяКартинка_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяКартинка_UpdateDBCfg"
+    },
+    "CommonCommand|Picture|StdPicture.DialogInformation": {
+      "form": "bare",
+      "value": "ДиалогИнформация"
+    },
+    "CommonCommand|Picture|StdPicture.DialogQuestion": {
+      "form": "bare",
+      "value": "ДиалогВопрос"
+    },
+    "CommonCommand|Picture|StdPicture.DialogStop": {
+      "form": "bare",
+      "value": "ДиалогСтоп"
+    },
+    "CommonCommand|Picture|StdPicture.Information": {
+      "form": "bare",
+      "value": "Информация"
+    },
+    "CommonCommand|Picture|empty": {
+      "form": "bare",
+      "value": "Нет картинки"
+    },
+    "CommonCommand|Representation|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "CommonCommand|Representation|Picture": {
+      "form": "bare",
+      "value": "Картинка"
+    },
+    "CommonCommand|Representation|PictureAndText": {
+      "form": "bare",
+      "value": "Картинка и текст"
+    },
+    "CommonCommand|Representation|Text": {
+      "form": "bare",
+      "value": "Текст"
+    },
+    "CommonCommand|ToolTip|ToolTip": {
+      "form": "quoted",
+      "value": "ru\" - \"ToolTip"
+    },
+    "CommonCommand|ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "CommonForm|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "CommonForm|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "CommonForm|ExtendedPresentation|ExtendedPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedPresentation"
+    },
+    "CommonForm|ExtendedPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "CommonForm|FormType|Managed": {
+      "form": "empty",
+      "value": ""
+    },
+    "CommonForm|FormType|Ordinary": {
+      "form": "empty",
+      "value": ""
+    },
+    "CommonForm|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonForm|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonForm|UsePurposes|<v8:Value xsi:type=\"app:ApplicationUsePurpose\">PlatformApplication</v8:Value>": {
+      "form": "bare",
+      "value": "Приложение для платформы"
+    },
+    "CommonForm|UsePurposes|<v8:Value xsi:type=\"app:ApplicationUsePurpose\">PlatformApplication</v8:Value><v8:Value xsi:type=\"app:ApplicationUsePurpose\">MobilePlatformApplication</v8:Value>": {
+      "form": "bare",
+      "value": "Приложение для платформы, Приложение для мобильной платформы"
+    },
+    "CommonForm|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonForm|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonModule|ClientManagedApplication|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonModule|ClientManagedApplication|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonModule|ClientOrdinaryApplication|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonModule|ClientOrdinaryApplication|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonModule|ExternalConnection|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonModule|ExternalConnection|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonModule|Global|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonModule|Global|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonModule|Privileged|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonModule|Privileged|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonModule|ReturnValuesReuse|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "CommonModule|ReturnValuesReuse|DuringRequest": {
+      "form": "bare",
+      "value": "На время вызова"
+    },
+    "CommonModule|ReturnValuesReuse|DuringSession": {
+      "form": "bare",
+      "value": "На время сеанса"
+    },
+    "CommonModule|ServerCall|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonModule|ServerCall|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonModule|Server|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonModule|Server|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonPicture|AvailabilityForAppearance|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonPicture|AvailabilityForAppearance|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "CommonPicture|AvailabilityForChoice|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "CommonPicture|AvailabilityForChoice|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Constant|ChoiceFoldersAndItems|Folders": {
+      "form": "bare",
+      "value": "Группы"
+    },
+    "Constant|ChoiceFoldersAndItems|FoldersAndItems": {
+      "form": "bare",
+      "value": "Группы и элементы"
+    },
+    "Constant|ChoiceFoldersAndItems|Items": {
+      "form": "bare",
+      "value": "Элементы"
+    },
+    "Constant|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Constant|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Constant|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Constant|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Constant|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "Constant|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "Constant|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "Constant|EditFormat|EditFormat": {
+      "form": "quoted",
+      "value": "ru\" - \"EditFormat"
+    },
+    "Constant|EditFormat|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Constant|ExecuteAfterWriteDataHistoryVersionProcessing|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Constant|ExecuteAfterWriteDataHistoryVersionProcessing|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Constant|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "Constant|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Constant|ExtendedEdit|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Constant|ExtendedEdit|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Constant|ExtendedPresentation|ExtendedPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedPresentation"
+    },
+    "Constant|ExtendedPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Constant|FillChecking|DontCheck": {
+      "form": "bare",
+      "value": "Не проверять"
+    },
+    "Constant|FillChecking|ShowError": {
+      "form": "bare",
+      "value": "Выдавать ошибку"
+    },
+    "Constant|Format|Format": {
+      "form": "quoted",
+      "value": "ru\" - \"Format"
+    },
+    "Constant|Format|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Constant|MarkNegatives|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Constant|MarkNegatives|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Constant|Mask|Mask": {
+      "form": "quoted",
+      "value": "Mask"
+    },
+    "Constant|Mask|empty": {
+      "form": "quoted",
+      "value": ""
+    },
+    "Constant|MaxValue|A": {
+      "form": "quoted",
+      "value": "A"
+    },
+    "Constant|MaxValue|empty": {
+      "form": "prefixed",
+      "value": "Ошибочное значение"
+    },
+    "Constant|MinValue|A": {
+      "form": "quoted",
+      "value": "A"
+    },
+    "Constant|MinValue|empty": {
+      "form": "prefixed",
+      "value": "Ошибочное значение"
+    },
+    "Constant|MultiLine|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Constant|MultiLine|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Constant|PasswordMode|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Constant|PasswordMode|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Constant|QuickChoice|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Constant|QuickChoice|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Constant|QuickChoice|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Constant|ToolTip|ToolTip": {
+      "form": "quoted",
+      "value": "ru\" - \"ToolTip"
+    },
+    "Constant|ToolTip|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Constant|UpdateDataHistoryImmediatelyAfterWrite|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Constant|UpdateDataHistoryImmediatelyAfterWrite|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Constant|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Constant|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "DataProcessor|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "DataProcessor|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "DataProcessor|ExtendedPresentation|ExtendedPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedPresentation"
+    },
+    "DataProcessor|ExtendedPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "DataProcessor|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "DataProcessor|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "DataProcessor|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "DataProcessor|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "DocumentJournal|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "DocumentJournal|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "DocumentJournal|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "DocumentJournal|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "DocumentJournal|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "DocumentJournal|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "DocumentJournal|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "DocumentJournal|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "DocumentJournal|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "DocumentJournal|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "DocumentNumerator|CheckUnique|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "DocumentNumerator|CheckUnique|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "DocumentNumerator|NumberAllowedLength|Fixed": {
+      "form": "bare",
+      "value": "Фиксированная"
+    },
+    "DocumentNumerator|NumberAllowedLength|Variable": {
+      "form": "bare",
+      "value": "Переменная"
+    },
+    "DocumentNumerator|NumberLength|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "DocumentNumerator|NumberLength|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "DocumentNumerator|NumberLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "DocumentNumerator|NumberLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "DocumentNumerator|NumberPeriodicity|Day": {
+      "form": "bare",
+      "value": "В пределах дня"
+    },
+    "DocumentNumerator|NumberPeriodicity|Month": {
+      "form": "bare",
+      "value": "В пределах месяца"
+    },
+    "DocumentNumerator|NumberPeriodicity|Nonperiodical": {
+      "form": "bare",
+      "value": "Непериодический"
+    },
+    "DocumentNumerator|NumberPeriodicity|Quarter": {
+      "form": "bare",
+      "value": "В пределах квартала"
+    },
+    "DocumentNumerator|NumberPeriodicity|Year": {
+      "form": "bare",
+      "value": "В пределах года"
+    },
+    "DocumentNumerator|NumberType|Number": {
+      "form": "bare",
+      "value": "Число"
+    },
+    "DocumentNumerator|NumberType|String": {
+      "form": "bare",
+      "value": "Строка"
+    },
+    "Document|Autonumbering|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Document|Autonumbering|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Document|CheckUnique|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Document|CheckUnique|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Document|ChoiceDataGetModeOnInputByString|Background": {
+      "form": "bare",
+      "value": "Фоновый"
+    },
+    "Document|ChoiceDataGetModeOnInputByString|Directly": {
+      "form": "bare",
+      "value": "Непосредственно"
+    },
+    "Document|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Document|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Document|CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Document|CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Document|CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Document|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Document|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Document|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "Document|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "Document|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "Document|ExecuteAfterWriteDataHistoryVersionProcessing|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Document|ExecuteAfterWriteDataHistoryVersionProcessing|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Document|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "Document|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Document|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "Document|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Document|ExtendedObjectPresentation|ExtendedObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedObjectPresentation"
+    },
+    "Document|ExtendedObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Document|FullTextSearchOnInputByString|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Document|FullTextSearchOnInputByString|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Document|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Document|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Document|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Document|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Document|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "Document|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Document|NumberAllowedLength|Fixed": {
+      "form": "bare",
+      "value": "Фиксированная"
+    },
+    "Document|NumberAllowedLength|Variable": {
+      "form": "bare",
+      "value": "Переменная"
+    },
+    "Document|NumberLength|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "Document|NumberLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "Document|NumberLength|50": {
+      "form": "prefixed",
+      "value": "50"
+    },
+    "Document|NumberLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "Document|NumberPeriodicity|Day": {
+      "form": "bare",
+      "value": "В пределах дня"
+    },
+    "Document|NumberPeriodicity|Month": {
+      "form": "bare",
+      "value": "В пределах месяца"
+    },
+    "Document|NumberPeriodicity|Nonperiodical": {
+      "form": "bare",
+      "value": "Непериодический"
+    },
+    "Document|NumberPeriodicity|Quarter": {
+      "form": "bare",
+      "value": "В пределах квартала"
+    },
+    "Document|NumberPeriodicity|Year": {
+      "form": "bare",
+      "value": "В пределах года"
+    },
+    "Document|NumberType|Number": {
+      "form": "bare",
+      "value": "Число"
+    },
+    "Document|NumberType|String": {
+      "form": "bare",
+      "value": "Строка"
+    },
+    "Document|ObjectPresentation|ObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ObjectPresentation"
+    },
+    "Document|ObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Document|PostInPrivilegedMode|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Document|PostInPrivilegedMode|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Document|Posting|Allow": {
+      "form": "bare",
+      "value": "Разрешить"
+    },
+    "Document|Posting|Deny": {
+      "form": "bare",
+      "value": "Запретить"
+    },
+    "Document|RealTimePosting|Allow": {
+      "form": "bare",
+      "value": "Разрешить"
+    },
+    "Document|RealTimePosting|Deny": {
+      "form": "bare",
+      "value": "Запретить"
+    },
+    "Document|RegisterRecordsDeletion|AutoDelete": {
+      "form": "bare",
+      "value": "Удалять автоматически"
+    },
+    "Document|RegisterRecordsDeletion|AutoDeleteOff": {
+      "form": "bare",
+      "value": "Не удалять автоматически"
+    },
+    "Document|RegisterRecordsDeletion|AutoDeleteOnUnpost": {
+      "form": "bare",
+      "value": "Удалять автоматически при отмене проведения"
+    },
+    "Document|RegisterRecordsWritingOnPost|WriteModified": {
+      "form": "bare",
+      "value": "Записывать модифицированные"
+    },
+    "Document|RegisterRecordsWritingOnPost|WriteSelected": {
+      "form": "bare",
+      "value": "Записывать выбранные"
+    },
+    "Document|SearchStringModeOnInputByString|AnyPart": {
+      "form": "bare",
+      "value": "Любая часть"
+    },
+    "Document|SearchStringModeOnInputByString|Begin": {
+      "form": "bare",
+      "value": "Начало"
+    },
+    "Document|SequenceFilling|AutoFill": {
+      "form": "bare",
+      "value": "Заполнять автоматически"
+    },
+    "Document|SequenceFilling|AutoFillOff": {
+      "form": "bare",
+      "value": "Не заполнять автоматически"
+    },
+    "Document|UnpostInPrivilegedMode|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Document|UnpostInPrivilegedMode|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Document|UpdateDataHistoryImmediatelyAfterWrite|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Document|UpdateDataHistoryImmediatelyAfterWrite|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Document|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Document|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Enum|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Enum|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Enum|ChoiceMode|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "Enum|ChoiceMode|FromForm": {
+      "form": "bare",
+      "value": "Из формы"
+    },
+    "Enum|ChoiceMode|QuickChoice": {
+      "form": "bare",
+      "value": "Быстрый выбор"
+    },
+    "Enum|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "Enum|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Enum|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "Enum|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Enum|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "Enum|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Enum|QuickChoice|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Enum|QuickChoice|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Enum|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Enum|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "EventSubscription|Handler|CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПередЗаписью": {
+      "form": "bare",
+      "value": "ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПередЗаписью"
+    },
+    "EventSubscription|Handler|CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПриЗаписи": {
+      "form": "bare",
+      "value": "ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПриЗаписи"
+    },
+    "ExchangePlan|ChoiceDataGetModeOnInputByString|Background": {
+      "form": "bare",
+      "value": "Фоновый"
+    },
+    "ExchangePlan|ChoiceDataGetModeOnInputByString|Directly": {
+      "form": "bare",
+      "value": "Непосредственно"
+    },
+    "ExchangePlan|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ExchangePlan|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ExchangePlan|ChoiceMode|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "ExchangePlan|ChoiceMode|FromForm": {
+      "form": "bare",
+      "value": "Из формы"
+    },
+    "ExchangePlan|ChoiceMode|QuickChoice": {
+      "form": "bare",
+      "value": "Быстрый выбор"
+    },
+    "ExchangePlan|CodeAllowedLength|Fixed": {
+      "form": "bare",
+      "value": "Фиксированная"
+    },
+    "ExchangePlan|CodeAllowedLength|Variable": {
+      "form": "bare",
+      "value": "Переменная"
+    },
+    "ExchangePlan|CodeLength|25": {
+      "form": "prefixed",
+      "value": "25"
+    },
+    "ExchangePlan|CodeLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "ExchangePlan|CodeLength|634": {
+      "form": "prefixed",
+      "value": "634"
+    },
+    "ExchangePlan|CodeLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "ExchangePlan|CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "ExchangePlan|CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ExchangePlan|CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ExchangePlan|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ExchangePlan|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ExchangePlan|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "ExchangePlan|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "ExchangePlan|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "ExchangePlan|DefaultPresentation|AsCode": {
+      "form": "bare",
+      "value": "В виде кода"
+    },
+    "ExchangePlan|DefaultPresentation|AsDescription": {
+      "form": "bare",
+      "value": "В виде наименования"
+    },
+    "ExchangePlan|DescriptionLength|25": {
+      "form": "prefixed",
+      "value": "25"
+    },
+    "ExchangePlan|DescriptionLength|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "ExchangePlan|DescriptionLength|634": {
+      "form": "prefixed",
+      "value": "634"
+    },
+    "ExchangePlan|DescriptionLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "ExchangePlan|DistributedInfoBase|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ExchangePlan|DistributedInfoBase|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ExchangePlan|EditType|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "ExchangePlan|EditType|InDialog": {
+      "form": "bare",
+      "value": "В диалоге"
+    },
+    "ExchangePlan|EditType|InList": {
+      "form": "bare",
+      "value": "В списке"
+    },
+    "ExchangePlan|ExecuteAfterWriteDataHistoryVersionProcessing|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ExchangePlan|ExecuteAfterWriteDataHistoryVersionProcessing|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ExchangePlan|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "ExchangePlan|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ExchangePlan|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "ExchangePlan|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ExchangePlan|ExtendedObjectPresentation|ExtendedObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedObjectPresentation"
+    },
+    "ExchangePlan|ExtendedObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ExchangePlan|FullTextSearchOnInputByString|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ExchangePlan|FullTextSearchOnInputByString|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ExchangePlan|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "ExchangePlan|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "ExchangePlan|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ExchangePlan|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ExchangePlan|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "ExchangePlan|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ExchangePlan|ObjectPresentation|ObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ObjectPresentation"
+    },
+    "ExchangePlan|ObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "ExchangePlan|QuickChoice|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ExchangePlan|QuickChoice|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ExchangePlan|SearchStringModeOnInputByString|AnyPart": {
+      "form": "bare",
+      "value": "Любая часть"
+    },
+    "ExchangePlan|SearchStringModeOnInputByString|Begin": {
+      "form": "bare",
+      "value": "Начало"
+    },
+    "ExchangePlan|UpdateDataHistoryImmediatelyAfterWrite|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ExchangePlan|UpdateDataHistoryImmediatelyAfterWrite|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ExchangePlan|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ExchangePlan|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ExternalDataSource|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "ExternalDataSource|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "ExternalDataSource|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "FilterCriterion|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "FilterCriterion|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "FilterCriterion|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "FilterCriterion|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "FilterCriterion|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "FilterCriterion|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "FilterCriterion|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "FilterCriterion|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "FunctionalOption|PrivilegedGetMode|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "FunctionalOption|PrivilegedGetMode|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "HTTPService|ReuseSessions|AutoUse": {
+      "form": "bare",
+      "value": "Использовать автоматически"
+    },
+    "HTTPService|ReuseSessions|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "HTTPService|ReuseSessions|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "HTTPService|RootURL|RootURL": {
+      "form": "quoted",
+      "value": "RootURL"
+    },
+    "HTTPService|RootURL|RootURL2": {
+      "form": "quoted",
+      "value": "RootURL2"
+    },
+    "HTTPService|SessionMaxAge|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "HTTPService|SessionMaxAge|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "HTTPService|SessionMaxAge|60": {
+      "form": "prefixed",
+      "value": "60"
+    },
+    "HTTPService|SessionMaxAge|600": {
+      "form": "prefixed",
+      "value": "600"
+    },
+    "InformationRegister|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "InformationRegister|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "InformationRegister|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "InformationRegister|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "InformationRegister|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "InformationRegister|EditType|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "InformationRegister|EditType|InDialog": {
+      "form": "bare",
+      "value": "В диалоге"
+    },
+    "InformationRegister|EditType|InList": {
+      "form": "bare",
+      "value": "В списке"
+    },
+    "InformationRegister|EnableTotalsSliceFirst|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "InformationRegister|EnableTotalsSliceFirst|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "InformationRegister|EnableTotalsSliceLast|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "InformationRegister|EnableTotalsSliceLast|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "InformationRegister|ExecuteAfterWriteDataHistoryVersionProcessing|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "InformationRegister|ExecuteAfterWriteDataHistoryVersionProcessing|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "InformationRegister|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "InformationRegister|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "InformationRegister|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "InformationRegister|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "InformationRegister|ExtendedRecordPresentation|ExtendedRecordPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedRecordPresentation"
+    },
+    "InformationRegister|ExtendedRecordPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "InformationRegister|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "InformationRegister|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "InformationRegister|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "InformationRegister|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "InformationRegister|InformationRegisterPeriodicity|Day": {
+      "form": "bare",
+      "value": "В пределах дня"
+    },
+    "InformationRegister|InformationRegisterPeriodicity|Month": {
+      "form": "bare",
+      "value": "В пределах месяца"
+    },
+    "InformationRegister|InformationRegisterPeriodicity|Nonperiodical": {
+      "form": "bare",
+      "value": "Непериодический"
+    },
+    "InformationRegister|InformationRegisterPeriodicity|Quarter": {
+      "form": "bare",
+      "value": "В пределах квартала"
+    },
+    "InformationRegister|InformationRegisterPeriodicity|Second": {
+      "form": "bare",
+      "value": "В пределах секунды"
+    },
+    "InformationRegister|InformationRegisterPeriodicity|Year": {
+      "form": "bare",
+      "value": "В пределах года"
+    },
+    "InformationRegister|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "InformationRegister|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "InformationRegister|RecordPresentation|RecordPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"RecordPresentation"
+    },
+    "InformationRegister|RecordPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "InformationRegister|UpdateDataHistoryImmediatelyAfterWrite|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "InformationRegister|UpdateDataHistoryImmediatelyAfterWrite|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "InformationRegister|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "InformationRegister|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "IntegrationService|ExternalIntegrationServiceAddress|ExternalIntegrationServiceAddress": {
+      "form": "quoted",
+      "value": "ExternalIntegrationServiceAddress"
+    },
+    "IntegrationService|ExternalIntegrationServiceAddress|empty": {
+      "form": "quoted",
+      "value": ""
+    },
+    "Report|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "Report|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Report|ExtendedPresentation|ExtendedPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedPresentation"
+    },
+    "Report|ExtendedPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Report|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Report|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Report|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Report|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ScheduledJob|Description|Description": {
+      "form": "quoted",
+      "value": "Description"
+    },
+    "ScheduledJob|Description|empty": {
+      "form": "quoted",
+      "value": ""
+    },
+    "ScheduledJob|Key|Key": {
+      "form": "quoted",
+      "value": "Key"
+    },
+    "ScheduledJob|Key|empty": {
+      "form": "quoted",
+      "value": ""
+    },
+    "ScheduledJob|MethodName|CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПередЗаписью": {
+      "form": "bare",
+      "value": "ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПередЗаписью"
+    },
+    "ScheduledJob|MethodName|CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПриЗаписи": {
+      "form": "bare",
+      "value": "ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПриЗаписи"
+    },
+    "ScheduledJob|Predefined|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ScheduledJob|Predefined|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "ScheduledJob|RestartCountOnFailure|0": {
+      "form": "prefixed",
+      "value": "0"
+    },
+    "ScheduledJob|RestartCountOnFailure|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "ScheduledJob|RestartCountOnFailure|10": {
+      "form": "prefixed",
+      "value": "10"
+    },
+    "ScheduledJob|RestartCountOnFailure|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "ScheduledJob|RestartIntervalOnFailure|0": {
+      "form": "prefixed",
+      "value": "0"
+    },
+    "ScheduledJob|RestartIntervalOnFailure|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "ScheduledJob|RestartIntervalOnFailure|10": {
+      "form": "prefixed",
+      "value": "10"
+    },
+    "ScheduledJob|RestartIntervalOnFailure|5": {
+      "form": "prefixed",
+      "value": "5"
+    },
+    "ScheduledJob|Use|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "ScheduledJob|Use|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Sequence|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "Sequence|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "Sequence|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "Sequence|MoveBoundaryOnPosting|DontMove": {
+      "form": "bare",
+      "value": "Не перемещать"
+    },
+    "Sequence|MoveBoundaryOnPosting|Move": {
+      "form": "bare",
+      "value": "Перемещать"
+    },
+    "Subsystem|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "Subsystem|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Subsystem|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Subsystem|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Subsystem|IncludeInCommandInterface|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Subsystem|IncludeInCommandInterface|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Subsystem|Picture|<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ОбщаяКартинка2_UpdateDBCfg"
+    },
+    "Subsystem|Picture|<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ОбщаяКартинка_UpdateDBCfg"
+    },
+    "Subsystem|Picture|<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогИнформация"
+    },
+    "Subsystem|Picture|<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогВопрос"
+    },
+    "Subsystem|Picture|<xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "ДиалогСтоп"
+    },
+    "Subsystem|Picture|<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>": {
+      "form": "bare",
+      "value": "Информация"
+    },
+    "Subsystem|Picture|CommonPicture.ОбщаяКартинка2_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяКартинка2_UpdateDBCfg"
+    },
+    "Subsystem|Picture|CommonPicture.ОбщаяКартинка_UpdateDBCfg": {
+      "form": "bare",
+      "value": "ОбщаяКартинка_UpdateDBCfg"
+    },
+    "Subsystem|Picture|StdPicture.DialogInformation": {
+      "form": "bare",
+      "value": "ДиалогИнформация"
+    },
+    "Subsystem|Picture|StdPicture.DialogQuestion": {
+      "form": "bare",
+      "value": "ДиалогВопрос"
+    },
+    "Subsystem|Picture|StdPicture.DialogStop": {
+      "form": "bare",
+      "value": "ДиалогСтоп"
+    },
+    "Subsystem|Picture|StdPicture.Information": {
+      "form": "bare",
+      "value": "Информация"
+    },
+    "Subsystem|Picture|empty": {
+      "form": "bare",
+      "value": "Нет картинки"
+    },
+    "Subsystem|UseOneCommand|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Subsystem|UseOneCommand|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Task|Autonumbering|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Task|Autonumbering|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Task|CheckUnique|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Task|CheckUnique|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Task|ChoiceDataGetModeOnInputByString|Background": {
+      "form": "bare",
+      "value": "Фоновый"
+    },
+    "Task|ChoiceDataGetModeOnInputByString|Directly": {
+      "form": "bare",
+      "value": "Непосредственно"
+    },
+    "Task|ChoiceHistoryOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Task|ChoiceHistoryOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Task|CreateOnInput|Auto": {
+      "form": "bare",
+      "value": "Авто"
+    },
+    "Task|CreateOnInput|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Task|CreateOnInput|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Task|DataHistory|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Task|DataHistory|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Task|DataLockControlMode|Automatic": {
+      "form": "bare",
+      "value": "Автоматический"
+    },
+    "Task|DataLockControlMode|AutomaticAndManaged": {
+      "form": "bare",
+      "value": "Автоматический и управляемый"
+    },
+    "Task|DataLockControlMode|Managed": {
+      "form": "bare",
+      "value": "Управляемый"
+    },
+    "Task|DefaultPresentation|AsDescription": {
+      "form": "bare",
+      "value": "В виде наименования"
+    },
+    "Task|DefaultPresentation|AsNumber": {
+      "form": "bare",
+      "value": "В виде номера"
+    },
+    "Task|DescriptionLength|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "Task|DescriptionLength|100": {
+      "form": "prefixed",
+      "value": "100"
+    },
+    "Task|DescriptionLength|633": {
+      "form": "prefixed",
+      "value": "633"
+    },
+    "Task|DescriptionLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "Task|EditType|BothWays": {
+      "form": "bare",
+      "value": "Обоими способами"
+    },
+    "Task|EditType|InDialog": {
+      "form": "bare",
+      "value": "В диалоге"
+    },
+    "Task|EditType|InList": {
+      "form": "bare",
+      "value": "В списке"
+    },
+    "Task|ExecuteAfterWriteDataHistoryVersionProcessing|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Task|ExecuteAfterWriteDataHistoryVersionProcessing|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Task|Explanation|Explanation": {
+      "form": "quoted",
+      "value": "ru\" - \"Explanation"
+    },
+    "Task|Explanation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Task|ExtendedListPresentation|ExtendedListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedListPresentation"
+    },
+    "Task|ExtendedListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Task|ExtendedObjectPresentation|ExtendedObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ExtendedObjectPresentation"
+    },
+    "Task|ExtendedObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Task|FullTextSearchOnInputByString|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Task|FullTextSearchOnInputByString|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Task|FullTextSearch|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Task|FullTextSearch|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "Task|IncludeHelpInContents|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Task|IncludeHelpInContents|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Task|ListPresentation|ListPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ListPresentation"
+    },
+    "Task|ListPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Task|NumberAllowedLength|Fixed": {
+      "form": "bare",
+      "value": "Фиксированная"
+    },
+    "Task|NumberAllowedLength|Variable": {
+      "form": "bare",
+      "value": "Переменная"
+    },
+    "Task|NumberLength|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "Task|NumberLength|100": {
+      "form": "prefixed",
+      "value": "100"
+    },
+    "Task|NumberLength|634": {
+      "form": "prefixed",
+      "value": "634"
+    },
+    "Task|NumberLength|9": {
+      "form": "prefixed",
+      "value": "9"
+    },
+    "Task|NumberType|Number": {
+      "form": "bare",
+      "value": "Число"
+    },
+    "Task|NumberType|String": {
+      "form": "bare",
+      "value": "Строка"
+    },
+    "Task|ObjectPresentation|ObjectPresentation": {
+      "form": "quoted",
+      "value": "ru\" - \"ObjectPresentation"
+    },
+    "Task|ObjectPresentation|empty": {
+      "form": "empty",
+      "value": ""
+    },
+    "Task|SearchStringModeOnInputByString|AnyPart": {
+      "form": "bare",
+      "value": "Любая часть"
+    },
+    "Task|SearchStringModeOnInputByString|Begin": {
+      "form": "bare",
+      "value": "Начало"
+    },
+    "Task|TaskNumberAutoPrefix|BusinessProcessNumber": {
+      "form": "bare",
+      "value": "Номер бизнес-процесса"
+    },
+    "Task|TaskNumberAutoPrefix|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "Task|UpdateDataHistoryImmediatelyAfterWrite|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Task|UpdateDataHistoryImmediatelyAfterWrite|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "Task|UseStandardCommands|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "Task|UseStandardCommands|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "WSReference|LocationURL|LocationURL": {
+      "form": "quoted",
+      "value": "LocationURL"
+    },
+    "WSReference|LocationURL|empty": {
+      "form": "quoted",
+      "value": ""
+    },
+    "WebService|DescriptorFileName|DescriptorFileName": {
+      "form": "quoted",
+      "value": "DescriptorFileName"
+    },
+    "WebService|DescriptorFileName|DescriptorFileName2": {
+      "form": "quoted",
+      "value": "DescriptorFileName2"
+    },
+    "WebService|Namespace|Namespace": {
+      "form": "quoted",
+      "value": "Namespace"
+    },
+    "WebService|Namespace|Namespace2": {
+      "form": "quoted",
+      "value": "Namespace2"
+    },
+    "WebService|ReuseSessions|AutoUse": {
+      "form": "bare",
+      "value": "Использовать автоматически"
+    },
+    "WebService|ReuseSessions|DontUse": {
+      "form": "bare",
+      "value": "Не использовать"
+    },
+    "WebService|ReuseSessions|Use": {
+      "form": "bare",
+      "value": "Использовать"
+    },
+    "WebService|SessionMaxAge|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "WebService|SessionMaxAge|20": {
+      "form": "prefixed",
+      "value": "20"
+    },
+    "WebService|SessionMaxAge|60": {
+      "form": "prefixed",
+      "value": "60"
+    },
+    "WebService|SessionMaxAge|600": {
+      "form": "prefixed",
+      "value": "600"
+    },
+    "WebSocketClient|AutoConnect|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "WebSocketClient|AutoConnect|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "WebSocketClient|Password|Password": {
+      "form": "quoted",
+      "value": "Password"
+    },
+    "WebSocketClient|Password|empty": {
+      "form": "quoted",
+      "value": ""
+    },
+    "WebSocketClient|Predefined|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "WebSocketClient|Predefined|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "WebSocketClient|ServerURL|ServerURL": {
+      "form": "quoted",
+      "value": "ServerURL"
+    },
+    "WebSocketClient|ServerURL|empty": {
+      "form": "quoted",
+      "value": ""
+    },
+    "WebSocketClient|Timeout|1": {
+      "form": "prefixed",
+      "value": "1"
+    },
+    "WebSocketClient|Timeout|10": {
+      "form": "prefixed",
+      "value": "10"
+    },
+    "WebSocketClient|Timeout|60": {
+      "form": "prefixed",
+      "value": "60"
+    },
+    "WebSocketClient|Timeout|600": {
+      "form": "prefixed",
+      "value": "600"
+    },
+    "WebSocketClient|UseOSAuthentication|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "WebSocketClient|UseOSAuthentication|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "WebSocketClient|UseOSProxy|false": {
+      "form": "prefixed",
+      "value": "Ложь"
+    },
+    "WebSocketClient|UseOSProxy|true": {
+      "form": "prefixed",
+      "value": "Истина"
+    },
+    "WebSocketClient|User|User": {
+      "form": "quoted",
+      "value": "User"
+    },
+    "WebSocketClient|User|empty": {
+      "form": "quoted",
+      "value": ""
+    },
+    "XDTOPackage|Namespace|Namespace": {
+      "form": "quoted",
+      "value": "Namespace"
+    },
+    "XDTOPackage|Namespace|Namespace2": {
+      "form": "quoted",
+      "value": "Namespace2"
+    }
+  },
+  "conflicts": {
+    "names": {},
+    "values": {}
+  }
+}

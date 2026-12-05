@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "FunctionalOption",
+  "objects": 2,
+  "excluded": 3,
+  "delta": [
+    {
+      "file": "FunctionalOptions/FunctionalOption_343f748c98305524aa003506761c7ad0.xml",
+      "xml_path": "FunctionalOption/Properties/PrivilegedGetMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "FunctionalOptions/FunctionalOption_6d5e174016e55268aebc40dc2e4c21c6.xml",
+      "xml_path": "FunctionalOption/Properties/Content",
+      "left": "empty",
+      "right": "<xr:Object>Catalog.Справочник_UpdateDBCfg</xr:Object><xr:Object>Catalog.Справочник2_UpdateDBCfg</xr:Object><xr:Object>Document.Документ_UpdateDBCfg</xr:Object><xr:Object>Document.Документ2_UpdateDBCfg</xr:Object>"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 2,
+    "ignored": [
+      "Документ.Документ2_UpdateDBCfg",
+      "Документ.Документ_UpdateDBCfg",
+      "Справочник.Справочник2_UpdateDBCfg",
+      "Справочник.Справочник_UpdateDBCfg"
+    ],
+    "properties": [
+      {
+        "object": "ФункциональнаяОпция.FunctionalOption_343f748c98305524aa003506761c7ad0",
+        "property": "Привилегированный режим при получении"
+      },
+      {
+        "object": "ФункциональнаяОпция.FunctionalOption_6d5e174016e55268aebc40dc2e4c21c6",
+        "property": "Документы"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ФункциональнаяОпция.FunctionalOption_343f748c98305524aa003506761c7ad0",
+        "class_ru": "ФункциональнаяОпция",
+        "kind": "FunctionalOption",
+        "name": "FunctionalOption_343f748c98305524aa003506761c7ad0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Привилегированный режим при получении",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ФункциональнаяОпция.FunctionalOption_6d5e174016e55268aebc40dc2e4c21c6",
+        "class_ru": "ФункциональнаяОпция",
+        "kind": "FunctionalOption",
+        "name": "FunctionalOption_6d5e174016e55268aebc40dc2e4c21c6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Состав",
+            "state": "changed",
+            "depth": 3
+          },
+          {
+            "name": "Документы",
+            "state": "changed",
+            "depth": 4
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Документ2_UpdateDBCfg",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Документ2_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Документ.Документ_UpdateDBCfg",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Документ_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Справочник.Справочник2_UpdateDBCfg",
+        "class_ru": "Справочник",
+        "kind": "Catalog",
+        "name": "Справочник2_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Справочник.Справочник_UpdateDBCfg",
+        "class_ru": "Справочник",
+        "kind": "Catalog",
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      }
+    ],
+    "summary": {
+      "changed": 6
+    }
+  }
+}

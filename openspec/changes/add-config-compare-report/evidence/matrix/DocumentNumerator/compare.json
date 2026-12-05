@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "DocumentNumerator",
+  "objects": 10,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "DocumentNumerators/DocumentNumerator_55f834d9f4935d5b9d2e4ff2cf9f95e8.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberType",
+      "left": "Number",
+      "right": "String"
+    },
+    {
+      "file": "DocumentNumerators/DocumentNumerator_418a0ecc38d65108b7b422f96b9eb492.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberLength",
+      "left": "1",
+      "right": "5"
+    },
+    {
+      "file": "DocumentNumerators/DocumentNumerator_d0c7e23ae06d5b96b413adec2b2d1c6f.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberLength",
+      "left": "5",
+      "right": "9"
+    },
+    {
+      "file": "DocumentNumerators/DocumentNumerator_4e96e6e8ae53515a90186522205fef2a.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberLength",
+      "left": "9",
+      "right": "20"
+    },
+    {
+      "file": "DocumentNumerators/DocumentNumerator_129aacc444ed5d6ba019a40d949d9f45.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberAllowedLength",
+      "left": "Fixed",
+      "right": "Variable"
+    },
+    {
+      "file": "DocumentNumerators/DocumentNumerator_f19f548dcb56548cb34d1b6b64961d59.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberPeriodicity",
+      "left": "Nonperiodical",
+      "right": "Year"
+    },
+    {
+      "file": "DocumentNumerators/DocumentNumerator_29565fd687285649b0e3d6889ec2b083.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberPeriodicity",
+      "left": "Year",
+      "right": "Quarter"
+    },
+    {
+      "file": "DocumentNumerators/DocumentNumerator_7cf55ced95585c9c9c210edd18b3310e.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberPeriodicity",
+      "left": "Quarter",
+      "right": "Month"
+    },
+    {
+      "file": "DocumentNumerators/DocumentNumerator_dee6b54cb40e53cba00f56e29a75e3b1.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberPeriodicity",
+      "left": "Month",
+      "right": "Day"
+    },
+    {
+      "file": "DocumentNumerators/DocumentNumerator_d5a6b7d19fa4508ca57686533a194a25.xml",
+      "xml_path": "DocumentNumerator/Properties/CheckUnique",
+      "left": "true",
+      "right": "false"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 10,
+    "properties": [
+      {
+        "object": "НумераторДокументов.DocumentNumerator_129aacc444ed5d6ba019a40d949d9f45",
+        "property": "Допустимая длина номера"
+      },
+      {
+        "object": "НумераторДокументов.DocumentNumerator_29565fd687285649b0e3d6889ec2b083",
+        "property": "Периодичность"
+      },
+      {
+        "object": "НумераторДокументов.DocumentNumerator_418a0ecc38d65108b7b422f96b9eb492",
+        "property": "Длина номера"
+      },
+      {
+        "object": "НумераторДокументов.DocumentNumerator_4e96e6e8ae53515a90186522205fef2a",
+        "property": "Длина номера"
+      },
+      {
+        "object": "НумераторДокументов.DocumentNumerator_55f834d9f4935d5b9d2e4ff2cf9f95e8",
+        "property": "Тип номера"
+      },
+      {
+        "object": "НумераторДокументов.DocumentNumerator_7cf55ced95585c9c9c210edd18b3310e",
+        "property": "Периодичность"
+      },
+      {
+        "object": "НумераторДокументов.DocumentNumerator_d0c7e23ae06d5b96b413adec2b2d1c6f",
+        "property": "Длина номера"
+      },
+      {
+        "object": "НумераторДокументов.DocumentNumerator_d5a6b7d19fa4508ca57686533a194a25",
+        "property": "Контроль уникальности"
+      },
+      {
+        "object": "НумераторДокументов.DocumentNumerator_dee6b54cb40e53cba00f56e29a75e3b1",
+        "property": "Периодичность"
+      },
+      {
+        "object": "НумераторДокументов.DocumentNumerator_f19f548dcb56548cb34d1b6b64961d59",
+        "property": "Периодичность"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "НумераторДокументов.DocumentNumerator_129aacc444ed5d6ba019a40d949d9f45",
+        "class_ru": "НумераторДокументов",
+        "kind": null,
+        "name": "DocumentNumerator_129aacc444ed5d6ba019a40d949d9f45",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Допустимая длина номера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "НумераторДокументов.DocumentNumerator_29565fd687285649b0e3d6889ec2b083",
+        "class_ru": "НумераторДокументов",
+        "kind": null,
+        "name": "DocumentNumerator_29565fd687285649b0e3d6889ec2b083",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "НумераторДокументов.DocumentNumerator_418a0ecc38d65108b7b422f96b9eb492",
+        "class_ru": "НумераторДокументов",
+        "kind": null,
+        "name": "DocumentNumerator_418a0ecc38d65108b7b422f96b9eb492",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Длина номера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "НумераторДокументов.DocumentNumerator_4e96e6e8ae53515a90186522205fef2a",
+        "class_ru": "НумераторДокументов",
+        "kind": null,
+        "name": "DocumentNumerator_4e96e6e8ae53515a90186522205fef2a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Длина номера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "НумераторДокументов.DocumentNumerator_55f834d9f4935d5b9d2e4ff2cf9f95e8",
+        "class_ru": "НумераторДокументов",
+        "kind": null,
+        "name": "DocumentNumerator_55f834d9f4935d5b9d2e4ff2cf9f95e8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип номера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "НумераторДокументов.DocumentNumerator_7cf55ced95585c9c9c210edd18b3310e",
+        "class_ru": "НумераторДокументов",
+        "kind": null,
+        "name": "DocumentNumerator_7cf55ced95585c9c9c210edd18b3310e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "НумераторДокументов.DocumentNumerator_d0c7e23ae06d5b96b413adec2b2d1c6f",
+        "class_ru": "НумераторДокументов",
+        "kind": null,
+        "name": "DocumentNumerator_d0c7e23ae06d5b96b413adec2b2d1c6f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Длина номера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "НумераторДокументов.DocumentNumerator_d5a6b7d19fa4508ca57686533a194a25",
+        "class_ru": "НумераторДокументов",
+        "kind": null,
+        "name": "DocumentNumerator_d5a6b7d19fa4508ca57686533a194a25",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Контроль уникальности",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "НумераторДокументов.DocumentNumerator_dee6b54cb40e53cba00f56e29a75e3b1",
+        "class_ru": "НумераторДокументов",
+        "kind": null,
+        "name": "DocumentNumerator_dee6b54cb40e53cba00f56e29a75e3b1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "НумераторДокументов.DocumentNumerator_f19f548dcb56548cb34d1b6b64961d59",
+        "class_ru": "НумераторДокументов",
+        "kind": null,
+        "name": "DocumentNumerator_f19f548dcb56548cb34d1b6b64961d59",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 10
+    }
+  }
+}

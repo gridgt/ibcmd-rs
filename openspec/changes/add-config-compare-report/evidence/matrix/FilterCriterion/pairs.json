@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "FilterCriterion",
+  "collection": "FilterCriteria",
+  "objects": 13,
+  "cases": [
+    {
+      "name": "FilterCriterion_56b39b0e5c7456dfb6511a7126a8af02",
+      "uuid": "56b39b0e-5c74-56df-b651-1a7126a8af02",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:string</v8:Type>\\n<v8:StringQualifiers>\\n<v8:Length>10</v8:Length>\\n<v8:AllowedLength>Variable</v8:AllowedLength>\\n</v8:StringQualifiers>-><v8:Type>xs:decimal</v8:Type>\\n<v8:NumberQualifiers>\\n<v8:Digits>10</v8:Digits>\\n<v8:FractionDigits>0</v8:FractionDigits>\\n<v8:AllowedSign>Any</v8:AllowedSign>\\n</v8:NumberQualifiers>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "FilterCriteria/FilterCriterion_56b39b0e5c7456dfb6511a7126a8af02.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>xs:string</v8:Type>\n<v8:StringQualifiers>\n<v8:Length>10</v8:Length>\n<v8:AllowedLength>Variable</v8:AllowedLength>\n</v8:StringQualifiers>",
+      "right": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>"
+    },
+    {
+      "name": "FilterCriterion_796b3177937e56d7a3527aebcd19d56d",
+      "uuid": "796b3177-937e-56d7-a352-7aebcd19d56d",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:decimal</v8:Type>\\n<v8:NumberQualifiers>\\n<v8:Digits>10</v8:Digits>\\n<v8:FractionDigits>0</v8:FractionDigits>\\n<v8:AllowedSign>Any</v8:AllowedSign>\\n</v8:NumberQualifiers>-><v8:Type>xs:boolean</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "FilterCriteria/FilterCriterion_796b3177937e56d7a3527aebcd19d56d.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>",
+      "right": "<v8:Type>xs:boolean</v8:Type>"
+    },
+    {
+      "name": "FilterCriterion_7ce066409b465c278a991ddb84ff8562",
+      "uuid": "7ce06640-9b46-5c27-8a99-1ddb84ff8562",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:boolean</v8:Type>-><v8:Type>xs:dateTime</v8:Type>\\n<v8:DateQualifiers>\\n<v8:DateFractions>Date</v8:DateFractions>\\n</v8:DateQualifiers>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "FilterCriteria/FilterCriterion_7ce066409b465c278a991ddb84ff8562.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>xs:boolean</v8:Type>",
+      "right": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>"
+    },
+    {
+      "name": "FilterCriterion_0d7c71f98c7d5d789bbb32f979dde33f",
+      "uuid": "0d7c71f9-8c7d-5d78-9bbb-32f979dde33f",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:dateTime</v8:Type>\\n<v8:DateQualifiers>\\n<v8:DateFractions>Date</v8:DateFractions>\\n</v8:DateQualifiers>-><v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "FilterCriteria/FilterCriterion_0d7c71f98c7d5d789bbb32f979dde33f.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "FilterCriterion_8ea6c9f99f4a58899027bee2986dc5f3",
+      "uuid": "8ea6c9f9-9f4a-5889-9027-bee2986dc5f3",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "FilterCriteria/FilterCriterion_8ea6c9f99f4a58899027bee2986dc5f3.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "FilterCriterion_736de186e6ae58a59766e88bc2e27e72",
+      "uuid": "736de186-e6ae-58a5-9766-e88bc2e27e72",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "FilterCriteria/FilterCriterion_736de186e6ae58a59766e88bc2e27e72.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "FilterCriterion_015657dab416523c8fb6694e05175a14",
+      "uuid": "015657da-b416-523c-8fb6-694e05175a14",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "FilterCriteria/FilterCriterion_015657dab416523c8fb6694e05175a14.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "FilterCriterion_ffa1c94cc7ad5a2d9a58d2797680c1cc",
+      "uuid": "ffa1c94c-c7ad-5a2d-9a58-d2797680c1cc",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "FilterCriteria/FilterCriterion_ffa1c94cc7ad5a2d9a58d2797680c1cc.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "FilterCriterion_a74ff735f68d5813abe5ab28715b043d",
+      "uuid": "a74ff735-f68d-5813-abe5-ab28715b043d",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>-><v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "FilterCriteria/FilterCriterion_a74ff735f68d5813abe5ab28715b043d.xml",
+      "xml_path": "FilterCriterion/Properties/Type",
+      "left": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "FilterCriterion_78234ac0cf0b5d1bbe2aa7b5c17554a2",
+      "uuid": "78234ac0-cf0b-5d1b-be2a-a7b5c17554a2",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"UseStandardCommands\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UseStandardCommands",
+      "file": "FilterCriteria/FilterCriterion_78234ac0cf0b5d1bbe2aa7b5c17554a2.xml",
+      "xml_path": "FilterCriterion/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "FilterCriterion_def947354f705456808d15e066152e6d",
+      "uuid": "def94735-4f70-5456-808d-15e066152e6d",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"ListPresentation\",\"value\":\"empty->ListPresentation\",\"role\":\"pair\"}",
+      "property": "ListPresentation",
+      "file": "FilterCriteria/FilterCriterion_def947354f705456808d15e066152e6d.xml",
+      "xml_path": "FilterCriterion/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "name": "FilterCriterion_62090f2223425cd088c9ab8d108f5a6a",
+      "uuid": "62090f22-2342-5cd0-88c9-ab8d108f5a6a",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"ExtendedListPresentation\",\"value\":\"empty->ExtendedListPresentation\",\"role\":\"pair\"}",
+      "property": "ExtendedListPresentation",
+      "file": "FilterCriteria/FilterCriterion_62090f2223425cd088c9ab8d108f5a6a.xml",
+      "xml_path": "FilterCriterion/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "name": "FilterCriterion_60c8a318cde15f428aead3ea677ee4b1",
+      "uuid": "60c8a318-cde1-5f42-8aea-d3ea677ee4b1",
+      "marker": "{\"kind\":\"FilterCriterion\",\"property\":\"Explanation\",\"value\":\"empty->Explanation\",\"role\":\"pair\"}",
+      "property": "Explanation",
+      "file": "FilterCriteria/FilterCriterion_60c8a318cde15f428aead3ea677ee4b1.xml",
+      "xml_path": "FilterCriterion/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "FilterCriterion",
+      "property": "AuxiliaryForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "FilterCriterion",
+      "property": "Content",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "FilterCriterion",
+      "property": "DefaultForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "FilterCriterion",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "FilterCriterion",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "490d0e119c6fc5c6a1d3ebc34be75232c3319cc2e62f088798e676e0dc7a3990"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "5cbb85d14d58ff7451c0dcc767a8a1ed0e35ae8b8241df405f2e77d8eab6247e"
+    }
+  }
+}

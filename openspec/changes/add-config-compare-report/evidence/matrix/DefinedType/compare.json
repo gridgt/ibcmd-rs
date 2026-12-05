@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "DefinedType",
+  "objects": 7,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "DefinedTypes/DefinedType_22cb37ef45905374bdc9d0f7a1ab1b04.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>xs:string</v8:Type>\n<v8:StringQualifiers>\n<v8:Length>10</v8:Length>\n<v8:AllowedLength>Variable</v8:AllowedLength>\n</v8:StringQualifiers>",
+      "right": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>"
+    },
+    {
+      "file": "DefinedTypes/DefinedType_933dfe7145df5583a081b1b81dced1c7.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>",
+      "right": "<v8:Type>xs:boolean</v8:Type>"
+    },
+    {
+      "file": "DefinedTypes/DefinedType_c6b2880c58805dcabbefafb0d3c83904.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>xs:boolean</v8:Type>",
+      "right": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>"
+    },
+    {
+      "file": "DefinedTypes/DefinedType_aa11e073d091585495846a5246d302dc.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "DefinedTypes/DefinedType_2df507d6bfb75bce9315bdca6bb67f45.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "DefinedTypes/DefinedType_ee77b577150d5bb5ab398e40a464034f.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "DefinedTypes/DefinedType_453b3d9242a35cfa8546c61afe6298df.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>\n<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 7,
+    "ignored": [
+      "СправочникОбъект.Справочник_UpdateDBCfg",
+      "СправочникСсылка.Справочник_UpdateDBCfg",
+      "СправочникСсылка.Справочник_UpdateDBCfg",
+      "ДокументСсылка.Документ_UpdateDBCfg"
+    ],
+    "properties": [
+      {
+        "object": "ОпределяемыйТип.DefinedType_22cb37ef45905374bdc9d0f7a1ab1b04",
+        "property": "Тип"
+      },
+      {
+        "object": "ОпределяемыйТип.DefinedType_2df507d6bfb75bce9315bdca6bb67f45",
+        "property": "Тип"
+      },
+      {
+        "object": "ОпределяемыйТип.DefinedType_453b3d9242a35cfa8546c61afe6298df",
+        "property": "Тип"
+      },
+      {
+        "object": "ОпределяемыйТип.DefinedType_933dfe7145df5583a081b1b81dced1c7",
+        "property": "Тип"
+      },
+      {
+        "object": "ОпределяемыйТип.DefinedType_aa11e073d091585495846a5246d302dc",
+        "property": "Тип"
+      },
+      {
+        "object": "ОпределяемыйТип.DefinedType_c6b2880c58805dcabbefafb0d3c83904",
+        "property": "Тип"
+      },
+      {
+        "object": "ОпределяемыйТип.DefinedType_ee77b577150d5bb5ab398e40a464034f",
+        "property": "Тип"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ОпределяемыйТип.DefinedType_22cb37ef45905374bdc9d0f7a1ab1b04",
+        "class_ru": "ОпределяемыйТип",
+        "kind": "DefinedType",
+        "name": "DefinedType_22cb37ef45905374bdc9d0f7a1ab1b04",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОпределяемыйТип.DefinedType_2df507d6bfb75bce9315bdca6bb67f45",
+        "class_ru": "ОпределяемыйТип",
+        "kind": "DefinedType",
+        "name": "DefinedType_2df507d6bfb75bce9315bdca6bb67f45",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСсылка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСсылка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникОбъект.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникОбъект",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОпределяемыйТип.DefinedType_453b3d9242a35cfa8546c61afe6298df",
+        "class_ru": "ОпределяемыйТип",
+        "kind": "DefinedType",
+        "name": "DefinedType_453b3d9242a35cfa8546c61afe6298df",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСсылка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСсылка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОпределяемыйТип.DefinedType_933dfe7145df5583a081b1b81dced1c7",
+        "class_ru": "ОпределяемыйТип",
+        "kind": "DefinedType",
+        "name": "DefinedType_933dfe7145df5583a081b1b81dced1c7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОпределяемыйТип.DefinedType_aa11e073d091585495846a5246d302dc",
+        "class_ru": "ОпределяемыйТип",
+        "kind": "DefinedType",
+        "name": "DefinedType_aa11e073d091585495846a5246d302dc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСсылка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСсылка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОпределяемыйТип.DefinedType_c6b2880c58805dcabbefafb0d3c83904",
+        "class_ru": "ОпределяемыйТип",
+        "kind": "DefinedType",
+        "name": "DefinedType_c6b2880c58805dcabbefafb0d3c83904",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОпределяемыйТип.DefinedType_ee77b577150d5bb5ab398e40a464034f",
+        "class_ru": "ОпределяемыйТип",
+        "kind": "DefinedType",
+        "name": "DefinedType_ee77b577150d5bb5ab398e40a464034f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникОбъект.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникОбъект",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "ДокументСсылка.Документ_UpdateDBCfg",
+        "class_ru": "ДокументСсылка",
+        "kind": null,
+        "name": "Документ_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      }
+    ],
+    "summary": {
+      "changed": 11,
+      "only_in_first": 2
+    }
+  }
+}

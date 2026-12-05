@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "Report",
+  "objects": 4,
+  "excluded": 9,
+  "delta": [
+    {
+      "file": "Reports/Report_ddb98163d986533f87b35057f9458bb3.xml",
+      "xml_path": "Report/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Reports/Report_508995e49ebe5ac3af34ada1b06eb8b9.xml",
+      "xml_path": "Report/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Reports/Report_79404d0eb3a25074aaa81e28ede4263a.xml",
+      "xml_path": "Report/Properties/ExtendedPresentation",
+      "left": "empty",
+      "right": "ExtendedPresentation"
+    },
+    {
+      "file": "Reports/Report_c149a1867e7b5742afa3dc2d6aaf72b2.xml",
+      "xml_path": "Report/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 4,
+    "properties": [
+      {
+        "object": "Отчет.Report_508995e49ebe5ac3af34ada1b06eb8b9",
+        "property": "Включать в содержание справки"
+      },
+      {
+        "object": "Отчет.Report_79404d0eb3a25074aaa81e28ede4263a",
+        "property": "Расширенное представление"
+      },
+      {
+        "object": "Отчет.Report_c149a1867e7b5742afa3dc2d6aaf72b2",
+        "property": "Пояснение"
+      },
+      {
+        "object": "Отчет.Report_ddb98163d986533f87b35057f9458bb3",
+        "property": "Использовать стандартные команды"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "Отчет.Report_508995e49ebe5ac3af34ada1b06eb8b9",
+        "class_ru": "Отчет",
+        "kind": "Report",
+        "name": "Report_508995e49ebe5ac3af34ada1b06eb8b9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Включать в содержание справки",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Отчет.Report_79404d0eb3a25074aaa81e28ede4263a",
+        "class_ru": "Отчет",
+        "kind": "Report",
+        "name": "Report_79404d0eb3a25074aaa81e28ede4263a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Отчет.Report_c149a1867e7b5742afa3dc2d6aaf72b2",
+        "class_ru": "Отчет",
+        "kind": "Report",
+        "name": "Report_c149a1867e7b5742afa3dc2d6aaf72b2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Отчет.Report_ddb98163d986533f87b35057f9458bb3",
+        "class_ru": "Отчет",
+        "kind": "Report",
+        "name": "Report_ddb98163d986533f87b35057f9458bb3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать стандартные команды",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 4
+    }
+  }
+}

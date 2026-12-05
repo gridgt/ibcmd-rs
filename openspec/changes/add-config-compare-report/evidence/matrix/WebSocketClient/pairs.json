@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "WebSocketClient",
+  "collection": "WebSocketClients",
+  "objects": 10,
+  "cases": [
+    {
+      "name": "WebSocketClient_9dc99cf7834f51b0aab49cf4537bbb5d",
+      "uuid": "9dc99cf7-834f-51b0-aab4-9cf4537bbb5d",
+      "marker": "{\"kind\":\"WebSocketClient\",\"property\":\"Predefined\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "Predefined",
+      "file": "WebSocketClients/WebSocketClient_9dc99cf7834f51b0aab49cf4537bbb5d.xml",
+      "xml_path": "WebSocketClient/Properties/Predefined",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "WebSocketClient_5f7b98119a25519baac9b9e356dfa812",
+      "uuid": "5f7b9811-9a25-519b-aac9-b9e356dfa812",
+      "marker": "{\"kind\":\"WebSocketClient\",\"property\":\"ServerURL\",\"value\":\"empty->ServerURL\",\"role\":\"pair\"}",
+      "property": "ServerURL",
+      "file": "WebSocketClients/WebSocketClient_5f7b98119a25519baac9b9e356dfa812.xml",
+      "xml_path": "WebSocketClient/Properties/ServerURL",
+      "left": "empty",
+      "right": "ServerURL"
+    },
+    {
+      "name": "WebSocketClient_cb01dbfb57ae5246a6623a79848f7e5b",
+      "uuid": "cb01dbfb-57ae-5246-a662-3a79848f7e5b",
+      "marker": "{\"kind\":\"WebSocketClient\",\"property\":\"User\",\"value\":\"empty->User\",\"role\":\"pair\"}",
+      "property": "User",
+      "file": "WebSocketClients/WebSocketClient_cb01dbfb57ae5246a6623a79848f7e5b.xml",
+      "xml_path": "WebSocketClient/Properties/User",
+      "left": "empty",
+      "right": "User"
+    },
+    {
+      "name": "WebSocketClient_0683c4e4345d5b2b9be605cf86fb4f63",
+      "uuid": "0683c4e4-345d-5b2b-9be6-05cf86fb4f63",
+      "marker": "{\"kind\":\"WebSocketClient\",\"property\":\"Password\",\"value\":\"empty->Password\",\"role\":\"pair\"}",
+      "property": "Password",
+      "file": "WebSocketClients/WebSocketClient_0683c4e4345d5b2b9be605cf86fb4f63.xml",
+      "xml_path": "WebSocketClient/Properties/Password",
+      "left": "empty",
+      "right": "Password"
+    },
+    {
+      "name": "WebSocketClient_3e43c54554265adda75a50ef4f9c77e2",
+      "uuid": "3e43c545-5426-5add-a75a-50ef4f9c77e2",
+      "marker": "{\"kind\":\"WebSocketClient\",\"property\":\"UseOSProxy\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UseOSProxy",
+      "file": "WebSocketClients/WebSocketClient_3e43c54554265adda75a50ef4f9c77e2.xml",
+      "xml_path": "WebSocketClient/Properties/UseOSProxy",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "WebSocketClient_c4f1a720be9954978d455420331bf9ab",
+      "uuid": "c4f1a720-be99-5497-8d45-5420331bf9ab",
+      "marker": "{\"kind\":\"WebSocketClient\",\"property\":\"UseOSAuthentication\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UseOSAuthentication",
+      "file": "WebSocketClients/WebSocketClient_c4f1a720be9954978d455420331bf9ab.xml",
+      "xml_path": "WebSocketClient/Properties/UseOSAuthentication",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "WebSocketClient_23fb7ebb76bc5933b9894064260bc4aa",
+      "uuid": "23fb7ebb-76bc-5933-b989-4064260bc4aa",
+      "marker": "{\"kind\":\"WebSocketClient\",\"property\":\"Timeout\",\"value\":\"1->10\",\"role\":\"pair\"}",
+      "property": "Timeout",
+      "file": "WebSocketClients/WebSocketClient_23fb7ebb76bc5933b9894064260bc4aa.xml",
+      "xml_path": "WebSocketClient/Properties/Timeout",
+      "left": "1",
+      "right": "10"
+    },
+    {
+      "name": "WebSocketClient_baf1fc1567a753edbeaf09bfc18ac313",
+      "uuid": "baf1fc15-67a7-53ed-beaf-09bfc18ac313",
+      "marker": "{\"kind\":\"WebSocketClient\",\"property\":\"Timeout\",\"value\":\"10->60\",\"role\":\"pair\"}",
+      "property": "Timeout",
+      "file": "WebSocketClients/WebSocketClient_baf1fc1567a753edbeaf09bfc18ac313.xml",
+      "xml_path": "WebSocketClient/Properties/Timeout",
+      "left": "10",
+      "right": "60"
+    },
+    {
+      "name": "WebSocketClient_18dd9291643e51ada159525b21098546",
+      "uuid": "18dd9291-643e-51ad-a159-525b21098546",
+      "marker": "{\"kind\":\"WebSocketClient\",\"property\":\"Timeout\",\"value\":\"60->600\",\"role\":\"pair\"}",
+      "property": "Timeout",
+      "file": "WebSocketClients/WebSocketClient_18dd9291643e51ada159525b21098546.xml",
+      "xml_path": "WebSocketClient/Properties/Timeout",
+      "left": "60",
+      "right": "600"
+    },
+    {
+      "name": "WebSocketClient_84653dd108685f34bb6a941284356f05",
+      "uuid": "84653dd1-0868-5f34-bb6a-941284356f05",
+      "marker": "{\"kind\":\"WebSocketClient\",\"property\":\"AutoConnect\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "AutoConnect",
+      "file": "WebSocketClients/WebSocketClient_84653dd108685f34bb6a941284356f05.xml",
+      "xml_path": "WebSocketClient/Properties/AutoConnect",
+      "left": "true",
+      "right": "false"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "WebSocketClient",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "WebSocketClient",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "3f41e0d4219adef53717b01a82d7d8f42640abbf1cbe217654be27c6a20002c5"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "b920b4863c5b798119ced31959d6153bc73c413af0b2b4f8d8a088bb221cf4c7"
+    }
+  }
+}

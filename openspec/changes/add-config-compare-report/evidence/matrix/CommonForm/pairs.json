@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "CommonForm",
+  "collection": "CommonForms",
+  "objects": 6,
+  "cases": [
+    {
+      "name": "CommonForm_ad2292046ef355f38ae024453e052d77",
+      "uuid": "ad229204-6ef3-55f3-8ae0-24453e052d77",
+      "marker": "{\"kind\":\"CommonForm\",\"property\":\"FormType\",\"value\":\"Ordinary->Managed\",\"role\":\"pair\"}",
+      "property": "FormType",
+      "file": "CommonForms/CommonForm_ad2292046ef355f38ae024453e052d77.xml",
+      "xml_path": "CommonForm/Properties/FormType",
+      "left": "Ordinary",
+      "right": "Managed"
+    },
+    {
+      "name": "CommonForm_8063f29b352850a0a1ac454b07fad78f",
+      "uuid": "8063f29b-3528-50a0-a1ac-454b07fad78f",
+      "marker": "{\"kind\":\"CommonForm\",\"property\":\"IncludeHelpInContents\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "IncludeHelpInContents",
+      "file": "CommonForms/CommonForm_8063f29b352850a0a1ac454b07fad78f.xml",
+      "xml_path": "CommonForm/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonForm_aa8541fda1515a0db1054760fc74aa44",
+      "uuid": "aa8541fd-a151-5a0d-b105-4760fc74aa44",
+      "marker": "{\"kind\":\"CommonForm\",\"property\":\"UsePurposes\",\"value\":\"<v8:Value xsi:type=\\\"app:ApplicationUsePurpose\\\">PlatformApplication</v8:Value>-><v8:Value xsi:type=\\\"app:ApplicationUsePurpose\\\">PlatformApplication</v8:Value><v8:Value xsi:type=\\\"app:ApplicationUsePurpose\\\">MobilePlatformApplication</v8:Value>\",\"role\":\"pair\"}",
+      "property": "UsePurposes",
+      "file": "CommonForms/CommonForm_aa8541fda1515a0db1054760fc74aa44.xml",
+      "xml_path": "CommonForm/Properties/UsePurposes",
+      "left": "<v8:Value xsi:type=\"app:ApplicationUsePurpose\">PlatformApplication</v8:Value>",
+      "right": "<v8:Value xsi:type=\"app:ApplicationUsePurpose\">PlatformApplication</v8:Value><v8:Value xsi:type=\"app:ApplicationUsePurpose\">MobilePlatformApplication</v8:Value>"
+    },
+    {
+      "name": "CommonForm_dce79258ba69520693255a1f24bf8e2f",
+      "uuid": "dce79258-ba69-5206-9325-5a1f24bf8e2f",
+      "marker": "{\"kind\":\"CommonForm\",\"property\":\"UseStandardCommands\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UseStandardCommands",
+      "file": "CommonForms/CommonForm_dce79258ba69520693255a1f24bf8e2f.xml",
+      "xml_path": "CommonForm/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonForm_a6511db3546253ad934384b082bbb80c",
+      "uuid": "a6511db3-5462-53ad-9343-84b082bbb80c",
+      "marker": "{\"kind\":\"CommonForm\",\"property\":\"ExtendedPresentation\",\"value\":\"empty->ExtendedPresentation\",\"role\":\"pair\"}",
+      "property": "ExtendedPresentation",
+      "file": "CommonForms/CommonForm_a6511db3546253ad934384b082bbb80c.xml",
+      "xml_path": "CommonForm/Properties/ExtendedPresentation",
+      "left": "empty",
+      "right": "ExtendedPresentation"
+    },
+    {
+      "name": "CommonForm_342878bcfd7254888b11a43e765d4994",
+      "uuid": "342878bc-fd72-5488-8b11-a43e765d4994",
+      "marker": "{\"kind\":\"CommonForm\",\"property\":\"Explanation\",\"value\":\"empty->Explanation\",\"role\":\"pair\"}",
+      "property": "Explanation",
+      "file": "CommonForms/CommonForm_342878bcfd7254888b11a43e765d4994.xml",
+      "xml_path": "CommonForm/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "CommonForm",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "CommonForm",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "3cf46562343107dccb2b555980126d07b0d05d3a0f10a2f69bf2881a98f84142"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "14929608748ab4aff5c56cc97c1e053f6961005c88259ceced181ffb91aa9564"
+    }
+  }
+}

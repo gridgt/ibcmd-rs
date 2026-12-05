@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "CommonModule",
+  "objects": 9,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "CommonModules/CommonModule_359597f8187458a88efb02bf22b00725.xml",
+      "xml_path": "CommonModule/Properties/Global",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonModules/CommonModule_8f3069eff6e8508083a455f604806d12.xml",
+      "xml_path": "CommonModule/Properties/ClientManagedApplication",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonModules/CommonModule_bd3d55612fbe5da68f917d45bb9d0550.xml",
+      "xml_path": "CommonModule/Properties/Server",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonModules/CommonModule_15a39d81779258f797f15fe1865faa92.xml",
+      "xml_path": "CommonModule/Properties/ExternalConnection",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonModules/CommonModule_728b99cefcb252bda663df416c6c5daa.xml",
+      "xml_path": "CommonModule/Properties/ClientOrdinaryApplication",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonModules/CommonModule_db4c8c768b345386beeef877657025a2.xml",
+      "xml_path": "CommonModule/Properties/ServerCall",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonModules/CommonModule_d79d8e905e1351a8bf4e7ab09e13d035.xml",
+      "xml_path": "CommonModule/Properties/Privileged",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonModules/CommonModule_4ab9d925afab59ea9754f1f6adbd9073.xml",
+      "xml_path": "CommonModule/Properties/ReturnValuesReuse",
+      "left": "DontUse",
+      "right": "DuringRequest"
+    },
+    {
+      "file": "CommonModules/CommonModule_1e3b0f984cb551f9bdfbbcecd155e9c8.xml",
+      "xml_path": "CommonModule/Properties/ReturnValuesReuse",
+      "left": "DuringRequest",
+      "right": "DuringSession"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 9,
+    "properties": [
+      {
+        "object": "ОбщийМодуль.CommonModule_15a39d81779258f797f15fe1865faa92",
+        "property": "Внешнее соединение"
+      },
+      {
+        "object": "ОбщийМодуль.CommonModule_1e3b0f984cb551f9bdfbbcecd155e9c8",
+        "property": "Повторное использование возвращаемых значений"
+      },
+      {
+        "object": "ОбщийМодуль.CommonModule_359597f8187458a88efb02bf22b00725",
+        "property": "Глобальный"
+      },
+      {
+        "object": "ОбщийМодуль.CommonModule_4ab9d925afab59ea9754f1f6adbd9073",
+        "property": "Повторное использование возвращаемых значений"
+      },
+      {
+        "object": "ОбщийМодуль.CommonModule_728b99cefcb252bda663df416c6c5daa",
+        "property": "Клиент (обычное приложение)"
+      },
+      {
+        "object": "ОбщийМодуль.CommonModule_8f3069eff6e8508083a455f604806d12",
+        "property": "Клиент"
+      },
+      {
+        "object": "ОбщийМодуль.CommonModule_bd3d55612fbe5da68f917d45bb9d0550",
+        "property": "Сервер"
+      },
+      {
+        "object": "ОбщийМодуль.CommonModule_d79d8e905e1351a8bf4e7ab09e13d035",
+        "property": "Привилегированный"
+      },
+      {
+        "object": "ОбщийМодуль.CommonModule_db4c8c768b345386beeef877657025a2",
+        "property": "Вызов сервера"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ОбщийМодуль.CommonModule_15a39d81779258f797f15fe1865faa92",
+        "class_ru": "ОбщийМодуль",
+        "kind": "CommonModule",
+        "name": "CommonModule_15a39d81779258f797f15fe1865faa92",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Внешнее соединение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийМодуль.CommonModule_1e3b0f984cb551f9bdfbbcecd155e9c8",
+        "class_ru": "ОбщийМодуль",
+        "kind": "CommonModule",
+        "name": "CommonModule_1e3b0f984cb551f9bdfbbcecd155e9c8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Повторное использование возвращаемых значений",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийМодуль.CommonModule_359597f8187458a88efb02bf22b00725",
+        "class_ru": "ОбщийМодуль",
+        "kind": "CommonModule",
+        "name": "CommonModule_359597f8187458a88efb02bf22b00725",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Глобальный",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийМодуль.CommonModule_4ab9d925afab59ea9754f1f6adbd9073",
+        "class_ru": "ОбщийМодуль",
+        "kind": "CommonModule",
+        "name": "CommonModule_4ab9d925afab59ea9754f1f6adbd9073",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Повторное использование возвращаемых значений",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийМодуль.CommonModule_728b99cefcb252bda663df416c6c5daa",
+        "class_ru": "ОбщийМодуль",
+        "kind": "CommonModule",
+        "name": "CommonModule_728b99cefcb252bda663df416c6c5daa",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Клиент (обычное приложение)",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийМодуль.CommonModule_8f3069eff6e8508083a455f604806d12",
+        "class_ru": "ОбщийМодуль",
+        "kind": "CommonModule",
+        "name": "CommonModule_8f3069eff6e8508083a455f604806d12",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Клиент",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийМодуль.CommonModule_bd3d55612fbe5da68f917d45bb9d0550",
+        "class_ru": "ОбщийМодуль",
+        "kind": "CommonModule",
+        "name": "CommonModule_bd3d55612fbe5da68f917d45bb9d0550",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сервер",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийМодуль.CommonModule_d79d8e905e1351a8bf4e7ab09e13d035",
+        "class_ru": "ОбщийМодуль",
+        "kind": "CommonModule",
+        "name": "CommonModule_d79d8e905e1351a8bf4e7ab09e13d035",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Привилегированный",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийМодуль.CommonModule_db4c8c768b345386beeef877657025a2",
+        "class_ru": "ОбщийМодуль",
+        "kind": "CommonModule",
+        "name": "CommonModule_db4c8c768b345386beeef877657025a2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Вызов сервера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 9
+    }
+  }
+}

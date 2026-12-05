@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "WebService",
+  "collection": "WebServices",
+  "objects": 8,
+  "cases": [
+    {
+      "name": "WebService_86971871ab445c9581185d77ebe5adf5",
+      "uuid": "86971871-ab44-5c95-8118-5d77ebe5adf5",
+      "marker": "{\"kind\":\"WebService\",\"property\":\"Namespace\",\"value\":\"Namespace->Namespace2\",\"role\":\"pair\"}",
+      "property": "Namespace",
+      "file": "WebServices/WebService_86971871ab445c9581185d77ebe5adf5.xml",
+      "xml_path": "WebService/Properties/Namespace",
+      "left": "Namespace",
+      "right": "Namespace2"
+    },
+    {
+      "name": "WebService_dfb1734f10a35b779245233e42bdd2b3",
+      "uuid": "dfb1734f-10a3-5b77-9245-233e42bdd2b3",
+      "marker": "{\"kind\":\"WebService\",\"property\":\"XDTOPackages\",\"value\":\"<xr:Presentation/><xr:CheckState>0</xr:CheckState><xr:Value xsi:type=\\\"xs:string\\\">http://v8.1c.ru/8.1/data/core</xr:Value>-><xr:Presentation/><xr:CheckState>0</xr:CheckState><xr:Value xsi:type=\\\"xs:string\\\">http://v8.1c.ru/8.1/data/core</xr:Value>|<xr:Presentation/><xr:CheckState>0</xr:CheckState><xr:Value xsi:type=\\\"xs:string\\\">http://v8.1c.ru/8.1/data/ui</xr:Value>\",\"role\":\"pair\"}",
+      "property": "XDTOPackages",
+      "file": "WebServices/WebService_dfb1734f10a35b779245233e42bdd2b3.xml",
+      "xml_path": "WebService/Properties/XDTOPackages",
+      "left": "<xr:Presentation/><xr:CheckState>0</xr:CheckState><xr:Value xsi:type=\"xs:string\">http://v8.1c.ru/8.1/data/core</xr:Value>",
+      "right": "<xr:Presentation/><xr:CheckState>0</xr:CheckState><xr:Value xsi:type=\"xs:string\">http://v8.1c.ru/8.1/data/core</xr:Value>|<xr:Presentation/><xr:CheckState>0</xr:CheckState><xr:Value xsi:type=\"xs:string\">http://v8.1c.ru/8.1/data/ui</xr:Value>"
+    },
+    {
+      "name": "WebService_4dbbdc6e24215fb69ef89a02f94a550f",
+      "uuid": "4dbbdc6e-2421-5fb6-9ef8-9a02f94a550f",
+      "marker": "{\"kind\":\"WebService\",\"property\":\"DescriptorFileName\",\"value\":\"DescriptorFileName->DescriptorFileName2\",\"role\":\"pair\"}",
+      "property": "DescriptorFileName",
+      "file": "WebServices/WebService_4dbbdc6e24215fb69ef89a02f94a550f.xml",
+      "xml_path": "WebService/Properties/DescriptorFileName",
+      "left": "DescriptorFileName",
+      "right": "DescriptorFileName2"
+    },
+    {
+      "name": "WebService_b9be295069fd5af2a686eb692a385e2c",
+      "uuid": "b9be2950-69fd-5af2-a686-eb692a385e2c",
+      "marker": "{\"kind\":\"WebService\",\"property\":\"ReuseSessions\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "ReuseSessions",
+      "file": "WebServices/WebService_b9be295069fd5af2a686eb692a385e2c.xml",
+      "xml_path": "WebService/Properties/ReuseSessions",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "WebService_90e37ea1c39f55a5bc4b1db01a48f755",
+      "uuid": "90e37ea1-c39f-55a5-bc4b-1db01a48f755",
+      "marker": "{\"kind\":\"WebService\",\"property\":\"ReuseSessions\",\"value\":\"Use->AutoUse\",\"role\":\"pair\"}",
+      "property": "ReuseSessions",
+      "file": "WebServices/WebService_90e37ea1c39f55a5bc4b1db01a48f755.xml",
+      "xml_path": "WebService/Properties/ReuseSessions",
+      "left": "Use",
+      "right": "AutoUse"
+    },
+    {
+      "name": "WebService_9e7348acd8165486ba36c5fda7e9a573",
+      "uuid": "9e7348ac-d816-5486-ba36-c5fda7e9a573",
+      "marker": "{\"kind\":\"WebService\",\"property\":\"SessionMaxAge\",\"value\":\"1->20\",\"role\":\"pair\"}",
+      "property": "SessionMaxAge",
+      "file": "WebServices/WebService_9e7348acd8165486ba36c5fda7e9a573.xml",
+      "xml_path": "WebService/Properties/SessionMaxAge",
+      "left": "1",
+      "right": "20"
+    },
+    {
+      "name": "WebService_82d3edcdbea55712ae42d0a6e72b041a",
+      "uuid": "82d3edcd-bea5-5712-ae42-d0a6e72b041a",
+      "marker": "{\"kind\":\"WebService\",\"property\":\"SessionMaxAge\",\"value\":\"20->60\",\"role\":\"pair\"}",
+      "property": "SessionMaxAge",
+      "file": "WebServices/WebService_82d3edcdbea55712ae42d0a6e72b041a.xml",
+      "xml_path": "WebService/Properties/SessionMaxAge",
+      "left": "20",
+      "right": "60"
+    },
+    {
+      "name": "WebService_32963531cac8553cacfd0fa0c9ab8bf5",
+      "uuid": "32963531-cac8-553c-acfd-0fa0c9ab8bf5",
+      "marker": "{\"kind\":\"WebService\",\"property\":\"SessionMaxAge\",\"value\":\"60->600\",\"role\":\"pair\"}",
+      "property": "SessionMaxAge",
+      "file": "WebServices/WebService_32963531cac8553cacfd0fa0c9ab8bf5.xml",
+      "xml_path": "WebService/Properties/SessionMaxAge",
+      "left": "60",
+      "right": "600"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "WebService",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "WebService",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "53ea606b522a32d887efe932ee6424bdc97993ef3f51a3eb3e99d0a82e44b3fd"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "acc611c6bbf1b229c105d8196638dd445d18791eb00de45148d70909f9d4ae75"
+    }
+  }
+}

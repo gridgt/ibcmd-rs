@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "HTTPService",
+  "objects": 6,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "HTTPServices/HTTPService_cf62ee4954fe56929a6207361aca9737.xml",
+      "xml_path": "HTTPService/Properties/RootURL",
+      "left": "RootURL",
+      "right": "RootURL2"
+    },
+    {
+      "file": "HTTPServices/HTTPService_13be739ec7dd53608a9b3d2890e372da.xml",
+      "xml_path": "HTTPService/Properties/ReuseSessions",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "HTTPServices/HTTPService_dcded2d4c3fa55dcb5345a9546168c77.xml",
+      "xml_path": "HTTPService/Properties/ReuseSessions",
+      "left": "Use",
+      "right": "AutoUse"
+    },
+    {
+      "file": "HTTPServices/HTTPService_b0c627604804568291d210036f0d5642.xml",
+      "xml_path": "HTTPService/Properties/SessionMaxAge",
+      "left": "1",
+      "right": "20"
+    },
+    {
+      "file": "HTTPServices/HTTPService_49a0732dd1915e488a6aa3a55c5cfb9c.xml",
+      "xml_path": "HTTPService/Properties/SessionMaxAge",
+      "left": "20",
+      "right": "60"
+    },
+    {
+      "file": "HTTPServices/HTTPService_ba9ca0f61e6456118da4e0fdf2527f1a.xml",
+      "xml_path": "HTTPService/Properties/SessionMaxAge",
+      "left": "60",
+      "right": "600"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 6,
+    "properties": [
+      {
+        "object": "HTTPСервис.HTTPService_13be739ec7dd53608a9b3d2890e372da",
+        "property": "Повторное использование сеансов"
+      },
+      {
+        "object": "HTTPСервис.HTTPService_49a0732dd1915e488a6aa3a55c5cfb9c",
+        "property": "Время жизни сеанса"
+      },
+      {
+        "object": "HTTPСервис.HTTPService_b0c627604804568291d210036f0d5642",
+        "property": "Время жизни сеанса"
+      },
+      {
+        "object": "HTTPСервис.HTTPService_ba9ca0f61e6456118da4e0fdf2527f1a",
+        "property": "Время жизни сеанса"
+      },
+      {
+        "object": "HTTPСервис.HTTPService_cf62ee4954fe56929a6207361aca9737",
+        "property": "Корневой URL"
+      },
+      {
+        "object": "HTTPСервис.HTTPService_dcded2d4c3fa55dcb5345a9546168c77",
+        "property": "Повторное использование сеансов"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "HTTPСервис.HTTPService_13be739ec7dd53608a9b3d2890e372da",
+        "class_ru": "HTTPСервис",
+        "kind": "HTTPService",
+        "name": "HTTPService_13be739ec7dd53608a9b3d2890e372da",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Повторное использование сеансов",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "HTTPСервис.HTTPService_49a0732dd1915e488a6aa3a55c5cfb9c",
+        "class_ru": "HTTPСервис",
+        "kind": "HTTPService",
+        "name": "HTTPService_49a0732dd1915e488a6aa3a55c5cfb9c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Время жизни сеанса",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "HTTPСервис.HTTPService_b0c627604804568291d210036f0d5642",
+        "class_ru": "HTTPСервис",
+        "kind": "HTTPService",
+        "name": "HTTPService_b0c627604804568291d210036f0d5642",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Время жизни сеанса",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "HTTPСервис.HTTPService_ba9ca0f61e6456118da4e0fdf2527f1a",
+        "class_ru": "HTTPСервис",
+        "kind": "HTTPService",
+        "name": "HTTPService_ba9ca0f61e6456118da4e0fdf2527f1a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Время жизни сеанса",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "HTTPСервис.HTTPService_cf62ee4954fe56929a6207361aca9737",
+        "class_ru": "HTTPСервис",
+        "kind": "HTTPService",
+        "name": "HTTPService_cf62ee4954fe56929a6207361aca9737",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Корневой URL",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "HTTPСервис.HTTPService_dcded2d4c3fa55dcb5345a9546168c77",
+        "class_ru": "HTTPСервис",
+        "kind": "HTTPService",
+        "name": "HTTPService_dcded2d4c3fa55dcb5345a9546168c77",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Повторное использование сеансов",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 6
+    }
+  }
+}

@@ -1,0 +1,2925 @@
+{
+  "schema_version": 1,
+  "kind": "properties",
+  "kinds": [
+    "AccountingRegister",
+    "AccumulationRegister",
+    "Bot",
+    "BusinessProcess",
+    "CalculationRegister",
+    "Catalog"
+  ],
+  "properties": {
+    "Autonumbering": "Автонумерация",
+    "BasePeriod": "Базовый период",
+    "CheckUnique": "Контроль уникальности",
+    "ChoiceDataGetModeOnInputByString": "Режим получения данных выбора при вводе по строке",
+    "ChoiceHistoryOnInput": "История выбора при вводе",
+    "ChoiceMode": "Способ выбора",
+    "CodeAllowedLength": "Допустимая длина кода",
+    "CodeLength": "Длина кода",
+    "CodeSeries": "Серии кодов",
+    "CodeType": "Тип кода",
+    "Correspondence": "Корреспонденция",
+    "CreateOnInput": "Создание при вводе",
+    "CreateTaskInPrivilegedMode": "Прив. режим при создании задач",
+    "DataHistory": "История данных",
+    "DataLockControlMode": "Режим управления блокировкой данных",
+    "DefaultPresentation": "Основное представление",
+    "DescriptionLength": "Длина наименования",
+    "EditType": "Способ редактирования",
+    "EnableTotalsSplitting": "Разрешить разделение итогов",
+    "ExecuteAfterWriteDataHistoryVersionProcessing": "Выполнять обработку после записи версии истории данных",
+    "Explanation": "Пояснение",
+    "ExtendedListPresentation": "Расширенное представление списка",
+    "ExtendedObjectPresentation": "Расширенное представление объекта",
+    "FoldersOnTop": "Размещать группы сверху",
+    "FullTextSearch": "Полнотекстовый поиск",
+    "FullTextSearchOnInputByString": "Полнотекстовый поиск при вводе по строке",
+    "Hierarchical": "Иерархический",
+    "HierarchyType": "Вид иерархии",
+    "IncludeHelpInContents": "Включать в содержание справки",
+    "LevelCount": "Количество уровней",
+    "LimitLevelCount": "Ограничивать кол-во уровней",
+    "ListPresentation": "Представление списка",
+    "NumberAllowedLength": "Допустимая длина номера",
+    "NumberLength": "Длина номера",
+    "NumberPeriodicity": "Периодичность",
+    "NumberType": "Тип номера",
+    "ObjectPresentation": "Представление объекта",
+    "PeriodAdjustmentLength": "Длина уточнения периода",
+    "Periodicity": "Периодичность",
+    "Picture": "Картинка",
+    "Predefined": "Предопределенный",
+    "PredefinedDataUpdate": "Обновление предопределенных данных",
+    "QuickChoice": "Быстрый выбор",
+    "SearchStringModeOnInputByString": "Способ поиска строки при вводе по строке",
+    "StandardAttributes.Account.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Account.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Account.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Account.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Account.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Account.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Account.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Account.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Account.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Account.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Account.Format": "Формат",
+    "StandardAttributes.Account.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Account.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Account.Mask": "Маска",
+    "StandardAttributes.Account.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Account.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Account.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Account.PasswordMode": "РежимПароля",
+    "StandardAttributes.Account.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Account.ToolTip": "Подсказка",
+    "StandardAttributes.Account.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.ActionPeriod.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.ActionPeriod.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.ActionPeriod.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.ActionPeriod.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.ActionPeriod.DataHistory": "ИсторияДанных",
+    "StandardAttributes.ActionPeriod.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.ActionPeriod.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.ActionPeriod.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.ActionPeriod.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.ActionPeriod.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.ActionPeriod.Format": "Формат",
+    "StandardAttributes.ActionPeriod.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.ActionPeriod.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.ActionPeriod.Mask": "Маска",
+    "StandardAttributes.ActionPeriod.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.ActionPeriod.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.ActionPeriod.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.ActionPeriod.PasswordMode": "РежимПароля",
+    "StandardAttributes.ActionPeriod.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.ActionPeriod.ToolTip": "Подсказка",
+    "StandardAttributes.ActionPeriod.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Active.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Active.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Active.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Active.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Active.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Active.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Active.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Active.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Active.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Active.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Active.Format": "Формат",
+    "StandardAttributes.Active.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Active.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Active.Mask": "Маска",
+    "StandardAttributes.Active.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Active.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Active.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Active.PasswordMode": "РежимПароля",
+    "StandardAttributes.Active.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Active.ToolTip": "Подсказка",
+    "StandardAttributes.Active.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.BegOfActionPeriod.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.BegOfActionPeriod.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.BegOfActionPeriod.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.BegOfActionPeriod.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.BegOfActionPeriod.DataHistory": "ИсторияДанных",
+    "StandardAttributes.BegOfActionPeriod.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.BegOfActionPeriod.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.BegOfActionPeriod.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.BegOfActionPeriod.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.BegOfActionPeriod.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.BegOfActionPeriod.Format": "Формат",
+    "StandardAttributes.BegOfActionPeriod.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.BegOfActionPeriod.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.BegOfActionPeriod.Mask": "Маска",
+    "StandardAttributes.BegOfActionPeriod.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.BegOfActionPeriod.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.BegOfActionPeriod.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.BegOfActionPeriod.PasswordMode": "РежимПароля",
+    "StandardAttributes.BegOfActionPeriod.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.BegOfActionPeriod.ToolTip": "Подсказка",
+    "StandardAttributes.BegOfActionPeriod.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.BegOfBasePeriod.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.BegOfBasePeriod.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.BegOfBasePeriod.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.BegOfBasePeriod.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.BegOfBasePeriod.DataHistory": "ИсторияДанных",
+    "StandardAttributes.BegOfBasePeriod.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.BegOfBasePeriod.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.BegOfBasePeriod.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.BegOfBasePeriod.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.BegOfBasePeriod.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.BegOfBasePeriod.Format": "Формат",
+    "StandardAttributes.BegOfBasePeriod.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.BegOfBasePeriod.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.BegOfBasePeriod.Mask": "Маска",
+    "StandardAttributes.BegOfBasePeriod.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.BegOfBasePeriod.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.BegOfBasePeriod.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.BegOfBasePeriod.PasswordMode": "РежимПароля",
+    "StandardAttributes.BegOfBasePeriod.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.BegOfBasePeriod.ToolTip": "Подсказка",
+    "StandardAttributes.BegOfBasePeriod.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.CalculationType.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.CalculationType.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.CalculationType.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.CalculationType.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.CalculationType.DataHistory": "ИсторияДанных",
+    "StandardAttributes.CalculationType.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.CalculationType.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.CalculationType.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.CalculationType.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.CalculationType.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.CalculationType.Format": "Формат",
+    "StandardAttributes.CalculationType.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.CalculationType.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.CalculationType.Mask": "Маска",
+    "StandardAttributes.CalculationType.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.CalculationType.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.CalculationType.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.CalculationType.PasswordMode": "РежимПароля",
+    "StandardAttributes.CalculationType.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.CalculationType.ToolTip": "Подсказка",
+    "StandardAttributes.CalculationType.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Code.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Code.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Code.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.Code.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Code.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Code.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Code.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Code.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Code.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Code.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Code.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Code.Format": "Формат",
+    "StandardAttributes.Code.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Code.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.Code.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Code.Mask": "Маска",
+    "StandardAttributes.Code.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Code.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Code.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Code.PasswordMode": "РежимПароля",
+    "StandardAttributes.Code.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Code.ToolTip": "Подсказка",
+    "StandardAttributes.Code.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Completed.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Completed.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Completed.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.Completed.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Completed.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Completed.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Completed.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Completed.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Completed.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Completed.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Completed.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Completed.Format": "Формат",
+    "StandardAttributes.Completed.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Completed.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.Completed.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Completed.Mask": "Маска",
+    "StandardAttributes.Completed.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Completed.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Completed.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Completed.PasswordMode": "РежимПароля",
+    "StandardAttributes.Completed.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Completed.ToolTip": "Подсказка",
+    "StandardAttributes.Completed.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Date.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Date.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Date.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.Date.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Date.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Date.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Date.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Date.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Date.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Date.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Date.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Date.Format": "Формат",
+    "StandardAttributes.Date.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Date.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.Date.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Date.Mask": "Маска",
+    "StandardAttributes.Date.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Date.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Date.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Date.PasswordMode": "РежимПароля",
+    "StandardAttributes.Date.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Date.ToolTip": "Подсказка",
+    "StandardAttributes.Date.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.DeletionMark.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.DeletionMark.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.DeletionMark.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.DeletionMark.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.DeletionMark.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.DeletionMark.DataHistory": "ИсторияДанных",
+    "StandardAttributes.DeletionMark.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.DeletionMark.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.DeletionMark.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.DeletionMark.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.DeletionMark.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.DeletionMark.Format": "Формат",
+    "StandardAttributes.DeletionMark.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.DeletionMark.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.DeletionMark.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.DeletionMark.Mask": "Маска",
+    "StandardAttributes.DeletionMark.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.DeletionMark.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.DeletionMark.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.DeletionMark.PasswordMode": "РежимПароля",
+    "StandardAttributes.DeletionMark.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.DeletionMark.ToolTip": "Подсказка",
+    "StandardAttributes.DeletionMark.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Description.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Description.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Description.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.Description.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Description.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Description.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Description.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Description.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Description.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Description.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Description.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Description.Format": "Формат",
+    "StandardAttributes.Description.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Description.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.Description.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Description.Mask": "Маска",
+    "StandardAttributes.Description.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Description.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Description.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Description.PasswordMode": "РежимПароля",
+    "StandardAttributes.Description.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Description.ToolTip": "Подсказка",
+    "StandardAttributes.Description.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.EndOfActionPeriod.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.EndOfActionPeriod.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.EndOfActionPeriod.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.EndOfActionPeriod.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.EndOfActionPeriod.DataHistory": "ИсторияДанных",
+    "StandardAttributes.EndOfActionPeriod.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.EndOfActionPeriod.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.EndOfActionPeriod.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.EndOfActionPeriod.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.EndOfActionPeriod.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.EndOfActionPeriod.Format": "Формат",
+    "StandardAttributes.EndOfActionPeriod.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.EndOfActionPeriod.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.EndOfActionPeriod.Mask": "Маска",
+    "StandardAttributes.EndOfActionPeriod.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.EndOfActionPeriod.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.EndOfActionPeriod.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.EndOfActionPeriod.PasswordMode": "РежимПароля",
+    "StandardAttributes.EndOfActionPeriod.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.EndOfActionPeriod.ToolTip": "Подсказка",
+    "StandardAttributes.EndOfActionPeriod.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.EndOfBasePeriod.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.EndOfBasePeriod.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.EndOfBasePeriod.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.EndOfBasePeriod.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.EndOfBasePeriod.DataHistory": "ИсторияДанных",
+    "StandardAttributes.EndOfBasePeriod.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.EndOfBasePeriod.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.EndOfBasePeriod.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.EndOfBasePeriod.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.EndOfBasePeriod.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.EndOfBasePeriod.Format": "Формат",
+    "StandardAttributes.EndOfBasePeriod.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.EndOfBasePeriod.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.EndOfBasePeriod.Mask": "Маска",
+    "StandardAttributes.EndOfBasePeriod.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.EndOfBasePeriod.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.EndOfBasePeriod.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.EndOfBasePeriod.PasswordMode": "РежимПароля",
+    "StandardAttributes.EndOfBasePeriod.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.EndOfBasePeriod.ToolTip": "Подсказка",
+    "StandardAttributes.EndOfBasePeriod.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.HeadTask.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.HeadTask.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.HeadTask.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.HeadTask.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.HeadTask.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.HeadTask.DataHistory": "ИсторияДанных",
+    "StandardAttributes.HeadTask.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.HeadTask.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.HeadTask.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.HeadTask.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.HeadTask.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.HeadTask.Format": "Формат",
+    "StandardAttributes.HeadTask.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.HeadTask.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.HeadTask.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.HeadTask.Mask": "Маска",
+    "StandardAttributes.HeadTask.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.HeadTask.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.HeadTask.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.HeadTask.PasswordMode": "РежимПароля",
+    "StandardAttributes.HeadTask.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.HeadTask.ToolTip": "Подсказка",
+    "StandardAttributes.HeadTask.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.IsFolder.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.IsFolder.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.IsFolder.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.IsFolder.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.IsFolder.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.IsFolder.DataHistory": "ИсторияДанных",
+    "StandardAttributes.IsFolder.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.IsFolder.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.IsFolder.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.IsFolder.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.IsFolder.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.IsFolder.Format": "Формат",
+    "StandardAttributes.IsFolder.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.IsFolder.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.IsFolder.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.IsFolder.Mask": "Маска",
+    "StandardAttributes.IsFolder.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.IsFolder.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.IsFolder.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.IsFolder.PasswordMode": "РежимПароля",
+    "StandardAttributes.IsFolder.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.IsFolder.ToolTip": "Подсказка",
+    "StandardAttributes.IsFolder.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.LineNumber.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.LineNumber.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.LineNumber.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.LineNumber.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.LineNumber.DataHistory": "ИсторияДанных",
+    "StandardAttributes.LineNumber.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.LineNumber.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.LineNumber.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.LineNumber.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.LineNumber.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.LineNumber.Format": "Формат",
+    "StandardAttributes.LineNumber.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.LineNumber.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.LineNumber.Mask": "Маска",
+    "StandardAttributes.LineNumber.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.LineNumber.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.LineNumber.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.LineNumber.PasswordMode": "РежимПароля",
+    "StandardAttributes.LineNumber.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.LineNumber.ToolTip": "Подсказка",
+    "StandardAttributes.LineNumber.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Number.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Number.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Number.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.Number.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Number.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Number.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Number.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Number.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Number.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Number.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Number.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Number.Format": "Формат",
+    "StandardAttributes.Number.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Number.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.Number.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Number.Mask": "Маска",
+    "StandardAttributes.Number.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Number.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Number.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Number.PasswordMode": "РежимПароля",
+    "StandardAttributes.Number.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Number.ToolTip": "Подсказка",
+    "StandardAttributes.Number.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Owner.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Owner.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Owner.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.Owner.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Owner.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Owner.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Owner.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Owner.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Owner.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Owner.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Owner.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Owner.Format": "Формат",
+    "StandardAttributes.Owner.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Owner.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.Owner.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Owner.Mask": "Маска",
+    "StandardAttributes.Owner.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Owner.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Owner.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Owner.PasswordMode": "РежимПароля",
+    "StandardAttributes.Owner.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Owner.ToolTip": "Подсказка",
+    "StandardAttributes.Owner.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Parent.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Parent.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Parent.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.Parent.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Parent.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Parent.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Parent.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Parent.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Parent.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Parent.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Parent.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Parent.Format": "Формат",
+    "StandardAttributes.Parent.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Parent.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.Parent.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Parent.Mask": "Маска",
+    "StandardAttributes.Parent.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Parent.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Parent.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Parent.PasswordMode": "РежимПароля",
+    "StandardAttributes.Parent.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Parent.ToolTip": "Подсказка",
+    "StandardAttributes.Parent.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Period.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Period.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Period.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Period.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Period.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Period.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Period.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Period.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Period.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Period.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Period.Format": "Формат",
+    "StandardAttributes.Period.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Period.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Period.Mask": "Маска",
+    "StandardAttributes.Period.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Period.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Period.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Period.PasswordMode": "РежимПароля",
+    "StandardAttributes.Period.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Period.ToolTip": "Подсказка",
+    "StandardAttributes.Period.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Predefined.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Predefined.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Predefined.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.Predefined.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Predefined.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Predefined.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Predefined.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Predefined.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Predefined.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Predefined.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Predefined.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Predefined.Format": "Формат",
+    "StandardAttributes.Predefined.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Predefined.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.Predefined.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Predefined.Mask": "Маска",
+    "StandardAttributes.Predefined.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Predefined.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Predefined.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Predefined.PasswordMode": "РежимПароля",
+    "StandardAttributes.Predefined.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Predefined.ToolTip": "Подсказка",
+    "StandardAttributes.Predefined.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.PredefinedDataName.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.PredefinedDataName.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.PredefinedDataName.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.PredefinedDataName.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.PredefinedDataName.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.PredefinedDataName.DataHistory": "ИсторияДанных",
+    "StandardAttributes.PredefinedDataName.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.PredefinedDataName.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.PredefinedDataName.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.PredefinedDataName.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.PredefinedDataName.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.PredefinedDataName.Format": "Формат",
+    "StandardAttributes.PredefinedDataName.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.PredefinedDataName.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.PredefinedDataName.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.PredefinedDataName.Mask": "Маска",
+    "StandardAttributes.PredefinedDataName.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.PredefinedDataName.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.PredefinedDataName.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.PredefinedDataName.PasswordMode": "РежимПароля",
+    "StandardAttributes.PredefinedDataName.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.PredefinedDataName.ToolTip": "Подсказка",
+    "StandardAttributes.PredefinedDataName.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.RecordType.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.RecordType.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.RecordType.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.RecordType.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.RecordType.DataHistory": "ИсторияДанных",
+    "StandardAttributes.RecordType.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.RecordType.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.RecordType.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.RecordType.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.RecordType.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.RecordType.Format": "Формат",
+    "StandardAttributes.RecordType.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.RecordType.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.RecordType.Mask": "Маска",
+    "StandardAttributes.RecordType.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.RecordType.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.RecordType.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.RecordType.PasswordMode": "РежимПароля",
+    "StandardAttributes.RecordType.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.RecordType.ToolTip": "Подсказка",
+    "StandardAttributes.RecordType.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Recorder.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Recorder.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Recorder.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Recorder.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Recorder.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Recorder.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Recorder.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Recorder.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Recorder.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Recorder.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Recorder.Format": "Формат",
+    "StandardAttributes.Recorder.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Recorder.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Recorder.Mask": "Маска",
+    "StandardAttributes.Recorder.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Recorder.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Recorder.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Recorder.PasswordMode": "РежимПароля",
+    "StandardAttributes.Recorder.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Recorder.ToolTip": "Подсказка",
+    "StandardAttributes.Recorder.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Ref.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Ref.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Ref.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.Ref.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Ref.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Ref.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Ref.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Ref.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Ref.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Ref.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Ref.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Ref.Format": "Формат",
+    "StandardAttributes.Ref.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Ref.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.Ref.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Ref.Mask": "Маска",
+    "StandardAttributes.Ref.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Ref.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Ref.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Ref.PasswordMode": "РежимПароля",
+    "StandardAttributes.Ref.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Ref.ToolTip": "Подсказка",
+    "StandardAttributes.Ref.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.RegistrationPeriod.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.RegistrationPeriod.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.RegistrationPeriod.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.RegistrationPeriod.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.RegistrationPeriod.DataHistory": "ИсторияДанных",
+    "StandardAttributes.RegistrationPeriod.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.RegistrationPeriod.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.RegistrationPeriod.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.RegistrationPeriod.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.RegistrationPeriod.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.RegistrationPeriod.Format": "Формат",
+    "StandardAttributes.RegistrationPeriod.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.RegistrationPeriod.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.RegistrationPeriod.Mask": "Маска",
+    "StandardAttributes.RegistrationPeriod.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.RegistrationPeriod.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.RegistrationPeriod.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.RegistrationPeriod.PasswordMode": "РежимПароля",
+    "StandardAttributes.RegistrationPeriod.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.RegistrationPeriod.ToolTip": "Подсказка",
+    "StandardAttributes.RegistrationPeriod.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.ReversingEntry.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.ReversingEntry.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.ReversingEntry.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.ReversingEntry.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.ReversingEntry.DataHistory": "ИсторияДанных",
+    "StandardAttributes.ReversingEntry.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.ReversingEntry.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.ReversingEntry.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.ReversingEntry.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.ReversingEntry.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.ReversingEntry.Format": "Формат",
+    "StandardAttributes.ReversingEntry.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.ReversingEntry.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.ReversingEntry.Mask": "Маска",
+    "StandardAttributes.ReversingEntry.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.ReversingEntry.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.ReversingEntry.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.ReversingEntry.PasswordMode": "РежимПароля",
+    "StandardAttributes.ReversingEntry.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.ReversingEntry.ToolTip": "Подсказка",
+    "StandardAttributes.ReversingEntry.TypeReductionMode": "РежимСокращенияТипа",
+    "StandardAttributes.Started.ChoiceForm": "ФормаВыбора",
+    "StandardAttributes.Started.ChoiceHistoryOnInput": "ИсторияВыбораПриВводе",
+    "StandardAttributes.Started.ChoiceParameterLinks": "СвязиПараметровВыбора",
+    "StandardAttributes.Started.ChoiceParameters": "ПараметрыВыбора",
+    "StandardAttributes.Started.CreateOnInput": "СозданиеПриВводе",
+    "StandardAttributes.Started.DataHistory": "ИсторияДанных",
+    "StandardAttributes.Started.EditFormat": "ФорматРедактирования",
+    "StandardAttributes.Started.ExtendedEdit": "РасширенноеРедактирование",
+    "StandardAttributes.Started.FillChecking": "ПроверкаЗаполнения",
+    "StandardAttributes.Started.FillFromFillingValue": "ЗаполнятьИзДанныхЗаполнения",
+    "StandardAttributes.Started.FillValue": "ЗначениеЗаполнения",
+    "StandardAttributes.Started.Format": "Формат",
+    "StandardAttributes.Started.FullTextSearch": "ПолнотекстовыйПоиск",
+    "StandardAttributes.Started.LinkByType": "СвязьПоТипу",
+    "StandardAttributes.Started.MarkNegatives": "ВыделятьОтрицательные",
+    "StandardAttributes.Started.Mask": "Маска",
+    "StandardAttributes.Started.MaxValue": "МаксимальноеЗначение",
+    "StandardAttributes.Started.MinValue": "МинимальноеЗначение",
+    "StandardAttributes.Started.MultiLine": "МногострочныйРежим",
+    "StandardAttributes.Started.PasswordMode": "РежимПароля",
+    "StandardAttributes.Started.QuickChoice": "БыстрыйВыбор",
+    "StandardAttributes.Started.ToolTip": "Подсказка",
+    "StandardAttributes.Started.TypeReductionMode": "РежимСокращенияТипа",
+    "SubordinationUse": "Использование подчинения",
+    "UpdateDataHistoryImmediatelyAfterWrite": "Обновлять историю данных сразу после записи",
+    "UseStandardCommands": "Использовать стандартные команды"
+  },
+  "conflicts": {},
+  "sources": {
+    "Autonumbering": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "BasePeriod": [
+      "CalculationRegister"
+    ],
+    "CheckUnique": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "ChoiceDataGetModeOnInputByString": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "ChoiceHistoryOnInput": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "ChoiceMode": [
+      "Catalog"
+    ],
+    "CodeAllowedLength": [
+      "Catalog"
+    ],
+    "CodeLength": [
+      "Catalog"
+    ],
+    "CodeSeries": [
+      "Catalog"
+    ],
+    "CodeType": [
+      "Catalog"
+    ],
+    "Correspondence": [
+      "AccountingRegister"
+    ],
+    "CreateOnInput": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "CreateTaskInPrivilegedMode": [
+      "BusinessProcess"
+    ],
+    "DataHistory": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "DataLockControlMode": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "BusinessProcess",
+      "CalculationRegister",
+      "Catalog"
+    ],
+    "DefaultPresentation": [
+      "Catalog"
+    ],
+    "DescriptionLength": [
+      "Catalog"
+    ],
+    "EditType": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "EnableTotalsSplitting": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "ExecuteAfterWriteDataHistoryVersionProcessing": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "Explanation": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "BusinessProcess",
+      "CalculationRegister",
+      "Catalog"
+    ],
+    "ExtendedListPresentation": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "BusinessProcess",
+      "CalculationRegister",
+      "Catalog"
+    ],
+    "ExtendedObjectPresentation": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "FoldersOnTop": [
+      "Catalog"
+    ],
+    "FullTextSearch": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "BusinessProcess",
+      "CalculationRegister",
+      "Catalog"
+    ],
+    "FullTextSearchOnInputByString": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "Hierarchical": [
+      "Catalog"
+    ],
+    "HierarchyType": [
+      "Catalog"
+    ],
+    "IncludeHelpInContents": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "BusinessProcess",
+      "CalculationRegister",
+      "Catalog"
+    ],
+    "LevelCount": [
+      "Catalog"
+    ],
+    "LimitLevelCount": [
+      "Catalog"
+    ],
+    "ListPresentation": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "BusinessProcess",
+      "CalculationRegister",
+      "Catalog"
+    ],
+    "NumberAllowedLength": [
+      "BusinessProcess"
+    ],
+    "NumberLength": [
+      "BusinessProcess"
+    ],
+    "NumberPeriodicity": [
+      "BusinessProcess"
+    ],
+    "NumberType": [
+      "BusinessProcess"
+    ],
+    "ObjectPresentation": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "PeriodAdjustmentLength": [
+      "AccountingRegister"
+    ],
+    "Periodicity": [
+      "CalculationRegister"
+    ],
+    "Picture": [
+      "Bot"
+    ],
+    "Predefined": [
+      "Bot"
+    ],
+    "PredefinedDataUpdate": [
+      "Catalog"
+    ],
+    "QuickChoice": [
+      "Catalog"
+    ],
+    "SearchStringModeOnInputByString": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Account.ChoiceForm": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.ChoiceHistoryOnInput": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.ChoiceParameters": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.CreateOnInput": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.DataHistory": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.EditFormat": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.ExtendedEdit": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.FillChecking": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.FillFromFillingValue": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.FillValue": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.Format": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.FullTextSearch": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.MarkNegatives": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.Mask": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.MaxValue": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.MinValue": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.MultiLine": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.PasswordMode": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.QuickChoice": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.ToolTip": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.Account.TypeReductionMode": [
+      "AccountingRegister"
+    ],
+    "StandardAttributes.ActionPeriod.ChoiceForm": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.ChoiceHistoryOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.ChoiceParameters": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.CreateOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.DataHistory": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.EditFormat": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.ExtendedEdit": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.FillChecking": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.FillFromFillingValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.FillValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.Format": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.FullTextSearch": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.MarkNegatives": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.Mask": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.MaxValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.MinValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.MultiLine": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.PasswordMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.QuickChoice": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.ToolTip": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ActionPeriod.TypeReductionMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.ChoiceForm": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.ChoiceHistoryOnInput": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.ChoiceParameters": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.CreateOnInput": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.DataHistory": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.EditFormat": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.ExtendedEdit": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.FillChecking": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.FillFromFillingValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.FillValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.Format": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.FullTextSearch": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.MarkNegatives": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.Mask": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.MaxValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.MinValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.MultiLine": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.PasswordMode": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.QuickChoice": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.ToolTip": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Active.TypeReductionMode": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.ChoiceForm": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.ChoiceHistoryOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.ChoiceParameters": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.CreateOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.DataHistory": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.EditFormat": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.ExtendedEdit": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.FillChecking": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.FillFromFillingValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.FillValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.Format": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.FullTextSearch": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.MarkNegatives": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.Mask": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.MaxValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.MinValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.MultiLine": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.PasswordMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.QuickChoice": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.ToolTip": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfActionPeriod.TypeReductionMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.ChoiceForm": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.ChoiceHistoryOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.ChoiceParameters": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.CreateOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.DataHistory": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.EditFormat": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.ExtendedEdit": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.FillChecking": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.FillFromFillingValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.FillValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.Format": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.FullTextSearch": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.MarkNegatives": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.Mask": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.MaxValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.MinValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.MultiLine": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.PasswordMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.QuickChoice": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.ToolTip": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.BegOfBasePeriod.TypeReductionMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.ChoiceForm": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.ChoiceHistoryOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.ChoiceParameters": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.CreateOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.DataHistory": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.EditFormat": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.ExtendedEdit": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.FillChecking": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.FillFromFillingValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.FillValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.Format": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.FullTextSearch": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.MarkNegatives": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.Mask": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.MaxValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.MinValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.MultiLine": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.PasswordMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.QuickChoice": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.ToolTip": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.CalculationType.TypeReductionMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Code.ChoiceForm": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.ChoiceHistoryOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.ChoiceParameterLinks": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.ChoiceParameters": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.CreateOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.DataHistory": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.EditFormat": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.ExtendedEdit": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.FillChecking": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.FillFromFillingValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.FillValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.Format": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.FullTextSearch": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.LinkByType": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.MarkNegatives": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.Mask": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.MaxValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.MinValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.MultiLine": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.PasswordMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.QuickChoice": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.ToolTip": [
+      "Catalog"
+    ],
+    "StandardAttributes.Code.TypeReductionMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.Completed.ChoiceForm": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.ChoiceHistoryOnInput": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.ChoiceParameterLinks": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.ChoiceParameters": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.CreateOnInput": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.DataHistory": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.EditFormat": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.ExtendedEdit": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.FillChecking": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.FillFromFillingValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.FillValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.Format": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.FullTextSearch": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.LinkByType": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.MarkNegatives": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.Mask": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.MaxValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.MinValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.MultiLine": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.PasswordMode": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.QuickChoice": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.ToolTip": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Completed.TypeReductionMode": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.ChoiceForm": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.ChoiceHistoryOnInput": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.ChoiceParameterLinks": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.ChoiceParameters": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.CreateOnInput": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.DataHistory": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.EditFormat": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.ExtendedEdit": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.FillChecking": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.FillFromFillingValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.FillValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.Format": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.FullTextSearch": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.LinkByType": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.MarkNegatives": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.Mask": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.MaxValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.MinValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.MultiLine": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.PasswordMode": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.QuickChoice": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.ToolTip": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Date.TypeReductionMode": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.DeletionMark.ChoiceForm": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.ChoiceHistoryOnInput": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.ChoiceParameterLinks": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.ChoiceParameters": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.CreateOnInput": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.DataHistory": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.EditFormat": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.ExtendedEdit": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.FillChecking": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.FillFromFillingValue": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.FillValue": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.Format": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.FullTextSearch": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.LinkByType": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.MarkNegatives": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.Mask": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.MaxValue": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.MinValue": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.MultiLine": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.PasswordMode": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.QuickChoice": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.ToolTip": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.DeletionMark.TypeReductionMode": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Description.ChoiceForm": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.ChoiceHistoryOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.ChoiceParameterLinks": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.ChoiceParameters": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.CreateOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.DataHistory": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.EditFormat": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.ExtendedEdit": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.FillChecking": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.FillFromFillingValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.FillValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.Format": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.FullTextSearch": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.LinkByType": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.MarkNegatives": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.Mask": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.MaxValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.MinValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.MultiLine": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.PasswordMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.QuickChoice": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.ToolTip": [
+      "Catalog"
+    ],
+    "StandardAttributes.Description.TypeReductionMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.EndOfActionPeriod.ChoiceForm": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.ChoiceHistoryOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.ChoiceParameters": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.CreateOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.DataHistory": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.EditFormat": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.ExtendedEdit": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.FillChecking": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.FillFromFillingValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.FillValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.Format": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.FullTextSearch": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.MarkNegatives": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.Mask": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.MaxValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.MinValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.MultiLine": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.PasswordMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.QuickChoice": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.ToolTip": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfActionPeriod.TypeReductionMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.ChoiceForm": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.ChoiceHistoryOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.ChoiceParameters": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.CreateOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.DataHistory": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.EditFormat": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.ExtendedEdit": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.FillChecking": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.FillFromFillingValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.FillValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.Format": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.FullTextSearch": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.MarkNegatives": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.Mask": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.MaxValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.MinValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.MultiLine": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.PasswordMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.QuickChoice": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.ToolTip": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.EndOfBasePeriod.TypeReductionMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.HeadTask.ChoiceForm": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.ChoiceHistoryOnInput": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.ChoiceParameterLinks": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.ChoiceParameters": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.CreateOnInput": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.DataHistory": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.EditFormat": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.ExtendedEdit": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.FillChecking": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.FillFromFillingValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.FillValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.Format": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.FullTextSearch": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.LinkByType": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.MarkNegatives": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.Mask": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.MaxValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.MinValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.MultiLine": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.PasswordMode": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.QuickChoice": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.ToolTip": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.HeadTask.TypeReductionMode": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.IsFolder.ChoiceForm": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.ChoiceHistoryOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.ChoiceParameterLinks": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.ChoiceParameters": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.CreateOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.DataHistory": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.EditFormat": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.ExtendedEdit": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.FillChecking": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.FillFromFillingValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.FillValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.Format": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.FullTextSearch": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.LinkByType": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.MarkNegatives": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.Mask": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.MaxValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.MinValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.MultiLine": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.PasswordMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.QuickChoice": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.ToolTip": [
+      "Catalog"
+    ],
+    "StandardAttributes.IsFolder.TypeReductionMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.LineNumber.ChoiceForm": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.ChoiceHistoryOnInput": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.ChoiceParameters": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.CreateOnInput": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.DataHistory": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.EditFormat": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.ExtendedEdit": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.FillChecking": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.FillFromFillingValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.FillValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.Format": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.FullTextSearch": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.MarkNegatives": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.Mask": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.MaxValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.MinValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.MultiLine": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.PasswordMode": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.QuickChoice": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.ToolTip": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.LineNumber.TypeReductionMode": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Number.ChoiceForm": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.ChoiceHistoryOnInput": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.ChoiceParameterLinks": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.ChoiceParameters": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.CreateOnInput": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.DataHistory": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.EditFormat": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.ExtendedEdit": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.FillChecking": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.FillFromFillingValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.FillValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.Format": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.FullTextSearch": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.LinkByType": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.MarkNegatives": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.Mask": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.MaxValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.MinValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.MultiLine": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.PasswordMode": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.QuickChoice": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.ToolTip": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Number.TypeReductionMode": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Owner.ChoiceForm": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.ChoiceHistoryOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.ChoiceParameterLinks": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.ChoiceParameters": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.CreateOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.DataHistory": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.EditFormat": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.ExtendedEdit": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.FillChecking": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.FillFromFillingValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.FillValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.Format": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.FullTextSearch": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.LinkByType": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.MarkNegatives": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.Mask": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.MaxValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.MinValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.MultiLine": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.PasswordMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.QuickChoice": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.ToolTip": [
+      "Catalog"
+    ],
+    "StandardAttributes.Owner.TypeReductionMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.ChoiceForm": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.ChoiceHistoryOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.ChoiceParameterLinks": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.ChoiceParameters": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.CreateOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.DataHistory": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.EditFormat": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.ExtendedEdit": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.FillChecking": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.FillFromFillingValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.FillValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.Format": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.FullTextSearch": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.LinkByType": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.MarkNegatives": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.Mask": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.MaxValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.MinValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.MultiLine": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.PasswordMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.QuickChoice": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.ToolTip": [
+      "Catalog"
+    ],
+    "StandardAttributes.Parent.TypeReductionMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.Period.ChoiceForm": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.ChoiceHistoryOnInput": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.ChoiceParameters": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.CreateOnInput": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.DataHistory": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.EditFormat": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.ExtendedEdit": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.FillChecking": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.FillFromFillingValue": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.FillValue": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.Format": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.FullTextSearch": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.MarkNegatives": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.Mask": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.MaxValue": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.MinValue": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.MultiLine": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.PasswordMode": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.QuickChoice": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.ToolTip": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Period.TypeReductionMode": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Predefined.ChoiceForm": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.ChoiceHistoryOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.ChoiceParameterLinks": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.ChoiceParameters": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.CreateOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.DataHistory": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.EditFormat": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.ExtendedEdit": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.FillChecking": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.FillFromFillingValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.FillValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.Format": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.FullTextSearch": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.LinkByType": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.MarkNegatives": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.Mask": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.MaxValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.MinValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.MultiLine": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.PasswordMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.QuickChoice": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.ToolTip": [
+      "Catalog"
+    ],
+    "StandardAttributes.Predefined.TypeReductionMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.ChoiceForm": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.ChoiceHistoryOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.ChoiceParameterLinks": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.ChoiceParameters": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.CreateOnInput": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.DataHistory": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.EditFormat": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.ExtendedEdit": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.FillChecking": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.FillFromFillingValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.FillValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.Format": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.FullTextSearch": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.LinkByType": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.MarkNegatives": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.Mask": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.MaxValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.MinValue": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.MultiLine": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.PasswordMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.QuickChoice": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.ToolTip": [
+      "Catalog"
+    ],
+    "StandardAttributes.PredefinedDataName.TypeReductionMode": [
+      "Catalog"
+    ],
+    "StandardAttributes.RecordType.ChoiceForm": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.ChoiceHistoryOnInput": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.ChoiceParameters": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.CreateOnInput": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.DataHistory": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.EditFormat": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.ExtendedEdit": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.FillChecking": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.FillFromFillingValue": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.FillValue": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.Format": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.FullTextSearch": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.MarkNegatives": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.Mask": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.MaxValue": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.MinValue": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.MultiLine": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.PasswordMode": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.QuickChoice": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.ToolTip": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.RecordType.TypeReductionMode": [
+      "AccountingRegister",
+      "AccumulationRegister"
+    ],
+    "StandardAttributes.Recorder.ChoiceForm": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.ChoiceHistoryOnInput": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.ChoiceParameters": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.CreateOnInput": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.DataHistory": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.EditFormat": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.ExtendedEdit": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.FillChecking": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.FillFromFillingValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.FillValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.Format": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.FullTextSearch": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.MarkNegatives": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.Mask": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.MaxValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.MinValue": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.MultiLine": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.PasswordMode": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.QuickChoice": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.ToolTip": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Recorder.TypeReductionMode": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Ref.ChoiceForm": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.ChoiceHistoryOnInput": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.ChoiceParameterLinks": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.ChoiceParameters": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.CreateOnInput": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.DataHistory": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.EditFormat": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.ExtendedEdit": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.FillChecking": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.FillFromFillingValue": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.FillValue": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.Format": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.FullTextSearch": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.LinkByType": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.MarkNegatives": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.Mask": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.MaxValue": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.MinValue": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.MultiLine": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.PasswordMode": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.QuickChoice": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.ToolTip": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.Ref.TypeReductionMode": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "StandardAttributes.RegistrationPeriod.ChoiceForm": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.ChoiceHistoryOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.ChoiceParameters": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.CreateOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.DataHistory": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.EditFormat": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.ExtendedEdit": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.FillChecking": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.FillFromFillingValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.FillValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.Format": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.FullTextSearch": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.MarkNegatives": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.Mask": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.MaxValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.MinValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.MultiLine": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.PasswordMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.QuickChoice": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.ToolTip": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.RegistrationPeriod.TypeReductionMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.ChoiceForm": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.ChoiceHistoryOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.ChoiceParameters": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.CreateOnInput": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.DataHistory": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.EditFormat": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.ExtendedEdit": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.FillChecking": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.FillFromFillingValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.FillValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.Format": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.FullTextSearch": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.MarkNegatives": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.Mask": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.MaxValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.MinValue": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.MultiLine": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.PasswordMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.QuickChoice": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.ToolTip": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.ReversingEntry.TypeReductionMode": [
+      "CalculationRegister"
+    ],
+    "StandardAttributes.Started.ChoiceForm": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.ChoiceHistoryOnInput": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.ChoiceParameterLinks": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.ChoiceParameters": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.CreateOnInput": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.DataHistory": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.EditFormat": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.ExtendedEdit": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.FillChecking": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.FillFromFillingValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.FillValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.Format": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.FullTextSearch": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.LinkByType": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.MarkNegatives": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.Mask": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.MaxValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.MinValue": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.MultiLine": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.PasswordMode": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.QuickChoice": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.ToolTip": [
+      "BusinessProcess"
+    ],
+    "StandardAttributes.Started.TypeReductionMode": [
+      "BusinessProcess"
+    ],
+    "SubordinationUse": [
+      "Catalog"
+    ],
+    "UpdateDataHistoryImmediatelyAfterWrite": [
+      "BusinessProcess",
+      "Catalog"
+    ],
+    "UseStandardCommands": [
+      "AccountingRegister",
+      "AccumulationRegister",
+      "BusinessProcess",
+      "CalculationRegister",
+      "Catalog"
+    ]
+  }
+}

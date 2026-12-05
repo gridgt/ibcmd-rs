@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "XDTOPackage",
+  "collection": "XDTOPackages",
+  "objects": 1,
+  "cases": [
+    {
+      "name": "XDTOPackage_0b40e19c4d075f79975ad29161c30477",
+      "uuid": "0b40e19c-4d07-5f79-975a-d29161c30477",
+      "marker": "{\"kind\":\"XDTOPackage\",\"property\":\"Namespace\",\"value\":\"Namespace->Namespace2\",\"role\":\"pair\"}",
+      "property": "Namespace",
+      "file": "XDTOPackages/XDTOPackage_0b40e19c4d075f79975ad29161c30477.xml",
+      "xml_path": "XDTOPackage/Properties/Namespace",
+      "left": "Namespace",
+      "right": "Namespace2"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "XDTOPackage",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "XDTOPackage",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "918cf0fea15d39b4c9fe6d6a3cbd8cefb8520c2d558850d80843e3d236da4352"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "199e1d16703ae15da854a5e7b6cba03352c25d315d27aef77a6115add61c8af5"
+    }
+  }
+}

@@ -1,0 +1,4765 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "DocumentJournal",
+  "objects": 197,
+  "excluded": 5,
+  "delta": [
+    {
+      "file": "DocumentJournals/DocumentJournal_16b2a0cb123b529dbc0f61915e4d0314.xml",
+      "xml_path": "DocumentJournal/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_8dcbb8e58ecd58d49e16c9736ef3b27f.xml",
+      "xml_path": "DocumentJournal/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_68017397aace56cfa750f9126e05f55f.xml",
+      "xml_path": "DocumentJournal/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_6d16ee3148c05cc5ae7903fedc3437a0.xml",
+      "xml_path": "DocumentJournal/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_f5fd0512506154a786efd3c837f83160.xml",
+      "xml_path": "DocumentJournal/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_2f3e5c93b7475d05ab8ecd13fb2399f6.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9302930bcf915193971b3aa7166bb50b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_a6c8e819961a52a9930a99a7ea990220.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_40da078e97f850a6b56b3f928088fb4c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9890a515bcf0596ca661e1aa61402127.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9ea1d0bbfffa5bcc99f0183c1c0a36a6.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_2beced0792c659b7a023a3289d478487.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_82a5d360588c5894b01267f615d395c9.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_b477514d8d135d3f8a28ee33611a3e0d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_df804cb376c5536d98410d53a59869ec.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_c0817a7d9e5556e88eca6eb10ec720f7.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_23812603c1775735a0fee4691fdcbf00.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_e685bfcb001852ba91c40bf12b17e021.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_5f6cb2bf7ade56da93cf931846eb2039.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9b1e11249f445a1e98f7e04987c4b8a3.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_a305b7ffe9ed5b14999d3ffea769ef89.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_79b22791e8305eb1bbaea0dd0b8098c1.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_6abb4f7920af533d8237859dc2b8d5fb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_a2c554ccbb325a65b9c405e2944c705f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_1d1c6af92ba2519aa8b642f20f6e14f2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_3027183189b85c6d804607f52dc34412.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_261fc187e0d15270bf07557e83d925bf.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_ce0b941e6b1b5e6b9acb2bab979ffa1c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_a4e10c474db45ddaa3bf6c236842281f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9c1de53e86215be586c99a7af5968419.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_e19b4b19e385557dbbc4c7610d409fb9.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_1848860c989b5ffda3572db4445f8ea2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_ef2d733edc365b5483bf5de2c6f8c4d8.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_8501fe552e715fcbb14dbfe41c973a4b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_02b2c5724a8c5924a1a2e21ead8026b2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_4a678ac5caf251578fffe5dd167eac38.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_2bc5b45717645e44b2b01641322a2e86.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_932e38be45555ddf8538732ec58239d3.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_4b30ce4a6daf5781ad0a2b1d8b8f4e95.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_6d1aa47d64fc576eb4df56601f36f479.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_459b7b564d49508284b1bbbb904cd290.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_29c3ac0752135d169d6e96f016f4162e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_e85439f5727354ca94a4b3c0e143120c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_4bceff39ddb355328569ce09c70f0c37.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_74c967dee1c256e3b75932a232c93f93.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_b3321f71f19d59108c9ae7caf0629aa0.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_410cc5b5aa82564685aa009944eca0b3.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9014e96c49bd5bd8b67146aca518bf9d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_6a2ac6ad1450586d8069b70e0b942981.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_a7fa72500a8958199ba98b249e6e1c58.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_fceac26844a15975b4d22f339bc77bbb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_29af01b226a55a418796b7295a8a0f44.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_d9b1884da56d5a6c92d0d847bc360e7e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_36b9ba893fb05a50a16e7b744b4621b1.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_4bb6e88e8ff7593e82bc90af8d7ecf45.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_1049a4bb648b5b06834639cc406533c0.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_b5f22ab8a00255d4bb04d1754f5f6a50.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_dbdac4caa6b05dae84f804dc6d2a45a5.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_0a295223be0e5444823c1c4157d16514.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_da83bfa2bae55608b4ddb793fa96ae2c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_e32bc72d7ff75950a3f6561565f79760.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_f195ad96fccc51149ddda0d1cdda192c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_ad187ab2bb7856d882a6506440613e65.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_522791743e1754baa13d5f929f243a40.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_81e43a94038f51cf932b3fb23f3cb704.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_41932b074e32557b9bbcdd6619a30eff.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_c01bdb54cf2f5ee6a1c738ae34cbfe1b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_b44e9aa08cd75d3ebfdd37f41b37714b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_84399d4e96b65bed9e6742c61702d06d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_74553e7af2e651efa75250787198ca31.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9dbb2e2ef07a523b9191ba09a0982cee.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_55a1b4de27405d229fdd5a4fce5abd7d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_62dd4a7fe6d75e9a9acc03a4451974dd.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_8eab3e78062e55e489f3655fc6c7720c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9e6bd8d79d6f5fce859b0f5a372833d4.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_a918c2a80fdb5c2c8c3af36006345cb7.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_89371a93af805e4ab86b732fe3c64619.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_089b5c6511a850559a51d0c05905fde8.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_a5d4b7f8ee6c5eedb1b7b73d9dbe8428.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_b79c2825692156489a9b0ae74e84011f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_b675f8a577cc5c29a411e6381c365d56.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_bd2a9d48ee1e5ed691e601bb8c2cbe71.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_67e66bb0ad95592682ae1a243fae9d58.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_22700c3464f35f1ab8377289dbad5eb5.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_0232f5dbf2865dda8a4296cca74045ae.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_d3a135fcaa07599dbcd3958bf2ba4836.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_e6a45f8c47b057fa89e4ef434cf41678.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_04902b41afb35fdf9fb3671c73635f98.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_e8e157acf6b35f6f9c924d50b0117a9e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_61749c805aa65244b9a7ac57e54f0587.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_594d61fbef565359b679def8a8bf201c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_97b3cb0c779d5679bbbaae4c1d241aee.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_bfd6363130de5eaa95cdc9209813081b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9038aad0552a5721baeac537b29ba41b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_639a78de259e5850a48edb853bc458b2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_4531f5f9b7df5e78ab95e693e57428df.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_bdccd079958657afbd1d198fcf16d674.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_51966c64416a5055b7a9db37b3ae0c4f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_4e3afc3b7ca35ea496abeaeb24e3991d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_54d9eee84e6e51fda6939774ef4c3c0f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_af31304330965bc28860266e73f88e23.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_753338fa345950a3a3a10b298dc8651c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_26d57f07f90354f6927236e8213aa841.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_c998a7ab734d55e78950092aaeb9a622.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_240226d94b9b529a9ca61cc90942166e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_534a893f2ec75278b3be0646190919f0.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_76f60bfd9bae5a9ab5bfc6cc205ac34d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_893a028ca8ee5e92912590faa184a1d8.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_8210556967615839837bc7823b57ebbe.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9b39dfb797145d56a1942a5407eda855.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_97b100c1533958be86b9119aba1b95a5.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_b4ffb2228b125811bcbdba01effd65cc.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_6ee7a04f1f685d1d9cd51b5f652a4117.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_c21f2e58694a50188b11d4274b277916.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_db58ddd0651b5f60b77ede896e5df977.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_7477bc87e731509dafd6f22a0d2da819.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_7715ae49a3c053e69c0a9b96a8591e0e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_d157bd0d65405d22b8c52ec5a5b4ac05.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_c0f165b2398651dc875b6c577affcd89.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_5059e4ef05c5595792ed10439d95b720.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_4cf2e65bac1752908819b1986363bd03.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_ea213f81590b589891d05dc5c4819245.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_43b7af179c7e50a5acb0fbf5bbd060cd.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_60833f3293b258de903e98ebbe0bd5b2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9b555fcf9d395ce18ba74d31ef4b6e15.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_2f7df201175f5f5692667a2a361573f5.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_d2a501e0320c58ba83cb7ce7ebf0c11e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_5aea9e0c9f9454738a7d7493e385e81f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_5e5729342a29548d8432716540c8a59e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_c1104b29bb46573282aa5a3808983212.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_281bee009bd65a52bb58ae988a52cd4d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_e8dbfd9fde325463b2279a20b9b19db7.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_12818ba5193b59798eb03a67b52d7d45.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_fba298124c575d93a6ad7cb780ea0bb3.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_8224f688993053959fa1d2dcc73260cb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_bce26c7873b557609b688d85d3cbe29b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_7043d11f54d251969198b5a8197dc593.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_17faa741758b5208872fadc37877f458.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_3e2bd5f614505d49ba330ebd90d21716.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_577f062baee3535da18327ce5de6d25c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_89ded00745ec57a7aa546feeb2da6d79.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_6f0f82b3bc8253fdb5a9ff73fa4eebf2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_60a57ac16cc45e5e99fc27884472a363.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_c695ab1099ed561e98471f372903e2eb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_4e07b0ddd12b556da4078c2f90073702.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_b976b899efe757c4b83111a018f63c5b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_29f5d9795814509fb0f9ee6b211bda2b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_fc8bb4b8ceee51b8af3e039484ded7b0.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_999e6fa7ad7f5380abb5c99b2cfc40b1.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_ae49a8a13d405557aa401e6d5616e754.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9baea00cb4935415a7c2224ffc536cb8.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_2149affbe12c5f65804cb879d4f5c329.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_d8575662150f552d97b350cf6db7cf15.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_4bfa294f1eb050ce9cdfbab289fdbdae.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_1657fe2b051a58e783138bd99f1a5964.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_fc45921ebd12504e98f90495beabf335.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_119c8663d272586589e0f632499fae90.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_d5973df65d9158f48d30a432716b7deb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_af60053f172552118b1ede00eff0cf7f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_ad965bb90cc5534aaed643535751c91f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_8a0be21e19fe510f969a4efb88ade760.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_aec8bef1416f51709345a12a2dba8253.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_d55f42371aa85084b686b8f215f6db64.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_2bbf14844c5355be8b7963fe9a5c32fd.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_195009a240465a70aa21f8dfe3777b4d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_fa38beceb2c6521390c50552d33b6601.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_f83dbdef3b565d6fae5ee5b14a5895db.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_cc10ec9e088051af8665c6b0e517c535.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9b882012f71e58b7a17b31f77c6db3eb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_a2571ba81ab45fa7bce593c4446e1cc3.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_80dbb93da4ec53dd8d3defee65ffe942.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_8a34f13ec37d5c6b9e2e960d5e35b36f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_1ee9712e0d8d592babceb1c9b639de64.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_837cf28a4c1c50f28a2b29f78f623393.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_79e65ad54c2958f1b9a34982f18f4c2b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_450bbedcefa158889e530fafda832b32.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_d8d247f7f7d95dafa9384d0da03a246c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_ee24f32511d3542bbeaae0dc871f91b9.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_681b6e7daae758b5aa511e5f3d7edd87.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_fb4107db01f45fca955a53d8603ff405.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_98ad23b708f952f089833557df8c6b61.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_bbd3f539fcdc587da38f54b144ce0655.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_27d671173d855a5cb1f6b3655285f29d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_309c03ce40225e9ca678d5a40469b9cc.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_ddb59bc68cb55fb99a4137201a85f128.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_d5ee6236d8225677aa19037e0b2a4317.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_5a581b486b045c8f98d0010dbe822547.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_1fd17e8205f05e108f9f4a929a1f23c4.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_9004259d077754dfa6e3b64965012d20.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_c3d6394dcb785de785f2aabce9067b22.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_8aca77b9dc265e9ab3f632bcd09d0de7.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_61e32b68450d502f9318fea5d86df9bf.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_13a23fc57171529e9e1fa2f95b3931c6.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_103106b097bd57e49334754df85005b9.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_3c1b34a1e3f455c18e2126e4939ce9c7.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_2ca730c3ddbe539e85bd22efffe80910.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "DocumentJournals/DocumentJournal_34616fbdcf9952bda17fbb36689f3b30.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 197,
+    "properties": [
+      {
+        "object": "ЖурналДокументов.DocumentJournal_0232f5dbf2865dda8a4296cca74045ae",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_02b2c5724a8c5924a1a2e21ead8026b2",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_04902b41afb35fdf9fb3671c73635f98",
+        "property": "Маска"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_089b5c6511a850559a51d0c05905fde8",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_0a295223be0e5444823c1c4157d16514",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_103106b097bd57e49334754df85005b9",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_1049a4bb648b5b06834639cc406533c0",
+        "property": "Маска"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_119c8663d272586589e0f632499fae90",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_12818ba5193b59798eb03a67b52d7d45",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_13a23fc57171529e9e1fa2f95b3931c6",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_1657fe2b051a58e783138bd99f1a5964",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_16b2a0cb123b529dbc0f61915e4d0314",
+        "property": "Использовать стандартные команды"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_17faa741758b5208872fadc37877f458",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_1848860c989b5ffda3572db4445f8ea2",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_195009a240465a70aa21f8dfe3777b4d",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_1d1c6af92ba2519aa8b642f20f6e14f2",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_1ee9712e0d8d592babceb1c9b639de64",
+        "property": "СвязиПараметровВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_1fd17e8205f05e108f9f4a929a1f23c4",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_2149affbe12c5f65804cb879d4f5c329",
+        "property": "Маска"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_22700c3464f35f1ab8377289dbad5eb5",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_23812603c1775735a0fee4691fdcbf00",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_240226d94b9b529a9ca61cc90942166e",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_261fc187e0d15270bf07557e83d925bf",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_26d57f07f90354f6927236e8213aa841",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_27d671173d855a5cb1f6b3655285f29d",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_281bee009bd65a52bb58ae988a52cd4d",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_29af01b226a55a418796b7295a8a0f44",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_29c3ac0752135d169d6e96f016f4162e",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_29f5d9795814509fb0f9ee6b211bda2b",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_2bbf14844c5355be8b7963fe9a5c32fd",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_2bc5b45717645e44b2b01641322a2e86",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_2beced0792c659b7a023a3289d478487",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_2ca730c3ddbe539e85bd22efffe80910",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_2f3e5c93b7475d05ab8ecd13fb2399f6",
+        "property": "Подсказка"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_2f7df201175f5f5692667a2a361573f5",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_3027183189b85c6d804607f52dc34412",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_309c03ce40225e9ca678d5a40469b9cc",
+        "property": "Маска"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_34616fbdcf9952bda17fbb36689f3b30",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_36b9ba893fb05a50a16e7b744b4621b1",
+        "property": "Формат"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_3c1b34a1e3f455c18e2126e4939ce9c7",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_3e2bd5f614505d49ba330ebd90d21716",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_40da078e97f850a6b56b3f928088fb4c",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_410cc5b5aa82564685aa009944eca0b3",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_41932b074e32557b9bbcdd6619a30eff",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_43b7af179c7e50a5acb0fbf5bbd060cd",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_450bbedcefa158889e530fafda832b32",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_4531f5f9b7df5e78ab95e693e57428df",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_459b7b564d49508284b1bbbb904cd290",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_4a678ac5caf251578fffe5dd167eac38",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_4b30ce4a6daf5781ad0a2b1d8b8f4e95",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_4bb6e88e8ff7593e82bc90af8d7ecf45",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_4bceff39ddb355328569ce09c70f0c37",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_4bfa294f1eb050ce9cdfbab289fdbdae",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_4cf2e65bac1752908819b1986363bd03",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_4e07b0ddd12b556da4078c2f90073702",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_4e3afc3b7ca35ea496abeaeb24e3991d",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_5059e4ef05c5595792ed10439d95b720",
+        "property": "Маска"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_51966c64416a5055b7a9db37b3ae0c4f",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_522791743e1754baa13d5f929f243a40",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_534a893f2ec75278b3be0646190919f0",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_54d9eee84e6e51fda6939774ef4c3c0f",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_55a1b4de27405d229fdd5a4fce5abd7d",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_577f062baee3535da18327ce5de6d25c",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_594d61fbef565359b679def8a8bf201c",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_5a581b486b045c8f98d0010dbe822547",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_5aea9e0c9f9454738a7d7493e385e81f",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_5e5729342a29548d8432716540c8a59e",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_5f6cb2bf7ade56da93cf931846eb2039",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_60833f3293b258de903e98ebbe0bd5b2",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_60a57ac16cc45e5e99fc27884472a363",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_61749c805aa65244b9a7ac57e54f0587",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_61e32b68450d502f9318fea5d86df9bf",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_62dd4a7fe6d75e9a9acc03a4451974dd",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_639a78de259e5850a48edb853bc458b2",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_67e66bb0ad95592682ae1a243fae9d58",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_68017397aace56cfa750f9126e05f55f",
+        "property": "Представление списка"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_681b6e7daae758b5aa511e5f3d7edd87",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_6a2ac6ad1450586d8069b70e0b942981",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_6abb4f7920af533d8237859dc2b8d5fb",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_6d16ee3148c05cc5ae7903fedc3437a0",
+        "property": "Расширенное представление списка"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_6d1aa47d64fc576eb4df56601f36f479",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_6ee7a04f1f685d1d9cd51b5f652a4117",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_6f0f82b3bc8253fdb5a9ff73fa4eebf2",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_7043d11f54d251969198b5a8197dc593",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_74553e7af2e651efa75250787198ca31",
+        "property": "Подсказка"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_7477bc87e731509dafd6f22a0d2da819",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_74c967dee1c256e3b75932a232c93f93",
+        "property": "СвязиПараметровВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_753338fa345950a3a3a10b298dc8651c",
+        "property": "Подсказка"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_76f60bfd9bae5a9ab5bfc6cc205ac34d",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_7715ae49a3c053e69c0a9b96a8591e0e",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_79b22791e8305eb1bbaea0dd0b8098c1",
+        "property": "Формат"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_79e65ad54c2958f1b9a34982f18f4c2b",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_80dbb93da4ec53dd8d3defee65ffe942",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_81e43a94038f51cf932b3fb23f3cb704",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_8210556967615839837bc7823b57ebbe",
+        "property": "СвязиПараметровВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_8224f688993053959fa1d2dcc73260cb",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_82a5d360588c5894b01267f615d395c9",
+        "property": "СвязиПараметровВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_837cf28a4c1c50f28a2b29f78f623393",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_84399d4e96b65bed9e6742c61702d06d",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_8501fe552e715fcbb14dbfe41c973a4b",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_89371a93af805e4ab86b732fe3c64619",
+        "property": "СвязиПараметровВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_893a028ca8ee5e92912590faa184a1d8",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_89ded00745ec57a7aa546feeb2da6d79",
+        "property": "СвязиПараметровВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_8a0be21e19fe510f969a4efb88ade760",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_8a34f13ec37d5c6b9e2e960d5e35b36f",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_8aca77b9dc265e9ab3f632bcd09d0de7",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_8dcbb8e58ecd58d49e16c9736ef3b27f",
+        "property": "Включать в содержание справки"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_8eab3e78062e55e489f3655fc6c7720c",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9004259d077754dfa6e3b64965012d20",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9014e96c49bd5bd8b67146aca518bf9d",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9038aad0552a5721baeac537b29ba41b",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9302930bcf915193971b3aa7166bb50b",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_932e38be45555ddf8538732ec58239d3",
+        "property": "Подсказка"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_97b100c1533958be86b9119aba1b95a5",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_97b3cb0c779d5679bbbaae4c1d241aee",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9890a515bcf0596ca661e1aa61402127",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_98ad23b708f952f089833557df8c6b61",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_999e6fa7ad7f5380abb5c99b2cfc40b1",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9b1e11249f445a1e98f7e04987c4b8a3",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9b39dfb797145d56a1942a5407eda855",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9b555fcf9d395ce18ba74d31ef4b6e15",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9b882012f71e58b7a17b31f77c6db3eb",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9baea00cb4935415a7c2224ffc536cb8",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9c1de53e86215be586c99a7af5968419",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9dbb2e2ef07a523b9191ba09a0982cee",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9e6bd8d79d6f5fce859b0f5a372833d4",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_9ea1d0bbfffa5bcc99f0183c1c0a36a6",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_a2571ba81ab45fa7bce593c4446e1cc3",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_a2c554ccbb325a65b9c405e2944c705f",
+        "property": "Маска"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_a305b7ffe9ed5b14999d3ffea769ef89",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_a4e10c474db45ddaa3bf6c236842281f",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_a5d4b7f8ee6c5eedb1b7b73d9dbe8428",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_a6c8e819961a52a9930a99a7ea990220",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_a7fa72500a8958199ba98b249e6e1c58",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_a918c2a80fdb5c2c8c3af36006345cb7",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_ad187ab2bb7856d882a6506440613e65",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_ad965bb90cc5534aaed643535751c91f",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_ae49a8a13d405557aa401e6d5616e754",
+        "property": "Формат"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_aec8bef1416f51709345a12a2dba8253",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_af31304330965bc28860266e73f88e23",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_af60053f172552118b1ede00eff0cf7f",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_b3321f71f19d59108c9ae7caf0629aa0",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_b44e9aa08cd75d3ebfdd37f41b37714b",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_b477514d8d135d3f8a28ee33611a3e0d",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_b4ffb2228b125811bcbdba01effd65cc",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_b5f22ab8a00255d4bb04d1754f5f6a50",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_b675f8a577cc5c29a411e6381c365d56",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_b79c2825692156489a9b0ae74e84011f",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_b976b899efe757c4b83111a018f63c5b",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_bbd3f539fcdc587da38f54b144ce0655",
+        "property": "Формат"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_bce26c7873b557609b688d85d3cbe29b",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_bd2a9d48ee1e5ed691e601bb8c2cbe71",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_bdccd079958657afbd1d198fcf16d674",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_bfd6363130de5eaa95cdc9209813081b",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_c01bdb54cf2f5ee6a1c738ae34cbfe1b",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_c0817a7d9e5556e88eca6eb10ec720f7",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_c0f165b2398651dc875b6c577affcd89",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_c1104b29bb46573282aa5a3808983212",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_c21f2e58694a50188b11d4274b277916",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_c3d6394dcb785de785f2aabce9067b22",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_c695ab1099ed561e98471f372903e2eb",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_c998a7ab734d55e78950092aaeb9a622",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_cc10ec9e088051af8665c6b0e517c535",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_ce0b941e6b1b5e6b9acb2bab979ffa1c",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_d157bd0d65405d22b8c52ec5a5b4ac05",
+        "property": "Формат"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_d2a501e0320c58ba83cb7ce7ebf0c11e",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_d3a135fcaa07599dbcd3958bf2ba4836",
+        "property": "Формат"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_d55f42371aa85084b686b8f215f6db64",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_d5973df65d9158f48d30a432716b7deb",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_d5ee6236d8225677aa19037e0b2a4317",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_d8575662150f552d97b350cf6db7cf15",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_d8d247f7f7d95dafa9384d0da03a246c",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_d9b1884da56d5a6c92d0d847bc360e7e",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_da83bfa2bae55608b4ddb793fa96ae2c",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_db58ddd0651b5f60b77ede896e5df977",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_dbdac4caa6b05dae84f804dc6d2a45a5",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_ddb59bc68cb55fb99a4137201a85f128",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_df804cb376c5536d98410d53a59869ec",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_e19b4b19e385557dbbc4c7610d409fb9",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_e32bc72d7ff75950a3f6561565f79760",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_e685bfcb001852ba91c40bf12b17e021",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_e6a45f8c47b057fa89e4ef434cf41678",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_e85439f5727354ca94a4b3c0e143120c",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_e8dbfd9fde325463b2279a20b9b19db7",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_e8e157acf6b35f6f9c924d50b0117a9e",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_ea213f81590b589891d05dc5c4819245",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_ee24f32511d3542bbeaae0dc871f91b9",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_ef2d733edc365b5483bf5de2c6f8c4d8",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_f195ad96fccc51149ddda0d1cdda192c",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_f5fd0512506154a786efd3c837f83160",
+        "property": "Пояснение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_f83dbdef3b565d6fae5ee5b14a5895db",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_fa38beceb2c6521390c50552d33b6601",
+        "property": "Подсказка"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_fb4107db01f45fca955a53d8603ff405",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_fba298124c575d93a6ad7cb780ea0bb3",
+        "property": "Подсказка"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_fc45921ebd12504e98f90495beabf335",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_fc8bb4b8ceee51b8af3e039484ded7b0",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "ЖурналДокументов.DocumentJournal_fceac26844a15975b4d22f339bc77bbb",
+        "property": "СвязьПоТипу"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_0232f5dbf2865dda8a4296cca74045ae",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_0232f5dbf2865dda8a4296cca74045ae",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_02b2c5724a8c5924a1a2e21ead8026b2",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_02b2c5724a8c5924a1a2e21ead8026b2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_04902b41afb35fdf9fb3671c73635f98",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_04902b41afb35fdf9fb3671c73635f98",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_089b5c6511a850559a51d0c05905fde8",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_089b5c6511a850559a51d0c05905fde8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_0a295223be0e5444823c1c4157d16514",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_0a295223be0e5444823c1c4157d16514",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_103106b097bd57e49334754df85005b9",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_103106b097bd57e49334754df85005b9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_1049a4bb648b5b06834639cc406533c0",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_1049a4bb648b5b06834639cc406533c0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_119c8663d272586589e0f632499fae90",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_119c8663d272586589e0f632499fae90",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_12818ba5193b59798eb03a67b52d7d45",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_12818ba5193b59798eb03a67b52d7d45",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_13a23fc57171529e9e1fa2f95b3931c6",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_13a23fc57171529e9e1fa2f95b3931c6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_1657fe2b051a58e783138bd99f1a5964",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_1657fe2b051a58e783138bd99f1a5964",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_16b2a0cb123b529dbc0f61915e4d0314",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_16b2a0cb123b529dbc0f61915e4d0314",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать стандартные команды",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_17faa741758b5208872fadc37877f458",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_17faa741758b5208872fadc37877f458",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_1848860c989b5ffda3572db4445f8ea2",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_1848860c989b5ffda3572db4445f8ea2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_195009a240465a70aa21f8dfe3777b4d",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_195009a240465a70aa21f8dfe3777b4d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_1d1c6af92ba2519aa8b642f20f6e14f2",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_1d1c6af92ba2519aa8b642f20f6e14f2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_1ee9712e0d8d592babceb1c9b639de64",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_1ee9712e0d8d592babceb1c9b639de64",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязиПараметровВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_1fd17e8205f05e108f9f4a929a1f23c4",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_1fd17e8205f05e108f9f4a929a1f23c4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_2149affbe12c5f65804cb879d4f5c329",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_2149affbe12c5f65804cb879d4f5c329",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_22700c3464f35f1ab8377289dbad5eb5",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_22700c3464f35f1ab8377289dbad5eb5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_23812603c1775735a0fee4691fdcbf00",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_23812603c1775735a0fee4691fdcbf00",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_240226d94b9b529a9ca61cc90942166e",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_240226d94b9b529a9ca61cc90942166e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_261fc187e0d15270bf07557e83d925bf",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_261fc187e0d15270bf07557e83d925bf",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_26d57f07f90354f6927236e8213aa841",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_26d57f07f90354f6927236e8213aa841",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_27d671173d855a5cb1f6b3655285f29d",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_27d671173d855a5cb1f6b3655285f29d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_281bee009bd65a52bb58ae988a52cd4d",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_281bee009bd65a52bb58ae988a52cd4d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_29af01b226a55a418796b7295a8a0f44",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_29af01b226a55a418796b7295a8a0f44",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_29c3ac0752135d169d6e96f016f4162e",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_29c3ac0752135d169d6e96f016f4162e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_29f5d9795814509fb0f9ee6b211bda2b",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_29f5d9795814509fb0f9ee6b211bda2b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_2bbf14844c5355be8b7963fe9a5c32fd",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_2bbf14844c5355be8b7963fe9a5c32fd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_2bc5b45717645e44b2b01641322a2e86",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_2bc5b45717645e44b2b01641322a2e86",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_2beced0792c659b7a023a3289d478487",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_2beced0792c659b7a023a3289d478487",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_2ca730c3ddbe539e85bd22efffe80910",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_2ca730c3ddbe539e85bd22efffe80910",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_2f3e5c93b7475d05ab8ecd13fb2399f6",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_2f3e5c93b7475d05ab8ecd13fb2399f6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_2f7df201175f5f5692667a2a361573f5",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_2f7df201175f5f5692667a2a361573f5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_3027183189b85c6d804607f52dc34412",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_3027183189b85c6d804607f52dc34412",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_309c03ce40225e9ca678d5a40469b9cc",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_309c03ce40225e9ca678d5a40469b9cc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_34616fbdcf9952bda17fbb36689f3b30",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_34616fbdcf9952bda17fbb36689f3b30",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_36b9ba893fb05a50a16e7b744b4621b1",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_36b9ba893fb05a50a16e7b744b4621b1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_3c1b34a1e3f455c18e2126e4939ce9c7",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_3c1b34a1e3f455c18e2126e4939ce9c7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_3e2bd5f614505d49ba330ebd90d21716",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_3e2bd5f614505d49ba330ebd90d21716",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_40da078e97f850a6b56b3f928088fb4c",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_40da078e97f850a6b56b3f928088fb4c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_410cc5b5aa82564685aa009944eca0b3",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_410cc5b5aa82564685aa009944eca0b3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_41932b074e32557b9bbcdd6619a30eff",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_41932b074e32557b9bbcdd6619a30eff",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_43b7af179c7e50a5acb0fbf5bbd060cd",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_43b7af179c7e50a5acb0fbf5bbd060cd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_450bbedcefa158889e530fafda832b32",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_450bbedcefa158889e530fafda832b32",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_4531f5f9b7df5e78ab95e693e57428df",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_4531f5f9b7df5e78ab95e693e57428df",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_459b7b564d49508284b1bbbb904cd290",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_459b7b564d49508284b1bbbb904cd290",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_4a678ac5caf251578fffe5dd167eac38",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_4a678ac5caf251578fffe5dd167eac38",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_4b30ce4a6daf5781ad0a2b1d8b8f4e95",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_4b30ce4a6daf5781ad0a2b1d8b8f4e95",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_4bb6e88e8ff7593e82bc90af8d7ecf45",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_4bb6e88e8ff7593e82bc90af8d7ecf45",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_4bceff39ddb355328569ce09c70f0c37",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_4bceff39ddb355328569ce09c70f0c37",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_4bfa294f1eb050ce9cdfbab289fdbdae",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_4bfa294f1eb050ce9cdfbab289fdbdae",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_4cf2e65bac1752908819b1986363bd03",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_4cf2e65bac1752908819b1986363bd03",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_4e07b0ddd12b556da4078c2f90073702",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_4e07b0ddd12b556da4078c2f90073702",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_4e3afc3b7ca35ea496abeaeb24e3991d",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_4e3afc3b7ca35ea496abeaeb24e3991d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_5059e4ef05c5595792ed10439d95b720",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_5059e4ef05c5595792ed10439d95b720",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_51966c64416a5055b7a9db37b3ae0c4f",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_51966c64416a5055b7a9db37b3ae0c4f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_522791743e1754baa13d5f929f243a40",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_522791743e1754baa13d5f929f243a40",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_534a893f2ec75278b3be0646190919f0",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_534a893f2ec75278b3be0646190919f0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_54d9eee84e6e51fda6939774ef4c3c0f",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_54d9eee84e6e51fda6939774ef4c3c0f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_55a1b4de27405d229fdd5a4fce5abd7d",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_55a1b4de27405d229fdd5a4fce5abd7d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_577f062baee3535da18327ce5de6d25c",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_577f062baee3535da18327ce5de6d25c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_594d61fbef565359b679def8a8bf201c",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_594d61fbef565359b679def8a8bf201c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_5a581b486b045c8f98d0010dbe822547",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_5a581b486b045c8f98d0010dbe822547",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_5aea9e0c9f9454738a7d7493e385e81f",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_5aea9e0c9f9454738a7d7493e385e81f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_5e5729342a29548d8432716540c8a59e",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_5e5729342a29548d8432716540c8a59e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_5f6cb2bf7ade56da93cf931846eb2039",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_5f6cb2bf7ade56da93cf931846eb2039",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_60833f3293b258de903e98ebbe0bd5b2",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_60833f3293b258de903e98ebbe0bd5b2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_60a57ac16cc45e5e99fc27884472a363",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_60a57ac16cc45e5e99fc27884472a363",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_61749c805aa65244b9a7ac57e54f0587",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_61749c805aa65244b9a7ac57e54f0587",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_61e32b68450d502f9318fea5d86df9bf",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_61e32b68450d502f9318fea5d86df9bf",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_62dd4a7fe6d75e9a9acc03a4451974dd",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_62dd4a7fe6d75e9a9acc03a4451974dd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_639a78de259e5850a48edb853bc458b2",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_639a78de259e5850a48edb853bc458b2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_67e66bb0ad95592682ae1a243fae9d58",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_67e66bb0ad95592682ae1a243fae9d58",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_68017397aace56cfa750f9126e05f55f",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_68017397aace56cfa750f9126e05f55f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_681b6e7daae758b5aa511e5f3d7edd87",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_681b6e7daae758b5aa511e5f3d7edd87",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_6a2ac6ad1450586d8069b70e0b942981",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_6a2ac6ad1450586d8069b70e0b942981",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_6abb4f7920af533d8237859dc2b8d5fb",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_6abb4f7920af533d8237859dc2b8d5fb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_6d16ee3148c05cc5ae7903fedc3437a0",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_6d16ee3148c05cc5ae7903fedc3437a0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_6d1aa47d64fc576eb4df56601f36f479",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_6d1aa47d64fc576eb4df56601f36f479",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_6ee7a04f1f685d1d9cd51b5f652a4117",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_6ee7a04f1f685d1d9cd51b5f652a4117",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_6f0f82b3bc8253fdb5a9ff73fa4eebf2",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_6f0f82b3bc8253fdb5a9ff73fa4eebf2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_7043d11f54d251969198b5a8197dc593",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_7043d11f54d251969198b5a8197dc593",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_74553e7af2e651efa75250787198ca31",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_74553e7af2e651efa75250787198ca31",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_7477bc87e731509dafd6f22a0d2da819",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_7477bc87e731509dafd6f22a0d2da819",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_74c967dee1c256e3b75932a232c93f93",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_74c967dee1c256e3b75932a232c93f93",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязиПараметровВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_753338fa345950a3a3a10b298dc8651c",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_753338fa345950a3a3a10b298dc8651c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_76f60bfd9bae5a9ab5bfc6cc205ac34d",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_76f60bfd9bae5a9ab5bfc6cc205ac34d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_7715ae49a3c053e69c0a9b96a8591e0e",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_7715ae49a3c053e69c0a9b96a8591e0e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_79b22791e8305eb1bbaea0dd0b8098c1",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_79b22791e8305eb1bbaea0dd0b8098c1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_79e65ad54c2958f1b9a34982f18f4c2b",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_79e65ad54c2958f1b9a34982f18f4c2b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_80dbb93da4ec53dd8d3defee65ffe942",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_80dbb93da4ec53dd8d3defee65ffe942",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_81e43a94038f51cf932b3fb23f3cb704",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_81e43a94038f51cf932b3fb23f3cb704",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_8210556967615839837bc7823b57ebbe",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_8210556967615839837bc7823b57ebbe",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязиПараметровВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_8224f688993053959fa1d2dcc73260cb",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_8224f688993053959fa1d2dcc73260cb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_82a5d360588c5894b01267f615d395c9",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_82a5d360588c5894b01267f615d395c9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязиПараметровВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_837cf28a4c1c50f28a2b29f78f623393",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_837cf28a4c1c50f28a2b29f78f623393",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_84399d4e96b65bed9e6742c61702d06d",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_84399d4e96b65bed9e6742c61702d06d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_8501fe552e715fcbb14dbfe41c973a4b",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_8501fe552e715fcbb14dbfe41c973a4b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_89371a93af805e4ab86b732fe3c64619",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_89371a93af805e4ab86b732fe3c64619",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязиПараметровВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_893a028ca8ee5e92912590faa184a1d8",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_893a028ca8ee5e92912590faa184a1d8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_89ded00745ec57a7aa546feeb2da6d79",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_89ded00745ec57a7aa546feeb2da6d79",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязиПараметровВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_8a0be21e19fe510f969a4efb88ade760",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_8a0be21e19fe510f969a4efb88ade760",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_8a34f13ec37d5c6b9e2e960d5e35b36f",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_8a34f13ec37d5c6b9e2e960d5e35b36f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_8aca77b9dc265e9ab3f632bcd09d0de7",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_8aca77b9dc265e9ab3f632bcd09d0de7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_8dcbb8e58ecd58d49e16c9736ef3b27f",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_8dcbb8e58ecd58d49e16c9736ef3b27f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Включать в содержание справки",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_8eab3e78062e55e489f3655fc6c7720c",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_8eab3e78062e55e489f3655fc6c7720c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9004259d077754dfa6e3b64965012d20",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9004259d077754dfa6e3b64965012d20",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9014e96c49bd5bd8b67146aca518bf9d",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9014e96c49bd5bd8b67146aca518bf9d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9038aad0552a5721baeac537b29ba41b",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9038aad0552a5721baeac537b29ba41b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9302930bcf915193971b3aa7166bb50b",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9302930bcf915193971b3aa7166bb50b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_932e38be45555ddf8538732ec58239d3",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_932e38be45555ddf8538732ec58239d3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_97b100c1533958be86b9119aba1b95a5",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_97b100c1533958be86b9119aba1b95a5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_97b3cb0c779d5679bbbaae4c1d241aee",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_97b3cb0c779d5679bbbaae4c1d241aee",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9890a515bcf0596ca661e1aa61402127",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9890a515bcf0596ca661e1aa61402127",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_98ad23b708f952f089833557df8c6b61",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_98ad23b708f952f089833557df8c6b61",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_999e6fa7ad7f5380abb5c99b2cfc40b1",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_999e6fa7ad7f5380abb5c99b2cfc40b1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9b1e11249f445a1e98f7e04987c4b8a3",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9b1e11249f445a1e98f7e04987c4b8a3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9b39dfb797145d56a1942a5407eda855",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9b39dfb797145d56a1942a5407eda855",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9b555fcf9d395ce18ba74d31ef4b6e15",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9b555fcf9d395ce18ba74d31ef4b6e15",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9b882012f71e58b7a17b31f77c6db3eb",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9b882012f71e58b7a17b31f77c6db3eb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9baea00cb4935415a7c2224ffc536cb8",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9baea00cb4935415a7c2224ffc536cb8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9c1de53e86215be586c99a7af5968419",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9c1de53e86215be586c99a7af5968419",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9dbb2e2ef07a523b9191ba09a0982cee",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9dbb2e2ef07a523b9191ba09a0982cee",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9e6bd8d79d6f5fce859b0f5a372833d4",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9e6bd8d79d6f5fce859b0f5a372833d4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_9ea1d0bbfffa5bcc99f0183c1c0a36a6",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_9ea1d0bbfffa5bcc99f0183c1c0a36a6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_a2571ba81ab45fa7bce593c4446e1cc3",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_a2571ba81ab45fa7bce593c4446e1cc3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_a2c554ccbb325a65b9c405e2944c705f",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_a2c554ccbb325a65b9c405e2944c705f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_a305b7ffe9ed5b14999d3ffea769ef89",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_a305b7ffe9ed5b14999d3ffea769ef89",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_a4e10c474db45ddaa3bf6c236842281f",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_a4e10c474db45ddaa3bf6c236842281f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_a5d4b7f8ee6c5eedb1b7b73d9dbe8428",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_a5d4b7f8ee6c5eedb1b7b73d9dbe8428",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_a6c8e819961a52a9930a99a7ea990220",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_a6c8e819961a52a9930a99a7ea990220",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_a7fa72500a8958199ba98b249e6e1c58",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_a7fa72500a8958199ba98b249e6e1c58",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_a918c2a80fdb5c2c8c3af36006345cb7",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_a918c2a80fdb5c2c8c3af36006345cb7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_ad187ab2bb7856d882a6506440613e65",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_ad187ab2bb7856d882a6506440613e65",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_ad965bb90cc5534aaed643535751c91f",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_ad965bb90cc5534aaed643535751c91f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_ae49a8a13d405557aa401e6d5616e754",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_ae49a8a13d405557aa401e6d5616e754",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_aec8bef1416f51709345a12a2dba8253",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_aec8bef1416f51709345a12a2dba8253",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_af31304330965bc28860266e73f88e23",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_af31304330965bc28860266e73f88e23",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_af60053f172552118b1ede00eff0cf7f",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_af60053f172552118b1ede00eff0cf7f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_b3321f71f19d59108c9ae7caf0629aa0",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_b3321f71f19d59108c9ae7caf0629aa0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_b44e9aa08cd75d3ebfdd37f41b37714b",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_b44e9aa08cd75d3ebfdd37f41b37714b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_b477514d8d135d3f8a28ee33611a3e0d",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_b477514d8d135d3f8a28ee33611a3e0d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_b4ffb2228b125811bcbdba01effd65cc",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_b4ffb2228b125811bcbdba01effd65cc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_b5f22ab8a00255d4bb04d1754f5f6a50",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_b5f22ab8a00255d4bb04d1754f5f6a50",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_b675f8a577cc5c29a411e6381c365d56",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_b675f8a577cc5c29a411e6381c365d56",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_b79c2825692156489a9b0ae74e84011f",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_b79c2825692156489a9b0ae74e84011f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_b976b899efe757c4b83111a018f63c5b",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_b976b899efe757c4b83111a018f63c5b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_bbd3f539fcdc587da38f54b144ce0655",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_bbd3f539fcdc587da38f54b144ce0655",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_bce26c7873b557609b688d85d3cbe29b",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_bce26c7873b557609b688d85d3cbe29b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_bd2a9d48ee1e5ed691e601bb8c2cbe71",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_bd2a9d48ee1e5ed691e601bb8c2cbe71",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_bdccd079958657afbd1d198fcf16d674",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_bdccd079958657afbd1d198fcf16d674",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_bfd6363130de5eaa95cdc9209813081b",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_bfd6363130de5eaa95cdc9209813081b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_c01bdb54cf2f5ee6a1c738ae34cbfe1b",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_c01bdb54cf2f5ee6a1c738ae34cbfe1b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_c0817a7d9e5556e88eca6eb10ec720f7",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_c0817a7d9e5556e88eca6eb10ec720f7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_c0f165b2398651dc875b6c577affcd89",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_c0f165b2398651dc875b6c577affcd89",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_c1104b29bb46573282aa5a3808983212",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_c1104b29bb46573282aa5a3808983212",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_c21f2e58694a50188b11d4274b277916",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_c21f2e58694a50188b11d4274b277916",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_c3d6394dcb785de785f2aabce9067b22",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_c3d6394dcb785de785f2aabce9067b22",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_c695ab1099ed561e98471f372903e2eb",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_c695ab1099ed561e98471f372903e2eb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_c998a7ab734d55e78950092aaeb9a622",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_c998a7ab734d55e78950092aaeb9a622",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_cc10ec9e088051af8665c6b0e517c535",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_cc10ec9e088051af8665c6b0e517c535",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_ce0b941e6b1b5e6b9acb2bab979ffa1c",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_ce0b941e6b1b5e6b9acb2bab979ffa1c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_d157bd0d65405d22b8c52ec5a5b4ac05",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_d157bd0d65405d22b8c52ec5a5b4ac05",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_d2a501e0320c58ba83cb7ce7ebf0c11e",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_d2a501e0320c58ba83cb7ce7ebf0c11e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_d3a135fcaa07599dbcd3958bf2ba4836",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_d3a135fcaa07599dbcd3958bf2ba4836",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_d55f42371aa85084b686b8f215f6db64",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_d55f42371aa85084b686b8f215f6db64",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_d5973df65d9158f48d30a432716b7deb",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_d5973df65d9158f48d30a432716b7deb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_d5ee6236d8225677aa19037e0b2a4317",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_d5ee6236d8225677aa19037e0b2a4317",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_d8575662150f552d97b350cf6db7cf15",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_d8575662150f552d97b350cf6db7cf15",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_d8d247f7f7d95dafa9384d0da03a246c",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_d8d247f7f7d95dafa9384d0da03a246c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_d9b1884da56d5a6c92d0d847bc360e7e",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_d9b1884da56d5a6c92d0d847bc360e7e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_da83bfa2bae55608b4ddb793fa96ae2c",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_da83bfa2bae55608b4ddb793fa96ae2c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_db58ddd0651b5f60b77ede896e5df977",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_db58ddd0651b5f60b77ede896e5df977",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_dbdac4caa6b05dae84f804dc6d2a45a5",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_dbdac4caa6b05dae84f804dc6d2a45a5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_ddb59bc68cb55fb99a4137201a85f128",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_ddb59bc68cb55fb99a4137201a85f128",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_df804cb376c5536d98410d53a59869ec",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_df804cb376c5536d98410d53a59869ec",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_e19b4b19e385557dbbc4c7610d409fb9",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_e19b4b19e385557dbbc4c7610d409fb9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_e32bc72d7ff75950a3f6561565f79760",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_e32bc72d7ff75950a3f6561565f79760",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_e685bfcb001852ba91c40bf12b17e021",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_e685bfcb001852ba91c40bf12b17e021",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_e6a45f8c47b057fa89e4ef434cf41678",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_e6a45f8c47b057fa89e4ef434cf41678",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_e85439f5727354ca94a4b3c0e143120c",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_e85439f5727354ca94a4b3c0e143120c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_e8dbfd9fde325463b2279a20b9b19db7",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_e8dbfd9fde325463b2279a20b9b19db7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_e8e157acf6b35f6f9c924d50b0117a9e",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_e8e157acf6b35f6f9c924d50b0117a9e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_ea213f81590b589891d05dc5c4819245",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_ea213f81590b589891d05dc5c4819245",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_ee24f32511d3542bbeaae0dc871f91b9",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_ee24f32511d3542bbeaae0dc871f91b9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_ef2d733edc365b5483bf5de2c6f8c4d8",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_ef2d733edc365b5483bf5de2c6f8c4d8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_f195ad96fccc51149ddda0d1cdda192c",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_f195ad96fccc51149ddda0d1cdda192c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_f5fd0512506154a786efd3c837f83160",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_f5fd0512506154a786efd3c837f83160",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_f83dbdef3b565d6fae5ee5b14a5895db",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_f83dbdef3b565d6fae5ee5b14a5895db",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_fa38beceb2c6521390c50552d33b6601",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_fa38beceb2c6521390c50552d33b6601",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_fb4107db01f45fca955a53d8603ff405",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_fb4107db01f45fca955a53d8603ff405",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_fba298124c575d93a6ad7cb780ea0bb3",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_fba298124c575d93a6ad7cb780ea0bb3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_fc45921ebd12504e98f90495beabf335",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_fc45921ebd12504e98f90495beabf335",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_fc8bb4b8ceee51b8af3e039484ded7b0",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_fc8bb4b8ceee51b8af3e039484ded7b0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "ЖурналДокументов.DocumentJournal_fceac26844a15975b4d22f339bc77bbb",
+        "class_ru": "ЖурналДокументов",
+        "kind": "DocumentJournal",
+        "name": "DocumentJournal_fceac26844a15975b4d22f339bc77bbb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 197
+    }
+  }
+}

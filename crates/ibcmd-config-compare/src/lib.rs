@@ -1,0 +1,14 @@
+//! The platform's `/CompareCfg` report built on the apply check's tree diff.
+//!
+//! The crate does not read XML or `.cf`: it takes the objects and element
+//! changes `ibcmd_apply_check::diff_trees` found and renders them in the
+//! platform's text form (`Brief`/`Full`, UTF-16LE) or as JSON.
+
+pub mod labels;
+pub mod report;
+pub mod text;
+pub mod values;
+
+pub use labels::{Labels, Russian};
+pub use report::{ObjectNode, PropertyNode, Report, Status, build_report};
+pub use text::{MAIN_VS_FILE_TEXTS, RUSSIAN_TEXTS, Texts, render_text};

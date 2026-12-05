@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "Sequence",
+  "collection": "Sequences",
+  "objects": 3,
+  "cases": [
+    {
+      "name": "Sequence_9017e02f24aa52b28ffacef87e4a56e7",
+      "uuid": "9017e02f-24aa-52b2-8ffa-cef87e4a56e7",
+      "marker": "{\"kind\":\"Sequence\",\"property\":\"MoveBoundaryOnPosting\",\"value\":\"Move->DontMove\",\"role\":\"pair\"}",
+      "property": "MoveBoundaryOnPosting",
+      "file": "Sequences/Sequence_9017e02f24aa52b28ffacef87e4a56e7.xml",
+      "xml_path": "Sequence/Properties/MoveBoundaryOnPosting",
+      "left": "Move",
+      "right": "DontMove"
+    },
+    {
+      "name": "Sequence_742f4242dc33586ba098bf14190539ec",
+      "uuid": "742f4242-dc33-586b-a098-bf14190539ec",
+      "marker": "{\"kind\":\"Sequence\",\"property\":\"DataLockControlMode\",\"value\":\"Automatic->Managed\",\"role\":\"pair\"}",
+      "property": "DataLockControlMode",
+      "file": "Sequences/Sequence_742f4242dc33586ba098bf14190539ec.xml",
+      "xml_path": "Sequence/Properties/DataLockControlMode",
+      "left": "Automatic",
+      "right": "Managed"
+    },
+    {
+      "name": "Sequence_474ab90a94fe5a3f81eb910f28054d65",
+      "uuid": "474ab90a-94fe-5a3f-81eb-910f28054d65",
+      "marker": "{\"kind\":\"Sequence\",\"property\":\"DataLockControlMode\",\"value\":\"Managed->AutomaticAndManaged\",\"role\":\"pair\"}",
+      "property": "DataLockControlMode",
+      "file": "Sequences/Sequence_474ab90a94fe5a3f81eb910f28054d65.xml",
+      "xml_path": "Sequence/Properties/DataLockControlMode",
+      "left": "Managed",
+      "right": "AutomaticAndManaged"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "Sequence",
+      "property": "Documents",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Sequence",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "Sequence",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "Sequence",
+      "property": "RegisterRecords",
+      "reason": "значение-ссылка: строится от имени варианта"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "26017ed1b586aaba32510fa41c4d2d561c0b29c0b30dae39462b064023c18846"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "8f702dbc8d7e1ab4774a7ccc533cb0a01f84ab58ee5556c2e0a9b317d07cf667"
+    }
+  }
+}

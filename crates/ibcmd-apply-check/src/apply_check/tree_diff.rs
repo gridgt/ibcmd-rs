@@ -105,7 +105,11 @@ impl Key {
     }
 
     fn is_identified(&self) -> bool {
-        !matches!(self, Key::Seq(..))
+        // Plain values and metadata references (`Key::Text`) form an
+        // unordered list: the platform does not report a reordered
+        // `RegisterRecords`, so neither do we. Objects and named children
+        // keep their order check.
+        matches!(self, Key::Uuid(..) | Key::Named(..))
     }
 }
 
@@ -146,6 +150,19 @@ fn list_tags<'a>(old: &'a Element, new: &'a Element) -> HashSet<&'a str> {
     lists
 }
 
+/// A child that is a metadata reference item
+/// (`<xr:Item xsi:type="xr:MDObjectRef">Kind.Name</xr:Item>`). The platform
+/// compares such lists by value, not by position (a reordered
+/// `RegisterRecords` is not a change), so the item is keyed by its text.
+fn reference_item(child: &Element) -> bool {
+    child.children.is_empty()
+        && !child.text.trim().is_empty()
+        && child
+            .attrs
+            .iter()
+            .any(|(name, value)| name == "type" && value.ends_with("MDObjectRef"))
+}
+
 fn keyed_children<'a>(parent: &'a Element, lists: &HashSet<&str>) -> Vec<(Key, &'a Element)> {
     let mut counters = HashMap::<&str, usize>::new();
     let mut values = HashMap::<(&str, &str), usize>::new();
@@ -156,7 +173,7 @@ fn keyed_children<'a>(parent: &'a Element, lists: &HashSet<&str>) -> Vec<(Key, &
             Key::Uuid(tag.to_string(), uuid.to_ascii_lowercase())
         } else if let Some(name) = child.attr("name") {
             Key::Named(tag.to_string(), name.to_string())
-        } else if lists.contains(tag) && plain_value(child) {
+        } else if reference_item(child) || (lists.contains(tag) && plain_value(child)) {
             // One of a list of plain values: an item added in the middle is
             // one change, not a shift of every item after it.
             let number = values.entry((tag, child.text.as_str())).or_default();

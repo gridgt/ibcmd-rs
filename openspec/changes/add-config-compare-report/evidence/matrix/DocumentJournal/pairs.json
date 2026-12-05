@@ -1,0 +1,2016 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "DocumentJournal",
+  "collection": "DocumentJournals",
+  "objects": 197,
+  "cases": [
+    {
+      "name": "DocumentJournal_16b2a0cb123b529dbc0f61915e4d0314",
+      "uuid": "16b2a0cb-123b-529d-bc0f-61915e4d0314",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"UseStandardCommands\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UseStandardCommands",
+      "file": "DocumentJournals/DocumentJournal_16b2a0cb123b529dbc0f61915e4d0314.xml",
+      "xml_path": "DocumentJournal/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_8dcbb8e58ecd58d49e16c9736ef3b27f",
+      "uuid": "8dcbb8e5-8ecd-58d4-9e16-c9736ef3b27f",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"IncludeHelpInContents\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "IncludeHelpInContents",
+      "file": "DocumentJournals/DocumentJournal_8dcbb8e58ecd58d49e16c9736ef3b27f.xml",
+      "xml_path": "DocumentJournal/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_68017397aace56cfa750f9126e05f55f",
+      "uuid": "68017397-aace-56cf-a750-f9126e05f55f",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"ListPresentation\",\"value\":\"empty->ListPresentation\",\"role\":\"pair\"}",
+      "property": "ListPresentation",
+      "file": "DocumentJournals/DocumentJournal_68017397aace56cfa750f9126e05f55f.xml",
+      "xml_path": "DocumentJournal/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "name": "DocumentJournal_6d16ee3148c05cc5ae7903fedc3437a0",
+      "uuid": "6d16ee31-48c0-5cc5-ae79-03fedc3437a0",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"ExtendedListPresentation\",\"value\":\"empty->ExtendedListPresentation\",\"role\":\"pair\"}",
+      "property": "ExtendedListPresentation",
+      "file": "DocumentJournals/DocumentJournal_6d16ee3148c05cc5ae7903fedc3437a0.xml",
+      "xml_path": "DocumentJournal/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "name": "DocumentJournal_f5fd0512506154a786efd3c837f83160",
+      "uuid": "f5fd0512-5061-54a7-86ef-d3c837f83160",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"Explanation\",\"value\":\"empty->Explanation\",\"role\":\"pair\"}",
+      "property": "Explanation",
+      "file": "DocumentJournals/DocumentJournal_f5fd0512506154a786efd3c837f83160.xml",
+      "xml_path": "DocumentJournal/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "name": "DocumentJournal_2f3e5c93b7475d05ab8ecd13fb2399f6",
+      "uuid": "2f3e5c93-b747-5d05-ab8e-cd13fb2399f6",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.ToolTip",
+      "file": "DocumentJournals/DocumentJournal_2f3e5c93b7475d05ab8ecd13fb2399f6.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "DocumentJournal_9302930bcf915193971b3aa7166bb50b",
+      "uuid": "9302930b-cf91-5193-971b-3aa7166bb50b",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_9302930bcf915193971b3aa7166bb50b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_a6c8e819961a52a9930a99a7ea990220",
+      "uuid": "a6c8e819-961a-52a9-930a-99a7ea990220",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_a6c8e819961a52a9930a99a7ea990220.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_40da078e97f850a6b56b3f928088fb4c",
+      "uuid": "40da078e-97f8-50a6-b56b-3f928088fb4c",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.FillChecking",
+      "file": "DocumentJournals/DocumentJournal_40da078e97f850a6b56b3f928088fb4c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "DocumentJournal_9890a515bcf0596ca661e1aa61402127",
+      "uuid": "9890a515-bcf0-596c-a661-e1aa61402127",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.FillValue",
+      "file": "DocumentJournals/DocumentJournal_9890a515bcf0596ca661e1aa61402127.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_9ea1d0bbfffa5bcc99f0183c1c0a36a6",
+      "uuid": "9ea1d0bb-fffa-5bcc-99f0-183c1c0a36a6",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.FillValue",
+      "file": "DocumentJournals/DocumentJournal_9ea1d0bbfffa5bcc99f0183c1c0a36a6.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_2beced0792c659b7a023a3289d478487",
+      "uuid": "2beced07-92c6-59b7-a023-a3289d478487",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.FillFromFillingValue",
+      "file": "DocumentJournals/DocumentJournal_2beced0792c659b7a023a3289d478487.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_82a5d360588c5894b01267f615d395c9",
+      "uuid": "82a5d360-588c-5894-b012-67f615d395c9",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.ChoiceParameterLinks",
+      "file": "DocumentJournals/DocumentJournal_82a5d360588c5894b01267f615d395c9.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "DocumentJournal_b477514d8d135d3f8a28ee33611a3e0d",
+      "uuid": "b477514d-8d13-5d3f-8a28-ee33611a3e0d",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_b477514d8d135d3f8a28ee33611a3e0d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_df804cb376c5536d98410d53a59869ec",
+      "uuid": "df804cb3-76c5-536d-9841-0d53a59869ec",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_df804cb376c5536d98410d53a59869ec.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_c0817a7d9e5556e88eca6eb10ec720f7",
+      "uuid": "c0817a7d-9e55-56e8-8eca-6eb10ec720f7",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_c0817a7d9e5556e88eca6eb10ec720f7.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_23812603c1775735a0fee4691fdcbf00",
+      "uuid": "23812603-c177-5735-a0fe-e4691fdcbf00",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_23812603c1775735a0fee4691fdcbf00.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_e685bfcb001852ba91c40bf12b17e021",
+      "uuid": "e685bfcb-0018-52ba-91c4-0bf12b17e021",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_e685bfcb001852ba91c40bf12b17e021.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_5f6cb2bf7ade56da93cf931846eb2039",
+      "uuid": "5f6cb2bf-7ade-56da-93cf-931846eb2039",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_5f6cb2bf7ade56da93cf931846eb2039.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_9b1e11249f445a1e98f7e04987c4b8a3",
+      "uuid": "9b1e1124-9f44-5a1e-98f7-e04987c4b8a3",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.FullTextSearch",
+      "file": "DocumentJournals/DocumentJournal_9b1e11249f445a1e98f7e04987c4b8a3.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_a305b7ffe9ed5b14999d3ffea769ef89",
+      "uuid": "a305b7ff-e9ed-5b14-999d-3ffea769ef89",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.PasswordMode",
+      "file": "DocumentJournals/DocumentJournal_a305b7ffe9ed5b14999d3ffea769ef89.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_79b22791e8305eb1bbaea0dd0b8098c1",
+      "uuid": "79b22791-e830-5eb1-bbae-a0dd0b8098c1",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.Format",
+      "file": "DocumentJournals/DocumentJournal_79b22791e8305eb1bbaea0dd0b8098c1.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "DocumentJournal_6abb4f7920af533d8237859dc2b8d5fb",
+      "uuid": "6abb4f79-20af-533d-8237-859dc2b8d5fb",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.EditFormat",
+      "file": "DocumentJournals/DocumentJournal_6abb4f7920af533d8237859dc2b8d5fb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "DocumentJournal_a2c554ccbb325a65b9c405e2944c705f",
+      "uuid": "a2c554cc-bb32-5a65-b9c4-05e2944c705f",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.Mask",
+      "file": "DocumentJournals/DocumentJournal_a2c554ccbb325a65b9c405e2944c705f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "DocumentJournal_1d1c6af92ba2519aa8b642f20f6e14f2",
+      "uuid": "1d1c6af9-2ba2-519a-a8b6-42f20f6e14f2",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.MultiLine",
+      "file": "DocumentJournals/DocumentJournal_1d1c6af92ba2519aa8b642f20f6e14f2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_3027183189b85c6d804607f52dc34412",
+      "uuid": "30271831-89b8-5c6d-8046-07f52dc34412",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.ExtendedEdit",
+      "file": "DocumentJournals/DocumentJournal_3027183189b85c6d804607f52dc34412.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_261fc187e0d15270bf07557e83d925bf",
+      "uuid": "261fc187-e0d1-5270-bf07-557e83d925bf",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.MinValue",
+      "file": "DocumentJournals/DocumentJournal_261fc187e0d15270bf07557e83d925bf.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_ce0b941e6b1b5e6b9acb2bab979ffa1c",
+      "uuid": "ce0b941e-6b1b-5e6b-9acb-2bab979ffa1c",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.MaxValue",
+      "file": "DocumentJournals/DocumentJournal_ce0b941e6b1b5e6b9acb2bab979ffa1c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_a4e10c474db45ddaa3bf6c236842281f",
+      "uuid": "a4e10c47-4db4-5dda-a3bf-6c236842281f",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.MarkNegatives",
+      "file": "DocumentJournals/DocumentJournal_a4e10c474db45ddaa3bf6c236842281f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_9c1de53e86215be586c99a7af5968419",
+      "uuid": "9c1de53e-8621-5be5-86c9-9a7af5968419",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_9c1de53e86215be586c99a7af5968419.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_e19b4b19e385557dbbc4c7610d409fb9",
+      "uuid": "e19b4b19-e385-557d-bbc4-c7610d409fb9",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_e19b4b19e385557dbbc4c7610d409fb9.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_1848860c989b5ffda3572db4445f8ea2",
+      "uuid": "1848860c-989b-5ffd-a357-2db4445f8ea2",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_1848860c989b5ffda3572db4445f8ea2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_ef2d733edc365b5483bf5de2c6f8c4d8",
+      "uuid": "ef2d733e-dc36-5b54-83bf-5de2c6f8c4d8",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_ef2d733edc365b5483bf5de2c6f8c4d8.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_8501fe552e715fcbb14dbfe41c973a4b",
+      "uuid": "8501fe55-2e71-5fcb-b14d-bfe41c973a4b",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.ChoiceHistoryOnInput",
+      "file": "DocumentJournals/DocumentJournal_8501fe552e715fcbb14dbfe41c973a4b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_02b2c5724a8c5924a1a2e21ead8026b2",
+      "uuid": "02b2c572-4a8c-5924-a1a2-e21ead8026b2",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.DataHistory",
+      "file": "DocumentJournals/DocumentJournal_02b2c5724a8c5924a1a2e21ead8026b2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_4a678ac5caf251578fffe5dd167eac38",
+      "uuid": "4a678ac5-caf2-5157-8fff-e5dd167eac38",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_4a678ac5caf251578fffe5dd167eac38.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "DocumentJournal_2bc5b45717645e44b2b01641322a2e86",
+      "uuid": "2bc5b457-1764-5e44-b2b0-1641322a2e86",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Type.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Type.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_2bc5b45717645e44b2b01641322a2e86.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Type.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "DocumentJournal_932e38be45555ddf8538732ec58239d3",
+      "uuid": "932e38be-4555-5ddf-8538-732ec58239d3",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ToolTip",
+      "file": "DocumentJournals/DocumentJournal_932e38be45555ddf8538732ec58239d3.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "DocumentJournal_4b30ce4a6daf5781ad0a2b1d8b8f4e95",
+      "uuid": "4b30ce4a-6daf-5781-ad0a-2b1d8b8f4e95",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_4b30ce4a6daf5781ad0a2b1d8b8f4e95.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_6d1aa47d64fc576eb4df56601f36f479",
+      "uuid": "6d1aa47d-64fc-576e-b4df-56601f36f479",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_6d1aa47d64fc576eb4df56601f36f479.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_459b7b564d49508284b1bbbb904cd290",
+      "uuid": "459b7b56-4d49-5082-84b1-bbbb904cd290",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillChecking",
+      "file": "DocumentJournals/DocumentJournal_459b7b564d49508284b1bbbb904cd290.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "DocumentJournal_29c3ac0752135d169d6e96f016f4162e",
+      "uuid": "29c3ac07-5213-5d16-9d6e-96f016f4162e",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillValue",
+      "file": "DocumentJournals/DocumentJournal_29c3ac0752135d169d6e96f016f4162e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_e85439f5727354ca94a4b3c0e143120c",
+      "uuid": "e85439f5-7273-54ca-94a4-b3c0e143120c",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillValue",
+      "file": "DocumentJournals/DocumentJournal_e85439f5727354ca94a4b3c0e143120c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_4bceff39ddb355328569ce09c70f0c37",
+      "uuid": "4bceff39-ddb3-5532-8569-ce09c70f0c37",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillFromFillingValue",
+      "file": "DocumentJournals/DocumentJournal_4bceff39ddb355328569ce09c70f0c37.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_74c967dee1c256e3b75932a232c93f93",
+      "uuid": "74c967de-e1c2-56e3-b759-32a232c93f93",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameterLinks",
+      "file": "DocumentJournals/DocumentJournal_74c967dee1c256e3b75932a232c93f93.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "DocumentJournal_b3321f71f19d59108c9ae7caf0629aa0",
+      "uuid": "b3321f71-f19d-5910-8c9a-e7caf0629aa0",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_b3321f71f19d59108c9ae7caf0629aa0.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_410cc5b5aa82564685aa009944eca0b3",
+      "uuid": "410cc5b5-aa82-5646-85aa-009944eca0b3",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_410cc5b5aa82564685aa009944eca0b3.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_9014e96c49bd5bd8b67146aca518bf9d",
+      "uuid": "9014e96c-49bd-5bd8-b671-46aca518bf9d",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_9014e96c49bd5bd8b67146aca518bf9d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_6a2ac6ad1450586d8069b70e0b942981",
+      "uuid": "6a2ac6ad-1450-586d-8069-b70e0b942981",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_6a2ac6ad1450586d8069b70e0b942981.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_a7fa72500a8958199ba98b249e6e1c58",
+      "uuid": "a7fa7250-0a89-5819-9ba9-8b249e6e1c58",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_a7fa72500a8958199ba98b249e6e1c58.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_fceac26844a15975b4d22f339bc77bbb",
+      "uuid": "fceac268-44a1-5975-b4d2-2f339bc77bbb",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_fceac26844a15975b4d22f339bc77bbb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_29af01b226a55a418796b7295a8a0f44",
+      "uuid": "29af01b2-26a5-5a41-8796-b7295a8a0f44",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FullTextSearch",
+      "file": "DocumentJournals/DocumentJournal_29af01b226a55a418796b7295a8a0f44.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_d9b1884da56d5a6c92d0d847bc360e7e",
+      "uuid": "d9b1884d-a56d-5a6c-92d0-d847bc360e7e",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.PasswordMode",
+      "file": "DocumentJournals/DocumentJournal_d9b1884da56d5a6c92d0d847bc360e7e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_36b9ba893fb05a50a16e7b744b4621b1",
+      "uuid": "36b9ba89-3fb0-5a50-a16e-7b744b4621b1",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.Format",
+      "file": "DocumentJournals/DocumentJournal_36b9ba893fb05a50a16e7b744b4621b1.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "DocumentJournal_4bb6e88e8ff7593e82bc90af8d7ecf45",
+      "uuid": "4bb6e88e-8ff7-593e-82bc-90af8d7ecf45",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.EditFormat",
+      "file": "DocumentJournals/DocumentJournal_4bb6e88e8ff7593e82bc90af8d7ecf45.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "DocumentJournal_1049a4bb648b5b06834639cc406533c0",
+      "uuid": "1049a4bb-648b-5b06-8346-39cc406533c0",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.Mask",
+      "file": "DocumentJournals/DocumentJournal_1049a4bb648b5b06834639cc406533c0.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "DocumentJournal_b5f22ab8a00255d4bb04d1754f5f6a50",
+      "uuid": "b5f22ab8-a002-55d4-bb04-d1754f5f6a50",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MultiLine",
+      "file": "DocumentJournals/DocumentJournal_b5f22ab8a00255d4bb04d1754f5f6a50.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_dbdac4caa6b05dae84f804dc6d2a45a5",
+      "uuid": "dbdac4ca-a6b0-5dae-84f8-04dc6d2a45a5",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ExtendedEdit",
+      "file": "DocumentJournals/DocumentJournal_dbdac4caa6b05dae84f804dc6d2a45a5.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_0a295223be0e5444823c1c4157d16514",
+      "uuid": "0a295223-be0e-5444-823c-1c4157d16514",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MinValue",
+      "file": "DocumentJournals/DocumentJournal_0a295223be0e5444823c1c4157d16514.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_da83bfa2bae55608b4ddb793fa96ae2c",
+      "uuid": "da83bfa2-bae5-5608-b4dd-b793fa96ae2c",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MaxValue",
+      "file": "DocumentJournals/DocumentJournal_da83bfa2bae55608b4ddb793fa96ae2c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_e32bc72d7ff75950a3f6561565f79760",
+      "uuid": "e32bc72d-7ff7-5950-a3f6-561565f79760",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MarkNegatives",
+      "file": "DocumentJournals/DocumentJournal_e32bc72d7ff75950a3f6561565f79760.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_f195ad96fccc51149ddda0d1cdda192c",
+      "uuid": "f195ad96-fccc-5114-9ddd-a0d1cdda192c",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_f195ad96fccc51149ddda0d1cdda192c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_ad187ab2bb7856d882a6506440613e65",
+      "uuid": "ad187ab2-bb78-56d8-82a6-506440613e65",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_ad187ab2bb7856d882a6506440613e65.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_522791743e1754baa13d5f929f243a40",
+      "uuid": "52279174-3e17-54ba-a13d-5f929f243a40",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_522791743e1754baa13d5f929f243a40.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_81e43a94038f51cf932b3fb23f3cb704",
+      "uuid": "81e43a94-038f-51cf-932b-3fb23f3cb704",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_81e43a94038f51cf932b3fb23f3cb704.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_41932b074e32557b9bbcdd6619a30eff",
+      "uuid": "41932b07-4e32-557b-9bbc-dd6619a30eff",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceHistoryOnInput",
+      "file": "DocumentJournals/DocumentJournal_41932b074e32557b9bbcdd6619a30eff.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_c01bdb54cf2f5ee6a1c738ae34cbfe1b",
+      "uuid": "c01bdb54-cf2f-5ee6-a1c7-38ae34cbfe1b",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.DataHistory",
+      "file": "DocumentJournals/DocumentJournal_c01bdb54cf2f5ee6a1c738ae34cbfe1b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_b44e9aa08cd75d3ebfdd37f41b37714b",
+      "uuid": "b44e9aa0-8cd7-5d3e-bfdd-37f41b37714b",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_b44e9aa08cd75d3ebfdd37f41b37714b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "DocumentJournal_84399d4e96b65bed9e6742c61702d06d",
+      "uuid": "84399d4e-96b6-5bed-9e67-42c61702d06d",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Ref.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_84399d4e96b65bed9e6742c61702d06d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "DocumentJournal_74553e7af2e651efa75250787198ca31",
+      "uuid": "74553e7a-f2e6-51ef-a752-50787198ca31",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ToolTip",
+      "file": "DocumentJournals/DocumentJournal_74553e7af2e651efa75250787198ca31.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "DocumentJournal_9dbb2e2ef07a523b9191ba09a0982cee",
+      "uuid": "9dbb2e2e-f07a-523b-9191-ba09a0982cee",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_9dbb2e2ef07a523b9191ba09a0982cee.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_55a1b4de27405d229fdd5a4fce5abd7d",
+      "uuid": "55a1b4de-2740-5d22-9fdd-5a4fce5abd7d",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_55a1b4de27405d229fdd5a4fce5abd7d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_62dd4a7fe6d75e9a9acc03a4451974dd",
+      "uuid": "62dd4a7f-e6d7-5e9a-9acc-03a4451974dd",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillChecking",
+      "file": "DocumentJournals/DocumentJournal_62dd4a7fe6d75e9a9acc03a4451974dd.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "DocumentJournal_8eab3e78062e55e489f3655fc6c7720c",
+      "uuid": "8eab3e78-062e-55e4-89f3-655fc6c7720c",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillValue",
+      "file": "DocumentJournals/DocumentJournal_8eab3e78062e55e489f3655fc6c7720c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_9e6bd8d79d6f5fce859b0f5a372833d4",
+      "uuid": "9e6bd8d7-9d6f-5fce-859b-0f5a372833d4",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillValue",
+      "file": "DocumentJournals/DocumentJournal_9e6bd8d79d6f5fce859b0f5a372833d4.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_a918c2a80fdb5c2c8c3af36006345cb7",
+      "uuid": "a918c2a8-0fdb-5c2c-8c3a-f36006345cb7",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillFromFillingValue",
+      "file": "DocumentJournals/DocumentJournal_a918c2a80fdb5c2c8c3af36006345cb7.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_89371a93af805e4ab86b732fe3c64619",
+      "uuid": "89371a93-af80-5e4a-b86b-732fe3c64619",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameterLinks",
+      "file": "DocumentJournals/DocumentJournal_89371a93af805e4ab86b732fe3c64619.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "DocumentJournal_089b5c6511a850559a51d0c05905fde8",
+      "uuid": "089b5c65-11a8-5055-9a51-d0c05905fde8",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_089b5c6511a850559a51d0c05905fde8.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_a5d4b7f8ee6c5eedb1b7b73d9dbe8428",
+      "uuid": "a5d4b7f8-ee6c-5eed-b1b7-b73d9dbe8428",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_a5d4b7f8ee6c5eedb1b7b73d9dbe8428.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_b79c2825692156489a9b0ae74e84011f",
+      "uuid": "b79c2825-6921-5648-9a9b-0ae74e84011f",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_b79c2825692156489a9b0ae74e84011f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_b675f8a577cc5c29a411e6381c365d56",
+      "uuid": "b675f8a5-77cc-5c29-a411-e6381c365d56",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_b675f8a577cc5c29a411e6381c365d56.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_bd2a9d48ee1e5ed691e601bb8c2cbe71",
+      "uuid": "bd2a9d48-ee1e-5ed6-91e6-01bb8c2cbe71",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_bd2a9d48ee1e5ed691e601bb8c2cbe71.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_67e66bb0ad95592682ae1a243fae9d58",
+      "uuid": "67e66bb0-ad95-5926-82ae-1a243fae9d58",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_67e66bb0ad95592682ae1a243fae9d58.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_22700c3464f35f1ab8377289dbad5eb5",
+      "uuid": "22700c34-64f3-5f1a-b837-7289dbad5eb5",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FullTextSearch",
+      "file": "DocumentJournals/DocumentJournal_22700c3464f35f1ab8377289dbad5eb5.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_0232f5dbf2865dda8a4296cca74045ae",
+      "uuid": "0232f5db-f286-5dda-8a42-96cca74045ae",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.PasswordMode",
+      "file": "DocumentJournals/DocumentJournal_0232f5dbf2865dda8a4296cca74045ae.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_d3a135fcaa07599dbcd3958bf2ba4836",
+      "uuid": "d3a135fc-aa07-599d-bcd3-958bf2ba4836",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.Format",
+      "file": "DocumentJournals/DocumentJournal_d3a135fcaa07599dbcd3958bf2ba4836.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "DocumentJournal_e6a45f8c47b057fa89e4ef434cf41678",
+      "uuid": "e6a45f8c-47b0-57fa-89e4-ef434cf41678",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.EditFormat",
+      "file": "DocumentJournals/DocumentJournal_e6a45f8c47b057fa89e4ef434cf41678.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "DocumentJournal_04902b41afb35fdf9fb3671c73635f98",
+      "uuid": "04902b41-afb3-5fdf-9fb3-671c73635f98",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.Mask",
+      "file": "DocumentJournals/DocumentJournal_04902b41afb35fdf9fb3671c73635f98.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "DocumentJournal_e8e157acf6b35f6f9c924d50b0117a9e",
+      "uuid": "e8e157ac-f6b3-5f6f-9c92-4d50b0117a9e",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MultiLine",
+      "file": "DocumentJournals/DocumentJournal_e8e157acf6b35f6f9c924d50b0117a9e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_61749c805aa65244b9a7ac57e54f0587",
+      "uuid": "61749c80-5aa6-5244-b9a7-ac57e54f0587",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ExtendedEdit",
+      "file": "DocumentJournals/DocumentJournal_61749c805aa65244b9a7ac57e54f0587.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_594d61fbef565359b679def8a8bf201c",
+      "uuid": "594d61fb-ef56-5359-b679-def8a8bf201c",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MinValue",
+      "file": "DocumentJournals/DocumentJournal_594d61fbef565359b679def8a8bf201c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_97b3cb0c779d5679bbbaae4c1d241aee",
+      "uuid": "97b3cb0c-779d-5679-bbba-ae4c1d241aee",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MaxValue",
+      "file": "DocumentJournals/DocumentJournal_97b3cb0c779d5679bbbaae4c1d241aee.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_bfd6363130de5eaa95cdc9209813081b",
+      "uuid": "bfd63631-30de-5eaa-95cd-c9209813081b",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MarkNegatives",
+      "file": "DocumentJournals/DocumentJournal_bfd6363130de5eaa95cdc9209813081b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_9038aad0552a5721baeac537b29ba41b",
+      "uuid": "9038aad0-552a-5721-baea-c537b29ba41b",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_9038aad0552a5721baeac537b29ba41b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_639a78de259e5850a48edb853bc458b2",
+      "uuid": "639a78de-259e-5850-a48e-db853bc458b2",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_639a78de259e5850a48edb853bc458b2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_4531f5f9b7df5e78ab95e693e57428df",
+      "uuid": "4531f5f9-b7df-5e78-ab95-e693e57428df",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_4531f5f9b7df5e78ab95e693e57428df.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_bdccd079958657afbd1d198fcf16d674",
+      "uuid": "bdccd079-9586-57af-bd1d-198fcf16d674",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_bdccd079958657afbd1d198fcf16d674.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_51966c64416a5055b7a9db37b3ae0c4f",
+      "uuid": "51966c64-416a-5055-b7a9-db37b3ae0c4f",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceHistoryOnInput",
+      "file": "DocumentJournals/DocumentJournal_51966c64416a5055b7a9db37b3ae0c4f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_4e3afc3b7ca35ea496abeaeb24e3991d",
+      "uuid": "4e3afc3b-7ca3-5ea4-96ab-eaeb24e3991d",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.DataHistory",
+      "file": "DocumentJournals/DocumentJournal_4e3afc3b7ca35ea496abeaeb24e3991d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_54d9eee84e6e51fda6939774ef4c3c0f",
+      "uuid": "54d9eee8-4e6e-51fd-a693-9774ef4c3c0f",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_54d9eee84e6e51fda6939774ef4c3c0f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "DocumentJournal_af31304330965bc28860266e73f88e23",
+      "uuid": "af313043-3096-5bc2-8860-266e73f88e23",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Date.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_af31304330965bc28860266e73f88e23.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Date.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "DocumentJournal_753338fa345950a3a3a10b298dc8651c",
+      "uuid": "753338fa-3459-50a3-a3a1-0b298dc8651c",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.ToolTip",
+      "file": "DocumentJournals/DocumentJournal_753338fa345950a3a3a10b298dc8651c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "DocumentJournal_26d57f07f90354f6927236e8213aa841",
+      "uuid": "26d57f07-f903-54f6-9272-36e8213aa841",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_26d57f07f90354f6927236e8213aa841.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_c998a7ab734d55e78950092aaeb9a622",
+      "uuid": "c998a7ab-734d-55e7-8950-092aaeb9a622",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_c998a7ab734d55e78950092aaeb9a622.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_240226d94b9b529a9ca61cc90942166e",
+      "uuid": "240226d9-4b9b-529a-9ca6-1cc90942166e",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.FillChecking",
+      "file": "DocumentJournals/DocumentJournal_240226d94b9b529a9ca61cc90942166e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "DocumentJournal_534a893f2ec75278b3be0646190919f0",
+      "uuid": "534a893f-2ec7-5278-b3be-0646190919f0",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.FillValue",
+      "file": "DocumentJournals/DocumentJournal_534a893f2ec75278b3be0646190919f0.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_76f60bfd9bae5a9ab5bfc6cc205ac34d",
+      "uuid": "76f60bfd-9bae-5a9a-b5bf-c6cc205ac34d",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.FillValue",
+      "file": "DocumentJournals/DocumentJournal_76f60bfd9bae5a9ab5bfc6cc205ac34d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_893a028ca8ee5e92912590faa184a1d8",
+      "uuid": "893a028c-a8ee-5e92-9125-90faa184a1d8",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.FillFromFillingValue",
+      "file": "DocumentJournals/DocumentJournal_893a028ca8ee5e92912590faa184a1d8.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_8210556967615839837bc7823b57ebbe",
+      "uuid": "82105569-6761-5839-837b-c7823b57ebbe",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.ChoiceParameterLinks",
+      "file": "DocumentJournals/DocumentJournal_8210556967615839837bc7823b57ebbe.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "DocumentJournal_9b39dfb797145d56a1942a5407eda855",
+      "uuid": "9b39dfb7-9714-5d56-a194-2a5407eda855",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_9b39dfb797145d56a1942a5407eda855.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_97b100c1533958be86b9119aba1b95a5",
+      "uuid": "97b100c1-5339-58be-86b9-119aba1b95a5",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_97b100c1533958be86b9119aba1b95a5.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_b4ffb2228b125811bcbdba01effd65cc",
+      "uuid": "b4ffb222-8b12-5811-bcbd-ba01effd65cc",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_b4ffb2228b125811bcbdba01effd65cc.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_6ee7a04f1f685d1d9cd51b5f652a4117",
+      "uuid": "6ee7a04f-1f68-5d1d-9cd5-1b5f652a4117",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_6ee7a04f1f685d1d9cd51b5f652a4117.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_c21f2e58694a50188b11d4274b277916",
+      "uuid": "c21f2e58-694a-5018-8b11-d4274b277916",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_c21f2e58694a50188b11d4274b277916.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_db58ddd0651b5f60b77ede896e5df977",
+      "uuid": "db58ddd0-651b-5f60-b77e-de896e5df977",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_db58ddd0651b5f60b77ede896e5df977.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_7477bc87e731509dafd6f22a0d2da819",
+      "uuid": "7477bc87-e731-509d-afd6-f22a0d2da819",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.FullTextSearch",
+      "file": "DocumentJournals/DocumentJournal_7477bc87e731509dafd6f22a0d2da819.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_7715ae49a3c053e69c0a9b96a8591e0e",
+      "uuid": "7715ae49-a3c0-53e6-9c0a-9b96a8591e0e",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.PasswordMode",
+      "file": "DocumentJournals/DocumentJournal_7715ae49a3c053e69c0a9b96a8591e0e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_d157bd0d65405d22b8c52ec5a5b4ac05",
+      "uuid": "d157bd0d-6540-5d22-b8c5-2ec5a5b4ac05",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.Format",
+      "file": "DocumentJournals/DocumentJournal_d157bd0d65405d22b8c52ec5a5b4ac05.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "DocumentJournal_c0f165b2398651dc875b6c577affcd89",
+      "uuid": "c0f165b2-3986-51dc-875b-6c577affcd89",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.EditFormat",
+      "file": "DocumentJournals/DocumentJournal_c0f165b2398651dc875b6c577affcd89.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "DocumentJournal_5059e4ef05c5595792ed10439d95b720",
+      "uuid": "5059e4ef-05c5-5957-92ed-10439d95b720",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.Mask",
+      "file": "DocumentJournals/DocumentJournal_5059e4ef05c5595792ed10439d95b720.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "DocumentJournal_4cf2e65bac1752908819b1986363bd03",
+      "uuid": "4cf2e65b-ac17-5290-8819-b1986363bd03",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.MultiLine",
+      "file": "DocumentJournals/DocumentJournal_4cf2e65bac1752908819b1986363bd03.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_ea213f81590b589891d05dc5c4819245",
+      "uuid": "ea213f81-590b-5898-91d0-5dc5c4819245",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.ExtendedEdit",
+      "file": "DocumentJournals/DocumentJournal_ea213f81590b589891d05dc5c4819245.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_43b7af179c7e50a5acb0fbf5bbd060cd",
+      "uuid": "43b7af17-9c7e-50a5-acb0-fbf5bbd060cd",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.MinValue",
+      "file": "DocumentJournals/DocumentJournal_43b7af179c7e50a5acb0fbf5bbd060cd.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_60833f3293b258de903e98ebbe0bd5b2",
+      "uuid": "60833f32-93b2-58de-903e-98ebbe0bd5b2",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.MaxValue",
+      "file": "DocumentJournals/DocumentJournal_60833f3293b258de903e98ebbe0bd5b2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_9b555fcf9d395ce18ba74d31ef4b6e15",
+      "uuid": "9b555fcf-9d39-5ce1-8ba7-4d31ef4b6e15",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.MarkNegatives",
+      "file": "DocumentJournals/DocumentJournal_9b555fcf9d395ce18ba74d31ef4b6e15.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_2f7df201175f5f5692667a2a361573f5",
+      "uuid": "2f7df201-175f-5f56-9266-7a2a361573f5",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_2f7df201175f5f5692667a2a361573f5.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_d2a501e0320c58ba83cb7ce7ebf0c11e",
+      "uuid": "d2a501e0-320c-58ba-83cb-7ce7ebf0c11e",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_d2a501e0320c58ba83cb7ce7ebf0c11e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_5aea9e0c9f9454738a7d7493e385e81f",
+      "uuid": "5aea9e0c-9f94-5473-8a7d-7493e385e81f",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_5aea9e0c9f9454738a7d7493e385e81f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_5e5729342a29548d8432716540c8a59e",
+      "uuid": "5e572934-2a29-548d-8432-716540c8a59e",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_5e5729342a29548d8432716540c8a59e.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_c1104b29bb46573282aa5a3808983212",
+      "uuid": "c1104b29-bb46-5732-82aa-5a3808983212",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.ChoiceHistoryOnInput",
+      "file": "DocumentJournals/DocumentJournal_c1104b29bb46573282aa5a3808983212.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_281bee009bd65a52bb58ae988a52cd4d",
+      "uuid": "281bee00-9bd6-5a52-bb58-ae988a52cd4d",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.DataHistory",
+      "file": "DocumentJournals/DocumentJournal_281bee009bd65a52bb58ae988a52cd4d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_e8dbfd9fde325463b2279a20b9b19db7",
+      "uuid": "e8dbfd9f-de32-5463-b227-9a20b9b19db7",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_e8dbfd9fde325463b2279a20b9b19db7.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "DocumentJournal_12818ba5193b59798eb03a67b52d7d45",
+      "uuid": "12818ba5-193b-5979-8eb0-3a67b52d7d45",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Posted.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Posted.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_12818ba5193b59798eb03a67b52d7d45.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Posted.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "DocumentJournal_fba298124c575d93a6ad7cb780ea0bb3",
+      "uuid": "fba29812-4c57-5d93-a6ad-7cb780ea0bb3",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ToolTip",
+      "file": "DocumentJournals/DocumentJournal_fba298124c575d93a6ad7cb780ea0bb3.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "DocumentJournal_8224f688993053959fa1d2dcc73260cb",
+      "uuid": "8224f688-9930-5395-9fa1-d2dcc73260cb",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_8224f688993053959fa1d2dcc73260cb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_bce26c7873b557609b688d85d3cbe29b",
+      "uuid": "bce26c78-73b5-5760-9b68-8d85d3cbe29b",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_bce26c7873b557609b688d85d3cbe29b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_7043d11f54d251969198b5a8197dc593",
+      "uuid": "7043d11f-54d2-5196-9198-b5a8197dc593",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillChecking",
+      "file": "DocumentJournals/DocumentJournal_7043d11f54d251969198b5a8197dc593.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "DocumentJournal_17faa741758b5208872fadc37877f458",
+      "uuid": "17faa741-758b-5208-872f-adc37877f458",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillValue",
+      "file": "DocumentJournals/DocumentJournal_17faa741758b5208872fadc37877f458.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_3e2bd5f614505d49ba330ebd90d21716",
+      "uuid": "3e2bd5f6-1450-5d49-ba33-0ebd90d21716",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillValue",
+      "file": "DocumentJournals/DocumentJournal_3e2bd5f614505d49ba330ebd90d21716.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_577f062baee3535da18327ce5de6d25c",
+      "uuid": "577f062b-aee3-535d-a183-27ce5de6d25c",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillFromFillingValue",
+      "file": "DocumentJournals/DocumentJournal_577f062baee3535da18327ce5de6d25c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_89ded00745ec57a7aa546feeb2da6d79",
+      "uuid": "89ded007-45ec-57a7-aa54-6feeb2da6d79",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameterLinks",
+      "file": "DocumentJournals/DocumentJournal_89ded00745ec57a7aa546feeb2da6d79.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "DocumentJournal_6f0f82b3bc8253fdb5a9ff73fa4eebf2",
+      "uuid": "6f0f82b3-bc82-53fd-b5a9-ff73fa4eebf2",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_6f0f82b3bc8253fdb5a9ff73fa4eebf2.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_60a57ac16cc45e5e99fc27884472a363",
+      "uuid": "60a57ac1-6cc4-5e5e-99fc-27884472a363",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_60a57ac16cc45e5e99fc27884472a363.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_c695ab1099ed561e98471f372903e2eb",
+      "uuid": "c695ab10-99ed-561e-9847-1f372903e2eb",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_c695ab1099ed561e98471f372903e2eb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_4e07b0ddd12b556da4078c2f90073702",
+      "uuid": "4e07b0dd-d12b-556d-a407-8c2f90073702",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_4e07b0ddd12b556da4078c2f90073702.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_b976b899efe757c4b83111a018f63c5b",
+      "uuid": "b976b899-efe7-57c4-b831-11a018f63c5b",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_b976b899efe757c4b83111a018f63c5b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_29f5d9795814509fb0f9ee6b211bda2b",
+      "uuid": "29f5d979-5814-509f-b0f9-ee6b211bda2b",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_29f5d9795814509fb0f9ee6b211bda2b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_fc8bb4b8ceee51b8af3e039484ded7b0",
+      "uuid": "fc8bb4b8-ceee-51b8-af3e-039484ded7b0",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FullTextSearch",
+      "file": "DocumentJournals/DocumentJournal_fc8bb4b8ceee51b8af3e039484ded7b0.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_999e6fa7ad7f5380abb5c99b2cfc40b1",
+      "uuid": "999e6fa7-ad7f-5380-abb5-c99b2cfc40b1",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.PasswordMode",
+      "file": "DocumentJournals/DocumentJournal_999e6fa7ad7f5380abb5c99b2cfc40b1.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_ae49a8a13d405557aa401e6d5616e754",
+      "uuid": "ae49a8a1-3d40-5557-aa40-1e6d5616e754",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.Format",
+      "file": "DocumentJournals/DocumentJournal_ae49a8a13d405557aa401e6d5616e754.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "DocumentJournal_9baea00cb4935415a7c2224ffc536cb8",
+      "uuid": "9baea00c-b493-5415-a7c2-224ffc536cb8",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.EditFormat",
+      "file": "DocumentJournals/DocumentJournal_9baea00cb4935415a7c2224ffc536cb8.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "DocumentJournal_2149affbe12c5f65804cb879d4f5c329",
+      "uuid": "2149affb-e12c-5f65-804c-b879d4f5c329",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.Mask",
+      "file": "DocumentJournals/DocumentJournal_2149affbe12c5f65804cb879d4f5c329.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "DocumentJournal_d8575662150f552d97b350cf6db7cf15",
+      "uuid": "d8575662-150f-552d-97b3-50cf6db7cf15",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MultiLine",
+      "file": "DocumentJournals/DocumentJournal_d8575662150f552d97b350cf6db7cf15.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_4bfa294f1eb050ce9cdfbab289fdbdae",
+      "uuid": "4bfa294f-1eb0-50ce-9cdf-bab289fdbdae",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ExtendedEdit",
+      "file": "DocumentJournals/DocumentJournal_4bfa294f1eb050ce9cdfbab289fdbdae.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_1657fe2b051a58e783138bd99f1a5964",
+      "uuid": "1657fe2b-051a-58e7-8313-8bd99f1a5964",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MinValue",
+      "file": "DocumentJournals/DocumentJournal_1657fe2b051a58e783138bd99f1a5964.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_fc45921ebd12504e98f90495beabf335",
+      "uuid": "fc45921e-bd12-504e-98f9-0495beabf335",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MaxValue",
+      "file": "DocumentJournals/DocumentJournal_fc45921ebd12504e98f90495beabf335.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_119c8663d272586589e0f632499fae90",
+      "uuid": "119c8663-d272-5865-89e0-f632499fae90",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MarkNegatives",
+      "file": "DocumentJournals/DocumentJournal_119c8663d272586589e0f632499fae90.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_d5973df65d9158f48d30a432716b7deb",
+      "uuid": "d5973df6-5d91-58f4-8d30-a432716b7deb",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_d5973df65d9158f48d30a432716b7deb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_af60053f172552118b1ede00eff0cf7f",
+      "uuid": "af60053f-1725-5211-8b1e-de00eff0cf7f",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_af60053f172552118b1ede00eff0cf7f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_ad965bb90cc5534aaed643535751c91f",
+      "uuid": "ad965bb9-0cc5-534a-aed6-43535751c91f",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_ad965bb90cc5534aaed643535751c91f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_8a0be21e19fe510f969a4efb88ade760",
+      "uuid": "8a0be21e-19fe-510f-969a-4efb88ade760",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_8a0be21e19fe510f969a4efb88ade760.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_aec8bef1416f51709345a12a2dba8253",
+      "uuid": "aec8bef1-416f-5170-9345-a12a2dba8253",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceHistoryOnInput",
+      "file": "DocumentJournals/DocumentJournal_aec8bef1416f51709345a12a2dba8253.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_d55f42371aa85084b686b8f215f6db64",
+      "uuid": "d55f4237-1aa8-5084-b686-b8f215f6db64",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.DataHistory",
+      "file": "DocumentJournals/DocumentJournal_d55f42371aa85084b686b8f215f6db64.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_2bbf14844c5355be8b7963fe9a5c32fd",
+      "uuid": "2bbf1484-4c53-55be-8b79-63fe9a5c32fd",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_2bbf14844c5355be8b7963fe9a5c32fd.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "DocumentJournal_195009a240465a70aa21f8dfe3777b4d",
+      "uuid": "195009a2-4046-5a70-aa21-f8dfe3777b4d",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.DeletionMark.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_195009a240465a70aa21f8dfe3777b4d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.DeletionMark.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "DocumentJournal_fa38beceb2c6521390c50552d33b6601",
+      "uuid": "fa38bece-b2c6-5213-90c5-0552d33b6601",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ToolTip",
+      "file": "DocumentJournals/DocumentJournal_fa38beceb2c6521390c50552d33b6601.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "DocumentJournal_f83dbdef3b565d6fae5ee5b14a5895db",
+      "uuid": "f83dbdef-3b56-5d6f-ae5e-e5b14a5895db",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_f83dbdef3b565d6fae5ee5b14a5895db.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_cc10ec9e088051af8665c6b0e517c535",
+      "uuid": "cc10ec9e-0880-51af-8665-c6b0e517c535",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.QuickChoice",
+      "file": "DocumentJournals/DocumentJournal_cc10ec9e088051af8665c6b0e517c535.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_9b882012f71e58b7a17b31f77c6db3eb",
+      "uuid": "9b882012-f71e-58b7-a17b-31f77c6db3eb",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillChecking",
+      "file": "DocumentJournals/DocumentJournal_9b882012f71e58b7a17b31f77c6db3eb.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "DocumentJournal_a2571ba81ab45fa7bce593c4446e1cc3",
+      "uuid": "a2571ba8-1ab4-5fa7-bce5-93c4446e1cc3",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillValue",
+      "file": "DocumentJournals/DocumentJournal_a2571ba81ab45fa7bce593c4446e1cc3.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_80dbb93da4ec53dd8d3defee65ffe942",
+      "uuid": "80dbb93d-a4ec-53dd-8d3d-efee65ffe942",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillValue",
+      "file": "DocumentJournals/DocumentJournal_80dbb93da4ec53dd8d3defee65ffe942.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_8a34f13ec37d5c6b9e2e960d5e35b36f",
+      "uuid": "8a34f13e-c37d-5c6b-9e2e-960d5e35b36f",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillFromFillingValue",
+      "file": "DocumentJournals/DocumentJournal_8a34f13ec37d5c6b9e2e960d5e35b36f.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_1ee9712e0d8d592babceb1c9b639de64",
+      "uuid": "1ee9712e-0d8d-592b-abce-b1c9b639de64",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameterLinks",
+      "file": "DocumentJournals/DocumentJournal_1ee9712e0d8d592babceb1c9b639de64.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">DocumentJournal.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "DocumentJournal_837cf28a4c1c50f28a2b29f78f623393",
+      "uuid": "837cf28a-4c1c-50f2-8a2b-29f78f623393",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_837cf28a4c1c50f28a2b29f78f623393.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_79e65ad54c2958f1b9a34982f18f4c2b",
+      "uuid": "79e65ad5-4c29-58f1-b9a3-4982f18f4c2b",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_79e65ad54c2958f1b9a34982f18f4c2b.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_450bbedcefa158889e530fafda832b32",
+      "uuid": "450bbedc-efa1-5888-9e53-0fafda832b32",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameters",
+      "file": "DocumentJournals/DocumentJournal_450bbedcefa158889e530fafda832b32.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "DocumentJournal_d8d247f7f7d95dafa9384d0da03a246c",
+      "uuid": "d8d247f7-f7d9-5daf-a938-4d0da03a246c",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_d8d247f7f7d95dafa9384d0da03a246c.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_ee24f32511d3542bbeaae0dc871f91b9",
+      "uuid": "ee24f325-11d3-542b-beaa-e0dc871f91b9",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_ee24f32511d3542bbeaae0dc871f91b9.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_681b6e7daae758b5aa511e5f3d7edd87",
+      "uuid": "681b6e7d-aae7-58b5-aa51-1e5f3d7edd87",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.LinkByType\",\"value\":\"<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.LinkByType",
+      "file": "DocumentJournals/DocumentJournal_681b6e7daae758b5aa511e5f3d7edd87.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>DocumentJournal.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "DocumentJournal_fb4107db01f45fca955a53d8603ff405",
+      "uuid": "fb4107db-01f4-5fca-955a-53d8603ff405",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FullTextSearch",
+      "file": "DocumentJournals/DocumentJournal_fb4107db01f45fca955a53d8603ff405.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_98ad23b708f952f089833557df8c6b61",
+      "uuid": "98ad23b7-08f9-52f0-8983-3557df8c6b61",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.PasswordMode",
+      "file": "DocumentJournals/DocumentJournal_98ad23b708f952f089833557df8c6b61.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_bbd3f539fcdc587da38f54b144ce0655",
+      "uuid": "bbd3f539-fcdc-587d-a38f-54b144ce0655",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.Format",
+      "file": "DocumentJournals/DocumentJournal_bbd3f539fcdc587da38f54b144ce0655.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "DocumentJournal_27d671173d855a5cb1f6b3655285f29d",
+      "uuid": "27d67117-3d85-5a5c-b1f6-b3655285f29d",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.EditFormat",
+      "file": "DocumentJournals/DocumentJournal_27d671173d855a5cb1f6b3655285f29d.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "DocumentJournal_309c03ce40225e9ca678d5a40469b9cc",
+      "uuid": "309c03ce-4022-5e9c-a678-d5a40469b9cc",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.Mask",
+      "file": "DocumentJournals/DocumentJournal_309c03ce40225e9ca678d5a40469b9cc.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "DocumentJournal_ddb59bc68cb55fb99a4137201a85f128",
+      "uuid": "ddb59bc6-8cb5-5fb9-9a41-37201a85f128",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MultiLine",
+      "file": "DocumentJournals/DocumentJournal_ddb59bc68cb55fb99a4137201a85f128.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_d5ee6236d8225677aa19037e0b2a4317",
+      "uuid": "d5ee6236-d822-5677-aa19-037e0b2a4317",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ExtendedEdit",
+      "file": "DocumentJournals/DocumentJournal_d5ee6236d8225677aa19037e0b2a4317.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_5a581b486b045c8f98d0010dbe822547",
+      "uuid": "5a581b48-6b04-5c8f-98d0-010dbe822547",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MinValue",
+      "file": "DocumentJournals/DocumentJournal_5a581b486b045c8f98d0010dbe822547.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_1fd17e8205f05e108f9f4a929a1f23c4",
+      "uuid": "1fd17e82-05f0-5e10-8f9f-4a929a1f23c4",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MaxValue",
+      "file": "DocumentJournals/DocumentJournal_1fd17e8205f05e108f9f4a929a1f23c4.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "DocumentJournal_9004259d077754dfa6e3b64965012d20",
+      "uuid": "9004259d-0777-54df-a6e3-b64965012d20",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MarkNegatives",
+      "file": "DocumentJournals/DocumentJournal_9004259d077754dfa6e3b64965012d20.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "DocumentJournal_c3d6394dcb785de785f2aabce9067b22",
+      "uuid": "c3d6394d-cb78-5de7-85f2-aabce9067b22",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_c3d6394dcb785de785f2aabce9067b22.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_8aca77b9dc265e9ab3f632bcd09d0de7",
+      "uuid": "8aca77b9-dc26-5e9a-b3f6-32bcd09d0de7",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceForm",
+      "file": "DocumentJournals/DocumentJournal_8aca77b9dc265e9ab3f632bcd09d0de7.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "DocumentJournal_61e32b68450d502f9318fea5d86df9bf",
+      "uuid": "61e32b68-450d-502f-9318-fea5d86df9bf",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_61e32b68450d502f9318fea5d86df9bf.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_13a23fc57171529e9e1fa2f95b3931c6",
+      "uuid": "13a23fc5-7171-529e-9e1f-a2f95b3931c6",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.CreateOnInput",
+      "file": "DocumentJournals/DocumentJournal_13a23fc57171529e9e1fa2f95b3931c6.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_103106b097bd57e49334754df85005b9",
+      "uuid": "103106b0-97bd-57e4-9334-754df85005b9",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceHistoryOnInput",
+      "file": "DocumentJournals/DocumentJournal_103106b097bd57e49334754df85005b9.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "DocumentJournal_3c1b34a1e3f455c18e2126e4939ce9c7",
+      "uuid": "3c1b34a1-e3f4-55c1-8e21-26e4939ce9c7",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.DataHistory",
+      "file": "DocumentJournals/DocumentJournal_3c1b34a1e3f455c18e2126e4939ce9c7.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "DocumentJournal_2ca730c3ddbe539e85bd22efffe80910",
+      "uuid": "2ca730c3-ddbe-539e-85bd-22efffe80910",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_2ca730c3ddbe539e85bd22efffe80910.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "DocumentJournal_34616fbdcf9952bda17fbb36689f3b30",
+      "uuid": "34616fbd-cf99-52bd-a17f-bb36689f3b30",
+      "marker": "{\"kind\":\"DocumentJournal\",\"property\":\"StandardAttributes.Number.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.TypeReductionMode",
+      "file": "DocumentJournals/DocumentJournal_34616fbdcf9952bda17fbb36689f3b30.xml",
+      "xml_path": "DocumentJournal/Properties/StandardAttributes.Number.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "DocumentJournal",
+      "property": "AuxiliaryForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "DocumentJournal",
+      "property": "DefaultForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "DocumentJournal",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "DocumentJournal",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "DocumentJournal",
+      "property": "RegisteredDocuments",
+      "reason": "значение-ссылка: строится от имени варианта"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "1e82968a54cd4916fc5c71eb37eff8a83e627342a2583bd63b8df06d1ba8c822"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "2d877acc83d652fdee4a315506c809a64f8d54e103cad5cb2fc7e8a84c21810b"
+    }
+  }
+}

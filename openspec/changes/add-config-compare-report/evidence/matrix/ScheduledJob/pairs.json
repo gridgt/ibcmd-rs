@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "ScheduledJob",
+  "collection": "ScheduledJobs",
+  "objects": 11,
+  "cases": [
+    {
+      "name": "ScheduledJob_b2ced37a0a2f5341b649c03001c61f59",
+      "uuid": "b2ced37a-0a2f-5341-b649-c03001c61f59",
+      "marker": "{\"kind\":\"ScheduledJob\",\"property\":\"MethodName\",\"value\":\"CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПередЗаписью->CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПриЗаписи\",\"role\":\"pair\"}",
+      "property": "MethodName",
+      "file": "ScheduledJobs/ScheduledJob_b2ced37a0a2f5341b649c03001c61f59.xml",
+      "xml_path": "ScheduledJob/Properties/MethodName",
+      "left": "CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПередЗаписью",
+      "right": "CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПриЗаписи"
+    },
+    {
+      "name": "ScheduledJob_141dba25f9285fa2a8199da553830c14",
+      "uuid": "141dba25-f928-5fa2-a819-9da553830c14",
+      "marker": "{\"kind\":\"ScheduledJob\",\"property\":\"Description\",\"value\":\"empty->Description\",\"role\":\"pair\"}",
+      "property": "Description",
+      "file": "ScheduledJobs/ScheduledJob_141dba25f9285fa2a8199da553830c14.xml",
+      "xml_path": "ScheduledJob/Properties/Description",
+      "left": "empty",
+      "right": "Description"
+    },
+    {
+      "name": "ScheduledJob_4d33d15e5df8586188c17c174ebbb0b5",
+      "uuid": "4d33d15e-5df8-5861-88c1-7c174ebbb0b5",
+      "marker": "{\"kind\":\"ScheduledJob\",\"property\":\"Key\",\"value\":\"empty->Key\",\"role\":\"pair\"}",
+      "property": "Key",
+      "file": "ScheduledJobs/ScheduledJob_4d33d15e5df8586188c17c174ebbb0b5.xml",
+      "xml_path": "ScheduledJob/Properties/Key",
+      "left": "empty",
+      "right": "Key"
+    },
+    {
+      "name": "ScheduledJob_dfd5525850605be485dbf884b92cc743",
+      "uuid": "dfd55258-5060-5be4-85db-f884b92cc743",
+      "marker": "{\"kind\":\"ScheduledJob\",\"property\":\"Use\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "Use",
+      "file": "ScheduledJobs/ScheduledJob_dfd5525850605be485dbf884b92cc743.xml",
+      "xml_path": "ScheduledJob/Properties/Use",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "ScheduledJob_89a41083a2b15cb2848e57e834e8fdfa",
+      "uuid": "89a41083-a2b1-5cb2-848e-57e834e8fdfa",
+      "marker": "{\"kind\":\"ScheduledJob\",\"property\":\"Predefined\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "Predefined",
+      "file": "ScheduledJobs/ScheduledJob_89a41083a2b15cb2848e57e834e8fdfa.xml",
+      "xml_path": "ScheduledJob/Properties/Predefined",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "ScheduledJob_8e299717104d589bba5a89aea2fb300a",
+      "uuid": "8e299717-104d-589b-ba5a-89aea2fb300a",
+      "marker": "{\"kind\":\"ScheduledJob\",\"property\":\"RestartCountOnFailure\",\"value\":\"0->1\",\"role\":\"pair\"}",
+      "property": "RestartCountOnFailure",
+      "file": "ScheduledJobs/ScheduledJob_8e299717104d589bba5a89aea2fb300a.xml",
+      "xml_path": "ScheduledJob/Properties/RestartCountOnFailure",
+      "left": "0",
+      "right": "1"
+    },
+    {
+      "name": "ScheduledJob_a60bd50865b2543cb43701323e2e7411",
+      "uuid": "a60bd508-65b2-543c-b437-01323e2e7411",
+      "marker": "{\"kind\":\"ScheduledJob\",\"property\":\"RestartCountOnFailure\",\"value\":\"1->5\",\"role\":\"pair\"}",
+      "property": "RestartCountOnFailure",
+      "file": "ScheduledJobs/ScheduledJob_a60bd50865b2543cb43701323e2e7411.xml",
+      "xml_path": "ScheduledJob/Properties/RestartCountOnFailure",
+      "left": "1",
+      "right": "5"
+    },
+    {
+      "name": "ScheduledJob_237f7cccbb2d50828cef190b36e9ef8d",
+      "uuid": "237f7ccc-bb2d-5082-8cef-190b36e9ef8d",
+      "marker": "{\"kind\":\"ScheduledJob\",\"property\":\"RestartCountOnFailure\",\"value\":\"5->10\",\"role\":\"pair\"}",
+      "property": "RestartCountOnFailure",
+      "file": "ScheduledJobs/ScheduledJob_237f7cccbb2d50828cef190b36e9ef8d.xml",
+      "xml_path": "ScheduledJob/Properties/RestartCountOnFailure",
+      "left": "5",
+      "right": "10"
+    },
+    {
+      "name": "ScheduledJob_768e2e8cbc785c638b874bd217ab3dea",
+      "uuid": "768e2e8c-bc78-5c63-8b87-4bd217ab3dea",
+      "marker": "{\"kind\":\"ScheduledJob\",\"property\":\"RestartIntervalOnFailure\",\"value\":\"0->1\",\"role\":\"pair\"}",
+      "property": "RestartIntervalOnFailure",
+      "file": "ScheduledJobs/ScheduledJob_768e2e8cbc785c638b874bd217ab3dea.xml",
+      "xml_path": "ScheduledJob/Properties/RestartIntervalOnFailure",
+      "left": "0",
+      "right": "1"
+    },
+    {
+      "name": "ScheduledJob_42eb4113f4a5568e81187fd2b80b80f4",
+      "uuid": "42eb4113-f4a5-568e-8118-7fd2b80b80f4",
+      "marker": "{\"kind\":\"ScheduledJob\",\"property\":\"RestartIntervalOnFailure\",\"value\":\"1->5\",\"role\":\"pair\"}",
+      "property": "RestartIntervalOnFailure",
+      "file": "ScheduledJobs/ScheduledJob_42eb4113f4a5568e81187fd2b80b80f4.xml",
+      "xml_path": "ScheduledJob/Properties/RestartIntervalOnFailure",
+      "left": "1",
+      "right": "5"
+    },
+    {
+      "name": "ScheduledJob_a076a24a54675bd7a779848f60732d9c",
+      "uuid": "a076a24a-5467-5bd7-a779-848f60732d9c",
+      "marker": "{\"kind\":\"ScheduledJob\",\"property\":\"RestartIntervalOnFailure\",\"value\":\"5->10\",\"role\":\"pair\"}",
+      "property": "RestartIntervalOnFailure",
+      "file": "ScheduledJobs/ScheduledJob_a076a24a54675bd7a779848f60732d9c.xml",
+      "xml_path": "ScheduledJob/Properties/RestartIntervalOnFailure",
+      "left": "5",
+      "right": "10"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "ScheduledJob",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "ScheduledJob",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "7fbfeb9ece95d0b4eb90e323e088fea8b385223abd97521bcb3a5388727945ee"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "65caa60d2d864186811c001104c4a507ec62d90e05aa3495a06c2d38c3868cdd"
+    }
+  }
+}

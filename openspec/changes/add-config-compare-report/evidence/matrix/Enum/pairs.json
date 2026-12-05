@@ -1,0 +1,771 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "Enum",
+  "collection": "Enums",
+  "objects": 71,
+  "cases": [
+    {
+      "name": "Enum_971253ec54355198a5f962798024cb67",
+      "uuid": "971253ec-5435-5198-a5f9-62798024cb67",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"UseStandardCommands\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UseStandardCommands",
+      "file": "Enums/Enum_971253ec54355198a5f962798024cb67.xml",
+      "xml_path": "Enum/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_7e12e0deab0b5f4a8ccbfd728bdc9cd6",
+      "uuid": "7e12e0de-ab0b-5f4a-8ccb-fd728bdc9cd6",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"Characteristics\",\"value\":\"empty-><xr:Characteristic><xr:CharacteristicTypes from=\\\"\\\"><xr:KeyField>-1</xr:KeyField><xr:TypesFilterField>-1</xr:TypesFilterField><xr:TypesFilterValue xsi:nil=\\\"true\\\"/><xr:DataPathField>-1</xr:DataPathField><xr:MultipleValuesUseField>-1</xr:MultipleValuesUseField></xr:CharacteristicTypes><xr:CharacteristicValues from=\\\"\\\"><xr:ObjectField>-1</xr:ObjectField><xr:TypeField>-1</xr:TypeField><xr:ValueField>-1</xr:ValueField><xr:MultipleValuesKeyField>-1</xr:MultipleValuesKeyField><xr:MultipleValuesOrderField>-1</xr:MultipleValuesOrderField></xr:CharacteristicValues></xr:Characteristic>\",\"role\":\"pair\"}",
+      "property": "Characteristics",
+      "file": "Enums/Enum_7e12e0deab0b5f4a8ccbfd728bdc9cd6.xml",
+      "xml_path": "Enum/Properties/Characteristics",
+      "left": "empty",
+      "right": "<xr:Characteristic><xr:CharacteristicTypes from=\"\"><xr:KeyField>-1</xr:KeyField><xr:TypesFilterField>-1</xr:TypesFilterField><xr:TypesFilterValue xsi:nil=\"true\"/><xr:DataPathField>-1</xr:DataPathField><xr:MultipleValuesUseField>-1</xr:MultipleValuesUseField></xr:CharacteristicTypes><xr:CharacteristicValues from=\"\"><xr:ObjectField>-1</xr:ObjectField><xr:TypeField>-1</xr:TypeField><xr:ValueField>-1</xr:ValueField><xr:MultipleValuesKeyField>-1</xr:MultipleValuesKeyField><xr:MultipleValuesOrderField>-1</xr:MultipleValuesOrderField></xr:CharacteristicValues></xr:Characteristic>"
+    },
+    {
+      "name": "Enum_a8444723abb258adad5bdbc2d00ab9b4",
+      "uuid": "a8444723-abb2-58ad-ad5b-dbc2d00ab9b4",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"QuickChoice\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "QuickChoice",
+      "file": "Enums/Enum_a8444723abb258adad5bdbc2d00ab9b4.xml",
+      "xml_path": "Enum/Properties/QuickChoice",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_57cc05e5e3ee57bfb6e5b31c4d5ddf79",
+      "uuid": "57cc05e5-e3ee-57bf-b6e5-b31c4d5ddf79",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"ChoiceMode\",\"value\":\"FromForm->QuickChoice\",\"role\":\"pair\"}",
+      "property": "ChoiceMode",
+      "file": "Enums/Enum_57cc05e5e3ee57bfb6e5b31c4d5ddf79.xml",
+      "xml_path": "Enum/Properties/ChoiceMode",
+      "left": "FromForm",
+      "right": "QuickChoice"
+    },
+    {
+      "name": "Enum_dc7eb557b9525f8f8c832d6effebd5aa",
+      "uuid": "dc7eb557-b952-5f8f-8c83-2d6effebd5aa",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"ChoiceMode\",\"value\":\"QuickChoice->BothWays\",\"role\":\"pair\"}",
+      "property": "ChoiceMode",
+      "file": "Enums/Enum_dc7eb557b9525f8f8c832d6effebd5aa.xml",
+      "xml_path": "Enum/Properties/ChoiceMode",
+      "left": "QuickChoice",
+      "right": "BothWays"
+    },
+    {
+      "name": "Enum_5a12d59b67a0592287dbc08f0c992d0d",
+      "uuid": "5a12d59b-67a0-5922-87db-c08f0c992d0d",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"ListPresentation\",\"value\":\"empty->ListPresentation\",\"role\":\"pair\"}",
+      "property": "ListPresentation",
+      "file": "Enums/Enum_5a12d59b67a0592287dbc08f0c992d0d.xml",
+      "xml_path": "Enum/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "name": "Enum_d6962d366b3a584b854e51db006cecb6",
+      "uuid": "d6962d36-6b3a-584b-854e-51db006cecb6",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"ExtendedListPresentation\",\"value\":\"empty->ExtendedListPresentation\",\"role\":\"pair\"}",
+      "property": "ExtendedListPresentation",
+      "file": "Enums/Enum_d6962d366b3a584b854e51db006cecb6.xml",
+      "xml_path": "Enum/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "name": "Enum_2b88137bd0c35cbcb5d0edb71c4149cc",
+      "uuid": "2b88137b-d0c3-5cbc-b5d0-edb71c4149cc",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"Explanation\",\"value\":\"empty->Explanation\",\"role\":\"pair\"}",
+      "property": "Explanation",
+      "file": "Enums/Enum_2b88137bd0c35cbcb5d0edb71c4149cc.xml",
+      "xml_path": "Enum/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "name": "Enum_b9a215019c775b8391c1ddf281357ac3",
+      "uuid": "b9a21501-9c77-5b83-91c1-ddf281357ac3",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "ChoiceHistoryOnInput",
+      "file": "Enums/Enum_b9a215019c775b8391c1ddf281357ac3.xml",
+      "xml_path": "Enum/Properties/ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Enum_c205b32229695b098943c7c5357d7811",
+      "uuid": "c205b322-2969-5b09-8943-c7c5357d7811",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.ToolTip",
+      "file": "Enums/Enum_c205b32229695b098943c7c5357d7811.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "Enum_34599767dadf503d9fb4cbfa33f42424",
+      "uuid": "34599767-dadf-503d-9fb4-cbfa33f42424",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.QuickChoice",
+      "file": "Enums/Enum_34599767dadf503d9fb4cbfa33f42424.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "Enum_bb75abfe1f8d5826b8f1076a85725e78",
+      "uuid": "bb75abfe-1f8d-5826-b8f1-076a85725e78",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.QuickChoice",
+      "file": "Enums/Enum_bb75abfe1f8d5826b8f1076a85725e78.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "Enum_c904216d720354d087c4f56164345309",
+      "uuid": "c904216d-7203-54d0-87c4-f56164345309",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.FillChecking",
+      "file": "Enums/Enum_c904216d720354d087c4f56164345309.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "Enum_678df8c34ef55a6abc73174d03bb4804",
+      "uuid": "678df8c3-4ef5-5a6a-bc73-174d03bb4804",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.FillValue",
+      "file": "Enums/Enum_678df8c34ef55a6abc73174d03bb4804.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Enum_32403ad387695096be8eb237d42ef0da",
+      "uuid": "32403ad3-8769-5096-be8e-b237d42ef0da",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.FillValue",
+      "file": "Enums/Enum_32403ad387695096be8eb237d42ef0da.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "Enum_1f54d8a730b55126846245c5d75d3546",
+      "uuid": "1f54d8a7-30b5-5126-8462-45c5d75d3546",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.FillFromFillingValue",
+      "file": "Enums/Enum_1f54d8a730b55126846245c5d75d3546.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_4ccdf99b69605a629f278d94df0cfbc8",
+      "uuid": "4ccdf99b-6960-5a62-9f27-8d94df0cfbc8",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.ChoiceParameters",
+      "file": "Enums/Enum_4ccdf99b69605a629f278d94df0cfbc8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "Enum_2822a97b50c75c558234911b57df02cb",
+      "uuid": "2822a97b-50c7-5c55-8234-911b57df02cb",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.ChoiceParameters",
+      "file": "Enums/Enum_2822a97b50c75c558234911b57df02cb.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "Enum_25f69a329af45422b69c6cc148b98b5d",
+      "uuid": "25f69a32-9af4-5422-b69c-6cc148b98b5d",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.ChoiceParameters",
+      "file": "Enums/Enum_25f69a329af45422b69c6cc148b98b5d.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "Enum_e6be6b5bc85057d0a9ce3c3127a7e72b",
+      "uuid": "e6be6b5b-c850-57d0-a9ce-3c3127a7e72b",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.LinkByType\",\"value\":\"<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.LinkByType",
+      "file": "Enums/Enum_e6be6b5bc85057d0a9ce3c3127a7e72b.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "Enum_6d3cca221b755730842a2a26b3a3b1a1",
+      "uuid": "6d3cca22-1b75-5730-842a-2a26b3a3b1a1",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.LinkByType\",\"value\":\"<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.LinkByType",
+      "file": "Enums/Enum_6d3cca221b755730842a2a26b3a3b1a1.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "Enum_ddc235815e2b521caa3c404621cd864f",
+      "uuid": "ddc23581-5e2b-521c-aa3c-404621cd864f",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.LinkByType\",\"value\":\"<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.LinkByType",
+      "file": "Enums/Enum_ddc235815e2b521caa3c404621cd864f.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "Enum_4663789481495bcc9173f04f334abce2",
+      "uuid": "46637894-8149-5bcc-9173-f04f334abce2",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.FullTextSearch",
+      "file": "Enums/Enum_4663789481495bcc9173f04f334abce2.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Enum_c800fd9283a051029440ea56f5c8da0c",
+      "uuid": "c800fd92-83a0-5102-9440-ea56f5c8da0c",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.PasswordMode",
+      "file": "Enums/Enum_c800fd9283a051029440ea56f5c8da0c.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_c1250d9514765e7b8d517709604146a1",
+      "uuid": "c1250d95-1476-5e7b-8d51-7709604146a1",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.Format",
+      "file": "Enums/Enum_c1250d9514765e7b8d517709604146a1.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "Enum_a261dc7adde55ef8b58797cb89f9a10a",
+      "uuid": "a261dc7a-dde5-5ef8-b587-97cb89f9a10a",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.EditFormat",
+      "file": "Enums/Enum_a261dc7adde55ef8b58797cb89f9a10a.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "Enum_0c77f1f68be3588c9403dcc57bf3538f",
+      "uuid": "0c77f1f6-8be3-588c-9403-dcc57bf3538f",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.Mask",
+      "file": "Enums/Enum_0c77f1f68be3588c9403dcc57bf3538f.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "Enum_7f7a28ebe03d5692b394317b0bcadd71",
+      "uuid": "7f7a28eb-e03d-5692-b394-317b0bcadd71",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.MultiLine",
+      "file": "Enums/Enum_7f7a28ebe03d5692b394317b0bcadd71.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_60adc2aff0295fa98f03f887eb428a91",
+      "uuid": "60adc2af-f029-5fa9-8f03-f887eb428a91",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.ExtendedEdit",
+      "file": "Enums/Enum_60adc2aff0295fa98f03f887eb428a91.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_47c6f645920e569297265eb1ea28b3b5",
+      "uuid": "47c6f645-920e-5692-9726-5eb1ea28b3b5",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.MinValue",
+      "file": "Enums/Enum_47c6f645920e569297265eb1ea28b3b5.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Enum_8c3a1db60c145328b9ba7905f623cc6a",
+      "uuid": "8c3a1db6-0c14-5328-b9ba-7905f623cc6a",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.MaxValue",
+      "file": "Enums/Enum_8c3a1db60c145328b9ba7905f623cc6a.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Enum_eebded99095b55c3bb611655fb326a68",
+      "uuid": "eebded99-095b-55c3-bb61-1655fb326a68",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.MarkNegatives",
+      "file": "Enums/Enum_eebded99095b55c3bb611655fb326a68.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_4e9e415eac9c5ab1802657a22d038bc8",
+      "uuid": "4e9e415e-ac9c-5ab1-8026-57a22d038bc8",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.ChoiceForm",
+      "file": "Enums/Enum_4e9e415eac9c5ab1802657a22d038bc8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "Enum_896f69e45c305aa685b0a47fb07eee76",
+      "uuid": "896f69e4-5c30-5aa6-85b0-a47fb07eee76",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.ChoiceForm",
+      "file": "Enums/Enum_896f69e45c305aa685b0a47fb07eee76.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "Enum_587b9a84eb8455289dedfe4e8ddf4ad2",
+      "uuid": "587b9a84-eb84-5528-9ded-fe4e8ddf4ad2",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.CreateOnInput",
+      "file": "Enums/Enum_587b9a84eb8455289dedfe4e8ddf4ad2.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Enum_82275c41a6ad5e3d9ed4eb2862faa58c",
+      "uuid": "82275c41-a6ad-5e3d-9ed4-eb2862faa58c",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.CreateOnInput",
+      "file": "Enums/Enum_82275c41a6ad5e3d9ed4eb2862faa58c.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Enum_60e1d8578cfe553583b45dee8659736f",
+      "uuid": "60e1d857-8cfe-5535-83b4-5dee8659736f",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.ChoiceHistoryOnInput",
+      "file": "Enums/Enum_60e1d8578cfe553583b45dee8659736f.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Enum_cbb8ea28f250515995a7b1bc3b2365d8",
+      "uuid": "cbb8ea28-f250-5159-95a7-b1bc3b2365d8",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.DataHistory",
+      "file": "Enums/Enum_cbb8ea28f250515995a7b1bc3b2365d8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Enum_09b15c1aff4c516fbc7beefe456a6049",
+      "uuid": "09b15c1a-ff4c-516f-bc7b-eefe456a6049",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.TypeReductionMode",
+      "file": "Enums/Enum_09b15c1aff4c516fbc7beefe456a6049.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "Enum_6141940291665c04996b0153bfeff47d",
+      "uuid": "61419402-9166-5c04-996b-0153bfeff47d",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Order.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Order.TypeReductionMode",
+      "file": "Enums/Enum_6141940291665c04996b0153bfeff47d.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Order.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "Enum_5921e2237bc85e39989362ea0b4d5fff",
+      "uuid": "5921e223-7bc8-5e39-9893-62ea0b4d5fff",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ToolTip",
+      "file": "Enums/Enum_5921e2237bc85e39989362ea0b4d5fff.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "Enum_eeef1e8bfe9c5a118552b60b04c5fb61",
+      "uuid": "eeef1e8b-fe9c-5a11-8552-b60b04c5fb61",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.QuickChoice",
+      "file": "Enums/Enum_eeef1e8bfe9c5a118552b60b04c5fb61.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "Enum_66248fe0bba45589808d70916ff9f499",
+      "uuid": "66248fe0-bba4-5589-808d-70916ff9f499",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.QuickChoice",
+      "file": "Enums/Enum_66248fe0bba45589808d70916ff9f499.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "Enum_b8fdcef22ddc5b90b83cf18842d07487",
+      "uuid": "b8fdcef2-2ddc-5b90-b83c-f18842d07487",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillChecking",
+      "file": "Enums/Enum_b8fdcef22ddc5b90b83cf18842d07487.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "Enum_8c65cddba3475ee7af14cb88102f40c3",
+      "uuid": "8c65cddb-a347-5ee7-af14-cb88102f40c3",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillValue",
+      "file": "Enums/Enum_8c65cddba3475ee7af14cb88102f40c3.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Enum_3162f38dace55913937cf0d4253663c8",
+      "uuid": "3162f38d-ace5-5913-937c-f0d4253663c8",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillValue",
+      "file": "Enums/Enum_3162f38dace55913937cf0d4253663c8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "Enum_fcbccbfc4ad0505cadf2838305db949b",
+      "uuid": "fcbccbfc-4ad0-505c-adf2-838305db949b",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillFromFillingValue",
+      "file": "Enums/Enum_fcbccbfc4ad0505cadf2838305db949b.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_a1c244b1440b5fcb9f64b21f2c60fc16",
+      "uuid": "a1c244b1-440b-5fcb-9f64-b21f2c60fc16",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "Enums/Enum_a1c244b1440b5fcb9f64b21f2c60fc16.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "Enum_42cff05e054f52949098f5da4739aeb7",
+      "uuid": "42cff05e-054f-5294-9098-f5da4739aeb7",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "Enums/Enum_42cff05e054f52949098f5da4739aeb7.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "Enum_e6bfee05d96f5dc6a6d5bb3f7d581ceb",
+      "uuid": "e6bfee05-d96f-5dc6-a6d5-bb3f7d581ceb",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "Enums/Enum_e6bfee05d96f5dc6a6d5bb3f7d581ceb.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "Enum_00178786af7e5413b921d045c9a47fd8",
+      "uuid": "00178786-af7e-5413-b921-d045c9a47fd8",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "Enums/Enum_00178786af7e5413b921d045c9a47fd8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "Enum_6abf262ca4af5d27921c71e15c007925",
+      "uuid": "6abf262c-a4af-5d27-921c-71e15c007925",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "Enums/Enum_6abf262ca4af5d27921c71e15c007925.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "Enum_0c5dcf33b705574dbcf91e9e042b7ebd",
+      "uuid": "0c5dcf33-b705-574d-bcf9-1e9e042b7ebd",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "Enums/Enum_0c5dcf33b705574dbcf91e9e042b7ebd.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Enum.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "Enum_78eb18f0df83527982cfcf84f2a2bb55",
+      "uuid": "78eb18f0-df83-5279-82cf-cf84f2a2bb55",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FullTextSearch",
+      "file": "Enums/Enum_78eb18f0df83527982cfcf84f2a2bb55.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Enum_a46ee96d2b0e5e768f1d1b4a18b0ebae",
+      "uuid": "a46ee96d-2b0e-5e76-8f1d-1b4a18b0ebae",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.PasswordMode",
+      "file": "Enums/Enum_a46ee96d2b0e5e768f1d1b4a18b0ebae.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_2d25944c3bfa5aa28ac240f066078f24",
+      "uuid": "2d25944c-3bfa-5aa2-8ac2-40f066078f24",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.Format",
+      "file": "Enums/Enum_2d25944c3bfa5aa28ac240f066078f24.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "Enum_0b0e9563460b5fd68f7dc8bd86493975",
+      "uuid": "0b0e9563-460b-5fd6-8f7d-c8bd86493975",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.EditFormat",
+      "file": "Enums/Enum_0b0e9563460b5fd68f7dc8bd86493975.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "Enum_0ec38ca3ea8a5d459f65b8b7f6dab113",
+      "uuid": "0ec38ca3-ea8a-5d45-9f65-b8b7f6dab113",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.Mask",
+      "file": "Enums/Enum_0ec38ca3ea8a5d459f65b8b7f6dab113.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "Enum_9de836a52c4051698ac9dad35e280ba9",
+      "uuid": "9de836a5-2c40-5169-8ac9-dad35e280ba9",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MultiLine",
+      "file": "Enums/Enum_9de836a52c4051698ac9dad35e280ba9.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_71ebb00d1e2655dea9bdd788d030dd07",
+      "uuid": "71ebb00d-1e26-55de-a9bd-d788d030dd07",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ExtendedEdit",
+      "file": "Enums/Enum_71ebb00d1e2655dea9bdd788d030dd07.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_33926d1c997f5ca29ebcb4b677d654d8",
+      "uuid": "33926d1c-997f-5ca2-9ebc-b4b677d654d8",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MinValue",
+      "file": "Enums/Enum_33926d1c997f5ca29ebcb4b677d654d8.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Enum_e31538e5000a55b28aae6b004f20087c",
+      "uuid": "e31538e5-000a-55b2-8aae-6b004f20087c",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MaxValue",
+      "file": "Enums/Enum_e31538e5000a55b28aae6b004f20087c.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Enum_e7fc50271682556d977f869dd5498d80",
+      "uuid": "e7fc5027-1682-556d-977f-869dd5498d80",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MarkNegatives",
+      "file": "Enums/Enum_e7fc50271682556d977f869dd5498d80.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Enum_bca133b9794a58a093b7e3cc600e480d",
+      "uuid": "bca133b9-794a-58a0-93b7-e3cc600e480d",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceForm",
+      "file": "Enums/Enum_bca133b9794a58a093b7e3cc600e480d.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "Enum_94ebd14f315e54a29adb9d3fb9c8f20b",
+      "uuid": "94ebd14f-315e-54a2-9adb-9d3fb9c8f20b",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceForm",
+      "file": "Enums/Enum_94ebd14f315e54a29adb9d3fb9c8f20b.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "Enum_df82c5c8082f50be87d75c67477a620b",
+      "uuid": "df82c5c8-082f-50be-87d7-5c67477a620b",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.CreateOnInput",
+      "file": "Enums/Enum_df82c5c8082f50be87d75c67477a620b.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Enum_1e6f6afe7d9a5899becc47c107845d45",
+      "uuid": "1e6f6afe-7d9a-5899-becc-47c107845d45",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.CreateOnInput",
+      "file": "Enums/Enum_1e6f6afe7d9a5899becc47c107845d45.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Enum_d084f2b5940a5b528ab04a01876a1834",
+      "uuid": "d084f2b5-940a-5b52-8ab0-4a01876a1834",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceHistoryOnInput",
+      "file": "Enums/Enum_d084f2b5940a5b528ab04a01876a1834.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Enum_da81a7a874df5666bb7aea6864acdb1a",
+      "uuid": "da81a7a8-74df-5666-bb7a-ea6864acdb1a",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.DataHistory",
+      "file": "Enums/Enum_da81a7a874df5666bb7aea6864acdb1a.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Enum_63e49b72c7de54f79297d40c8c0e583f",
+      "uuid": "63e49b72-c7de-54f7-9297-d40c8c0e583f",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.TypeReductionMode",
+      "file": "Enums/Enum_63e49b72c7de54f79297d40c8c0e583f.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "Enum_88e2cba600f251609b063ec7cb5a51f1",
+      "uuid": "88e2cba6-00f2-5160-9b06-3ec7cb5a51f1",
+      "marker": "{\"kind\":\"Enum\",\"property\":\"StandardAttributes.Ref.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.TypeReductionMode",
+      "file": "Enums/Enum_88e2cba600f251609b063ec7cb5a51f1.xml",
+      "xml_path": "Enum/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "Enum",
+      "property": "AuxiliaryChoiceForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Enum",
+      "property": "AuxiliaryListForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Enum",
+      "property": "DefaultChoiceForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Enum",
+      "property": "DefaultListForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Enum",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "Enum",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "Enum",
+      "property": "StandardAttributes.Order.ChoiceParameterLinks",
+      "reason": "нет стандартного реквизита: DeletionMark"
+    },
+    {
+      "kind": "Enum",
+      "property": "StandardAttributes.Ref.ChoiceParameterLinks",
+      "reason": "нет стандартного реквизита: DeletionMark"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "30b62fcce028eed45dc7b9f5489a3060d385f1fc8f268d3daca5ed8c446759c7"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "097a072de4a02d77c76b4de854de34a326635213524cf89b51e248e612a52c44"
+    }
+  }
+}

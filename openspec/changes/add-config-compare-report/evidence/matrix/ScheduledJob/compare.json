@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "ScheduledJob",
+  "objects": 11,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "ScheduledJobs/ScheduledJob_b2ced37a0a2f5341b649c03001c61f59.xml",
+      "xml_path": "ScheduledJob/Properties/MethodName",
+      "left": "CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПередЗаписью",
+      "right": "CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПриЗаписи"
+    },
+    {
+      "file": "ScheduledJobs/ScheduledJob_141dba25f9285fa2a8199da553830c14.xml",
+      "xml_path": "ScheduledJob/Properties/Description",
+      "left": "empty",
+      "right": "Description"
+    },
+    {
+      "file": "ScheduledJobs/ScheduledJob_4d33d15e5df8586188c17c174ebbb0b5.xml",
+      "xml_path": "ScheduledJob/Properties/Key",
+      "left": "empty",
+      "right": "Key"
+    },
+    {
+      "file": "ScheduledJobs/ScheduledJob_dfd5525850605be485dbf884b92cc743.xml",
+      "xml_path": "ScheduledJob/Properties/Use",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "ScheduledJobs/ScheduledJob_89a41083a2b15cb2848e57e834e8fdfa.xml",
+      "xml_path": "ScheduledJob/Properties/Predefined",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "ScheduledJobs/ScheduledJob_8e299717104d589bba5a89aea2fb300a.xml",
+      "xml_path": "ScheduledJob/Properties/RestartCountOnFailure",
+      "left": "0",
+      "right": "1"
+    },
+    {
+      "file": "ScheduledJobs/ScheduledJob_a60bd50865b2543cb43701323e2e7411.xml",
+      "xml_path": "ScheduledJob/Properties/RestartCountOnFailure",
+      "left": "1",
+      "right": "5"
+    },
+    {
+      "file": "ScheduledJobs/ScheduledJob_237f7cccbb2d50828cef190b36e9ef8d.xml",
+      "xml_path": "ScheduledJob/Properties/RestartCountOnFailure",
+      "left": "5",
+      "right": "10"
+    },
+    {
+      "file": "ScheduledJobs/ScheduledJob_768e2e8cbc785c638b874bd217ab3dea.xml",
+      "xml_path": "ScheduledJob/Properties/RestartIntervalOnFailure",
+      "left": "0",
+      "right": "1"
+    },
+    {
+      "file": "ScheduledJobs/ScheduledJob_42eb4113f4a5568e81187fd2b80b80f4.xml",
+      "xml_path": "ScheduledJob/Properties/RestartIntervalOnFailure",
+      "left": "1",
+      "right": "5"
+    },
+    {
+      "file": "ScheduledJobs/ScheduledJob_a076a24a54675bd7a779848f60732d9c.xml",
+      "xml_path": "ScheduledJob/Properties/RestartIntervalOnFailure",
+      "left": "5",
+      "right": "10"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 11,
+    "properties": [
+      {
+        "object": "РегламентноеЗадание.ScheduledJob_141dba25f9285fa2a8199da553830c14",
+        "property": "Наименование"
+      },
+      {
+        "object": "РегламентноеЗадание.ScheduledJob_237f7cccbb2d50828cef190b36e9ef8d",
+        "property": "Количество повторов при аварийном завершении"
+      },
+      {
+        "object": "РегламентноеЗадание.ScheduledJob_42eb4113f4a5568e81187fd2b80b80f4",
+        "property": "Интервал повтора при аварийном завершении"
+      },
+      {
+        "object": "РегламентноеЗадание.ScheduledJob_4d33d15e5df8586188c17c174ebbb0b5",
+        "property": "Ключ"
+      },
+      {
+        "object": "РегламентноеЗадание.ScheduledJob_768e2e8cbc785c638b874bd217ab3dea",
+        "property": "Интервал повтора при аварийном завершении"
+      },
+      {
+        "object": "РегламентноеЗадание.ScheduledJob_89a41083a2b15cb2848e57e834e8fdfa",
+        "property": "Предопределенное"
+      },
+      {
+        "object": "РегламентноеЗадание.ScheduledJob_8e299717104d589bba5a89aea2fb300a",
+        "property": "Количество повторов при аварийном завершении"
+      },
+      {
+        "object": "РегламентноеЗадание.ScheduledJob_a076a24a54675bd7a779848f60732d9c",
+        "property": "Интервал повтора при аварийном завершении"
+      },
+      {
+        "object": "РегламентноеЗадание.ScheduledJob_a60bd50865b2543cb43701323e2e7411",
+        "property": "Количество повторов при аварийном завершении"
+      },
+      {
+        "object": "РегламентноеЗадание.ScheduledJob_b2ced37a0a2f5341b649c03001c61f59",
+        "property": "Имя метода"
+      },
+      {
+        "object": "РегламентноеЗадание.ScheduledJob_dfd5525850605be485dbf884b92cc743",
+        "property": "Использование"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "РегламентноеЗадание.ScheduledJob_141dba25f9285fa2a8199da553830c14",
+        "class_ru": "РегламентноеЗадание",
+        "kind": null,
+        "name": "ScheduledJob_141dba25f9285fa2a8199da553830c14",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Наименование",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегламентноеЗадание.ScheduledJob_237f7cccbb2d50828cef190b36e9ef8d",
+        "class_ru": "РегламентноеЗадание",
+        "kind": null,
+        "name": "ScheduledJob_237f7cccbb2d50828cef190b36e9ef8d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Количество повторов при аварийном завершении",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегламентноеЗадание.ScheduledJob_42eb4113f4a5568e81187fd2b80b80f4",
+        "class_ru": "РегламентноеЗадание",
+        "kind": null,
+        "name": "ScheduledJob_42eb4113f4a5568e81187fd2b80b80f4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Интервал повтора при аварийном завершении",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегламентноеЗадание.ScheduledJob_4d33d15e5df8586188c17c174ebbb0b5",
+        "class_ru": "РегламентноеЗадание",
+        "kind": null,
+        "name": "ScheduledJob_4d33d15e5df8586188c17c174ebbb0b5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Ключ",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегламентноеЗадание.ScheduledJob_768e2e8cbc785c638b874bd217ab3dea",
+        "class_ru": "РегламентноеЗадание",
+        "kind": null,
+        "name": "ScheduledJob_768e2e8cbc785c638b874bd217ab3dea",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Интервал повтора при аварийном завершении",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегламентноеЗадание.ScheduledJob_89a41083a2b15cb2848e57e834e8fdfa",
+        "class_ru": "РегламентноеЗадание",
+        "kind": null,
+        "name": "ScheduledJob_89a41083a2b15cb2848e57e834e8fdfa",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Предопределенное",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегламентноеЗадание.ScheduledJob_8e299717104d589bba5a89aea2fb300a",
+        "class_ru": "РегламентноеЗадание",
+        "kind": null,
+        "name": "ScheduledJob_8e299717104d589bba5a89aea2fb300a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Количество повторов при аварийном завершении",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегламентноеЗадание.ScheduledJob_a076a24a54675bd7a779848f60732d9c",
+        "class_ru": "РегламентноеЗадание",
+        "kind": null,
+        "name": "ScheduledJob_a076a24a54675bd7a779848f60732d9c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Интервал повтора при аварийном завершении",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегламентноеЗадание.ScheduledJob_a60bd50865b2543cb43701323e2e7411",
+        "class_ru": "РегламентноеЗадание",
+        "kind": null,
+        "name": "ScheduledJob_a60bd50865b2543cb43701323e2e7411",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Количество повторов при аварийном завершении",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегламентноеЗадание.ScheduledJob_b2ced37a0a2f5341b649c03001c61f59",
+        "class_ru": "РегламентноеЗадание",
+        "kind": null,
+        "name": "ScheduledJob_b2ced37a0a2f5341b649c03001c61f59",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Имя метода",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегламентноеЗадание.ScheduledJob_dfd5525850605be485dbf884b92cc743",
+        "class_ru": "РегламентноеЗадание",
+        "kind": null,
+        "name": "ScheduledJob_dfd5525850605be485dbf884b92cc743",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использование",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 11
+    }
+  }
+}

@@ -195,6 +195,10 @@ pub enum Commands {
     MssqlApplyCheck(crate::apply_check::cli::MssqlApplyCheckArgs),
     /// Tell whether the change from one XML tree to another needs the platform's own apply.
     ApplyCheckTrees(crate::apply_check::cli::ApplyCheckTreesArgs),
+    /// Compare two configurations the way the platform's `/CompareCfg` does:
+    /// a file (`.cf` or an XML tree) or the active configuration of a database.
+    #[command(name = "config-compare")]
+    ConfigCompare(crate::commands::config_compare::ConfigCompareArgs),
     /// Apply the staged main configuration (ConfigSave to Config) without the
     /// platform, as an exclusive native `config apply` does for a
     /// configuration that needs no restructuring: changed modules, forms,

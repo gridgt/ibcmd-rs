@@ -1,0 +1,1142 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "CommonCommand",
+  "objects": 42,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "CommonCommands/CommonCommand_a798db470dee5e54850778dda3eb6973.xml",
+      "xml_path": "CommonCommand/Properties/Group",
+      "left": "CommandGroup.ГруппаКоманд_UpdateDBCfg",
+      "right": "CommandGroup.ГруппаКоманд2_UpdateDBCfg"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_d8d38d970bed5fbb979ca385aeb21272.xml",
+      "xml_path": "CommonCommand/Properties/Representation",
+      "left": "Text",
+      "right": "Picture"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_58a2c9751c76582ca0ae5b497c278238.xml",
+      "xml_path": "CommonCommand/Properties/Representation",
+      "left": "Picture",
+      "right": "PictureAndText"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_01ae4cb124895d19a12622b5d1d3f26a.xml",
+      "xml_path": "CommonCommand/Properties/Representation",
+      "left": "PictureAndText",
+      "right": "Auto"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_fba8352c0984521e98efb71d796f111a.xml",
+      "xml_path": "CommonCommand/Properties/ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_a97585a36bac5928a57c63e1ff218dec.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "empty",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_f670e4ade37a58399483d2ce22e1d31a.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_db0e424e056c57cc8dcdc6b07da6f868.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_1c3906c4c0a55f6fbc1e863e10ae7d01.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_8f146a6626315a28aa468ab993c1b0f8.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_056df3b6786b56f19980547cba17b04d.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_cf7fa8533dd75a42bd3c907808ab0e0b.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F11",
+      "right": "Alt+S"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_d2b0a74797fc5f6abecded22541409d4.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Alt+S",
+      "right": "Ctrl+C"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_8be51862a83a55e89743dd134c765360.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+C",
+      "right": "Ctrl+F"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_adb01da0a4ac5a09858de35e38090157.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+F",
+      "right": "Ctrl+M"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_f90820419a745532a4d7d7e54a6bc52a.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+M",
+      "right": "Ctrl+S"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_f67ef322be555a06a5a16b732a8a2cdd.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+S",
+      "right": "Ctrl+Shift+P"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_aad2c5ec7157559c9a7eb3f322de071e.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+Shift+P",
+      "right": "Ctrl+Shift+S"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_1b541936a69659c39c455888977234ac.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+Shift+S",
+      "right": "F1"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_82be364b7491571ebfe000a0729a1e29.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F1",
+      "right": "F2"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_bd2bd1bbea1c543581c099cb8f17be6a.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F2",
+      "right": "F3"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_6f116e3a8a95589c938f3433fbad2eb8.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F3",
+      "right": "F5"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_c4e31a54754c5dffa11eac4de0d21b66.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F5",
+      "right": "F7"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_38587beb4564572e90649d2023b07313.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F7",
+      "right": "F8"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_a1e74e2c31cd5c56951e446b6ac668ca.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F8",
+      "right": "F12"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_e169feda1da0581ab814bf04ef2c3801.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F12",
+      "right": "Num -"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_566e457408f45bbabf7ad08550476f50.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Num -",
+      "right": "Num /"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_d3c0afffc1595e07976d97689200d9e7.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Num /",
+      "right": "Num +"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_977e0643ff1a50e5b70fefa434df7db1.xml",
+      "xml_path": "CommonCommand/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_a94d3728cd1c5334b97e06bd2c0c7c31.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>xs:string</v8:Type>\n<v8:StringQualifiers>\n<v8:Length>10</v8:Length>\n<v8:AllowedLength>Variable</v8:AllowedLength>\n</v8:StringQualifiers>",
+      "right": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_b50d4fe0e4a250bcbbacce1e5d26d415.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>",
+      "right": "<v8:Type>xs:boolean</v8:Type>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_132aa18c4ce8502ab3101b50fb48cc3a.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>xs:boolean</v8:Type>",
+      "right": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_7c4fdb0efec15d528e50688022253abe.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_adf43594c81657a1b7cbabc8ea647eed.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_8f3ac6c79eb259a18ce8297d79bd7cc2.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_88330749baf15afd8a6b596e5b21d0db.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_8839118e8afe5bab8804a13ece6c69f1.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_f864e27d7c485c11a152850f96a70095.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_0f56eafbb62955258832d7b428542a64.xml",
+      "xml_path": "CommonCommand/Properties/ParameterUseMode",
+      "left": "Single",
+      "right": "Multiple"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_7167009413d5571b93c52b6b7e9557ba.xml",
+      "xml_path": "CommonCommand/Properties/ModifiesData",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_e4134cff11a65af3921e1d6602dfe82d.xml",
+      "xml_path": "CommonCommand/Properties/OnMainServerUnavalableBehavior",
+      "left": "Auto",
+      "right": "MakeDisable"
+    },
+    {
+      "file": "CommonCommands/CommonCommand_eee917393b3d5578ba2b1db64b09ee38.xml",
+      "xml_path": "CommonCommand/Properties/OnMainServerUnavalableBehavior",
+      "left": "MakeDisable",
+      "right": "DontChangeBehavior"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 42,
+    "ignored": [
+      "СправочникСсылка.Справочник_UpdateDBCfg",
+      "СправочникСписок.Справочник_UpdateDBCfg",
+      "КонстантаМенеджер.Константа_UpdateDBCfg",
+      "СправочникВыборка.Справочник_UpdateDBCfg",
+      "СправочникОбъект.Справочник_UpdateDBCfg",
+      "ДокументСсылка.Документ_UpdateDBCfg"
+    ],
+    "properties": [
+      {
+        "object": "ОбщаяКоманда.CommonCommand_01ae4cb124895d19a12622b5d1d3f26a",
+        "property": "Отображение"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_056df3b6786b56f19980547cba17b04d",
+        "property": "Картинка"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_0f56eafbb62955258832d7b428542a64",
+        "property": "Режим использования параметра"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_132aa18c4ce8502ab3101b50fb48cc3a",
+        "property": "Тип параметра команды"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_1b541936a69659c39c455888977234ac",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_1c3906c4c0a55f6fbc1e863e10ae7d01",
+        "property": "Картинка"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_38587beb4564572e90649d2023b07313",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_566e457408f45bbabf7ad08550476f50",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_58a2c9751c76582ca0ae5b497c278238",
+        "property": "Отображение"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_6f116e3a8a95589c938f3433fbad2eb8",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_7167009413d5571b93c52b6b7e9557ba",
+        "property": "Изменяет данные"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_7c4fdb0efec15d528e50688022253abe",
+        "property": "Тип параметра команды"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_82be364b7491571ebfe000a0729a1e29",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_88330749baf15afd8a6b596e5b21d0db",
+        "property": "Тип параметра команды"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_8839118e8afe5bab8804a13ece6c69f1",
+        "property": "Тип параметра команды"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_8be51862a83a55e89743dd134c765360",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_8f146a6626315a28aa468ab993c1b0f8",
+        "property": "Картинка"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_8f3ac6c79eb259a18ce8297d79bd7cc2",
+        "property": "Тип параметра команды"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_977e0643ff1a50e5b70fefa434df7db1",
+        "property": "Включать в содержание справки"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_a1e74e2c31cd5c56951e446b6ac668ca",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_a798db470dee5e54850778dda3eb6973",
+        "property": "Группа"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_a94d3728cd1c5334b97e06bd2c0c7c31",
+        "property": "Тип параметра команды"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_a97585a36bac5928a57c63e1ff218dec",
+        "property": "Картинка"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_aad2c5ec7157559c9a7eb3f322de071e",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_adb01da0a4ac5a09858de35e38090157",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_adf43594c81657a1b7cbabc8ea647eed",
+        "property": "Тип параметра команды"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_b50d4fe0e4a250bcbbacce1e5d26d415",
+        "property": "Тип параметра команды"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_bd2bd1bbea1c543581c099cb8f17be6a",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_c4e31a54754c5dffa11eac4de0d21b66",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_cf7fa8533dd75a42bd3c907808ab0e0b",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_d2b0a74797fc5f6abecded22541409d4",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_d3c0afffc1595e07976d97689200d9e7",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_d8d38d970bed5fbb979ca385aeb21272",
+        "property": "Отображение"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_db0e424e056c57cc8dcdc6b07da6f868",
+        "property": "Картинка"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_e169feda1da0581ab814bf04ef2c3801",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_e4134cff11a65af3921e1d6602dfe82d",
+        "property": "Поведение при недоступности основного сервера"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_eee917393b3d5578ba2b1db64b09ee38",
+        "property": "Поведение при недоступности основного сервера"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_f670e4ade37a58399483d2ce22e1d31a",
+        "property": "Картинка"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_f67ef322be555a06a5a16b732a8a2cdd",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_f864e27d7c485c11a152850f96a70095",
+        "property": "Тип параметра команды"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_f90820419a745532a4d7d7e54a6bc52a",
+        "property": "Сочетание клавиш"
+      },
+      {
+        "object": "ОбщаяКоманда.CommonCommand_fba8352c0984521e98efb71d796f111a",
+        "property": "Подсказка"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_01ae4cb124895d19a12622b5d1d3f26a",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_01ae4cb124895d19a12622b5d1d3f26a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Отображение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_056df3b6786b56f19980547cba17b04d",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_056df3b6786b56f19980547cba17b04d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_0f56eafbb62955258832d7b428542a64",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_0f56eafbb62955258832d7b428542a64",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим использования параметра",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_132aa18c4ce8502ab3101b50fb48cc3a",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_132aa18c4ce8502ab3101b50fb48cc3a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип параметра команды",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_1b541936a69659c39c455888977234ac",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_1b541936a69659c39c455888977234ac",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_1c3906c4c0a55f6fbc1e863e10ae7d01",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_1c3906c4c0a55f6fbc1e863e10ae7d01",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_38587beb4564572e90649d2023b07313",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_38587beb4564572e90649d2023b07313",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_566e457408f45bbabf7ad08550476f50",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_566e457408f45bbabf7ad08550476f50",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_58a2c9751c76582ca0ae5b497c278238",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_58a2c9751c76582ca0ae5b497c278238",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Отображение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_6f116e3a8a95589c938f3433fbad2eb8",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_6f116e3a8a95589c938f3433fbad2eb8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_7167009413d5571b93c52b6b7e9557ba",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_7167009413d5571b93c52b6b7e9557ba",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Изменяет данные",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_7c4fdb0efec15d528e50688022253abe",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_7c4fdb0efec15d528e50688022253abe",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип параметра команды",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСсылка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСсылка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_82be364b7491571ebfe000a0729a1e29",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_82be364b7491571ebfe000a0729a1e29",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_88330749baf15afd8a6b596e5b21d0db",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_88330749baf15afd8a6b596e5b21d0db",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип параметра команды",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникВыборка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникВыборка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникСписок.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСписок",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_8839118e8afe5bab8804a13ece6c69f1",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_8839118e8afe5bab8804a13ece6c69f1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип параметра команды",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСписок.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСписок",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "КонстантаМенеджер.Константа_UpdateDBCfg",
+        "class_ru": "КонстантаМенеджер",
+        "kind": null,
+        "name": "Константа_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_8be51862a83a55e89743dd134c765360",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_8be51862a83a55e89743dd134c765360",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_8f146a6626315a28aa468ab993c1b0f8",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_8f146a6626315a28aa468ab993c1b0f8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_8f3ac6c79eb259a18ce8297d79bd7cc2",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_8f3ac6c79eb259a18ce8297d79bd7cc2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип параметра команды",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникОбъект.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникОбъект",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникВыборка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникВыборка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_977e0643ff1a50e5b70fefa434df7db1",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_977e0643ff1a50e5b70fefa434df7db1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Включать в содержание справки",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_a1e74e2c31cd5c56951e446b6ac668ca",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_a1e74e2c31cd5c56951e446b6ac668ca",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_a798db470dee5e54850778dda3eb6973",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_a798db470dee5e54850778dda3eb6973",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Группа",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_a94d3728cd1c5334b97e06bd2c0c7c31",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_a94d3728cd1c5334b97e06bd2c0c7c31",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип параметра команды",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_a97585a36bac5928a57c63e1ff218dec",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_a97585a36bac5928a57c63e1ff218dec",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_aad2c5ec7157559c9a7eb3f322de071e",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_aad2c5ec7157559c9a7eb3f322de071e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_adb01da0a4ac5a09858de35e38090157",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_adb01da0a4ac5a09858de35e38090157",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_adf43594c81657a1b7cbabc8ea647eed",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_adf43594c81657a1b7cbabc8ea647eed",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип параметра команды",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСсылка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСсылка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникОбъект.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникОбъект",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_b50d4fe0e4a250bcbbacce1e5d26d415",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_b50d4fe0e4a250bcbbacce1e5d26d415",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип параметра команды",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_bd2bd1bbea1c543581c099cb8f17be6a",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_bd2bd1bbea1c543581c099cb8f17be6a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_c4e31a54754c5dffa11eac4de0d21b66",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_c4e31a54754c5dffa11eac4de0d21b66",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_cf7fa8533dd75a42bd3c907808ab0e0b",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_cf7fa8533dd75a42bd3c907808ab0e0b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_d2b0a74797fc5f6abecded22541409d4",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_d2b0a74797fc5f6abecded22541409d4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_d3c0afffc1595e07976d97689200d9e7",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_d3c0afffc1595e07976d97689200d9e7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_d8d38d970bed5fbb979ca385aeb21272",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_d8d38d970bed5fbb979ca385aeb21272",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Отображение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_db0e424e056c57cc8dcdc6b07da6f868",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_db0e424e056c57cc8dcdc6b07da6f868",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_e169feda1da0581ab814bf04ef2c3801",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_e169feda1da0581ab814bf04ef2c3801",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_e4134cff11a65af3921e1d6602dfe82d",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_e4134cff11a65af3921e1d6602dfe82d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Поведение при недоступности основного сервера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_eee917393b3d5578ba2b1db64b09ee38",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_eee917393b3d5578ba2b1db64b09ee38",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Поведение при недоступности основного сервера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_f670e4ade37a58399483d2ce22e1d31a",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_f670e4ade37a58399483d2ce22e1d31a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_f67ef322be555a06a5a16b732a8a2cdd",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_f67ef322be555a06a5a16b732a8a2cdd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_f864e27d7c485c11a152850f96a70095",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_f864e27d7c485c11a152850f96a70095",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип параметра команды",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "КонстантаМенеджер.Константа_UpdateDBCfg",
+        "class_ru": "КонстантаМенеджер",
+        "kind": null,
+        "name": "Константа_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "ДокументСсылка.Документ_UpdateDBCfg",
+        "class_ru": "ДокументСсылка",
+        "kind": null,
+        "name": "Документ_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_f90820419a745532a4d7d7e54a6bc52a",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_f90820419a745532a4d7d7e54a6bc52a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Сочетание клавиш",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКоманда.CommonCommand_fba8352c0984521e98efb71d796f111a",
+        "class_ru": "ОбщаяКоманда",
+        "kind": null,
+        "name": "CommonCommand_fba8352c0984521e98efb71d796f111a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 48,
+      "only_in_first": 5
+    }
+  }
+}

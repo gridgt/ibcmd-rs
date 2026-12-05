@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "CommonPicture",
+  "objects": 2,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "CommonPictures/CommonPicture_f34fa0a1d7c9510bb91b5af4840090eb.xml",
+      "xml_path": "CommonPicture/Properties/AvailabilityForChoice",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonPictures/CommonPicture_6073988e1ed257fa8c571629295d60d5.xml",
+      "xml_path": "CommonPicture/Properties/AvailabilityForAppearance",
+      "left": "true",
+      "right": "false"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 2,
+    "properties": [
+      {
+        "object": "ОбщаяКартинка.CommonPicture_6073988e1ed257fa8c571629295d60d5",
+        "property": "Доступность для оформления"
+      },
+      {
+        "object": "ОбщаяКартинка.CommonPicture_f34fa0a1d7c9510bb91b5af4840090eb",
+        "property": "Доступность для выбора"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ОбщаяКартинка.CommonPicture_6073988e1ed257fa8c571629295d60d5",
+        "class_ru": "ОбщаяКартинка",
+        "kind": null,
+        "name": "CommonPicture_6073988e1ed257fa8c571629295d60d5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Доступность для оформления",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяКартинка.CommonPicture_f34fa0a1d7c9510bb91b5af4840090eb",
+        "class_ru": "ОбщаяКартинка",
+        "kind": null,
+        "name": "CommonPicture_f34fa0a1d7c9510bb91b5af4840090eb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Доступность для выбора",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 2
+    }
+  }
+}

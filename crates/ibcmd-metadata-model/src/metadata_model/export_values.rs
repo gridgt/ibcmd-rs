@@ -247,6 +247,7 @@ fn standard_attribute(
         None => "TransformValues",
         Some(_) => match number(nested("3b10624f-1e3d-495d-8093-25225efc5313")?)? {
             0 => "TransformValues",
+            1 => "DeleteData",
             2 => "Deny",
             other => bail!("unknown TypeReductionMode {other}"),
         },

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "DocumentNumerator",
+  "collection": "DocumentNumerators",
+  "objects": 10,
+  "cases": [
+    {
+      "name": "DocumentNumerator_55f834d9f4935d5b9d2e4ff2cf9f95e8",
+      "uuid": "55f834d9-f493-5d5b-9d2e-4ff2cf9f95e8",
+      "marker": "{\"kind\":\"DocumentNumerator\",\"property\":\"NumberType\",\"value\":\"Number->String\",\"role\":\"pair\"}",
+      "property": "NumberType",
+      "file": "DocumentNumerators/DocumentNumerator_55f834d9f4935d5b9d2e4ff2cf9f95e8.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberType",
+      "left": "Number",
+      "right": "String"
+    },
+    {
+      "name": "DocumentNumerator_418a0ecc38d65108b7b422f96b9eb492",
+      "uuid": "418a0ecc-38d6-5108-b7b4-22f96b9eb492",
+      "marker": "{\"kind\":\"DocumentNumerator\",\"property\":\"NumberLength\",\"value\":\"1->5\",\"role\":\"pair\"}",
+      "property": "NumberLength",
+      "file": "DocumentNumerators/DocumentNumerator_418a0ecc38d65108b7b422f96b9eb492.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberLength",
+      "left": "1",
+      "right": "5"
+    },
+    {
+      "name": "DocumentNumerator_d0c7e23ae06d5b96b413adec2b2d1c6f",
+      "uuid": "d0c7e23a-e06d-5b96-b413-adec2b2d1c6f",
+      "marker": "{\"kind\":\"DocumentNumerator\",\"property\":\"NumberLength\",\"value\":\"5->9\",\"role\":\"pair\"}",
+      "property": "NumberLength",
+      "file": "DocumentNumerators/DocumentNumerator_d0c7e23ae06d5b96b413adec2b2d1c6f.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberLength",
+      "left": "5",
+      "right": "9"
+    },
+    {
+      "name": "DocumentNumerator_4e96e6e8ae53515a90186522205fef2a",
+      "uuid": "4e96e6e8-ae53-515a-9018-6522205fef2a",
+      "marker": "{\"kind\":\"DocumentNumerator\",\"property\":\"NumberLength\",\"value\":\"9->20\",\"role\":\"pair\"}",
+      "property": "NumberLength",
+      "file": "DocumentNumerators/DocumentNumerator_4e96e6e8ae53515a90186522205fef2a.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberLength",
+      "left": "9",
+      "right": "20"
+    },
+    {
+      "name": "DocumentNumerator_129aacc444ed5d6ba019a40d949d9f45",
+      "uuid": "129aacc4-44ed-5d6b-a019-a40d949d9f45",
+      "marker": "{\"kind\":\"DocumentNumerator\",\"property\":\"NumberAllowedLength\",\"value\":\"Fixed->Variable\",\"role\":\"pair\"}",
+      "property": "NumberAllowedLength",
+      "file": "DocumentNumerators/DocumentNumerator_129aacc444ed5d6ba019a40d949d9f45.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberAllowedLength",
+      "left": "Fixed",
+      "right": "Variable"
+    },
+    {
+      "name": "DocumentNumerator_f19f548dcb56548cb34d1b6b64961d59",
+      "uuid": "f19f548d-cb56-548c-b34d-1b6b64961d59",
+      "marker": "{\"kind\":\"DocumentNumerator\",\"property\":\"NumberPeriodicity\",\"value\":\"Nonperiodical->Year\",\"role\":\"pair\"}",
+      "property": "NumberPeriodicity",
+      "file": "DocumentNumerators/DocumentNumerator_f19f548dcb56548cb34d1b6b64961d59.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberPeriodicity",
+      "left": "Nonperiodical",
+      "right": "Year"
+    },
+    {
+      "name": "DocumentNumerator_29565fd687285649b0e3d6889ec2b083",
+      "uuid": "29565fd6-8728-5649-b0e3-d6889ec2b083",
+      "marker": "{\"kind\":\"DocumentNumerator\",\"property\":\"NumberPeriodicity\",\"value\":\"Year->Quarter\",\"role\":\"pair\"}",
+      "property": "NumberPeriodicity",
+      "file": "DocumentNumerators/DocumentNumerator_29565fd687285649b0e3d6889ec2b083.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberPeriodicity",
+      "left": "Year",
+      "right": "Quarter"
+    },
+    {
+      "name": "DocumentNumerator_7cf55ced95585c9c9c210edd18b3310e",
+      "uuid": "7cf55ced-9558-5c9c-9c21-0edd18b3310e",
+      "marker": "{\"kind\":\"DocumentNumerator\",\"property\":\"NumberPeriodicity\",\"value\":\"Quarter->Month\",\"role\":\"pair\"}",
+      "property": "NumberPeriodicity",
+      "file": "DocumentNumerators/DocumentNumerator_7cf55ced95585c9c9c210edd18b3310e.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberPeriodicity",
+      "left": "Quarter",
+      "right": "Month"
+    },
+    {
+      "name": "DocumentNumerator_dee6b54cb40e53cba00f56e29a75e3b1",
+      "uuid": "dee6b54c-b40e-53cb-a00f-56e29a75e3b1",
+      "marker": "{\"kind\":\"DocumentNumerator\",\"property\":\"NumberPeriodicity\",\"value\":\"Month->Day\",\"role\":\"pair\"}",
+      "property": "NumberPeriodicity",
+      "file": "DocumentNumerators/DocumentNumerator_dee6b54cb40e53cba00f56e29a75e3b1.xml",
+      "xml_path": "DocumentNumerator/Properties/NumberPeriodicity",
+      "left": "Month",
+      "right": "Day"
+    },
+    {
+      "name": "DocumentNumerator_d5a6b7d19fa4508ca57686533a194a25",
+      "uuid": "d5a6b7d1-9fa4-508c-a576-86533a194a25",
+      "marker": "{\"kind\":\"DocumentNumerator\",\"property\":\"CheckUnique\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "CheckUnique",
+      "file": "DocumentNumerators/DocumentNumerator_d5a6b7d19fa4508ca57686533a194a25.xml",
+      "xml_path": "DocumentNumerator/Properties/CheckUnique",
+      "left": "true",
+      "right": "false"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "DocumentNumerator",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "DocumentNumerator",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "c19190a5e8fcba4c33fb3426924dc2dea6b4b7de390a2f3cd97c99036b03c9e5"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "0e08f4fea9c01c9ecd1253bfc5c7116854474aa91a45ded55a693075bd1db5e9"
+    }
+  }
+}

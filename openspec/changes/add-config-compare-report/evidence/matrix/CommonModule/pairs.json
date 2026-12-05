@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "CommonModule",
+  "collection": "CommonModules",
+  "objects": 9,
+  "cases": [
+    {
+      "name": "CommonModule_359597f8187458a88efb02bf22b00725",
+      "uuid": "359597f8-1874-58a8-8efb-02bf22b00725",
+      "marker": "{\"kind\":\"CommonModule\",\"property\":\"Global\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "Global",
+      "file": "CommonModules/CommonModule_359597f8187458a88efb02bf22b00725.xml",
+      "xml_path": "CommonModule/Properties/Global",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonModule_8f3069eff6e8508083a455f604806d12",
+      "uuid": "8f3069ef-f6e8-5080-83a4-55f604806d12",
+      "marker": "{\"kind\":\"CommonModule\",\"property\":\"ClientManagedApplication\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "ClientManagedApplication",
+      "file": "CommonModules/CommonModule_8f3069eff6e8508083a455f604806d12.xml",
+      "xml_path": "CommonModule/Properties/ClientManagedApplication",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonModule_bd3d55612fbe5da68f917d45bb9d0550",
+      "uuid": "bd3d5561-2fbe-5da6-8f91-7d45bb9d0550",
+      "marker": "{\"kind\":\"CommonModule\",\"property\":\"Server\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "Server",
+      "file": "CommonModules/CommonModule_bd3d55612fbe5da68f917d45bb9d0550.xml",
+      "xml_path": "CommonModule/Properties/Server",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonModule_15a39d81779258f797f15fe1865faa92",
+      "uuid": "15a39d81-7792-58f7-97f1-5fe1865faa92",
+      "marker": "{\"kind\":\"CommonModule\",\"property\":\"ExternalConnection\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "ExternalConnection",
+      "file": "CommonModules/CommonModule_15a39d81779258f797f15fe1865faa92.xml",
+      "xml_path": "CommonModule/Properties/ExternalConnection",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonModule_728b99cefcb252bda663df416c6c5daa",
+      "uuid": "728b99ce-fcb2-52bd-a663-df416c6c5daa",
+      "marker": "{\"kind\":\"CommonModule\",\"property\":\"ClientOrdinaryApplication\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "ClientOrdinaryApplication",
+      "file": "CommonModules/CommonModule_728b99cefcb252bda663df416c6c5daa.xml",
+      "xml_path": "CommonModule/Properties/ClientOrdinaryApplication",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonModule_db4c8c768b345386beeef877657025a2",
+      "uuid": "db4c8c76-8b34-5386-beee-f877657025a2",
+      "marker": "{\"kind\":\"CommonModule\",\"property\":\"ServerCall\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "ServerCall",
+      "file": "CommonModules/CommonModule_db4c8c768b345386beeef877657025a2.xml",
+      "xml_path": "CommonModule/Properties/ServerCall",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonModule_d79d8e905e1351a8bf4e7ab09e13d035",
+      "uuid": "d79d8e90-5e13-51a8-bf4e-7ab09e13d035",
+      "marker": "{\"kind\":\"CommonModule\",\"property\":\"Privileged\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "Privileged",
+      "file": "CommonModules/CommonModule_d79d8e905e1351a8bf4e7ab09e13d035.xml",
+      "xml_path": "CommonModule/Properties/Privileged",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonModule_4ab9d925afab59ea9754f1f6adbd9073",
+      "uuid": "4ab9d925-afab-59ea-9754-f1f6adbd9073",
+      "marker": "{\"kind\":\"CommonModule\",\"property\":\"ReturnValuesReuse\",\"value\":\"DontUse->DuringRequest\",\"role\":\"pair\"}",
+      "property": "ReturnValuesReuse",
+      "file": "CommonModules/CommonModule_4ab9d925afab59ea9754f1f6adbd9073.xml",
+      "xml_path": "CommonModule/Properties/ReturnValuesReuse",
+      "left": "DontUse",
+      "right": "DuringRequest"
+    },
+    {
+      "name": "CommonModule_1e3b0f984cb551f9bdfbbcecd155e9c8",
+      "uuid": "1e3b0f98-4cb5-51f9-bdfb-bcecd155e9c8",
+      "marker": "{\"kind\":\"CommonModule\",\"property\":\"ReturnValuesReuse\",\"value\":\"DuringRequest->DuringSession\",\"role\":\"pair\"}",
+      "property": "ReturnValuesReuse",
+      "file": "CommonModules/CommonModule_1e3b0f984cb551f9bdfbbcecd155e9c8.xml",
+      "xml_path": "CommonModule/Properties/ReturnValuesReuse",
+      "left": "DuringRequest",
+      "right": "DuringSession"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "CommonModule",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "CommonModule",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "42df2a09e31c5344dca3dd53956ae0b6f01f6f42af455f07f6d54a683d47d7e0"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "bc05db919a2aae37f99a71c152f355f15f4d95e0d9df1c8378cd760a02748688"
+    }
+  }
+}

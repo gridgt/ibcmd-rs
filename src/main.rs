@@ -713,6 +713,7 @@ fn run() -> Result<()> {
         Commands::ApplyCheckTrees(args) => {
             std::process::exit(ibcmd_rs::apply_check::cli::run_apply_check_trees(&args)?)
         }
+        Commands::ConfigCompare(args) => ibcmd_rs::commands::config_compare::run(&args)?,
         Commands::MssqlConfigApply(args) => {
             ibcmd_rs::mssql_config_apply::run_command(&args)?;
         }

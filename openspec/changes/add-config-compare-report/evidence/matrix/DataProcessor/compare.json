@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "DataProcessor",
+  "objects": 4,
+  "excluded": 4,
+  "delta": [
+    {
+      "file": "DataProcessors/DataProcessor_3fd19d5bce415e8c84f1bf189dbd7c89.xml",
+      "xml_path": "DataProcessor/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DataProcessors/DataProcessor_e852bd35399257628819a903a27595bd.xml",
+      "xml_path": "DataProcessor/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "DataProcessors/DataProcessor_c7c58fe4853453f6adb3362939852aa1.xml",
+      "xml_path": "DataProcessor/Properties/ExtendedPresentation",
+      "left": "empty",
+      "right": "ExtendedPresentation"
+    },
+    {
+      "file": "DataProcessors/DataProcessor_e26c0302283257d5a81022695dd8639a.xml",
+      "xml_path": "DataProcessor/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 4,
+    "properties": [
+      {
+        "object": "Обработка.DataProcessor_3fd19d5bce415e8c84f1bf189dbd7c89",
+        "property": "Использовать стандартные команды"
+      },
+      {
+        "object": "Обработка.DataProcessor_c7c58fe4853453f6adb3362939852aa1",
+        "property": "Расширенное представление"
+      },
+      {
+        "object": "Обработка.DataProcessor_e26c0302283257d5a81022695dd8639a",
+        "property": "Пояснение"
+      },
+      {
+        "object": "Обработка.DataProcessor_e852bd35399257628819a903a27595bd",
+        "property": "Включать в содержание справки"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "Обработка.DataProcessor_3fd19d5bce415e8c84f1bf189dbd7c89",
+        "class_ru": "Обработка",
+        "kind": "DataProcessor",
+        "name": "DataProcessor_3fd19d5bce415e8c84f1bf189dbd7c89",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать стандартные команды",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Обработка.DataProcessor_c7c58fe4853453f6adb3362939852aa1",
+        "class_ru": "Обработка",
+        "kind": "DataProcessor",
+        "name": "DataProcessor_c7c58fe4853453f6adb3362939852aa1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Обработка.DataProcessor_e26c0302283257d5a81022695dd8639a",
+        "class_ru": "Обработка",
+        "kind": "DataProcessor",
+        "name": "DataProcessor_e26c0302283257d5a81022695dd8639a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Обработка.DataProcessor_e852bd35399257628819a903a27595bd",
+        "class_ru": "Обработка",
+        "kind": "DataProcessor",
+        "name": "DataProcessor_e852bd35399257628819a903a27595bd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Включать в содержание справки",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 4
+    }
+  }
+}

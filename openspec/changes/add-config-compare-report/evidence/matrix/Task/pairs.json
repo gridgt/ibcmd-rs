@@ -1,0 +1,2986 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "Task",
+  "collection": "Tasks",
+  "objects": 290,
+  "cases": [
+    {
+      "name": "Task_f64e863933c25e6cab98f674289e9291",
+      "uuid": "f64e8639-33c2-5e6c-ab98-f674289e9291",
+      "marker": "{\"kind\":\"Task\",\"property\":\"UseStandardCommands\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UseStandardCommands",
+      "file": "Tasks/Task_f64e863933c25e6cab98f674289e9291.xml",
+      "xml_path": "Task/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_79ee60101f125034b7eabfc0bea93880",
+      "uuid": "79ee6010-1f12-5034-b7ea-bfc0bea93880",
+      "marker": "{\"kind\":\"Task\",\"property\":\"NumberType\",\"value\":\"Number->String\",\"role\":\"pair\"}",
+      "property": "NumberType",
+      "file": "Tasks/Task_79ee60101f125034b7eabfc0bea93880.xml",
+      "xml_path": "Task/Properties/NumberType",
+      "left": "Number",
+      "right": "String"
+    },
+    {
+      "name": "Task_3c0ab87f9bcc53fb87f7d95bbfdb688c",
+      "uuid": "3c0ab87f-9bcc-53fb-87f7-d95bbfdb688c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"NumberLength\",\"value\":\"1->9\",\"role\":\"pair\"}",
+      "property": "NumberLength",
+      "file": "Tasks/Task_3c0ab87f9bcc53fb87f7d95bbfdb688c.xml",
+      "xml_path": "Task/Properties/NumberLength",
+      "left": "1",
+      "right": "9"
+    },
+    {
+      "name": "Task_34226f2f326c5d62bbb3d08d5d6495d2",
+      "uuid": "34226f2f-326c-5d62-bbb3-d08d5d6495d2",
+      "marker": "{\"kind\":\"Task\",\"property\":\"NumberLength\",\"value\":\"9->100\",\"role\":\"pair\"}",
+      "property": "NumberLength",
+      "file": "Tasks/Task_34226f2f326c5d62bbb3d08d5d6495d2.xml",
+      "xml_path": "Task/Properties/NumberLength",
+      "left": "9",
+      "right": "100"
+    },
+    {
+      "name": "Task_8604e04c24245bda9723251559bbbe23",
+      "uuid": "8604e04c-2424-5bda-9723-251559bbbe23",
+      "marker": "{\"kind\":\"Task\",\"property\":\"NumberLength\",\"value\":\"100->634\",\"role\":\"pair\"}",
+      "property": "NumberLength",
+      "file": "Tasks/Task_8604e04c24245bda9723251559bbbe23.xml",
+      "xml_path": "Task/Properties/NumberLength",
+      "left": "100",
+      "right": "634"
+    },
+    {
+      "name": "Task_a2079a76b9df5a2295e99b6712e285db",
+      "uuid": "a2079a76-b9df-5a22-95e9-9b6712e285db",
+      "marker": "{\"kind\":\"Task\",\"property\":\"NumberAllowedLength\",\"value\":\"Fixed->Variable\",\"role\":\"pair\"}",
+      "property": "NumberAllowedLength",
+      "file": "Tasks/Task_a2079a76b9df5a2295e99b6712e285db.xml",
+      "xml_path": "Task/Properties/NumberAllowedLength",
+      "left": "Fixed",
+      "right": "Variable"
+    },
+    {
+      "name": "Task_51cd1440560052d092655ae37c3bef0c",
+      "uuid": "51cd1440-5600-52d0-9265-5ae37c3bef0c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"CheckUnique\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "CheckUnique",
+      "file": "Tasks/Task_51cd1440560052d092655ae37c3bef0c.xml",
+      "xml_path": "Task/Properties/CheckUnique",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_93279f110ee05fe0bde957ed9c842fc0",
+      "uuid": "93279f11-0ee0-5fe0-bde9-57ed9c842fc0",
+      "marker": "{\"kind\":\"Task\",\"property\":\"Autonumbering\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "Autonumbering",
+      "file": "Tasks/Task_93279f110ee05fe0bde957ed9c842fc0.xml",
+      "xml_path": "Task/Properties/Autonumbering",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_233da45091d256c2b26b3f280d65d19c",
+      "uuid": "233da450-91d2-56c2-b26b-3f280d65d19c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"TaskNumberAutoPrefix\",\"value\":\"BusinessProcessNumber->DontUse\",\"role\":\"pair\"}",
+      "property": "TaskNumberAutoPrefix",
+      "file": "Tasks/Task_233da45091d256c2b26b3f280d65d19c.xml",
+      "xml_path": "Task/Properties/TaskNumberAutoPrefix",
+      "left": "BusinessProcessNumber",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_f2f4dd86f4d35fc789165253520cf6a5",
+      "uuid": "f2f4dd86-f4d3-5fc7-8916-5253520cf6a5",
+      "marker": "{\"kind\":\"Task\",\"property\":\"DescriptionLength\",\"value\":\"1->9\",\"role\":\"pair\"}",
+      "property": "DescriptionLength",
+      "file": "Tasks/Task_f2f4dd86f4d35fc789165253520cf6a5.xml",
+      "xml_path": "Task/Properties/DescriptionLength",
+      "left": "1",
+      "right": "9"
+    },
+    {
+      "name": "Task_afd721458b895b1aa9f3a07036657ecd",
+      "uuid": "afd72145-8b89-5b1a-a9f3-a07036657ecd",
+      "marker": "{\"kind\":\"Task\",\"property\":\"DescriptionLength\",\"value\":\"9->100\",\"role\":\"pair\"}",
+      "property": "DescriptionLength",
+      "file": "Tasks/Task_afd721458b895b1aa9f3a07036657ecd.xml",
+      "xml_path": "Task/Properties/DescriptionLength",
+      "left": "9",
+      "right": "100"
+    },
+    {
+      "name": "Task_9d866ace75a55bdb8941e1b62bea31ae",
+      "uuid": "9d866ace-75a5-5bdb-8941-e1b62bea31ae",
+      "marker": "{\"kind\":\"Task\",\"property\":\"DescriptionLength\",\"value\":\"100->633\",\"role\":\"pair\"}",
+      "property": "DescriptionLength",
+      "file": "Tasks/Task_9d866ace75a55bdb8941e1b62bea31ae.xml",
+      "xml_path": "Task/Properties/DescriptionLength",
+      "left": "100",
+      "right": "633"
+    },
+    {
+      "name": "Task_8ee0e8aeb327596d9769d993e1a0a5d2",
+      "uuid": "8ee0e8ae-b327-596d-9769-d993e1a0a5d2",
+      "marker": "{\"kind\":\"Task\",\"property\":\"Characteristics\",\"value\":\"empty-><xr:Characteristic><xr:CharacteristicTypes from=\\\"\\\"><xr:KeyField>-1</xr:KeyField><xr:TypesFilterField>-1</xr:TypesFilterField><xr:TypesFilterValue xsi:nil=\\\"true\\\"/><xr:DataPathField>-1</xr:DataPathField><xr:MultipleValuesUseField>-1</xr:MultipleValuesUseField></xr:CharacteristicTypes><xr:CharacteristicValues from=\\\"\\\"><xr:ObjectField>-1</xr:ObjectField><xr:TypeField>-1</xr:TypeField><xr:ValueField>-1</xr:ValueField><xr:MultipleValuesKeyField>-1</xr:MultipleValuesKeyField><xr:MultipleValuesOrderField>-1</xr:MultipleValuesOrderField></xr:CharacteristicValues></xr:Characteristic>\",\"role\":\"pair\"}",
+      "property": "Characteristics",
+      "file": "Tasks/Task_8ee0e8aeb327596d9769d993e1a0a5d2.xml",
+      "xml_path": "Task/Properties/Characteristics",
+      "left": "empty",
+      "right": "<xr:Characteristic><xr:CharacteristicTypes from=\"\"><xr:KeyField>-1</xr:KeyField><xr:TypesFilterField>-1</xr:TypesFilterField><xr:TypesFilterValue xsi:nil=\"true\"/><xr:DataPathField>-1</xr:DataPathField><xr:MultipleValuesUseField>-1</xr:MultipleValuesUseField></xr:CharacteristicTypes><xr:CharacteristicValues from=\"\"><xr:ObjectField>-1</xr:ObjectField><xr:TypeField>-1</xr:TypeField><xr:ValueField>-1</xr:ValueField><xr:MultipleValuesKeyField>-1</xr:MultipleValuesKeyField><xr:MultipleValuesOrderField>-1</xr:MultipleValuesOrderField></xr:CharacteristicValues></xr:Characteristic>"
+    },
+    {
+      "name": "Task_b6c57c5c922a5d56b777acc18bdd4bc4",
+      "uuid": "b6c57c5c-922a-5d56-b777-acc18bdd4bc4",
+      "marker": "{\"kind\":\"Task\",\"property\":\"DefaultPresentation\",\"value\":\"AsNumber->AsDescription\",\"role\":\"pair\"}",
+      "property": "DefaultPresentation",
+      "file": "Tasks/Task_b6c57c5c922a5d56b777acc18bdd4bc4.xml",
+      "xml_path": "Task/Properties/DefaultPresentation",
+      "left": "AsNumber",
+      "right": "AsDescription"
+    },
+    {
+      "name": "Task_183223db3f1858359df79f63ff26d680",
+      "uuid": "183223db-3f18-5835-9df7-9f63ff26d680",
+      "marker": "{\"kind\":\"Task\",\"property\":\"EditType\",\"value\":\"InList->InDialog\",\"role\":\"pair\"}",
+      "property": "EditType",
+      "file": "Tasks/Task_183223db3f1858359df79f63ff26d680.xml",
+      "xml_path": "Task/Properties/EditType",
+      "left": "InList",
+      "right": "InDialog"
+    },
+    {
+      "name": "Task_b6d10e97b1d2595f8480eea915cc3113",
+      "uuid": "b6d10e97-b1d2-595f-8480-eea915cc3113",
+      "marker": "{\"kind\":\"Task\",\"property\":\"EditType\",\"value\":\"InDialog->BothWays\",\"role\":\"pair\"}",
+      "property": "EditType",
+      "file": "Tasks/Task_b6d10e97b1d2595f8480eea915cc3113.xml",
+      "xml_path": "Task/Properties/EditType",
+      "left": "InDialog",
+      "right": "BothWays"
+    },
+    {
+      "name": "Task_eac0711b466b584fb1b0b01b4c50551c",
+      "uuid": "eac0711b-466b-584f-b1b0-b01b4c50551c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"SearchStringModeOnInputByString\",\"value\":\"Begin->AnyPart\",\"role\":\"pair\"}",
+      "property": "SearchStringModeOnInputByString",
+      "file": "Tasks/Task_eac0711b466b584fb1b0b01b4c50551c.xml",
+      "xml_path": "Task/Properties/SearchStringModeOnInputByString",
+      "left": "Begin",
+      "right": "AnyPart"
+    },
+    {
+      "name": "Task_94c2597200f157deaf6b3405d6db1f72",
+      "uuid": "94c25972-00f1-57de-af6b-3405d6db1f72",
+      "marker": "{\"kind\":\"Task\",\"property\":\"FullTextSearchOnInputByString\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "FullTextSearchOnInputByString",
+      "file": "Tasks/Task_94c2597200f157deaf6b3405d6db1f72.xml",
+      "xml_path": "Task/Properties/FullTextSearchOnInputByString",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_31431962e61b5f12b991990ceeb50a88",
+      "uuid": "31431962-e61b-5f12-b991-990ceeb50a88",
+      "marker": "{\"kind\":\"Task\",\"property\":\"ChoiceDataGetModeOnInputByString\",\"value\":\"Directly->Background\",\"role\":\"pair\"}",
+      "property": "ChoiceDataGetModeOnInputByString",
+      "file": "Tasks/Task_31431962e61b5f12b991990ceeb50a88.xml",
+      "xml_path": "Task/Properties/ChoiceDataGetModeOnInputByString",
+      "left": "Directly",
+      "right": "Background"
+    },
+    {
+      "name": "Task_d38174b456c4562ca243fff61b935b1f",
+      "uuid": "d38174b4-56c4-562c-a243-fff61b935b1f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "CreateOnInput",
+      "file": "Tasks/Task_d38174b456c4562ca243fff61b935b1f.xml",
+      "xml_path": "Task/Properties/CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_0434ccc6864c5a5587b7ac6b42689fc6",
+      "uuid": "0434ccc6-864c-5a55-87b7-ac6b42689fc6",
+      "marker": "{\"kind\":\"Task\",\"property\":\"CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "CreateOnInput",
+      "file": "Tasks/Task_0434ccc6864c5a5587b7ac6b42689fc6.xml",
+      "xml_path": "Task/Properties/CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_39a3a32680b552d3971f33d7347c4ecd",
+      "uuid": "39a3a326-80b5-52d3-971f-33d7347c4ecd",
+      "marker": "{\"kind\":\"Task\",\"property\":\"ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "ChoiceHistoryOnInput",
+      "file": "Tasks/Task_39a3a32680b552d3971f33d7347c4ecd.xml",
+      "xml_path": "Task/Properties/ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_89b13f28de3855d7b582e51d39e15ebf",
+      "uuid": "89b13f28-de38-55d7-b582-e51d39e15ebf",
+      "marker": "{\"kind\":\"Task\",\"property\":\"IncludeHelpInContents\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "IncludeHelpInContents",
+      "file": "Tasks/Task_89b13f28de3855d7b582e51d39e15ebf.xml",
+      "xml_path": "Task/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_b251ffb7f4325f82bac5ce4e3482f9ff",
+      "uuid": "b251ffb7-f432-5f82-bac5-ce4e3482f9ff",
+      "marker": "{\"kind\":\"Task\",\"property\":\"DataLockControlMode\",\"value\":\"Automatic->Managed\",\"role\":\"pair\"}",
+      "property": "DataLockControlMode",
+      "file": "Tasks/Task_b251ffb7f4325f82bac5ce4e3482f9ff.xml",
+      "xml_path": "Task/Properties/DataLockControlMode",
+      "left": "Automatic",
+      "right": "Managed"
+    },
+    {
+      "name": "Task_f8457d8ee4265dbbb0944382141b1e9b",
+      "uuid": "f8457d8e-e426-5dbb-b094-4382141b1e9b",
+      "marker": "{\"kind\":\"Task\",\"property\":\"DataLockControlMode\",\"value\":\"Managed->AutomaticAndManaged\",\"role\":\"pair\"}",
+      "property": "DataLockControlMode",
+      "file": "Tasks/Task_f8457d8ee4265dbbb0944382141b1e9b.xml",
+      "xml_path": "Task/Properties/DataLockControlMode",
+      "left": "Managed",
+      "right": "AutomaticAndManaged"
+    },
+    {
+      "name": "Task_35a8532310075e53aabecc8cdfad0593",
+      "uuid": "35a85323-1007-5e53-aabe-cc8cdfad0593",
+      "marker": "{\"kind\":\"Task\",\"property\":\"FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "FullTextSearch",
+      "file": "Tasks/Task_35a8532310075e53aabecc8cdfad0593.xml",
+      "xml_path": "Task/Properties/FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_bbf95b4db1e45d959f8630ce6576eafe",
+      "uuid": "bbf95b4d-b1e4-5d95-9f86-30ce6576eafe",
+      "marker": "{\"kind\":\"Task\",\"property\":\"ObjectPresentation\",\"value\":\"empty->ObjectPresentation\",\"role\":\"pair\"}",
+      "property": "ObjectPresentation",
+      "file": "Tasks/Task_bbf95b4db1e45d959f8630ce6576eafe.xml",
+      "xml_path": "Task/Properties/ObjectPresentation",
+      "left": "empty",
+      "right": "ObjectPresentation"
+    },
+    {
+      "name": "Task_b537e79972b550179d7617cd460b5265",
+      "uuid": "b537e799-72b5-5017-9d76-17cd460b5265",
+      "marker": "{\"kind\":\"Task\",\"property\":\"ExtendedObjectPresentation\",\"value\":\"empty->ExtendedObjectPresentation\",\"role\":\"pair\"}",
+      "property": "ExtendedObjectPresentation",
+      "file": "Tasks/Task_b537e79972b550179d7617cd460b5265.xml",
+      "xml_path": "Task/Properties/ExtendedObjectPresentation",
+      "left": "empty",
+      "right": "ExtendedObjectPresentation"
+    },
+    {
+      "name": "Task_df10d7ababf95022840091bf6d07c664",
+      "uuid": "df10d7ab-abf9-5022-8400-91bf6d07c664",
+      "marker": "{\"kind\":\"Task\",\"property\":\"ListPresentation\",\"value\":\"empty->ListPresentation\",\"role\":\"pair\"}",
+      "property": "ListPresentation",
+      "file": "Tasks/Task_df10d7ababf95022840091bf6d07c664.xml",
+      "xml_path": "Task/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "name": "Task_d264f6b87fcf51e597115773f90158eb",
+      "uuid": "d264f6b8-7fcf-51e5-9711-5773f90158eb",
+      "marker": "{\"kind\":\"Task\",\"property\":\"ExtendedListPresentation\",\"value\":\"empty->ExtendedListPresentation\",\"role\":\"pair\"}",
+      "property": "ExtendedListPresentation",
+      "file": "Tasks/Task_d264f6b87fcf51e597115773f90158eb.xml",
+      "xml_path": "Task/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "name": "Task_1442e0bdd2605338aa88fe83571aaaf0",
+      "uuid": "1442e0bd-d260-5338-aa88-fe83571aaaf0",
+      "marker": "{\"kind\":\"Task\",\"property\":\"Explanation\",\"value\":\"empty->Explanation\",\"role\":\"pair\"}",
+      "property": "Explanation",
+      "file": "Tasks/Task_1442e0bdd2605338aa88fe83571aaaf0.xml",
+      "xml_path": "Task/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "name": "Task_8519ca98ef0055f3916d929a7b1f6f63",
+      "uuid": "8519ca98-ef00-55f3-916d-929a7b1f6f63",
+      "marker": "{\"kind\":\"Task\",\"property\":\"DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "DataHistory",
+      "file": "Tasks/Task_8519ca98ef0055f3916d929a7b1f6f63.xml",
+      "xml_path": "Task/Properties/DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_3bd1c413717a5e35815e3ac5ab98ce6b",
+      "uuid": "3bd1c413-717a-5e35-815e-3ac5ab98ce6b",
+      "marker": "{\"kind\":\"Task\",\"property\":\"UpdateDataHistoryImmediatelyAfterWrite\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UpdateDataHistoryImmediatelyAfterWrite",
+      "file": "Tasks/Task_3bd1c413717a5e35815e3ac5ab98ce6b.xml",
+      "xml_path": "Task/Properties/UpdateDataHistoryImmediatelyAfterWrite",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_48e17949cea1503a8ed08a250c90a72f",
+      "uuid": "48e17949-cea1-503a-8ed0-8a250c90a72f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"ExecuteAfterWriteDataHistoryVersionProcessing\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "ExecuteAfterWriteDataHistoryVersionProcessing",
+      "file": "Tasks/Task_48e17949cea1503a8ed08a250c90a72f.xml",
+      "xml_path": "Task/Properties/ExecuteAfterWriteDataHistoryVersionProcessing",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_9ad6fcee8f96578ea55191ffbcc581fd",
+      "uuid": "9ad6fcee-8f96-578e-a551-91ffbcc581fd",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.ToolTip",
+      "file": "Tasks/Task_9ad6fcee8f96578ea55191ffbcc581fd.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "Task_94e4e452f5705fcf8fb4d07b423b14b7",
+      "uuid": "94e4e452-f570-5fcf-8fb4-d07b423b14b7",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.QuickChoice",
+      "file": "Tasks/Task_94e4e452f5705fcf8fb4d07b423b14b7.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "Task_e537d5058fdf59e190b427fca69779e4",
+      "uuid": "e537d505-8fdf-59e1-90b4-27fca69779e4",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.QuickChoice",
+      "file": "Tasks/Task_e537d5058fdf59e190b427fca69779e4.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_2c38cb8b62a059ee9fea858425e07e02",
+      "uuid": "2c38cb8b-62a0-59ee-9fea-858425e07e02",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.FillChecking",
+      "file": "Tasks/Task_2c38cb8b62a059ee9fea858425e07e02.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "Task_60882626cf43532ca5740d4fbf6cf077",
+      "uuid": "60882626-cf43-532c-a574-0d4fbf6cf077",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.FillValue",
+      "file": "Tasks/Task_60882626cf43532ca5740d4fbf6cf077.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_88f7099d293b5252b761a26e46a923fb",
+      "uuid": "88f7099d-293b-5252-b761-a26e46a923fb",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.FillValue",
+      "file": "Tasks/Task_88f7099d293b5252b761a26e46a923fb.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "Task_9900da564a34505aa15b793f7c900874",
+      "uuid": "9900da56-4a34-505a-a15b-793f7c900874",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.FillFromFillingValue",
+      "file": "Tasks/Task_9900da564a34505aa15b793f7c900874.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_019ddf87512f5c59bf3cf0d44ba33588",
+      "uuid": "019ddf87-512f-5c59-bf3c-f0d44ba33588",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.ChoiceParameterLinks",
+      "file": "Tasks/Task_019ddf87512f5c59bf3cf0d44ba33588.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "Task_e89160648b0059cab230c494be80daa7",
+      "uuid": "e8916064-8b00-59ca-b230-c494be80daa7",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.ChoiceParameters",
+      "file": "Tasks/Task_e89160648b0059cab230c494be80daa7.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "Task_929d1f8dcc035c87a2bcd270a3d359bb",
+      "uuid": "929d1f8d-cc03-5c87-a2bc-d270a3d359bb",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.ChoiceParameters",
+      "file": "Tasks/Task_929d1f8dcc035c87a2bcd270a3d359bb.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "Task_d065e52c7c9b56fc85b726a1f3d583fe",
+      "uuid": "d065e52c-7c9b-56fc-85b7-26a1f3d583fe",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.ChoiceParameters",
+      "file": "Tasks/Task_d065e52c7c9b56fc85b726a1f3d583fe.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "Task_c71a02cfac2c50008b0b5e41a8b87140",
+      "uuid": "c71a02cf-ac2c-5000-8b0b-5e41a8b87140",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.LinkByType",
+      "file": "Tasks/Task_c71a02cfac2c50008b0b5e41a8b87140.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "Task_f29f27baf48d58a38c0213b86b66c4f4",
+      "uuid": "f29f27ba-f48d-58a3-8c02-13b86b66c4f4",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.LinkByType",
+      "file": "Tasks/Task_f29f27baf48d58a38c0213b86b66c4f4.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "Task_f2d778ae21045d8296d44925e543cdf3",
+      "uuid": "f2d778ae-2104-5d82-96d4-4925e543cdf3",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.LinkByType",
+      "file": "Tasks/Task_f2d778ae21045d8296d44925e543cdf3.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "Task_e4f1ae38af135b0c92d2214336f48395",
+      "uuid": "e4f1ae38-af13-5b0c-92d2-214336f48395",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.FullTextSearch",
+      "file": "Tasks/Task_e4f1ae38af135b0c92d2214336f48395.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_0514fce2179552aba0b1e2bd69307f9c",
+      "uuid": "0514fce2-1795-52ab-a0b1-e2bd69307f9c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.PasswordMode",
+      "file": "Tasks/Task_0514fce2179552aba0b1e2bd69307f9c.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_565029812ee254c4b409586207a99a9d",
+      "uuid": "56502981-2ee2-54c4-b409-586207a99a9d",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.Format",
+      "file": "Tasks/Task_565029812ee254c4b409586207a99a9d.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "Task_d0fbf4d75faa5aff8ce36f6e1f630b23",
+      "uuid": "d0fbf4d7-5faa-5aff-8ce3-6f6e1f630b23",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.EditFormat",
+      "file": "Tasks/Task_d0fbf4d75faa5aff8ce36f6e1f630b23.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "Task_883d6804e5d15c1e92469e2f65609d77",
+      "uuid": "883d6804-e5d1-5c1e-9246-9e2f65609d77",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.Mask",
+      "file": "Tasks/Task_883d6804e5d15c1e92469e2f65609d77.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "Task_4b03da1979d65f48bbef0e62edc7f912",
+      "uuid": "4b03da19-79d6-5f48-bbef-0e62edc7f912",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.MultiLine",
+      "file": "Tasks/Task_4b03da1979d65f48bbef0e62edc7f912.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_5277f786a1ff503e85cbb7b6c449e137",
+      "uuid": "5277f786-a1ff-503e-85cb-b7b6c449e137",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.ExtendedEdit",
+      "file": "Tasks/Task_5277f786a1ff503e85cbb7b6c449e137.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_f6dd98192dc75d4ea26b26efdcbb86e1",
+      "uuid": "f6dd9819-2dc7-5d4e-a26b-26efdcbb86e1",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.MinValue",
+      "file": "Tasks/Task_f6dd98192dc75d4ea26b26efdcbb86e1.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_aec3fa3c47065c23827554cc1a677eb8",
+      "uuid": "aec3fa3c-4706-5c23-8275-54cc1a677eb8",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.MaxValue",
+      "file": "Tasks/Task_aec3fa3c47065c23827554cc1a677eb8.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_b9b1887eb9d45abe9547927b9bf97d0f",
+      "uuid": "b9b1887e-b9d4-5abe-9547-927b9bf97d0f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.MarkNegatives",
+      "file": "Tasks/Task_b9b1887eb9d45abe9547927b9bf97d0f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_385d41613ebf5c05806760bbd53739f8",
+      "uuid": "385d4161-3ebf-5c05-8067-60bbd53739f8",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.ChoiceForm",
+      "file": "Tasks/Task_385d41613ebf5c05806760bbd53739f8.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "Task_43548e5d0ded580ebcfd9e87b362286c",
+      "uuid": "43548e5d-0ded-580e-bcfd-9e87b362286c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.ChoiceForm",
+      "file": "Tasks/Task_43548e5d0ded580ebcfd9e87b362286c.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "Task_2e19da9044ab5023a5b393019c14e6ef",
+      "uuid": "2e19da90-44ab-5023-a5b3-93019c14e6ef",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.CreateOnInput",
+      "file": "Tasks/Task_2e19da9044ab5023a5b393019c14e6ef.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_6cb93504c0235b88b4633b390b794fb1",
+      "uuid": "6cb93504-c023-5b88-b463-3b390b794fb1",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.CreateOnInput",
+      "file": "Tasks/Task_6cb93504c0235b88b4633b390b794fb1.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_298c347a6ef25d1e80f55c4d058055e1",
+      "uuid": "298c347a-6ef2-5d1e-80f5-5c4d058055e1",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.ChoiceHistoryOnInput",
+      "file": "Tasks/Task_298c347a6ef25d1e80f55c4d058055e1.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_b9b82f43295b5762baa1cca1bc0e45ce",
+      "uuid": "b9b82f43-295b-5762-baa1-cca1bc0e45ce",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.DataHistory",
+      "file": "Tasks/Task_b9b82f43295b5762baa1cca1bc0e45ce.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_76ec2b63eaed5df39427fbe19da4efd4",
+      "uuid": "76ec2b63-eaed-5df3-9427-fbe19da4efd4",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.TypeReductionMode",
+      "file": "Tasks/Task_76ec2b63eaed5df39427fbe19da4efd4.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "Task_e8afd2c8709b5c9b8666fb22cae997da",
+      "uuid": "e8afd2c8-709b-5c9b-8666-fb22cae997da",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Executed.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Executed.TypeReductionMode",
+      "file": "Tasks/Task_e8afd2c8709b5c9b8666fb22cae997da.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Executed.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "Task_a99037a4e9c15bd7a390ce13205d0895",
+      "uuid": "a99037a4-e9c1-5bd7-a390-ce13205d0895",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.ToolTip",
+      "file": "Tasks/Task_a99037a4e9c15bd7a390ce13205d0895.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "Task_e915c2552e48548f9168d64445659acb",
+      "uuid": "e915c255-2e48-548f-9168-d64445659acb",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.QuickChoice",
+      "file": "Tasks/Task_e915c2552e48548f9168d64445659acb.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "Task_5abb5aea927d596ca2bdbf7211344bc2",
+      "uuid": "5abb5aea-927d-596c-a2bd-bf7211344bc2",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.QuickChoice",
+      "file": "Tasks/Task_5abb5aea927d596ca2bdbf7211344bc2.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_ab937ff00eda57cab1d35140dbb82d5f",
+      "uuid": "ab937ff0-0eda-57ca-b1d3-5140dbb82d5f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.FillChecking",
+      "file": "Tasks/Task_ab937ff00eda57cab1d35140dbb82d5f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "Task_e142de22019050afbeddeec8bead9fc5",
+      "uuid": "e142de22-0190-50af-bedd-eec8bead9fc5",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.FillValue",
+      "file": "Tasks/Task_e142de22019050afbeddeec8bead9fc5.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_91ff3eb7e3335615bde9a90462b9ad41",
+      "uuid": "91ff3eb7-e333-5615-bde9-a90462b9ad41",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.FillValue",
+      "file": "Tasks/Task_91ff3eb7e3335615bde9a90462b9ad41.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "Task_f0dcf89e09fc52eeabda63291766a182",
+      "uuid": "f0dcf89e-09fc-52ee-abda-63291766a182",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.FillFromFillingValue",
+      "file": "Tasks/Task_f0dcf89e09fc52eeabda63291766a182.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_6714102174255539a79fd4106450c931",
+      "uuid": "67141021-7425-5539-a79f-d4106450c931",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.ChoiceParameterLinks",
+      "file": "Tasks/Task_6714102174255539a79fd4106450c931.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "Task_9fcbf58b60af55e1a68dd2eb8eb70d6f",
+      "uuid": "9fcbf58b-60af-55e1-a68d-d2eb8eb70d6f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.ChoiceParameters",
+      "file": "Tasks/Task_9fcbf58b60af55e1a68dd2eb8eb70d6f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "Task_230f82a0d16e5ff79afc461c83d21ef6",
+      "uuid": "230f82a0-d16e-5ff7-9afc-461c83d21ef6",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.ChoiceParameters",
+      "file": "Tasks/Task_230f82a0d16e5ff79afc461c83d21ef6.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "Task_d816e54af1165c4cb235d6d2d3c0e51b",
+      "uuid": "d816e54a-f116-5c4c-b235-d6d2d3c0e51b",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.ChoiceParameters",
+      "file": "Tasks/Task_d816e54af1165c4cb235d6d2d3c0e51b.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "Task_c4b58d0f0633555cad54ec9889deec9c",
+      "uuid": "c4b58d0f-0633-555c-ad54-ec9889deec9c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.LinkByType",
+      "file": "Tasks/Task_c4b58d0f0633555cad54ec9889deec9c.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "Task_9189086839ac51d0b2b9808efa99daca",
+      "uuid": "91890868-39ac-51d0-b2b9-808efa99daca",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.LinkByType",
+      "file": "Tasks/Task_9189086839ac51d0b2b9808efa99daca.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "Task_6031ecce14e354c4aa83828c00bfb626",
+      "uuid": "6031ecce-14e3-54c4-aa83-828c00bfb626",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.LinkByType",
+      "file": "Tasks/Task_6031ecce14e354c4aa83828c00bfb626.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "Task_79d19f8d9bd956ffae30f8be37ab0fbb",
+      "uuid": "79d19f8d-9bd9-56ff-ae30-f8be37ab0fbb",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.FullTextSearch",
+      "file": "Tasks/Task_79d19f8d9bd956ffae30f8be37ab0fbb.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_9f783d93607055339d2f4d270af0b5d0",
+      "uuid": "9f783d93-6070-5533-9d2f-4d270af0b5d0",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.PasswordMode",
+      "file": "Tasks/Task_9f783d93607055339d2f4d270af0b5d0.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_90727c4fe34d50bb9f7ffbe9904368be",
+      "uuid": "90727c4f-e34d-50bb-9f7f-fbe9904368be",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.Format",
+      "file": "Tasks/Task_90727c4fe34d50bb9f7ffbe9904368be.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "Task_f8d1f902339e5acfafdde1a46cd251f6",
+      "uuid": "f8d1f902-339e-5acf-afdd-e1a46cd251f6",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.EditFormat",
+      "file": "Tasks/Task_f8d1f902339e5acfafdde1a46cd251f6.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "Task_826e6b1ec65853ee91abba483bbd2ed5",
+      "uuid": "826e6b1e-c658-53ee-91ab-ba483bbd2ed5",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.Mask",
+      "file": "Tasks/Task_826e6b1ec65853ee91abba483bbd2ed5.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "Task_cd4de821480d5eb2949394ce6bf583bc",
+      "uuid": "cd4de821-480d-5eb2-9493-94ce6bf583bc",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.MultiLine",
+      "file": "Tasks/Task_cd4de821480d5eb2949394ce6bf583bc.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_2c53b8aea80b5e4282d1483b69ca05ca",
+      "uuid": "2c53b8ae-a80b-5e42-82d1-483b69ca05ca",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.ExtendedEdit",
+      "file": "Tasks/Task_2c53b8aea80b5e4282d1483b69ca05ca.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_ab963d2acb2758fb831fb8168016a2a5",
+      "uuid": "ab963d2a-cb27-58fb-831f-b8168016a2a5",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.MinValue",
+      "file": "Tasks/Task_ab963d2acb2758fb831fb8168016a2a5.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_6bfcf11eb18c503c9652ff408e5f4de8",
+      "uuid": "6bfcf11e-b18c-503c-9652-ff408e5f4de8",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.MaxValue",
+      "file": "Tasks/Task_6bfcf11eb18c503c9652ff408e5f4de8.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_9db09c473c18592f9ec8af6d0a366a79",
+      "uuid": "9db09c47-3c18-592f-9ec8-af6d0a366a79",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.MarkNegatives",
+      "file": "Tasks/Task_9db09c473c18592f9ec8af6d0a366a79.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_cb006231bba35161b5d9b355492b597e",
+      "uuid": "cb006231-bba3-5161-b5d9-b355492b597e",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.ChoiceForm",
+      "file": "Tasks/Task_cb006231bba35161b5d9b355492b597e.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "Task_56f865df961b57d283d66ad085e8d593",
+      "uuid": "56f865df-961b-57d2-83d6-6ad085e8d593",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.ChoiceForm",
+      "file": "Tasks/Task_56f865df961b57d283d66ad085e8d593.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "Task_b1f175f021f156cfb522c0fc6de020e7",
+      "uuid": "b1f175f0-21f1-56cf-b522-c0fc6de020e7",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.CreateOnInput",
+      "file": "Tasks/Task_b1f175f021f156cfb522c0fc6de020e7.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_34dac51edf7c5901b864cacc9afcb02a",
+      "uuid": "34dac51e-df7c-5901-b864-cacc9afcb02a",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.CreateOnInput",
+      "file": "Tasks/Task_34dac51edf7c5901b864cacc9afcb02a.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_a98421aedded578f9b5ada12db950030",
+      "uuid": "a98421ae-dded-578f-9b5a-da12db950030",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.ChoiceHistoryOnInput",
+      "file": "Tasks/Task_a98421aedded578f9b5ada12db950030.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_ff5bc79a7f7b5b348a1753bc6b876c10",
+      "uuid": "ff5bc79a-7f7b-5b34-8a17-53bc6b876c10",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.DataHistory",
+      "file": "Tasks/Task_ff5bc79a7f7b5b348a1753bc6b876c10.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_9011ef07377b53ca8811548a695d5c81",
+      "uuid": "9011ef07-377b-53ca-8811-548a695d5c81",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.TypeReductionMode",
+      "file": "Tasks/Task_9011ef07377b53ca8811548a695d5c81.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "Task_b0746a9c0a6a52b1b8ca1f4892149c40",
+      "uuid": "b0746a9c-0a6a-52b1-b8ca-1f4892149c40",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Description.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Description.TypeReductionMode",
+      "file": "Tasks/Task_b0746a9c0a6a52b1b8ca1f4892149c40.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Description.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "Task_91d919d8c4425a90a9c6d90a9751454b",
+      "uuid": "91d919d8-c442-5a90-a9c6-d90a9751454b",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.ToolTip",
+      "file": "Tasks/Task_91d919d8c4425a90a9c6d90a9751454b.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "Task_aeefb7c48df85ffba8ffca22fcbfec5f",
+      "uuid": "aeefb7c4-8df8-5ffb-a8ff-ca22fcbfec5f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.QuickChoice",
+      "file": "Tasks/Task_aeefb7c48df85ffba8ffca22fcbfec5f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "Task_c3fed654532d50c3ba019c947eabe44a",
+      "uuid": "c3fed654-532d-50c3-ba01-9c947eabe44a",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.QuickChoice",
+      "file": "Tasks/Task_c3fed654532d50c3ba019c947eabe44a.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_6ea14fc65a2650c4ba9b37ad6861cfdc",
+      "uuid": "6ea14fc6-5a26-50c4-ba9b-37ad6861cfdc",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.FillChecking",
+      "file": "Tasks/Task_6ea14fc65a2650c4ba9b37ad6861cfdc.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "Task_cd71d8583afe5dd4b881c87bc045ba87",
+      "uuid": "cd71d858-3afe-5dd4-b881-c87bc045ba87",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.FillValue",
+      "file": "Tasks/Task_cd71d8583afe5dd4b881c87bc045ba87.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_5b74edeb51025aa2805b5591acca4e4a",
+      "uuid": "5b74edeb-5102-5aa2-805b-5591acca4e4a",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.FillValue",
+      "file": "Tasks/Task_5b74edeb51025aa2805b5591acca4e4a.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "Task_ddbe299f279154daae7e50f2a0e0e62e",
+      "uuid": "ddbe299f-2791-54da-ae7e-50f2a0e0e62e",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.FillFromFillingValue",
+      "file": "Tasks/Task_ddbe299f279154daae7e50f2a0e0e62e.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_13f5a591256856bb8283c4c5ca8419e3",
+      "uuid": "13f5a591-2568-56bb-8283-c4c5ca8419e3",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.ChoiceParameterLinks",
+      "file": "Tasks/Task_13f5a591256856bb8283c4c5ca8419e3.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "Task_44c9c8655f0e5d9ca08b7949e182ef2b",
+      "uuid": "44c9c865-5f0e-5d9c-a08b-7949e182ef2b",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.ChoiceParameters",
+      "file": "Tasks/Task_44c9c8655f0e5d9ca08b7949e182ef2b.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "Task_a55841760e285ed6a893de04e7a1f32d",
+      "uuid": "a5584176-0e28-5ed6-a893-de04e7a1f32d",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.ChoiceParameters",
+      "file": "Tasks/Task_a55841760e285ed6a893de04e7a1f32d.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "Task_88a66c28c77857e68c86c17072b827c1",
+      "uuid": "88a66c28-c778-57e6-8c86-c17072b827c1",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.ChoiceParameters",
+      "file": "Tasks/Task_88a66c28c77857e68c86c17072b827c1.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "Task_0e209ca20a125f8a9a885e66c69e7277",
+      "uuid": "0e209ca2-0a12-5f8a-9a88-5e66c69e7277",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.LinkByType",
+      "file": "Tasks/Task_0e209ca20a125f8a9a885e66c69e7277.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "Task_1e0178cd67e7506287f80b49481c3410",
+      "uuid": "1e0178cd-67e7-5062-87f8-0b49481c3410",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.LinkByType",
+      "file": "Tasks/Task_1e0178cd67e7506287f80b49481c3410.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "Task_bc65f90cabe85059a86be6c95c3f1add",
+      "uuid": "bc65f90c-abe8-5059-a86b-e6c95c3f1add",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.LinkByType",
+      "file": "Tasks/Task_bc65f90cabe85059a86be6c95c3f1add.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "Task_5b2aab6eb62f518e8129edbdd4c31c3a",
+      "uuid": "5b2aab6e-b62f-518e-8129-edbdd4c31c3a",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.FullTextSearch",
+      "file": "Tasks/Task_5b2aab6eb62f518e8129edbdd4c31c3a.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_aace8f565bd558d4954f17a0652f55d4",
+      "uuid": "aace8f56-5bd5-58d4-954f-17a0652f55d4",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.PasswordMode",
+      "file": "Tasks/Task_aace8f565bd558d4954f17a0652f55d4.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_e4672a9dee1657e5a2e9d4c234c09b55",
+      "uuid": "e4672a9d-ee16-57e5-a2e9-d4c234c09b55",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.Format",
+      "file": "Tasks/Task_e4672a9dee1657e5a2e9d4c234c09b55.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "Task_6e3e76feba6651cb9dd53a439e6851d3",
+      "uuid": "6e3e76fe-ba66-51cb-9dd5-3a439e6851d3",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.EditFormat",
+      "file": "Tasks/Task_6e3e76feba6651cb9dd53a439e6851d3.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "Task_2ffb2212619952f397456c141336ea82",
+      "uuid": "2ffb2212-6199-52f3-9745-6c141336ea82",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.Mask",
+      "file": "Tasks/Task_2ffb2212619952f397456c141336ea82.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "Task_95d258293b785dd6bb379e63a9856867",
+      "uuid": "95d25829-3b78-5dd6-bb37-9e63a9856867",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.MultiLine",
+      "file": "Tasks/Task_95d258293b785dd6bb379e63a9856867.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_da185963eb545a78a612caa7ccf6a90d",
+      "uuid": "da185963-eb54-5a78-a612-caa7ccf6a90d",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.ExtendedEdit",
+      "file": "Tasks/Task_da185963eb545a78a612caa7ccf6a90d.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_57929a3382ae50358e91459cce4c7830",
+      "uuid": "57929a33-82ae-5035-8e91-459cce4c7830",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.MinValue",
+      "file": "Tasks/Task_57929a3382ae50358e91459cce4c7830.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_458c679e1d60526c88c5cd953c6eee13",
+      "uuid": "458c679e-1d60-526c-88c5-cd953c6eee13",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.MaxValue",
+      "file": "Tasks/Task_458c679e1d60526c88c5cd953c6eee13.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_60833a6cfd1056579d9da78821062145",
+      "uuid": "60833a6c-fd10-5657-9d9d-a78821062145",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.MarkNegatives",
+      "file": "Tasks/Task_60833a6cfd1056579d9da78821062145.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_947f2d793cd1594fa8b7dcbc2030e6e3",
+      "uuid": "947f2d79-3cd1-594f-a8b7-dcbc2030e6e3",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.ChoiceForm",
+      "file": "Tasks/Task_947f2d793cd1594fa8b7dcbc2030e6e3.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "Task_f67c17ea9a4e5db68ef6a263c5225f14",
+      "uuid": "f67c17ea-9a4e-5db6-8ef6-a263c5225f14",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.ChoiceForm",
+      "file": "Tasks/Task_f67c17ea9a4e5db68ef6a263c5225f14.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "Task_2f8c29c7c4185b21b7b87ec73e3354dd",
+      "uuid": "2f8c29c7-c418-5b21-b7b8-7ec73e3354dd",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.CreateOnInput",
+      "file": "Tasks/Task_2f8c29c7c4185b21b7b87ec73e3354dd.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_1e10db906d815bb1823d0aa19a8fb6a7",
+      "uuid": "1e10db90-6d81-5bb1-823d-0aa19a8fb6a7",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.CreateOnInput",
+      "file": "Tasks/Task_1e10db906d815bb1823d0aa19a8fb6a7.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_c7c28eba547e54c09a93f2ef79de3a12",
+      "uuid": "c7c28eba-547e-54c0-9a93-f2ef79de3a12",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.ChoiceHistoryOnInput",
+      "file": "Tasks/Task_c7c28eba547e54c09a93f2ef79de3a12.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_d7840708d6c55009816006895e0fcfc2",
+      "uuid": "d7840708-d6c5-5009-8160-06895e0fcfc2",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.DataHistory",
+      "file": "Tasks/Task_d7840708d6c55009816006895e0fcfc2.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_fd0e0dd8c1cf575593173001dca44322",
+      "uuid": "fd0e0dd8-c1cf-5755-9317-3001dca44322",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.TypeReductionMode",
+      "file": "Tasks/Task_fd0e0dd8c1cf575593173001dca44322.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "Task_bf2aa165840c5004889ce2ec10f805d9",
+      "uuid": "bf2aa165-840c-5004-889c-e2ec10f805d9",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.RoutePoint.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.RoutePoint.TypeReductionMode",
+      "file": "Tasks/Task_bf2aa165840c5004889ce2ec10f805d9.xml",
+      "xml_path": "Task/Properties/StandardAttributes.RoutePoint.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "Task_899b9cc92122502893969ff24ca0c193",
+      "uuid": "899b9cc9-2122-5028-9396-9ff24ca0c193",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.ToolTip",
+      "file": "Tasks/Task_899b9cc92122502893969ff24ca0c193.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "Task_628597ebad5557cba5b4dd665abe26ec",
+      "uuid": "628597eb-ad55-57cb-a5b4-dd665abe26ec",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.QuickChoice",
+      "file": "Tasks/Task_628597ebad5557cba5b4dd665abe26ec.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "Task_146accd82075522081f48f61bdb98999",
+      "uuid": "146accd8-2075-5220-81f4-8f61bdb98999",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.QuickChoice",
+      "file": "Tasks/Task_146accd82075522081f48f61bdb98999.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_e67d057cc0e55d90b507478e205295d9",
+      "uuid": "e67d057c-c0e5-5d90-b507-478e205295d9",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.FillChecking",
+      "file": "Tasks/Task_e67d057cc0e55d90b507478e205295d9.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "Task_2a9ffa0bde30571b82160c050163ad32",
+      "uuid": "2a9ffa0b-de30-571b-8216-0c050163ad32",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.FillValue",
+      "file": "Tasks/Task_2a9ffa0bde30571b82160c050163ad32.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_326b8d2c19275eb38e83840a25366d6f",
+      "uuid": "326b8d2c-1927-5eb3-8e83-840a25366d6f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.FillValue",
+      "file": "Tasks/Task_326b8d2c19275eb38e83840a25366d6f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "Task_6f9d9fcf6aca57eeae0205ecba159872",
+      "uuid": "6f9d9fcf-6aca-57ee-ae02-05ecba159872",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.FillFromFillingValue",
+      "file": "Tasks/Task_6f9d9fcf6aca57eeae0205ecba159872.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_9c794e52002258f492c1de03d6ccbaaf",
+      "uuid": "9c794e52-0022-58f4-92c1-de03d6ccbaaf",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.ChoiceParameterLinks",
+      "file": "Tasks/Task_9c794e52002258f492c1de03d6ccbaaf.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "Task_5cb3456faa77540cabbc179abbfd2da3",
+      "uuid": "5cb3456f-aa77-540c-abbc-179abbfd2da3",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.ChoiceParameters",
+      "file": "Tasks/Task_5cb3456faa77540cabbc179abbfd2da3.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "Task_2bb296ad214256b7baf56c7fd36356e0",
+      "uuid": "2bb296ad-2142-56b7-baf5-6c7fd36356e0",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.ChoiceParameters",
+      "file": "Tasks/Task_2bb296ad214256b7baf56c7fd36356e0.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "Task_4f34385251a15e7daa6d3753777bde70",
+      "uuid": "4f343852-51a1-5e7d-aa6d-3753777bde70",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.ChoiceParameters",
+      "file": "Tasks/Task_4f34385251a15e7daa6d3753777bde70.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "Task_c6df146f06b55fea966117281ce47e2d",
+      "uuid": "c6df146f-06b5-5fea-9661-17281ce47e2d",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.LinkByType",
+      "file": "Tasks/Task_c6df146f06b55fea966117281ce47e2d.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "Task_5a8f518b0d8f531fbfa8eed54ff18ce2",
+      "uuid": "5a8f518b-0d8f-531f-bfa8-eed54ff18ce2",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.LinkByType",
+      "file": "Tasks/Task_5a8f518b0d8f531fbfa8eed54ff18ce2.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "Task_92af5931625353b29b5d03207c804c92",
+      "uuid": "92af5931-6253-53b2-9b5d-03207c804c92",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.LinkByType",
+      "file": "Tasks/Task_92af5931625353b29b5d03207c804c92.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "Task_bfc7153d3c5b5dc0a5860e8b4c99f4fc",
+      "uuid": "bfc7153d-3c5b-5dc0-a586-0e8b4c99f4fc",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.FullTextSearch",
+      "file": "Tasks/Task_bfc7153d3c5b5dc0a5860e8b4c99f4fc.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_58aa87f2428d5e91a4ead3cbce63c846",
+      "uuid": "58aa87f2-428d-5e91-a4ea-d3cbce63c846",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.PasswordMode",
+      "file": "Tasks/Task_58aa87f2428d5e91a4ead3cbce63c846.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_0384de6fb707524ab088729cfeb2979c",
+      "uuid": "0384de6f-b707-524a-b088-729cfeb2979c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.Format",
+      "file": "Tasks/Task_0384de6fb707524ab088729cfeb2979c.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "Task_5eb99834ade05ffa8642f71db93e2d82",
+      "uuid": "5eb99834-ade0-5ffa-8642-f71db93e2d82",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.EditFormat",
+      "file": "Tasks/Task_5eb99834ade05ffa8642f71db93e2d82.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "Task_72a71e0432dc508fa120da7b1e65ecfe",
+      "uuid": "72a71e04-32dc-508f-a120-da7b1e65ecfe",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.Mask",
+      "file": "Tasks/Task_72a71e0432dc508fa120da7b1e65ecfe.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "Task_7da1662c97c35f69b04995c1595dea5d",
+      "uuid": "7da1662c-97c3-5f69-b049-95c1595dea5d",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.MultiLine",
+      "file": "Tasks/Task_7da1662c97c35f69b04995c1595dea5d.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_f4e9e978ca5254c7a801cf9e120d5295",
+      "uuid": "f4e9e978-ca52-54c7-a801-cf9e120d5295",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.ExtendedEdit",
+      "file": "Tasks/Task_f4e9e978ca5254c7a801cf9e120d5295.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_05f2c5ff2c985a37aff3d07537d51a35",
+      "uuid": "05f2c5ff-2c98-5a37-aff3-d07537d51a35",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.MinValue",
+      "file": "Tasks/Task_05f2c5ff2c985a37aff3d07537d51a35.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_e461e93e646f570e80582036be1dcdf2",
+      "uuid": "e461e93e-646f-570e-8058-2036be1dcdf2",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.MaxValue",
+      "file": "Tasks/Task_e461e93e646f570e80582036be1dcdf2.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_b88fc07e193354eea1cb14b60058f7c1",
+      "uuid": "b88fc07e-1933-54ee-a1cb-14b60058f7c1",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.MarkNegatives",
+      "file": "Tasks/Task_b88fc07e193354eea1cb14b60058f7c1.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_98493d0477ac55f69fba98df8648849f",
+      "uuid": "98493d04-77ac-55f6-9fba-98df8648849f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.ChoiceForm",
+      "file": "Tasks/Task_98493d0477ac55f69fba98df8648849f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "Task_151411c8371b53aa89085b2ddf16878f",
+      "uuid": "151411c8-371b-53aa-8908-5b2ddf16878f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.ChoiceForm",
+      "file": "Tasks/Task_151411c8371b53aa89085b2ddf16878f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "Task_68f3075d36c45270aa931ecff7e17948",
+      "uuid": "68f3075d-36c4-5270-aa93-1ecff7e17948",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.CreateOnInput",
+      "file": "Tasks/Task_68f3075d36c45270aa931ecff7e17948.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_f32e14f69eb85bdeaf240811bfb2a9f4",
+      "uuid": "f32e14f6-9eb8-5bde-af24-0811bfb2a9f4",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.CreateOnInput",
+      "file": "Tasks/Task_f32e14f69eb85bdeaf240811bfb2a9f4.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_bb9405f5319f5b72984a96729c9ce4db",
+      "uuid": "bb9405f5-319f-5b72-984a-96729c9ce4db",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.ChoiceHistoryOnInput",
+      "file": "Tasks/Task_bb9405f5319f5b72984a96729c9ce4db.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_d4215a4de85550578e2fbf67dd3e8a61",
+      "uuid": "d4215a4d-e855-5057-8e2f-bf67dd3e8a61",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.DataHistory",
+      "file": "Tasks/Task_d4215a4de85550578e2fbf67dd3e8a61.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_358980ecb9165a5ca1b5d65caedc754c",
+      "uuid": "358980ec-b916-5a5c-a1b5-d65caedc754c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.TypeReductionMode",
+      "file": "Tasks/Task_358980ecb9165a5ca1b5d65caedc754c.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "Task_dc1014b563465a7bb923c2d6ebac0ea6",
+      "uuid": "dc1014b5-6346-5a7b-b923-c2d6ebac0ea6",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.BusinessProcess.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.BusinessProcess.TypeReductionMode",
+      "file": "Tasks/Task_dc1014b563465a7bb923c2d6ebac0ea6.xml",
+      "xml_path": "Task/Properties/StandardAttributes.BusinessProcess.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "Task_96ba5078e3f45f44946243220e32055c",
+      "uuid": "96ba5078-e3f4-5f44-9462-43220e32055c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ToolTip",
+      "file": "Tasks/Task_96ba5078e3f45f44946243220e32055c.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "Task_e5ac5894470a55788d45e6ea13d4c62f",
+      "uuid": "e5ac5894-470a-5578-8d45-e6ea13d4c62f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.QuickChoice",
+      "file": "Tasks/Task_e5ac5894470a55788d45e6ea13d4c62f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "Task_001f46b109745c9e8b0f901830915262",
+      "uuid": "001f46b1-0974-5c9e-8b0f-901830915262",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.QuickChoice",
+      "file": "Tasks/Task_001f46b109745c9e8b0f901830915262.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_09f6b3a4b39b5817949ece34b2c04328",
+      "uuid": "09f6b3a4-b39b-5817-949e-ce34b2c04328",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillChecking",
+      "file": "Tasks/Task_09f6b3a4b39b5817949ece34b2c04328.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "Task_d05d18bfe42d5b13a7ea284c67e05842",
+      "uuid": "d05d18bf-e42d-5b13-a7ea-284c67e05842",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillValue",
+      "file": "Tasks/Task_d05d18bfe42d5b13a7ea284c67e05842.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_aca532853b9b5eea82f8ed745288e0d0",
+      "uuid": "aca53285-3b9b-5eea-82f8-ed745288e0d0",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillValue",
+      "file": "Tasks/Task_aca532853b9b5eea82f8ed745288e0d0.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "Task_d170a4d6023e5c2c8070b0a0519377b5",
+      "uuid": "d170a4d6-023e-5c2c-8070-b0a0519377b5",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillFromFillingValue",
+      "file": "Tasks/Task_d170a4d6023e5c2c8070b0a0519377b5.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_0832abc6f7015424879d5cba05715867",
+      "uuid": "0832abc6-f701-5424-879d-5cba05715867",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameterLinks",
+      "file": "Tasks/Task_0832abc6f7015424879d5cba05715867.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "Task_31ed2c5bd400576ea0de2ac462c15a58",
+      "uuid": "31ed2c5b-d400-576e-a0de-2ac462c15a58",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "Tasks/Task_31ed2c5bd400576ea0de2ac462c15a58.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "Task_e345c929596454aa8172c14ce53e3d75",
+      "uuid": "e345c929-5964-54aa-8172-c14ce53e3d75",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "Tasks/Task_e345c929596454aa8172c14ce53e3d75.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "Task_741ac90ea66c52fd9d7ef6f26fb8e4c3",
+      "uuid": "741ac90e-a66c-52fd-9d7e-f6f26fb8e4c3",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "Tasks/Task_741ac90ea66c52fd9d7ef6f26fb8e4c3.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "Task_ad8d7dce80fe58f6bea7d9387632f62d",
+      "uuid": "ad8d7dce-80fe-58f6-bea7-d9387632f62d",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "Tasks/Task_ad8d7dce80fe58f6bea7d9387632f62d.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "Task_a57b49321b9a5319865d50817a3b2c61",
+      "uuid": "a57b4932-1b9a-5319-865d-50817a3b2c61",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "Tasks/Task_a57b49321b9a5319865d50817a3b2c61.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "Task_79975d64737e5026a9b8a9f9e8bd2cd8",
+      "uuid": "79975d64-737e-5026-a9b8-a9f9e8bd2cd8",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "Tasks/Task_79975d64737e5026a9b8a9f9e8bd2cd8.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "Task_0ff6ad28b2265e83bf477b0e02a0ac29",
+      "uuid": "0ff6ad28-b226-5e83-bf47-7b0e02a0ac29",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FullTextSearch",
+      "file": "Tasks/Task_0ff6ad28b2265e83bf477b0e02a0ac29.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_88509f2f6e66502087934a8b9e6180fe",
+      "uuid": "88509f2f-6e66-5020-8793-4a8b9e6180fe",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.PasswordMode",
+      "file": "Tasks/Task_88509f2f6e66502087934a8b9e6180fe.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_d2bbcbf0359358e3926a7e10b3db5211",
+      "uuid": "d2bbcbf0-3593-58e3-926a-7e10b3db5211",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.Format",
+      "file": "Tasks/Task_d2bbcbf0359358e3926a7e10b3db5211.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "Task_4c06cfe463285c5b8aa65e7f39847c44",
+      "uuid": "4c06cfe4-6328-5c5b-8aa6-5e7f39847c44",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.EditFormat",
+      "file": "Tasks/Task_4c06cfe463285c5b8aa65e7f39847c44.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "Task_1491af9a7149591ba24dd469c47f0c4e",
+      "uuid": "1491af9a-7149-591b-a24d-d469c47f0c4e",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.Mask",
+      "file": "Tasks/Task_1491af9a7149591ba24dd469c47f0c4e.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "Task_8307e69e566d5c3ba0f5085b8bbb1738",
+      "uuid": "8307e69e-566d-5c3b-a0f5-085b8bbb1738",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MultiLine",
+      "file": "Tasks/Task_8307e69e566d5c3ba0f5085b8bbb1738.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_521e5e37387e5c2fb59a37b235e923ef",
+      "uuid": "521e5e37-387e-5c2f-b59a-37b235e923ef",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ExtendedEdit",
+      "file": "Tasks/Task_521e5e37387e5c2fb59a37b235e923ef.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_240702a58dba5048b8a0b5199c423c35",
+      "uuid": "240702a5-8dba-5048-b8a0-b5199c423c35",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MinValue",
+      "file": "Tasks/Task_240702a58dba5048b8a0b5199c423c35.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_ca6be2f069d2543895bd94148b69e2af",
+      "uuid": "ca6be2f0-69d2-5438-95bd-94148b69e2af",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MaxValue",
+      "file": "Tasks/Task_ca6be2f069d2543895bd94148b69e2af.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_f5779b5e871655588c366df750464e0d",
+      "uuid": "f5779b5e-8716-5558-8c36-6df750464e0d",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MarkNegatives",
+      "file": "Tasks/Task_f5779b5e871655588c366df750464e0d.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_eb5bf33fc56050fa8e3f92feba3aba92",
+      "uuid": "eb5bf33f-c560-50fa-8e3f-92feba3aba92",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceForm",
+      "file": "Tasks/Task_eb5bf33fc56050fa8e3f92feba3aba92.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "Task_c3255e0aac605800aefb63e0d16e89dc",
+      "uuid": "c3255e0a-ac60-5800-aefb-63e0d16e89dc",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceForm",
+      "file": "Tasks/Task_c3255e0aac605800aefb63e0d16e89dc.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "Task_1b1bfb9bfafa53a8bc460db9f1585093",
+      "uuid": "1b1bfb9b-fafa-53a8-bc46-0db9f1585093",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.CreateOnInput",
+      "file": "Tasks/Task_1b1bfb9bfafa53a8bc460db9f1585093.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_7b998fa6bb7c5814b35f11814d2ebdb1",
+      "uuid": "7b998fa6-bb7c-5814-b35f-11814d2ebdb1",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.CreateOnInput",
+      "file": "Tasks/Task_7b998fa6bb7c5814b35f11814d2ebdb1.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_85cd10de91a75f8e8dd54d3565de4175",
+      "uuid": "85cd10de-91a7-5f8e-8dd5-4d3565de4175",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceHistoryOnInput",
+      "file": "Tasks/Task_85cd10de91a75f8e8dd54d3565de4175.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_bddea7ee72ca5f9ab0f4754fcd38ba6c",
+      "uuid": "bddea7ee-72ca-5f9a-b0f4-754fcd38ba6c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.DataHistory",
+      "file": "Tasks/Task_bddea7ee72ca5f9ab0f4754fcd38ba6c.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_f5503c7e03de562883223c83b5966dce",
+      "uuid": "f5503c7e-03de-5628-8322-3c83b5966dce",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.TypeReductionMode",
+      "file": "Tasks/Task_f5503c7e03de562883223c83b5966dce.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "Task_7f0963e09aad588b87547f30f1c627ba",
+      "uuid": "7f0963e0-9aad-588b-8754-7f30f1c627ba",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Ref.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.TypeReductionMode",
+      "file": "Tasks/Task_7f0963e09aad588b87547f30f1c627ba.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "Task_1fcd003dcec5566d94121cd74497382a",
+      "uuid": "1fcd003d-cec5-566d-9412-1cd74497382a",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ToolTip",
+      "file": "Tasks/Task_1fcd003dcec5566d94121cd74497382a.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "Task_285c43bd2c905416bbb9822338836273",
+      "uuid": "285c43bd-2c90-5416-bbb9-822338836273",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.QuickChoice",
+      "file": "Tasks/Task_285c43bd2c905416bbb9822338836273.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "Task_b9947dbf8ed557e78adc6969f2df562c",
+      "uuid": "b9947dbf-8ed5-57e7-8adc-6969f2df562c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.QuickChoice",
+      "file": "Tasks/Task_b9947dbf8ed557e78adc6969f2df562c.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_7b655f5c88535e4f83b8131973bfca43",
+      "uuid": "7b655f5c-8853-5e4f-83b8-131973bfca43",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillChecking",
+      "file": "Tasks/Task_7b655f5c88535e4f83b8131973bfca43.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "Task_8a8a11b4b56757d499bf473829adaceb",
+      "uuid": "8a8a11b4-b567-57d4-99bf-473829adaceb",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillValue",
+      "file": "Tasks/Task_8a8a11b4b56757d499bf473829adaceb.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_b6b52f36a28c5fe3903f6c1ee78f3ebf",
+      "uuid": "b6b52f36-a28c-5fe3-903f-6c1ee78f3ebf",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillValue",
+      "file": "Tasks/Task_b6b52f36a28c5fe3903f6c1ee78f3ebf.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "Task_24932e94e67f5688a80cfcadb8a6a4a5",
+      "uuid": "24932e94-e67f-5688-a80c-fcadb8a6a4a5",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillFromFillingValue",
+      "file": "Tasks/Task_24932e94e67f5688a80cfcadb8a6a4a5.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_70fce0c1ef19564897aa9ff4c960ecfe",
+      "uuid": "70fce0c1-ef19-5648-97aa-9ff4c960ecfe",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameterLinks",
+      "file": "Tasks/Task_70fce0c1ef19564897aa9ff4c960ecfe.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "Task_f7a037e8f07159688a1a04c0698a1011",
+      "uuid": "f7a037e8-f071-5968-8a1a-04c0698a1011",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameters",
+      "file": "Tasks/Task_f7a037e8f07159688a1a04c0698a1011.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "Task_915244af7eaa5bca8888f884b1307917",
+      "uuid": "915244af-7eaa-5bca-8888-f884b1307917",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameters",
+      "file": "Tasks/Task_915244af7eaa5bca8888f884b1307917.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "Task_02b14404aeac5d5aa2c2db98f0b7f855",
+      "uuid": "02b14404-aeac-5d5a-a2c2-db98f0b7f855",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameters",
+      "file": "Tasks/Task_02b14404aeac5d5aa2c2db98f0b7f855.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "Task_cc693438388857a69577fe898eb01e38",
+      "uuid": "cc693438-3888-57a6-9577-fe898eb01e38",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.LinkByType",
+      "file": "Tasks/Task_cc693438388857a69577fe898eb01e38.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "Task_3dc820c08eb755b9a8be627cc7da947c",
+      "uuid": "3dc820c0-8eb7-55b9-a8be-627cc7da947c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.LinkByType",
+      "file": "Tasks/Task_3dc820c08eb755b9a8be627cc7da947c.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "Task_340b61d9fe0550ab9a07f71c70e6f2a5",
+      "uuid": "340b61d9-fe05-50ab-9a07-f71c70e6f2a5",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.LinkByType",
+      "file": "Tasks/Task_340b61d9fe0550ab9a07f71c70e6f2a5.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "Task_0adb07fa4ada5606b7e6e1e0c84770c2",
+      "uuid": "0adb07fa-4ada-5606-b7e6-e1e0c84770c2",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FullTextSearch",
+      "file": "Tasks/Task_0adb07fa4ada5606b7e6e1e0c84770c2.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_219d9663b57a512c918669f822a6d8d1",
+      "uuid": "219d9663-b57a-512c-9186-69f822a6d8d1",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.PasswordMode",
+      "file": "Tasks/Task_219d9663b57a512c918669f822a6d8d1.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_3ec4d264965e52718d1c23690c3d764d",
+      "uuid": "3ec4d264-965e-5271-8d1c-23690c3d764d",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.Format",
+      "file": "Tasks/Task_3ec4d264965e52718d1c23690c3d764d.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "Task_737054baa32156d6a72ca23dba82174f",
+      "uuid": "737054ba-a321-56d6-a72c-a23dba82174f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.EditFormat",
+      "file": "Tasks/Task_737054baa32156d6a72ca23dba82174f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "Task_99b6c20943d55eb997e54824174296d0",
+      "uuid": "99b6c209-43d5-5eb9-97e5-4824174296d0",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.Mask",
+      "file": "Tasks/Task_99b6c20943d55eb997e54824174296d0.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "Task_12536952bbdb5d0ba893e4ecb4799e5c",
+      "uuid": "12536952-bbdb-5d0b-a893-e4ecb4799e5c",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MultiLine",
+      "file": "Tasks/Task_12536952bbdb5d0ba893e4ecb4799e5c.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_7512f25e275957a2bc18ea95faad8288",
+      "uuid": "7512f25e-2759-57a2-bc18-ea95faad8288",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ExtendedEdit",
+      "file": "Tasks/Task_7512f25e275957a2bc18ea95faad8288.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_e61a4c6093a9537ca4927c0662124d87",
+      "uuid": "e61a4c60-93a9-537c-a492-7c0662124d87",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MinValue",
+      "file": "Tasks/Task_e61a4c6093a9537ca4927c0662124d87.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_3441f4b213c25e6daf1cc3df4b730f52",
+      "uuid": "3441f4b2-13c2-5e6d-af1c-c3df4b730f52",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MaxValue",
+      "file": "Tasks/Task_3441f4b213c25e6daf1cc3df4b730f52.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_86444cbd0cc85f89bbbb83d0d8644aa4",
+      "uuid": "86444cbd-0cc8-5f89-bbbb-83d0d8644aa4",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MarkNegatives",
+      "file": "Tasks/Task_86444cbd0cc85f89bbbb83d0d8644aa4.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_7ea1c72743b15ba4a212251d55a07587",
+      "uuid": "7ea1c727-43b1-5ba4-a212-251d55a07587",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceForm",
+      "file": "Tasks/Task_7ea1c72743b15ba4a212251d55a07587.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "Task_096962f27dc05023b6208571405c3ff2",
+      "uuid": "096962f2-7dc0-5023-b620-8571405c3ff2",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceForm",
+      "file": "Tasks/Task_096962f27dc05023b6208571405c3ff2.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "Task_c1d7dff532105846b82f3a78923295cc",
+      "uuid": "c1d7dff5-3210-5846-b82f-3a78923295cc",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.CreateOnInput",
+      "file": "Tasks/Task_c1d7dff532105846b82f3a78923295cc.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_d23a00d467975067b261cda4827dc221",
+      "uuid": "d23a00d4-6797-5067-b261-cda4827dc221",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.CreateOnInput",
+      "file": "Tasks/Task_d23a00d467975067b261cda4827dc221.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_08333525639d5ba993beba0c03e4fb58",
+      "uuid": "08333525-639d-5ba9-93be-ba0c03e4fb58",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceHistoryOnInput",
+      "file": "Tasks/Task_08333525639d5ba993beba0c03e4fb58.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_0913fc39a29452268c491b3c9de88b37",
+      "uuid": "0913fc39-a294-5226-8c49-1b3c9de88b37",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.DataHistory",
+      "file": "Tasks/Task_0913fc39a29452268c491b3c9de88b37.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_58444ce2f46f5fb78135a1c273cdf02f",
+      "uuid": "58444ce2-f46f-5fb7-8135-a1c273cdf02f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.TypeReductionMode",
+      "file": "Tasks/Task_58444ce2f46f5fb78135a1c273cdf02f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "Task_073cee8fe7465ba3a0604ffe5ed34445",
+      "uuid": "073cee8f-e746-5ba3-a060-4ffe5ed34445",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.DeletionMark.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.TypeReductionMode",
+      "file": "Tasks/Task_073cee8fe7465ba3a0604ffe5ed34445.xml",
+      "xml_path": "Task/Properties/StandardAttributes.DeletionMark.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "Task_c03f5005c3915471994e76067ad9da11",
+      "uuid": "c03f5005-c391-5471-994e-76067ad9da11",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ToolTip",
+      "file": "Tasks/Task_c03f5005c3915471994e76067ad9da11.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "Task_a93d70dc9806556c819bce584c4cda75",
+      "uuid": "a93d70dc-9806-556c-819b-ce584c4cda75",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.QuickChoice",
+      "file": "Tasks/Task_a93d70dc9806556c819bce584c4cda75.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "Task_02b69620ce395baa9e298277d80daa1a",
+      "uuid": "02b69620-ce39-5baa-9e29-8277d80daa1a",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.QuickChoice",
+      "file": "Tasks/Task_02b69620ce395baa9e298277d80daa1a.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_781df698b90a59b4ac3f257ec4f7cd69",
+      "uuid": "781df698-b90a-59b4-ac3f-257ec4f7cd69",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillChecking",
+      "file": "Tasks/Task_781df698b90a59b4ac3f257ec4f7cd69.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "Task_6cc8d437c7eb56fc8d754a0a68742506",
+      "uuid": "6cc8d437-c7eb-56fc-8d75-4a0a68742506",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillValue",
+      "file": "Tasks/Task_6cc8d437c7eb56fc8d754a0a68742506.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_5713a969ef715216900ddcf21504931e",
+      "uuid": "5713a969-ef71-5216-900d-dcf21504931e",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillValue",
+      "file": "Tasks/Task_5713a969ef715216900ddcf21504931e.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "Task_34f3a428da8e5df0b190e164ed9bdcb9",
+      "uuid": "34f3a428-da8e-5df0-b190-e164ed9bdcb9",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillFromFillingValue",
+      "file": "Tasks/Task_34f3a428da8e5df0b190e164ed9bdcb9.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_bee1448800525c02ac8f5bdbd7615de1",
+      "uuid": "bee14488-0052-5c02-ac8f-5bdbd7615de1",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameterLinks",
+      "file": "Tasks/Task_bee1448800525c02ac8f5bdbd7615de1.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "Task_ead462a36bc253748c0e09be994e2c13",
+      "uuid": "ead462a3-6bc2-5374-8c0e-09be994e2c13",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameters",
+      "file": "Tasks/Task_ead462a36bc253748c0e09be994e2c13.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "Task_42292421b05a5d57a519d87b2b9657ee",
+      "uuid": "42292421-b05a-5d57-a519-d87b2b9657ee",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameters",
+      "file": "Tasks/Task_42292421b05a5d57a519d87b2b9657ee.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "Task_eaa8ad40c70f5911ada47f0c09f20616",
+      "uuid": "eaa8ad40-c70f-5911-ada4-7f0c09f20616",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameters",
+      "file": "Tasks/Task_eaa8ad40c70f5911ada47f0c09f20616.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "Task_a049da8deaa958d78359a599cb7577ec",
+      "uuid": "a049da8d-eaa9-58d7-8359-a599cb7577ec",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.LinkByType",
+      "file": "Tasks/Task_a049da8deaa958d78359a599cb7577ec.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "Task_ce241db7b6d05066bd2d72401f32a8d8",
+      "uuid": "ce241db7-b6d0-5066-bd2d-72401f32a8d8",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.LinkByType",
+      "file": "Tasks/Task_ce241db7b6d05066bd2d72401f32a8d8.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "Task_2cda5119fc6d5553a696f6dfbd417205",
+      "uuid": "2cda5119-fc6d-5553-a696-f6dfbd417205",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.LinkByType",
+      "file": "Tasks/Task_2cda5119fc6d5553a696f6dfbd417205.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "Task_bb4a0557498d5ad083b3af0d70cac6ed",
+      "uuid": "bb4a0557-498d-5ad0-83b3-af0d70cac6ed",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FullTextSearch",
+      "file": "Tasks/Task_bb4a0557498d5ad083b3af0d70cac6ed.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_c7e175cd080356ebb797e374c507946f",
+      "uuid": "c7e175cd-0803-56eb-b797-e374c507946f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.PasswordMode",
+      "file": "Tasks/Task_c7e175cd080356ebb797e374c507946f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_c25738d9dcfe5146bbc75cc290a7738e",
+      "uuid": "c25738d9-dcfe-5146-bbc7-5cc290a7738e",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.Format",
+      "file": "Tasks/Task_c25738d9dcfe5146bbc75cc290a7738e.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "Task_b1522b16e0ba55cb98cb60c726076b76",
+      "uuid": "b1522b16-e0ba-55cb-98cb-60c726076b76",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.EditFormat",
+      "file": "Tasks/Task_b1522b16e0ba55cb98cb60c726076b76.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "Task_af3ea041e9745b4f9c5e0da5b31125ca",
+      "uuid": "af3ea041-e974-5b4f-9c5e-0da5b31125ca",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.Mask",
+      "file": "Tasks/Task_af3ea041e9745b4f9c5e0da5b31125ca.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "Task_bc595628937a542d97670df1474a2cd7",
+      "uuid": "bc595628-937a-542d-9767-0df1474a2cd7",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MultiLine",
+      "file": "Tasks/Task_bc595628937a542d97670df1474a2cd7.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_cd9d64714a165b2cb6c08e77cb44a607",
+      "uuid": "cd9d6471-4a16-5b2c-b6c0-8e77cb44a607",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ExtendedEdit",
+      "file": "Tasks/Task_cd9d64714a165b2cb6c08e77cb44a607.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_d20d32d990f2520ebd298f92ff6a91db",
+      "uuid": "d20d32d9-90f2-520e-bd29-8f92ff6a91db",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MinValue",
+      "file": "Tasks/Task_d20d32d990f2520ebd298f92ff6a91db.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_e17fdaa418215b938ff7dd516dfac6e8",
+      "uuid": "e17fdaa4-1821-5b93-8ff7-dd516dfac6e8",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MaxValue",
+      "file": "Tasks/Task_e17fdaa418215b938ff7dd516dfac6e8.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_2abb49facce959c09eed42c488483af3",
+      "uuid": "2abb49fa-cce9-59c0-9eed-42c488483af3",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MarkNegatives",
+      "file": "Tasks/Task_2abb49facce959c09eed42c488483af3.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_00e335e7e8e05e11bd2459e6e61b2efb",
+      "uuid": "00e335e7-e8e0-5e11-bd24-59e6e61b2efb",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceForm",
+      "file": "Tasks/Task_00e335e7e8e05e11bd2459e6e61b2efb.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "Task_8d52e878d1b153a4b907852a7f767897",
+      "uuid": "8d52e878-d1b1-53a4-b907-852a7f767897",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceForm",
+      "file": "Tasks/Task_8d52e878d1b153a4b907852a7f767897.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "Task_75b412e3c91e5259be06425a498082c6",
+      "uuid": "75b412e3-c91e-5259-be06-425a498082c6",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.CreateOnInput",
+      "file": "Tasks/Task_75b412e3c91e5259be06425a498082c6.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_e086370ca97550be8ad0851198cdef4e",
+      "uuid": "e086370c-a975-50be-8ad0-851198cdef4e",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.CreateOnInput",
+      "file": "Tasks/Task_e086370ca97550be8ad0851198cdef4e.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_8c11fff9f82354f68742eea0f1e6b229",
+      "uuid": "8c11fff9-f823-54f6-8742-eea0f1e6b229",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceHistoryOnInput",
+      "file": "Tasks/Task_8c11fff9f82354f68742eea0f1e6b229.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_d725a36c79ad5c179beef9a0a0013d8d",
+      "uuid": "d725a36c-79ad-5c17-9bee-f9a0a0013d8d",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.DataHistory",
+      "file": "Tasks/Task_d725a36c79ad5c179beef9a0a0013d8d.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_13bdc5abedc35f7692274a3e0f88981d",
+      "uuid": "13bdc5ab-edc3-5f76-9227-4a3e0f88981d",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.TypeReductionMode",
+      "file": "Tasks/Task_13bdc5abedc35f7692274a3e0f88981d.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "Task_7c5b30adb17b5645b83b09c2ec70496e",
+      "uuid": "7c5b30ad-b17b-5645-b83b-09c2ec70496e",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Date.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.TypeReductionMode",
+      "file": "Tasks/Task_7c5b30adb17b5645b83b09c2ec70496e.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Date.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "Task_ab157e83c95e52a689e9d7bb15a34e6d",
+      "uuid": "ab157e83-c95e-52a6-89e9-d7bb15a34e6d",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ToolTip",
+      "file": "Tasks/Task_ab157e83c95e52a689e9d7bb15a34e6d.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "Task_cd65892680c35baaa7951eb4f807ab0f",
+      "uuid": "cd658926-80c3-5baa-a795-1eb4f807ab0f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.QuickChoice",
+      "file": "Tasks/Task_cd65892680c35baaa7951eb4f807ab0f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "Task_372eadd7c29b59af976ebcc9ece56195",
+      "uuid": "372eadd7-c29b-59af-976e-bcc9ece56195",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.QuickChoice",
+      "file": "Tasks/Task_372eadd7c29b59af976ebcc9ece56195.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_d56c819162a859b2945f9f9788f65bc7",
+      "uuid": "d56c8191-62a8-59b2-945f-9f9788f65bc7",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillChecking",
+      "file": "Tasks/Task_d56c819162a859b2945f9f9788f65bc7.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "Task_df09fff89f4c5689ab0f4a77f7d1f1fd",
+      "uuid": "df09fff8-9f4c-5689-ab0f-4a77f7d1f1fd",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillValue",
+      "file": "Tasks/Task_df09fff89f4c5689ab0f4a77f7d1f1fd.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_7ebbd3ff90705f6dae06455ea35c0457",
+      "uuid": "7ebbd3ff-9070-5f6d-ae06-455ea35c0457",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillValue",
+      "file": "Tasks/Task_7ebbd3ff90705f6dae06455ea35c0457.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "Task_78e539815a7951f2931fee3aa90ef9da",
+      "uuid": "78e53981-5a79-51f2-931f-ee3aa90ef9da",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillFromFillingValue",
+      "file": "Tasks/Task_78e539815a7951f2931fee3aa90ef9da.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_b9e74233f7c356009b57e8039c3e7dab",
+      "uuid": "b9e74233-f7c3-5600-9b57-e8039c3e7dab",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameterLinks",
+      "file": "Tasks/Task_b9e74233f7c356009b57e8039c3e7dab.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Task.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "Task_de24e8e281565f52a36e7bff4ff7ee82",
+      "uuid": "de24e8e2-8156-5f52-a36e-7bff4ff7ee82",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameters",
+      "file": "Tasks/Task_de24e8e281565f52a36e7bff4ff7ee82.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "Task_91c7797c8b635c95b8947ea8fc3a6b74",
+      "uuid": "91c7797c-8b63-5c95-b894-7ea8fc3a6b74",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameters",
+      "file": "Tasks/Task_91c7797c8b635c95b8947ea8fc3a6b74.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "Task_3ead909f459850ec92e41d1f46ec351a",
+      "uuid": "3ead909f-4598-50ec-92e4-1d1f46ec351a",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameters",
+      "file": "Tasks/Task_3ead909f459850ec92e41d1f46ec351a.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "Task_b70d917451b453eeacdc2ce5c4dfad10",
+      "uuid": "b70d9174-51b4-53ee-acdc-2ce5c4dfad10",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.LinkByType",
+      "file": "Tasks/Task_b70d917451b453eeacdc2ce5c4dfad10.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "Task_1bb237b2433759c39d8bc610f853fdf6",
+      "uuid": "1bb237b2-4337-59c3-9d8b-c610f853fdf6",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.LinkByType",
+      "file": "Tasks/Task_1bb237b2433759c39d8bc610f853fdf6.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "Task_df33a603993e50d281fbf4bb17802c63",
+      "uuid": "df33a603-993e-50d2-81fb-f4bb17802c63",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.LinkByType\",\"value\":\"<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.LinkByType",
+      "file": "Tasks/Task_df33a603993e50d281fbf4bb17802c63.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Task.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "Task_8d56105225cb50c187f68d394e1c9fd7",
+      "uuid": "8d561052-25cb-50c1-87f6-8d394e1c9fd7",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FullTextSearch",
+      "file": "Tasks/Task_8d56105225cb50c187f68d394e1c9fd7.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_11bbdc5872665c6eb3c1a0070625093b",
+      "uuid": "11bbdc58-7266-5c6e-b3c1-a0070625093b",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.PasswordMode",
+      "file": "Tasks/Task_11bbdc5872665c6eb3c1a0070625093b.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_937975ff700858d9bf079f50630caee1",
+      "uuid": "937975ff-7008-58d9-bf07-9f50630caee1",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.Format",
+      "file": "Tasks/Task_937975ff700858d9bf079f50630caee1.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "Task_1e7301d458ca5bdeab0cb644ca24c91f",
+      "uuid": "1e7301d4-58ca-5bde-ab0c-b644ca24c91f",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.EditFormat",
+      "file": "Tasks/Task_1e7301d458ca5bdeab0cb644ca24c91f.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "Task_100e6a420bc5574ea55de772dfc6f284",
+      "uuid": "100e6a42-0bc5-574e-a55d-e772dfc6f284",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.Mask",
+      "file": "Tasks/Task_100e6a420bc5574ea55de772dfc6f284.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "Task_70f15c422ac45508b8854fa0e7094dff",
+      "uuid": "70f15c42-2ac4-5508-b885-4fa0e7094dff",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MultiLine",
+      "file": "Tasks/Task_70f15c422ac45508b8854fa0e7094dff.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_97c7c8e4da4a5bb1a66036624be690e7",
+      "uuid": "97c7c8e4-da4a-5bb1-a660-36624be690e7",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ExtendedEdit",
+      "file": "Tasks/Task_97c7c8e4da4a5bb1a66036624be690e7.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_8d500e8422115072a315e8f082a4aa5b",
+      "uuid": "8d500e84-2211-5072-a315-e8f082a4aa5b",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MinValue",
+      "file": "Tasks/Task_8d500e8422115072a315e8f082a4aa5b.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_83f24c141cc35824a3457be298ca7fe2",
+      "uuid": "83f24c14-1cc3-5824-a345-7be298ca7fe2",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MaxValue",
+      "file": "Tasks/Task_83f24c141cc35824a3457be298ca7fe2.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "Task_e19a5bb216c75929a9473d2e7412a5bc",
+      "uuid": "e19a5bb2-16c7-5929-a947-3d2e7412a5bc",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MarkNegatives",
+      "file": "Tasks/Task_e19a5bb216c75929a9473d2e7412a5bc.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Task_fe7a33c62fa05f13abb97969bdf1bcc9",
+      "uuid": "fe7a33c6-2fa0-5f13-abb9-7969bdf1bcc9",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceForm",
+      "file": "Tasks/Task_fe7a33c62fa05f13abb97969bdf1bcc9.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "Task_543e1ced23f4536888536c0e5240b49a",
+      "uuid": "543e1ced-23f4-5368-8853-6c0e5240b49a",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceForm",
+      "file": "Tasks/Task_543e1ced23f4536888536c0e5240b49a.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "Task_d6944fbbffe054cd80aa0eecd8588f63",
+      "uuid": "d6944fbb-ffe0-54cd-80aa-0eecd8588f63",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.CreateOnInput",
+      "file": "Tasks/Task_d6944fbbffe054cd80aa0eecd8588f63.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_0eb8973ea67f5b5390feeca9cf9ea429",
+      "uuid": "0eb8973e-a67f-5b53-90fe-eca9cf9ea429",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.CreateOnInput",
+      "file": "Tasks/Task_0eb8973ea67f5b5390feeca9cf9ea429.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_d03186b3cd5452c4afc41a4b725fa889",
+      "uuid": "d03186b3-cd54-52c4-afc4-1a4b725fa889",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceHistoryOnInput",
+      "file": "Tasks/Task_d03186b3cd5452c4afc41a4b725fa889.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "Task_74a32a67b7d55af690c04e55f3af5338",
+      "uuid": "74a32a67-b7d5-5af6-90c0-4e55f3af5338",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.DataHistory",
+      "file": "Tasks/Task_74a32a67b7d55af690c04e55f3af5338.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "Task_9c86a455d7b652e2ace086b8f3dabe64",
+      "uuid": "9c86a455-d7b6-52e2-ace0-86b8f3dabe64",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.TypeReductionMode",
+      "file": "Tasks/Task_9c86a455d7b652e2ace086b8f3dabe64.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "Task_4aebd02baa2f5514b30d3ae5db2a4618",
+      "uuid": "4aebd02b-aa2f-5514-b30d-3ae5db2a4618",
+      "marker": "{\"kind\":\"Task\",\"property\":\"StandardAttributes.Number.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.TypeReductionMode",
+      "file": "Tasks/Task_4aebd02baa2f5514b30d3ae5db2a4618.xml",
+      "xml_path": "Task/Properties/StandardAttributes.Number.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "Task",
+      "property": "Addressing",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "AuxiliaryChoiceForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "AuxiliaryListForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "AuxiliaryObjectForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "BasedOn",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "CurrentPerformer",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "DataLockFields",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "DefaultChoiceForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "DefaultListForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "DefaultObjectForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "InputByString",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "MainAddressingAttribute",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Task",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "d825d4592a5657b1b4c8ffa3fa4510e5b9e96ace359560c43338f39b05f6f15a"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "8e84e1a063128332e9d548ffd9c8cb8bacbbdb0fc5f65e6c373da804c3403e33"
+    }
+  }
+}

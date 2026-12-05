@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source": "platform /CompareCfg EventSubscription reports",
+  "entries": {
+    "BeforeDelete": "ПередУдалением",
+    "BeforeWrite": "ПередЗаписью",
+    "FillCheckProcessing": "ОбработкаПроверкиЗаполнения",
+    "Filling": "ОбработкаЗаполнения",
+    "OnCopy": "ПриКопировании",
+    "OnSetNewNumber": "ПриУстановкеНовогоНомера",
+    "OnWrite": "ПриЗаписи",
+    "Posting": "ОбработкаПроведения",
+    "UndoPosting": "ОбработкаУдаленияПроведения"
+  }
+}

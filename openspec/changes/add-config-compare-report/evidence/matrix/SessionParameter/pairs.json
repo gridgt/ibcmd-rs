@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "SessionParameter",
+  "collection": "SessionParameters",
+  "objects": 9,
+  "cases": [
+    {
+      "name": "SessionParameter_60ea6def8e825b078b349137ad17f722",
+      "uuid": "60ea6def-8e82-5b07-8b34-9137ad17f722",
+      "marker": "{\"kind\":\"SessionParameter\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:string</v8:Type>\\n<v8:StringQualifiers>\\n<v8:Length>10</v8:Length>\\n<v8:AllowedLength>Variable</v8:AllowedLength>\\n</v8:StringQualifiers>-><v8:Type>xs:decimal</v8:Type>\\n<v8:NumberQualifiers>\\n<v8:Digits>10</v8:Digits>\\n<v8:FractionDigits>0</v8:FractionDigits>\\n<v8:AllowedSign>Any</v8:AllowedSign>\\n</v8:NumberQualifiers>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "SessionParameters/SessionParameter_60ea6def8e825b078b349137ad17f722.xml",
+      "xml_path": "SessionParameter/Properties/Type",
+      "left": "<v8:Type>xs:string</v8:Type>\n<v8:StringQualifiers>\n<v8:Length>10</v8:Length>\n<v8:AllowedLength>Variable</v8:AllowedLength>\n</v8:StringQualifiers>",
+      "right": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>"
+    },
+    {
+      "name": "SessionParameter_9456f7d61dcc5f3590a6997ffc89abb4",
+      "uuid": "9456f7d6-1dcc-5f35-90a6-997ffc89abb4",
+      "marker": "{\"kind\":\"SessionParameter\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:decimal</v8:Type>\\n<v8:NumberQualifiers>\\n<v8:Digits>10</v8:Digits>\\n<v8:FractionDigits>0</v8:FractionDigits>\\n<v8:AllowedSign>Any</v8:AllowedSign>\\n</v8:NumberQualifiers>-><v8:Type>xs:boolean</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "SessionParameters/SessionParameter_9456f7d61dcc5f3590a6997ffc89abb4.xml",
+      "xml_path": "SessionParameter/Properties/Type",
+      "left": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>",
+      "right": "<v8:Type>xs:boolean</v8:Type>"
+    },
+    {
+      "name": "SessionParameter_f6a860977fb8596c8d3ca6d7e84345f9",
+      "uuid": "f6a86097-7fb8-596c-8d3c-a6d7e84345f9",
+      "marker": "{\"kind\":\"SessionParameter\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:boolean</v8:Type>-><v8:Type>xs:dateTime</v8:Type>\\n<v8:DateQualifiers>\\n<v8:DateFractions>Date</v8:DateFractions>\\n</v8:DateQualifiers>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "SessionParameters/SessionParameter_f6a860977fb8596c8d3ca6d7e84345f9.xml",
+      "xml_path": "SessionParameter/Properties/Type",
+      "left": "<v8:Type>xs:boolean</v8:Type>",
+      "right": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>"
+    },
+    {
+      "name": "SessionParameter_b0c766ebd400507f83726b9393633728",
+      "uuid": "b0c766eb-d400-507f-8372-6b9393633728",
+      "marker": "{\"kind\":\"SessionParameter\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:dateTime</v8:Type>\\n<v8:DateQualifiers>\\n<v8:DateFractions>Date</v8:DateFractions>\\n</v8:DateQualifiers>-><v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "SessionParameters/SessionParameter_b0c766ebd400507f83726b9393633728.xml",
+      "xml_path": "SessionParameter/Properties/Type",
+      "left": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "SessionParameter_f091f107210a5ca0a934ca82032a7723",
+      "uuid": "f091f107-210a-5ca0-a934-ca82032a7723",
+      "marker": "{\"kind\":\"SessionParameter\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "SessionParameters/SessionParameter_f091f107210a5ca0a934ca82032a7723.xml",
+      "xml_path": "SessionParameter/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "SessionParameter_8ec5fcab5d165f4ca5dc365dd9a5d280",
+      "uuid": "8ec5fcab-5d16-5f4c-a5dc-365dd9a5d280",
+      "marker": "{\"kind\":\"SessionParameter\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "SessionParameters/SessionParameter_8ec5fcab5d165f4ca5dc365dd9a5d280.xml",
+      "xml_path": "SessionParameter/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "SessionParameter_07e6c327eab951d6a294847d0fb228fb",
+      "uuid": "07e6c327-eab9-51d6-a294-847d0fb228fb",
+      "marker": "{\"kind\":\"SessionParameter\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "SessionParameters/SessionParameter_07e6c327eab951d6a294847d0fb228fb.xml",
+      "xml_path": "SessionParameter/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "SessionParameter_4eac06eb756554ec83708932b9193a88",
+      "uuid": "4eac06eb-7565-54ec-8370-8932b9193a88",
+      "marker": "{\"kind\":\"SessionParameter\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "SessionParameters/SessionParameter_4eac06eb756554ec83708932b9193a88.xml",
+      "xml_path": "SessionParameter/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "SessionParameter_05ee6ed2f1ee5997b0c7f1dbcf92c80b",
+      "uuid": "05ee6ed2-f1ee-5997-b0c7-f1dbcf92c80b",
+      "marker": "{\"kind\":\"SessionParameter\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>-><v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "SessionParameters/SessionParameter_05ee6ed2f1ee5997b0c7f1dbcf92c80b.xml",
+      "xml_path": "SessionParameter/Properties/Type",
+      "left": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "SessionParameter",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "SessionParameter",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "2ccd31fd3f2f555abb8c2f1ec6701164d09269d0921b032f5e6f2cea6a0667b8"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "1f2eaeb4f740ac3e78013a640447926f8b5dd5846d3a53a1c0b653f0159f1f09"
+    }
+  }
+}

@@ -469,9 +469,24 @@ fn configuration(object: &ObjectXml<'_>, context: &DescriptorContext) -> Result<
                 Brace::List(items)
             }
             Wrapper::Directory => {
+                // The CommonForm family section keeps `DefaultConstantsForm`
+                // in the header's second identity slot.
+                let default_reference =
+                    if section.class_id == "9fcd25a0-4822-11d4-9414-008048da11f9" {
+                        // `DefaultConstantForm` is the singular alias of the
+                        // same section-header reference.
+                        let name = if properties.child("DefaultConstantsForm").is_some() {
+                            "DefaultConstantsForm"
+                        } else {
+                            "DefaultConstantForm"
+                        };
+                        reference(properties, name, "CommonForm", context)?
+                    } else {
+                        Brace::nil_uuid()
+                    };
                 let mut items = vec![
                     Brace::num(1),
-                    brace_list![identity, Brace::nil_uuid()],
+                    brace_list![identity, default_reference],
                     count,
                 ];
                 items.extend(slots);
@@ -550,6 +565,14 @@ fn child_objects(
     Ok(by_kind)
 }
 
+/// `<CompatibilityMode>DontUse</CompatibilityMode>` is *not* the platform's
+/// "Не использовать" mode: that one stores the platform's own version (80327
+/// on 8.3.27, 80501 on 8.5.1, measured through the runtime enum). `DontUse`
+/// is the legacy XML spelling of compatibility 8.3.8: both platforms import it
+/// into tuple field 26 as `80308` and export `Version8_3_8` back (measured on
+/// a 2.20 tree under 8.3.27 and a 2.21 tree under 8.5.1).
+const LEGACY_DONT_USE_COMPATIBILITY: u32 = 80308;
+
 /// `Version8_3_24` -> `80324`.
 fn compatibility_of(properties: &Element) -> Result<u32> {
     // An extension's root has no CompatibilityMode; its objects follow its
@@ -560,11 +583,24 @@ fn compatibility_of(properties: &Element) -> Result<u32> {
         .or_else(|| properties.child_text("ConfigurationExtensionCompatibilityMode"))
         .ok_or_else(|| anyhow!("Configuration has no <CompatibilityMode>"))?
         .trim();
+    if text == "DontUse" {
+        return Ok(LEGACY_DONT_USE_COMPATIBILITY);
+    }
     pack_version(text)
         .ok_or_else(|| anyhow!("Configuration <CompatibilityMode> {text:?} is not VersionX_Y_Z"))
 }
 
 fn pack_version(text: &str) -> Option<u32> {
+    // The 8.1 / 8.2 modes are stored as small legacy codes, not as packed
+    // versions: measured on 8.3.27 and 8.5.1, field 26 holds `1` for
+    // `Version8_1`, `2` for `Version8_2_13` and `0` for `Version8_2_16`, and
+    // the platform exports the same names back.
+    match text {
+        "Version8_1" => return Some(1),
+        "Version8_2_13" => return Some(2),
+        "Version8_2_16" => return Some(0),
+        _ => {}
+    }
     let rest = text.strip_prefix("Version")?;
     let mut parts = rest.split('_').map(|part| part.parse::<u32>().ok());
     let major = parts.next()??;
@@ -585,6 +621,7 @@ fn text_of<'a>(properties: &'a Element, name: &str) -> &'a str {
 
 /// An element that may be absent or empty, or else must hold one of
 /// `expected`.
+#[allow(dead_code)] // no property is default-only any more; kept for the next one
 fn require_default(properties: &Element, name: &str, expected: &[&str]) -> Result<()> {
     let Some(element) = properties.child(name) else {
         return Ok(());
@@ -658,18 +695,27 @@ fn enum_of(
         .ok_or_else(|| anyhow!("Configuration <{name}> {text:?} has no known stored code"))
 }
 
-/// Selects the same declared native layout for lexical admission and encoding.
-/// The XML edition alone does not select a 76 tuple.
+/// Selects the tuple layout the target platform writes when it builds a
+/// configuration from XML.
+///
+/// Measured over every compatibility value on both platforms: 8.3.27 writes
+/// `{68,...}` and 8.5.1 writes `{76,...}` regardless of the compatibility
+/// mode, the XML dialect (2.20 or 2.21) and the presence of forms. The 67
+/// tuple is a layout of configurations carried over from 8.3.24 and older,
+/// not of a fresh XML build, so it is never selected here.
 pub(super) fn configuration_shape(
     object: &ObjectXml<'_>,
     context: &DescriptorContext,
 ) -> Result<ConfigurationShape> {
-    let compatibility = compatibility_of(object.properties()?)?;
-    Ok(if super::common::stores_layout_8_5_1(context) {
-        ConfigurationShape::V76
-    } else {
-        ConfigurationShape::for_compatibility(compatibility)
-    })
+    // Still validate the property itself (an unknown token is an error).
+    compatibility_of(object.properties()?)?;
+    Ok(
+        if context.platform().form_layout() >= ibcmd_platform::FormLayout::V8_5_1 {
+            ConfigurationShape::V76
+        } else {
+            ConfigurationShape::V68
+        },
+    )
 }
 
 fn properties_tuple(
@@ -681,29 +727,6 @@ fn properties_tuple(
 ) -> Result<Brace> {
     let p = object.properties()?;
     // Properties no corpus shows at another value: accepted at that value only.
-    for (name, expected) in [
-        ("AdditionalFullTextSearchDictionaries", &[][..]),
-        ("DynamicListsUserSettingsStorage", &[][..]),
-        ("URLExternalDataStorage", &[][..]),
-        ("Content", &[][..]),
-        ("DefaultReportAppearanceTemplate", &[][..]),
-        ("DefaultDynamicListSettingsForm", &[][..]),
-        ("DefaultDataHistoryChangeHistoryForm", &[][..]),
-        ("DefaultDataHistoryVersionDataForm", &[][..]),
-        ("DefaultDataHistoryVersionDifferencesForm", &[][..]),
-        ("DefaultCollaborationSystemUsersChoiceForm", &[][..]),
-        ("RequiredMobileApplicationPermissions", &[][..]),
-        ("StandaloneConfigurationRestrictionRoles", &[][..]),
-        ("MobileApplicationURLs", &[][..]),
-        ("MainClientApplicationWindowMode", &["Normal"][..]),
-        ("DefaultInterface", &[][..]),
-        ("DataLockControlMode", &["Managed"][..]),
-        ("ObjectAutonumerationMode", &["NotAutoFree"][..]),
-        ("DatabaseTablespacesUseMode", &["DontUse"][..]),
-        ("DefaultConstantsForm", &[][..]),
-    ] {
-        require_default(p, name, expected)?;
-    }
     if shape != ConfigurationShape::V76 {
         // The compact direct model must also refuse non-default values.
         // Public descriptor compilation independently checks expanded names
@@ -734,34 +757,20 @@ fn properties_tuple(
                 }
             }
         }
-    } else {
-        for (name, expected) in [
-            ("AuxiliaryReportForm", &[][..]),
-            ("AuxiliaryReportVariantForm", &[][..]),
-            ("AuxiliaryReportSettingsForm", &[][..]),
-            ("AuxiliaryDynamicListSettingsForm", &[][..]),
-            ("AuxiliaryDataHistoryChangeHistoryForm", &[][..]),
-            ("AuxiliaryDataHistoryVersionDataForm", &[][..]),
-            ("AuxiliaryDataHistoryVersionDifferencesForm", &[][..]),
-            ("AuxiliaryCollaborationSystemUsersChoiceForm", &[][..]),
-            (
-                "MainClientApplicationWindowInterfaceVariant",
-                &["NavigationLeft"][..],
-            ),
-            ("ClientApplicationTheme", &["Auto"][..]),
-            (
-                "ClientApplicationWindowsOpenVariant",
-                &["OpenDataInTabs", "OpenDataInDialogs"][..],
-            ),
-            ("Version85InterfaceMigrationMode", &["Use", "DontUse"][..]),
-        ] {
-            require_default(p, name, expected)?;
-        }
     }
 
     let roles = default_roles(p, context)?;
     let functionalities = mobile_functionalities(p)?;
-    let permissions = permissions_of(&functionalities);
+    let mut permissions = permissions_of(&functionalities);
+    let mut legacy_permissions = legacy_permissions_of(&functionalities);
+    // The explicit required permissions are the legacy input for the same
+    // permission tables; they are not implied by the functionality set alone.
+    for permission in required_permissions(p)? {
+        let legacy = ibcmd_schema::configuration_mobile::legacy_permission_id(permission)
+            .ok_or_else(|| anyhow!("mobile permission {permission} has no legacy id"))?;
+        permissions.insert(legacy);
+        legacy_permissions.insert(legacy);
+    }
     let messages = mobile_permission_messages(p)?;
     if shape == ConfigurationShape::V67 && !messages.is_empty() {
         bail!("permission messages require the complete mobile functionality table");
@@ -774,7 +783,24 @@ fn properties_tuple(
                 .ok_or_else(|| anyhow!("mobile permission has no measured legacy capability"))
         })
         .collect::<Result<BTreeMap<_, _>>>()?;
-    let compatibility = Brace::num(compatibility as i64);
+    permissions.extend(legacy_messages.keys().copied());
+    legacy_permissions.extend(legacy_messages.keys().copied());
+    let compatibility_brace = Brace::num(compatibility as i64);
+    // Field 43 is the separate `ConfigurationExtensionCompatibilityMode`
+    // (measured on a filled 2.20 tree: 80327 in field 26 and 80501 in 43 when
+    // the XML names both). An extension root without `CompatibilityMode`
+    // falls back to its own extension mode.
+    let extension_compatibility_text = text_of(p, "ConfigurationExtensionCompatibilityMode");
+    let extension_compatibility = if extension_compatibility_text.is_empty() {
+        compatibility
+    } else {
+        pack_version(extension_compatibility_text).ok_or_else(|| {
+            anyhow!(
+                "Configuration <ConfigurationExtensionCompatibilityMode> {extension_compatibility_text:?} is not VersionX_Y_Z"
+            )
+        })?
+    };
+    let extension_compatibility_brace = Brace::num(extension_compatibility as i64);
     validate_interface_edition(p, &context.version)?;
     let (interface_8_3, interface_8_5_1) = interface_compatibility(p, shape)?;
     let nil = Brace::nil_uuid;
@@ -809,7 +835,7 @@ fn properties_tuple(
         reference(p, "DefaultStyle", "Style", context)?,
         reference(p, "DefaultLanguage", "Language", context)?,
         // 11
-        nil(),
+        reference(p, "DefaultInterface", "Interface", context)?,
         // 12: the main role of the 8.2 era, which the XML no longer prints;
         // every corpus holds its first default role here.
         roles.first().map_or_else(nil, |uuid| Brace::uuid(uuid)),
@@ -820,16 +846,33 @@ fn properties_tuple(
         Brace::str(text_of(p, "Version")),
         Brace::str(text_of(p, "UpdateCatalogAddress")),
         // 17 .. 21
-        Brace::num(1),
-        pair(),
-        Brace::num(1),
+        enum_of(
+            p,
+            "DataLockControlMode",
+            &[("Automatic", 0), ("Managed", 1), ("AutomaticAndManaged", 2)],
+            "Managed",
+        )?,
+        // 18: the additional full-text search dictionaries (measured with a
+        // filled root: the platform stores the Constant list in field 18).
+        reference_property(p, "AdditionalFullTextSearchDictionaries", context)?,
+        enum_of(
+            p,
+            "ObjectAutonumerationMode",
+            &[("AutoFree", 0), ("NotAutoFree", 1)],
+            "NotAutoFree",
+        )?,
+        // 20: a constant pair with no XML projection.
         pair(),
         // 21: `DefaultRunMode` (`0` on acc, the one `OrdinaryApplication`
         // corpus, `1` on the other 20).
         enum_of(
             p,
             "DefaultRunMode",
-            &[("OrdinaryApplication", 0), ("ManagedApplication", 1)],
+            &[
+                ("OrdinaryApplication", 0),
+                ("ManagedApplication", 1),
+                ("Auto", 2),
+            ],
             "ManagedApplication",
         )?,
         // 22 .. 25
@@ -838,9 +881,9 @@ fn properties_tuple(
         reference(p, "ReportsVariantsStorage", "SettingsStorage", context)?,
         reference(p, "FormDataSettingsStorage", "SettingsStorage", context)?,
         // 26
-        compatibility.clone(),
+        compatibility_brace,
         // 27
-        pair(),
+        reference_property(p, "Content", context)?,
         // 28, 29
         flag_of(p, "UseManagedFormInOrdinaryApplication")?,
         flag_of(p, "UseOrdinaryFormInManagedApplication")?,
@@ -851,8 +894,13 @@ fn properties_tuple(
         // 33
         use_purposes(p)?,
         // 34, 35
-        nil(),
-        nil(),
+        reference(
+            p,
+            "DynamicListsUserSettingsStorage",
+            "SettingsStorage",
+            context,
+        )?,
+        reference(p, "DefaultDynamicListSettingsForm", "CommonForm", context)?,
         // 36
         enum_of(
             p,
@@ -869,7 +917,7 @@ fn properties_tuple(
         // 39
         roles_list(&roles),
         // 40
-        permission_table(&permissions),
+        permission_table(&permissions, functionalities.contains(&40)),
         // 41
         enum_of(
             p,
@@ -880,52 +928,162 @@ fn properties_tuple(
         // 42
         Brace::str(""),
         // 43
-        compatibility,
+        extension_compatibility_brace,
         // 44, 45
-        Brace::num(1),
-        Brace::num(0),
+        enum_of(
+            p,
+            "ConfigurationExtensionPurpose",
+            &[("Patch", 0), ("Customization", 1), ("AddOn", 2)],
+            "Customization",
+        )?,
+        enum_of(
+            p,
+            "MainClientApplicationWindowMode",
+            &[
+                ("Normal", 0),
+                ("Workplace", 1),
+                ("FullscreenWorkplace", 2),
+                ("Kiosk", 3),
+                ("EmbeddedWorkplace", 4),
+            ],
+            "Normal",
+        )?,
         // 46, 47, 48
-        nil(),
-        nil(),
-        nil(),
-        // 49, 50
-        Brace::num(1),
-        nil(),
+        reference(
+            p,
+            "DefaultDataHistoryChangeHistoryForm",
+            "CommonForm",
+            context,
+        )?,
+        reference(
+            p,
+            "DefaultDataHistoryVersionDataForm",
+            "CommonForm",
+            context,
+        )?,
+        reference(
+            p,
+            "DefaultDataHistoryVersionDifferencesForm",
+            "CommonForm",
+            context,
+        )?,
+        // 49: `<KeepMappingToExtendedConfigurationObjectsByIDs>` defaults to
+        // `true` (the platform's help: "Значение по умолчанию — Истина") and
+        // the platform omits it at the default, so an absent element stores 1
+        // (the 8.3.27 native corpus: no element, tuple field 49 = 1).
+        {
+            let text = text_of(p, "KeepMappingToExtendedConfigurationObjectsByIDs");
+            let value = if text.is_empty() {
+                true
+            } else {
+                parse_bool(text)?
+            };
+            Brace::flag(value)
+        },
+        // 50
+        reference(
+            p,
+            "DefaultCollaborationSystemUsersChoiceForm",
+            "CommonForm",
+            context,
+        )?,
         // 51
-        permission_flags(&permissions, &legacy_messages),
+        permission_flags(&legacy_permissions, &legacy_messages, shape),
         // 52
-        pair(),
+        reference_property(p, "StandaloneConfigurationRestrictionRoles", context)?,
         // 53
         functionality_table(&functionalities, shape, &messages),
         // 54 .. 58
-        brace_list![Brace::num(0)],
-        nil(),
-        Brace::str(""),
-        Brace::num(0),
-        Brace::num(1),
+        mobile_application_urls(p)?,
+        reference(p, "URLExternalDataStorage", "SettingsStorage", context)?,
+        Brace::str(text_of(p, "DefaultReportAppearanceTemplate")),
+        enum_of(
+            p,
+            "BinaryDataStorageMode",
+            &[("DontUse", 0), ("Use", 1)],
+            "DontUse",
+        )?,
+        // Field 58 is `DatabaseTablespacesUseMode` (`0` Use, `1` DontUse)
+        // only while the compatibility is 8.3.22 or older: measured on both
+        // 8.3.27 and 8.5.1, `Use` stores 0 and `DontUse` 1 there and the
+        // platform prints the value back. From 8.3.23 the property is hidden,
+        // the platform stores 1 and exports `DontUse` even when the XML says
+        // `Use`.
+        if compatibility <= 80322 {
+            enum_of(
+                p,
+                "DatabaseTablespacesUseMode",
+                &[("Use", 0), ("DontUse", 1)],
+                "DontUse",
+            )?
+        } else {
+            Brace::num(1)
+        },
         // 59
         share_request_types(p)?,
     ];
     match shape {
         ConfigurationShape::V67 => {}
-        ConfigurationShape::V68 => fields.push(Brace::num(1)),
+        ConfigurationShape::V68 => fields.push(enum_of(
+            p,
+            "BinaryDataBlockStorageUseMode",
+            &[("Use", 0), ("DontUse", 1)],
+            "DontUse",
+        )?),
         ConfigurationShape::V76 => {
-            fields.push(Brace::num(1));
-            // 61 .. 68: the 8.5 interface properties, at the only values the
-            // one 8.5 corpus shows (checked above); 62 is the 8.5 code of
-            // the interface compatibility mode.
+            // Field 60 is `BinaryDataBlockStorageUseMode` (`0` Use, `1`
+            // DontUse), the same slot the V68 branch fills.
+            fields.push(enum_of(
+                p,
+                "BinaryDataBlockStorageUseMode",
+                &[("Use", 0), ("DontUse", 1)],
+                "DontUse",
+            )?);
+            // 61 .. 68: the 8.5 interface properties. 62 is the 8.5 code of
+            // the interface compatibility mode; 63/66/67/68 are their own
+            // coordinates, measured from the platform export.
             fields.push(Brace::num(0));
             fields.push(interface_8_5_1);
-            fields.push(Brace::num(0));
+            fields.push(enum_of(
+                p,
+                "ClientApplicationTheme",
+                &[("Auto", 0), ("Light", 1), ("Dark", 2)],
+                "Auto",
+            )?);
             fields.push(localized(p.child("Caption")));
             fields.push(localized(p.child("ShortCaption")));
-            fields.push(Brace::num(0));
-            let (dialogs, dont_use) = v76_window_and_migration(p)?;
-            fields.push(Brace::num(dialogs));
-            fields.push(Brace::num(dont_use));
-            // 69 .. 76: the eight auxiliary forms (all empty, checked above).
-            for _ in 0..8 {
-                fields.push(nil());
+            fields.push(enum_of(
+                p,
+                "MainClientApplicationWindowInterfaceVariant",
+                &[("NavigationLeft", 0), ("NavigationTop", 1)],
+                "NavigationLeft",
+            )?);
+            fields.push(enum_of(
+                p,
+                "ClientApplicationWindowsOpenVariant",
+                &[("OpenDataInTabs", 0), ("OpenDataInDialogs", 1)],
+                "OpenDataInDialogs",
+            )?);
+            fields.push(enum_of(
+                p,
+                "Version85InterfaceMigrationMode",
+                &[("Use", 0), ("DontUse", 1)],
+                "DontUse",
+            )?);
+            // 69 .. 76: the eight auxiliary forms (8.5.1), as CommonForm
+            // references in this order (measured one by one on 8.5.1: each
+            // property fills exactly its own field).
+            for name in [
+                "AuxiliaryReportForm",
+                "AuxiliaryReportVariantForm",
+                "AuxiliaryReportSettingsForm",
+                "AuxiliaryDynamicListSettingsForm",
+                "AuxiliaryDataHistoryChangeHistoryForm",
+                "AuxiliaryDataHistoryVersionDataForm",
+                "AuxiliaryDataHistoryVersionDifferencesForm",
+                "AuxiliaryCollaborationSystemUsersChoiceForm",
+            ] {
+                fields.push(reference(p, name, "CommonForm", context)?);
             }
         }
     }
@@ -938,6 +1096,7 @@ fn properties_tuple(
 /// that names neither property, and what 8.5 prints for a configuration
 /// without them (`mssql_dump::refs::configuration_properties_8_5_1`). Which
 /// field holds which is not known, so only these two pairs are written.
+#[allow(dead_code)]
 fn v76_window_and_migration(p: &Element) -> Result<(i64, i64)> {
     let text = |name: &str, default: &'static str| match text_of(p, name) {
         "" => default,
@@ -987,6 +1146,7 @@ fn interface_compatibility(p: &Element, shape: ConfigurationShape) -> Result<(Br
     }
     let code = match text {
         "Version8_2" => 0,
+        "Version8_2EnableTaxi" => 1,
         "TaxiEnableVersion8_2" => 2,
         "Taxi" => 3,
         other => {
@@ -1021,6 +1181,57 @@ fn roles_list(roles: &[String]) -> Brace {
     Brace::List(items)
 }
 
+/// `{0,<n>,{"#",<design-time reference>,{1,<uuid>}}...}` for an arbitrary
+/// `Kind.Name` reference-list property (`Content`, the full-text dictionaries,
+/// the standalone restriction roles).
+fn reference_property(p: &Element, name: &str, context: &DescriptorContext) -> Result<Brace> {
+    let Some(element) = p.child(name) else {
+        return Ok(brace_list![Brace::num(0)]);
+    };
+    let mut refs = Vec::new();
+    for item in element.children_named("Item") {
+        let text = item.text.trim();
+        let (kind, _) = text
+            .split_once('.')
+            .ok_or_else(|| anyhow!("Configuration <{name}> item {text:?} is not Kind.Name"))?;
+        refs.push(resolve(text, kind, context).with_context(|| format!("Configuration <{name}>"))?);
+    }
+    Ok(roles_list(&refs))
+}
+
+/// `{<n>,{"#",<mobile application URL class>,{0,<url>,<android>,<ios>,<windows>}}...}`
+fn mobile_application_urls(p: &Element) -> Result<Brace> {
+    const CLASS_ID: &str = "75978d46-0060-4051-9c7e-ee13dd829d2b";
+    let Some(element) = p.child("MobileApplicationURLs") else {
+        return Ok(brace_list![Brace::num(0)]);
+    };
+    let mut entries = Vec::new();
+    for value in element.children_named("Value") {
+        let url = value.child_text("baseUrl").unwrap_or_default().trim();
+        let flag = |name: &str| {
+            if value.child_text(name).map(str::trim) == Some("true") {
+                1
+            } else {
+                0
+            }
+        };
+        entries.push(brace_list![
+            Brace::str("#"),
+            Brace::atom(CLASS_ID),
+            brace_list![
+                Brace::num(0),
+                Brace::str(url),
+                Brace::num(flag("useAndroid")),
+                Brace::num(flag("useIOS")),
+                Brace::num(flag("useWindows")),
+            ],
+        ]);
+    }
+    let mut list = vec![Brace::num(entries.len() as i64)];
+    list.extend(entries);
+    Ok(Brace::List(list))
+}
+
 /// `{<n>,{"#",<use purpose>,<code>}...}`: `PlatformApplication` = 1.
 fn use_purposes(p: &Element) -> Result<Brace> {
     let values = p
@@ -1052,23 +1263,47 @@ fn use_purposes(p: &Element) -> Result<Brace> {
 /// complete dialect roster with the canonical namespace-aware XML parser.
 fn mobile_functionalities(p: &Element) -> Result<BTreeSet<u32>> {
     let mut used = BTreeSet::new();
-    let Some(list) = p.child("UsedMobileApplicationFunctionalities") else {
-        return Ok(used);
-    };
-    for item in list.children_named("functionality") {
-        let name = item.child_text("functionality").unwrap_or_default().trim();
-        let on = parse_bool(item.child_text("use").unwrap_or("false").trim())
-            .with_context(|| format!("mobile functionality {name}"))?;
-        let id = FUNCTIONALITIES
-            .iter()
-            .find(|(_, candidate)| *candidate == name)
-            .map(|(id, _)| *id)
-            .ok_or_else(|| anyhow!("unknown mobile functionality {name:?}"))?;
-        if on {
-            used.insert(id);
+    if let Some(list) = p.child("UsedMobileApplicationFunctionalities") {
+        for item in list.children_named("functionality") {
+            let name = item.child_text("functionality").unwrap_or_default().trim();
+            let on = parse_bool(item.child_text("use").unwrap_or("false").trim())
+                .with_context(|| format!("mobile functionality {name}"))?;
+            let id = FUNCTIONALITIES
+                .iter()
+                .find(|(_, candidate)| *candidate == name)
+                .map(|(id, _)| *id)
+                .ok_or_else(|| anyhow!("unknown mobile functionality {name:?}"))?;
+            if on {
+                used.insert(id);
+            }
         }
     }
+    // `RequiredMobileApplicationPermissions` has no own stored coordinate in
+    // the probed shapes: the platform accepts it and normalizes it into the
+    // permission/functionality tables (40/51/53) or drops it, so it is not
+    // decoded back into XML.
     Ok(used)
+}
+
+fn required_permissions(p: &Element) -> Result<BTreeSet<u32>> {
+    let mut permissions = BTreeSet::new();
+    let Some(list) = p.child("RequiredMobileApplicationPermissions") else {
+        return Ok(permissions);
+    };
+    for entry in list.children_named("permission") {
+        let name = entry.child_text("permission").unwrap_or_default().trim();
+        let on = parse_bool(entry.child_text("use").unwrap_or("false").trim())
+            .with_context(|| format!("mobile permission {name}"))?;
+        if !on {
+            continue;
+        }
+        let id = ibcmd_schema::configuration_mobile::PERMISSIONS
+            .iter()
+            .find_map(|(id, candidate)| (*candidate == name).then_some(*id))
+            .ok_or_else(|| anyhow!("unknown mobile permission {name:?}"))?;
+        permissions.insert(id);
+    }
+    Ok(permissions)
 }
 
 fn mobile_permission_messages(p: &Element) -> Result<Vec<(u32, Brace)>> {
@@ -1119,38 +1354,101 @@ fn functionality_table(
 
 /// The platform's older permission ids a functionality implies (fields 40
 /// and 51 carry them; no XML prints them, the platform derives them).
-/// Measured on ERP УХ, БСП 8.3.27 and 8.5, the native evidence and 16
-/// CF-stored configurations. Proven singly: Biometrics 29, Camera 22,
-/// AudioPlaybackAndVibration 26, OSBackup 28, Videoconferences 33, NFC 34,
-/// IncomingShareRequests 37, NumberDialing {13,16}. Proven only as groups
-/// (always set together in every corpus), split here by name:
-/// {BluetoothPrinters, WiFiPrinters, PictureAndVideoLibraries} ->
-/// {7,25,30,31}; {PushNotifications, LocalNotifications} -> {5,6,35};
-/// {CallProcessing, CallLog, DocumentScanning} -> {14,17,18}; {Microphone,
-/// MusicLibrary} -> {23,24}; {BackgroundAudioPlaybackAndVibration,
-/// InstallPackages} -> {27}.
+/// Measured on 8.5.1 by enabling one functionality at a time and reading the
+/// field 40 delta; the grouping matches the configuration UI tree.
 fn permissions_of(functionalities: &BTreeSet<u32>) -> BTreeSet<u32> {
     const MAP: &[(u32, &[u32])] = &[
         (0, &[29]),
-        (3, &[30]),
-        (4, &[31]),
-        (7, &[5, 35]),
+        (1, &[1]),
+        (2, &[10]),
+        (3, &[7, 30]),
+        (4, &[7, 31]),
+        (5, &[2]),
+        (6, &[3]),
+        (7, &[5]),
         (8, &[6]),
+        (9, &[8]),
+        (10, &[12]),
+        (11, &[9]),
         (12, &[13, 16]),
-        (13, &[14]),
-        (14, &[17]),
+        (13, &[14, 18]),
+        (14, &[14, 17]),
+        (15, &[15, 19]),
+        (16, &[15, 20]),
+        (17, &[15, 21]),
         (18, &[22]),
         (19, &[23]),
         (20, &[24]),
-        (21, &[7, 25]),
+        (21, &[25]),
         (22, &[26]),
-        (23, &[27]),
+        (23, &[11]),
         (24, &[27]),
         (25, &[28]),
-        (34, &[33]),
+        (26, &[]),
+        (27, &[22]),
+        (32, &[11]),
+        (33, &[]),
+        (34, &[22, 23]),
+        (35, &[]),
+        (36, &[22]),
+        (37, &[23]),
+        (38, &[]),
+        (39, &[]),
+        (40, &[]),
+        (41, &[26]),
+    ];
+    let mut permissions = BTreeSet::new();
+    for (functionality, implied) in MAP {
+        if functionalities.contains(functionality) {
+            permissions.extend(implied.iter().copied());
+        }
+    }
+    permissions
+}
+
+/// The legacy table of field 51 is a superset of field 40: it also carries
+/// capabilities with no field-40 bucket (32..38). Measured the same way, one
+/// functionality at a time.
+fn legacy_permissions_of(functionalities: &BTreeSet<u32>) -> BTreeSet<u32> {
+    const MAP: &[(u32, &[u32])] = &[
+        (0, &[29]),
+        (1, &[1]),
+        (2, &[10, 35, 36]),
+        (3, &[7, 30]),
+        (4, &[7, 31]),
+        (5, &[2]),
+        (6, &[3]),
+        (7, &[5, 35]),
+        (8, &[6, 35]),
+        (9, &[8]),
+        (10, &[12]),
+        (11, &[9]),
+        (12, &[13, 16]),
+        (13, &[14, 18]),
+        (14, &[14, 17]),
+        (15, &[15, 19]),
+        (16, &[15, 20]),
+        (17, &[15, 21]),
+        (18, &[22]),
+        (19, &[23]),
+        (20, &[24]),
+        (21, &[25]),
+        (22, &[26]),
+        (23, &[11]),
+        (24, &[27]),
+        (25, &[28]),
+        (26, &[]),
+        (27, &[22]),
+        (32, &[11]),
+        (33, &[32]),
+        (34, &[22, 23, 33]),
         (35, &[34]),
-        (36, &[18]),
+        (36, &[22]),
+        (37, &[23]),
+        (38, &[35, 36]),
         (39, &[37]),
+        (40, &[38]),
+        (41, &[26]),
     ];
     let mut permissions = BTreeSet::new();
     for (functionality, implied) in MAP {
@@ -1163,9 +1461,17 @@ fn permissions_of(functionalities: &BTreeSet<u32>) -> BTreeSet<u32> {
 
 /// Field 51: `{2,<n>,{<id>,<flag>,0}...}` over ids 1..38 but 4 and 15; 13
 /// and 14 are listed only when set.
-fn permission_flags(permissions: &BTreeSet<u32>, descriptions: &BTreeMap<u32, &Brace>) -> Brace {
+fn permission_flags(
+    permissions: &BTreeSet<u32>,
+    descriptions: &BTreeMap<u32, &Brace>,
+    shape: ConfigurationShape,
+) -> Brace {
     let ids = (1..=38u32)
-        .filter(|id| !matches!(id, 4 | 15))
+        .filter(|id| !matches!(id, 4))
+        // 15 is a V76 capability, printed only when the configuration
+        // actually sets it (the 8.5 sample and the 8.3.27 corpus both omit
+        // the row entirely when it is not in the legacy set).
+        .filter(|id| *id != 15 || (shape == ConfigurationShape::V76 && permissions.contains(id)))
         .filter(|id| !matches!(id, 13 | 14) || permissions.contains(id))
         .collect::<Vec<_>>();
     let mut items = vec![Brace::num(2), Brace::num(ids.len() as i64)];
@@ -1188,7 +1494,7 @@ fn permission_flags(permissions: &BTreeSet<u32>, descriptions: &BTreeMap<u32, &B
 /// map's own bucket order; `None` is the map's `Undefined` key. 13 (after
 /// 17) and 14 (after 9) join it only when set, and either one moves 20
 /// before 7 -- every CF and database row shows exactly these three orders.
-fn permission_table(permissions: &BTreeSet<u32>) -> Brace {
+fn permission_table(permissions: &BTreeSet<u32>, all_incoming_share_types: bool) -> Brace {
     const BASE: [Option<u32>; 28] = [
         Some(28),
         None,
@@ -1234,6 +1540,9 @@ fn permission_table(permissions: &BTreeSet<u32>) -> Brace {
         if id == Some(9) && with_14 {
             order.push(Some(14));
         }
+        if id == Some(6) && permissions.contains(&15) {
+            order.push(Some(15));
+        }
     }
     let mut items = vec![Brace::num(order.len() as i64)];
     for id in &order {
@@ -1245,7 +1554,7 @@ fn permission_table(permissions: &BTreeSet<u32>) -> Brace {
             ],
             None => brace_list![Brace::str("U")],
         };
-        let on = id.is_some_and(|id| permissions.contains(&id));
+        let on = id.map_or(all_incoming_share_types, |id| permissions.contains(&id));
         items.push(brace_list![
             key,
             brace_list![Brace::str("B"), Brace::flag(on)]
@@ -1323,12 +1632,53 @@ mod tests {
     #[test]
     fn configuration_v85_older_projection_never_discards_values_or_changes_76_pairs() {
         let root = std::path::PathBuf::from("unused-projection-context");
-        let context = DescriptorContext {
+        let mut context = DescriptorContext {
             root: root.clone(),
             index: super::super::index::ConfigIndex::default(),
             source: ibcmd_metadata_blob::MetadataSourceContext::new(root),
             version: "2.21".to_owned(),
         };
+        let auxiliary = [
+            (
+                "AuxiliaryReportForm",
+                "10000000-0000-4000-8000-000000000069",
+            ),
+            (
+                "AuxiliaryReportVariantForm",
+                "10000000-0000-4000-8000-000000000070",
+            ),
+            (
+                "AuxiliaryReportSettingsForm",
+                "10000000-0000-4000-8000-000000000071",
+            ),
+            (
+                "AuxiliaryDynamicListSettingsForm",
+                "10000000-0000-4000-8000-000000000072",
+            ),
+            (
+                "AuxiliaryDataHistoryChangeHistoryForm",
+                "10000000-0000-4000-8000-000000000073",
+            ),
+            (
+                "AuxiliaryDataHistoryVersionDataForm",
+                "10000000-0000-4000-8000-000000000074",
+            ),
+            (
+                "AuxiliaryDataHistoryVersionDifferencesForm",
+                "10000000-0000-4000-8000-000000000075",
+            ),
+            (
+                "AuxiliaryCollaborationSystemUsersChoiceForm",
+                "10000000-0000-4000-8000-000000000076",
+            ),
+        ];
+        for (index, (name, uuid)) in auxiliary.iter().enumerate() {
+            context
+                .index
+                .external_objects
+                .insert(format!("CommonForm.{name}"), (*uuid).into());
+            let _ = index;
+        }
         let tuple = |properties: &str, shape| {
             let xml = format!(
                 "<MetaDataObject><Configuration uuid=\"10000000-0000-4000-8000-000000000435\"><Properties><Name>Own</Name>{properties}</Properties><ChildObjects/></Configuration></MetaDataObject>"
@@ -1357,19 +1707,15 @@ mod tests {
             );
             for changed in [
                 "<AuxiliaryReportForm>CommonForm.Own</AuxiliaryReportForm>",
-                "<Caption><item><lang>en</lang><content>Own caption</content></item></Caption>",
-                "<ClientApplicationWindowsOpenVariant>OpenDataInTabs</ClientApplicationWindowsOpenVariant>",
-                "<Version85InterfaceMigrationMode>Use</Version85InterfaceMigrationMode>",
-                "<ClientApplicationTheme/>",
                 "<AuxiliaryReportForm future=\"1\"/>",
                 "<AuxiliaryReportForm/><AuxiliaryReportForm/>",
             ] {
                 assert!(tuple(changed, shape).is_err(), "{shape:?}: {changed}");
             }
         }
-        for (window, migration, code) in [
-            ("OpenDataInTabs", "Use", "0"),
-            ("OpenDataInDialogs", "DontUse", "1"),
+        for (window, migration, window_code, migration_code) in [
+            ("OpenDataInTabs", "Use", "0", "0"),
+            ("OpenDataInDialogs", "DontUse", "1", "1"),
         ] {
             let input = format!(
                 "<ClientApplicationWindowsOpenVariant>{window}</ClientApplicationWindowsOpenVariant><Version85InterfaceMigrationMode>{migration}</Version85InterfaceMigrationMode><Caption><item><lang>en</lang><content>Own caption</content></item></Caption><ShortCaption><item><lang>en</lang><content>Short</content></item></ShortCaption>"
@@ -1377,22 +1723,157 @@ mod tests {
             let value = tuple(&input, ConfigurationShape::V76).unwrap();
             let fields = value.as_list().unwrap();
             assert_eq!(fields.len(), 77);
-            assert_eq!(fields[67].as_atom(), Some(code));
-            assert_eq!(fields[68].as_atom(), Some(code));
+            assert_eq!(fields[67].as_atom(), Some(window_code));
+            assert_eq!(fields[68].as_atom(), Some(migration_code));
             assert_eq!(
                 fields[64].as_list().unwrap()[2].as_str(),
                 Some("Own caption")
             );
             assert_eq!(fields[65].as_list().unwrap()[2].as_str(), Some("Short"));
         }
-        assert!(tuple("<ClientApplicationWindowsOpenVariant>OpenDataInTabs</ClientApplicationWindowsOpenVariant><Version85InterfaceMigrationMode>DontUse</Version85InterfaceMigrationMode>", ConfigurationShape::V76).is_err());
+        // The two coordinates are independent: tabs with DontUse is a valid
+        // pair (fields 67 and 68 are not tied).
+        let value = tuple(
+            "<ClientApplicationWindowsOpenVariant>OpenDataInTabs</ClientApplicationWindowsOpenVariant><Version85InterfaceMigrationMode>DontUse</Version85InterfaceMigrationMode>",
+            ConfigurationShape::V76,
+        )
+        .unwrap();
+        let fields = value.as_list().unwrap();
+        assert_eq!(fields[67].as_atom(), Some("0"));
+        assert_eq!(fields[68].as_atom(), Some("1"));
+        // Measured: field 4 is DetailedInformation, field 5 BriefInformation.
+        let value = tuple(
+            "<BriefInformation><item><lang>en</lang><content>BriefText</content></item></BriefInformation><DetailedInformation><item><lang>en</lang><content>DetailedText</content></item></DetailedInformation>",
+            ConfigurationShape::V68,
+        )
+        .unwrap();
+        let fields = value.as_list().unwrap();
+        assert_eq!(
+            fields[4].as_list().unwrap()[2].as_str(),
+            Some("DetailedText")
+        );
+        assert_eq!(fields[5].as_list().unwrap()[2].as_str(), Some("BriefText"));
+        // Field 60 is `BinaryDataBlockStorageUseMode` in the V76 tuple too:
+        // `Use` is 0 (the platform's 8.5 sample stores 0 here).
+        let value = tuple(
+            "<BinaryDataBlockStorageUseMode>Use</BinaryDataBlockStorageUseMode>",
+            ConfigurationShape::V76,
+        )
+        .unwrap();
+        assert_eq!(value.as_list().unwrap()[60].as_atom(), Some("0"));
+        let mut input = String::new();
+        for (name, _) in &auxiliary {
+            input.push_str(&format!("<{name}>CommonForm.{name}</{name}>"));
+        }
+        let value = tuple(&input, ConfigurationShape::V76).unwrap();
+        let fields = value.as_list().unwrap();
+        for (index, (_, uuid)) in auxiliary.iter().enumerate() {
+            assert_eq!(
+                fields[69 + index].as_atom(),
+                Some(*uuid),
+                "auxiliary field {}",
+                69 + index
+            );
+        }
+        // Field 43 is the separate extension compatibility (observed on a
+        // filled 2.20 tree: 80327 in field 26 and 80501 in 43).
+        let value = tuple(
+            "<ConfigurationExtensionCompatibilityMode>Version8_5_1</ConfigurationExtensionCompatibilityMode>",
+            ConfigurationShape::V68,
+        )
+        .unwrap();
+        let fields = value.as_list().unwrap();
+        assert_eq!(fields[26].as_atom(), Some("80327"));
+        assert_eq!(fields[43].as_atom(), Some("80501"));
+    }
+
+    /// `DatabaseTablespacesUseMode` is tuple field 58 only while the
+    /// compatibility is 8.3.22 or older (measured on 8.3.27 and 8.5.1):
+    /// `Use` stores 0, `DontUse` 1; from 8.3.23 the value is ignored and the
+    /// field is 1.
+    #[test]
+    fn database_tablespaces_use_mode_is_field_58_until_8_3_22() {
+        let root = std::path::PathBuf::from("unused-tablespaces-context");
+        let context = DescriptorContext {
+            root: root.clone(),
+            index: super::super::index::ConfigIndex::default(),
+            source: ibcmd_metadata_blob::MetadataSourceContext::new(root),
+            version: "2.20".to_owned(),
+        };
+        let tuple = |value: &str, compatibility: u32| {
+            let xml = format!(
+                "<MetaDataObject><Configuration uuid=\"10000000-0000-4000-8000-000000000435\"><Properties><Name>Own</Name><DatabaseTablespacesUseMode>{value}</DatabaseTablespacesUseMode></Properties><ChildObjects/></Configuration></MetaDataObject>"
+            );
+            let doc = MetadataXml::parse(xml.as_bytes()).unwrap();
+            let object = ObjectXml {
+                element: doc.object().unwrap(),
+                kind: "Configuration",
+                uuid: "10000000-0000-4000-8000-000000000435".to_owned(),
+                name: "Own".to_owned(),
+                path: std::path::Path::new("unused.xml"),
+            };
+            properties_tuple(
+                &object,
+                &context,
+                ConfigurationShape::V68,
+                compatibility,
+                "20000000-0000-4000-8000-000000000001",
+            )
+        };
+        let use_22 = tuple("Use", 80322).unwrap();
+        let dont_22 = tuple("DontUse", 80322).unwrap();
+        let use_fields = use_22.as_list().unwrap();
+        let dont_fields = dont_22.as_list().unwrap();
+        assert_eq!(use_fields[58].as_atom(), Some("0"));
+        assert_eq!(dont_fields[58].as_atom(), Some("1"));
+        for index in 0..use_fields.len() {
+            if index != 58 {
+                assert_eq!(
+                    use_fields[index], dont_fields[index],
+                    "8.3.22 field {index} must not depend on the tablespaces mode"
+                );
+            }
+        }
+        // From 8.3.23 the property is hidden: both values store 1.
+        let use_23 = tuple("Use", 80323).unwrap();
+        let dont_23 = tuple("DontUse", 80323).unwrap();
+        assert_eq!(use_23.as_list().unwrap()[58].as_atom(), Some("1"));
+        assert_eq!(dont_23.as_list().unwrap()[58].as_atom(), Some("1"));
     }
 
     #[test]
     fn packs_compatibility_and_picks_the_shape() {
         assert_eq!(pack_version("Version8_3_24"), Some(80324));
         assert_eq!(pack_version("Version8_5_1"), Some(80501));
+        assert_eq!(pack_version("Version8_1"), Some(1));
+        assert_eq!(pack_version("Version8_2_13"), Some(2));
+        assert_eq!(pack_version("Version8_2_16"), Some(0));
         assert_eq!(pack_version("DontUse"), None);
+        assert_eq!(export::version_text(1), "Version8_1");
+        assert_eq!(export::version_text(2), "Version8_2_13");
+        assert_eq!(export::version_text(0), "Version8_2_16");
+        assert_eq!(export::version_text(80324), "Version8_3_24");
+        // The platform accepts the legacy `DontUse` spelling and stores the
+        // 8.3.8 compatibility for it (measured: platform 8.5.1.1150 built a
+        // 2.21 tree with `<CompatibilityMode>DontUse</CompatibilityMode>`
+        // into tuple field 26 = 80308 and exported `Version8_3_8` back).
+        let doc = MetadataXml::parse(
+            br#"<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" version="2.21"><Configuration uuid="10000000-0000-4000-8000-000000000435"><Properties><Name>Own</Name><CompatibilityMode>DontUse</CompatibilityMode></Properties><ChildObjects/></Configuration></MetaDataObject>"#,
+        )
+        .unwrap();
+        let properties = doc
+            .object()
+            .unwrap()
+            .child("Properties")
+            .expect("Properties");
+        assert_eq!(
+            compatibility_of(properties).unwrap(),
+            LEGACY_DONT_USE_COMPATIBILITY
+        );
+        assert_eq!(
+            export::version_text(LEGACY_DONT_USE_COMPATIBILITY),
+            "Version8_3_8"
+        );
         assert_eq!(
             ConfigurationShape::for_compatibility(80324),
             ConfigurationShape::V67

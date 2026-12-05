@@ -1,0 +1,4813 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "Document",
+  "objects": 199,
+  "excluded": 13,
+  "delta": [
+    {
+      "file": "Documents/Document_a45930722cb75b41ac5eff30e8bad916.xml",
+      "xml_path": "Document/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_1c7ea7daaa8e507891882aa94fac91d7.xml",
+      "xml_path": "Document/Properties/NumberType",
+      "left": "Number",
+      "right": "String"
+    },
+    {
+      "file": "Documents/Document_689d972ad0755c94bf32e5cfbcd518d1.xml",
+      "xml_path": "Document/Properties/NumberLength",
+      "left": "1",
+      "right": "5"
+    },
+    {
+      "file": "Documents/Document_91b21f5ad84057988dea38d13a46eb65.xml",
+      "xml_path": "Document/Properties/NumberLength",
+      "left": "5",
+      "right": "9"
+    },
+    {
+      "file": "Documents/Document_bdf7a360db9e513bae8290015ca8506f.xml",
+      "xml_path": "Document/Properties/NumberLength",
+      "left": "9",
+      "right": "50"
+    },
+    {
+      "file": "Documents/Document_59d0613feec55a29bec3b6887d820fd2.xml",
+      "xml_path": "Document/Properties/NumberAllowedLength",
+      "left": "Fixed",
+      "right": "Variable"
+    },
+    {
+      "file": "Documents/Document_59d03eed4a0a5f6cb69592c27a1c4f2f.xml",
+      "xml_path": "Document/Properties/NumberPeriodicity",
+      "left": "Nonperiodical",
+      "right": "Year"
+    },
+    {
+      "file": "Documents/Document_69cb6e573ca154ee853d2c0158c03e97.xml",
+      "xml_path": "Document/Properties/NumberPeriodicity",
+      "left": "Year",
+      "right": "Quarter"
+    },
+    {
+      "file": "Documents/Document_6fff414cbd52521fae29e65245671196.xml",
+      "xml_path": "Document/Properties/NumberPeriodicity",
+      "left": "Quarter",
+      "right": "Month"
+    },
+    {
+      "file": "Documents/Document_c2d5efdeca9e51248be7ddf4d80996ae.xml",
+      "xml_path": "Document/Properties/NumberPeriodicity",
+      "left": "Month",
+      "right": "Day"
+    },
+    {
+      "file": "Documents/Document_291d1f8abd4b5efc878b305df5203f83.xml",
+      "xml_path": "Document/Properties/CheckUnique",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_64916901eea65595a05d916d5e326ec5.xml",
+      "xml_path": "Document/Properties/Autonumbering",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_58a47cf5d4b455e3b91c01a684cd9d49.xml",
+      "xml_path": "Document/Properties/Characteristics",
+      "left": "empty",
+      "right": "<xr:Characteristic><xr:CharacteristicTypes from=\"\"><xr:KeyField>-1</xr:KeyField><xr:TypesFilterField>-1</xr:TypesFilterField><xr:TypesFilterValue xsi:nil=\"true\"/><xr:DataPathField>-1</xr:DataPathField><xr:MultipleValuesUseField>-1</xr:MultipleValuesUseField></xr:CharacteristicTypes><xr:CharacteristicValues from=\"\"><xr:ObjectField>-1</xr:ObjectField><xr:TypeField>-1</xr:TypeField><xr:ValueField>-1</xr:ValueField><xr:MultipleValuesKeyField>-1</xr:MultipleValuesKeyField><xr:MultipleValuesOrderField>-1</xr:MultipleValuesOrderField></xr:CharacteristicValues></xr:Characteristic>"
+    },
+    {
+      "file": "Documents/Document_60c0f91f95ff56c8825d457bed387ba8.xml",
+      "xml_path": "Document/Properties/CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_ccf42e4012875c088c297f728d10d87a.xml",
+      "xml_path": "Document/Properties/CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_3d06a5c2d9b65ce19ed70c182f66438e.xml",
+      "xml_path": "Document/Properties/SearchStringModeOnInputByString",
+      "left": "Begin",
+      "right": "AnyPart"
+    },
+    {
+      "file": "Documents/Document_bc02b36dc2335ace81169bee09c730b4.xml",
+      "xml_path": "Document/Properties/FullTextSearchOnInputByString",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_2bb6f99ab9ff5f2f9dcddab34c780cec.xml",
+      "xml_path": "Document/Properties/ChoiceDataGetModeOnInputByString",
+      "left": "Directly",
+      "right": "Background"
+    },
+    {
+      "file": "Documents/Document_43eeb28bf1045df1a2299f864188ac37.xml",
+      "xml_path": "Document/Properties/Posting",
+      "left": "Allow",
+      "right": "Deny"
+    },
+    {
+      "file": "Documents/Document_13c670693a915b2c89e2305bee203033.xml",
+      "xml_path": "Document/Properties/RealTimePosting",
+      "left": "Allow",
+      "right": "Deny"
+    },
+    {
+      "file": "Documents/Document_503a5b06b28a57c5ad76e6f95d68472b.xml",
+      "xml_path": "Document/Properties/RegisterRecordsDeletion",
+      "left": "AutoDeleteOnUnpost",
+      "right": "AutoDelete"
+    },
+    {
+      "file": "Documents/Document_f9cde1c0b6455b97aedeacae055e8a48.xml",
+      "xml_path": "Document/Properties/RegisterRecordsDeletion",
+      "left": "AutoDelete",
+      "right": "AutoDeleteOff"
+    },
+    {
+      "file": "Documents/Document_181ef7fea5cf56b2886e53b0acdace13.xml",
+      "xml_path": "Document/Properties/RegisterRecordsWritingOnPost",
+      "left": "WriteSelected",
+      "right": "WriteModified"
+    },
+    {
+      "file": "Documents/Document_55fc997d42e556c5a0de04a942d2a8f1.xml",
+      "xml_path": "Document/Properties/SequenceFilling",
+      "left": "AutoFill",
+      "right": "AutoFillOff"
+    },
+    {
+      "file": "Documents/Document_86467c00d09e5fae9f687800a3c2f12e.xml",
+      "xml_path": "Document/Properties/PostInPrivilegedMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_945794bd418f51828158f784d9b6954b.xml",
+      "xml_path": "Document/Properties/UnpostInPrivilegedMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_6e7354ccedec5e01a87b08275c2851a0.xml",
+      "xml_path": "Document/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_aaeb15926e01531aa685a7be847cba92.xml",
+      "xml_path": "Document/Properties/DataLockControlMode",
+      "left": "Automatic",
+      "right": "Managed"
+    },
+    {
+      "file": "Documents/Document_9040f9caa48057cfb6ea62274588bb5c.xml",
+      "xml_path": "Document/Properties/DataLockControlMode",
+      "left": "Managed",
+      "right": "AutomaticAndManaged"
+    },
+    {
+      "file": "Documents/Document_350776b1f2095dd1bb5eb291ab06d0db.xml",
+      "xml_path": "Document/Properties/FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_b7840f730b4d5dafac8d73138cc659fd.xml",
+      "xml_path": "Document/Properties/ObjectPresentation",
+      "left": "empty",
+      "right": "ObjectPresentation"
+    },
+    {
+      "file": "Documents/Document_c7ced9bc32b9553f8dd6c03828daf4d5.xml",
+      "xml_path": "Document/Properties/ExtendedObjectPresentation",
+      "left": "empty",
+      "right": "ExtendedObjectPresentation"
+    },
+    {
+      "file": "Documents/Document_6ea1f37da601582fa73ce2f08adb96a9.xml",
+      "xml_path": "Document/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "file": "Documents/Document_e1905fc4444d5bef8f6dddba210d86a9.xml",
+      "xml_path": "Document/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "file": "Documents/Document_915616e91b8859f09a6918a982ab78b7.xml",
+      "xml_path": "Document/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "file": "Documents/Document_57d1c0325a02550f9870b09e2436a2e0.xml",
+      "xml_path": "Document/Properties/ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_fe1de6f84427507cbe88b8d90296142a.xml",
+      "xml_path": "Document/Properties/DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_2afde123540d54059d1aab0e76e7b0df.xml",
+      "xml_path": "Document/Properties/UpdateDataHistoryImmediatelyAfterWrite",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_b5396232b98b59dbbc6575666b3362c3.xml",
+      "xml_path": "Document/Properties/ExecuteAfterWriteDataHistoryVersionProcessing",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_9735ff5525d15f4b988f627fe82c7f72.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "Documents/Document_c7b132badaf45f8aaf37cce6e9aa997d.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_5bd93ccefb0150c2bf2631df215d3acc.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_d868ca4dc43f57458269a0e273a5b7d5.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "Documents/Document_586791fe81d35851a0ee5b3d2e9347f0.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_b28f8b9584e25b1eaaa5d80a50a99c3b.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_8efa69062f28540683d5c7b37198c156.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_be599caf37e151bd926ef8ece08164b6.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "file": "Documents/Document_e6c5a3729f70567bbe9ebf99cffb1099.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_ad7fa026227a5c68b51cb10a07cc4e75.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_62dff1a760895aada7c37b50305780f4.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_7c683674283d53428842819f153993ee.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_accd859f60d35fcda96e14e842ab387a.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_954d73c1c7205838a390c0d83b982100.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_efe7df47648c5ce7b319e9feccb512e3.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_d58ebeda65e051e484c22f5e8617d082.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_9734c4b2de45549ab89e715c367ba84f.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "Documents/Document_e6c1177a652855bfbb41bb6df2b1c1a5.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "Documents/Document_7d494f45aaf85b54a641bcca335bf59f.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "Documents/Document_d2a5abe183b8574ea12957ecadacbc6c.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_20bdca3826ef5dd79bdca0ac60b02a35.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_f28123068f76595eb640bfb6bb8fdb3e.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_b6a881a88e1e5652b2ce3fa9b0f3b9e2.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_6fb056b8b0e85a6bb13a499f77c0b609.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_94cf304e41845fbeb3317a5d4023b532.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_49dd25381c8f56eaa14c2cfa8715b813.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_50a421ee5ded57fabaaed2d2237ae01f.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_11813b4576c654f5aad71fd1de7380cb.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_d604d74f6c9c51c6a5ff604323b3d065.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_61c32344af5b573181148ff1764c8836.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_6c6f31e87f9f5657acf65b1978ec854d.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "Documents/Document_31c276373e015e6c8972149a358e1837.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Posted.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "Documents/Document_0ba3ba96b7d255f896c9d90ffc2966c3.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "Documents/Document_b7ca102e43d15324ba24d6b55354ae48.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_8fd6e924574254f382d0385f1fa78bd0.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_ed95cde153645aeeb41206c5f8e82e95.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "Documents/Document_87ea7907e1cd5e3fa39c2fa13798d400.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_63bcdb85370b5cc9b95ecc4c1cb30436.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_94517075616e5a17bd8bce576dc99986.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_21279e67a163579fa41de673fce911ad.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "file": "Documents/Document_38d61759b001580d80323bb3e430845f.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_0faab5200c065eb4adc5e8735653b08e.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_126164bc800b507fae6bb562bb93b2e1.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_80bae71f6eab53ba99d01e71a6d990e6.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_365ccf2fa3045cf9834f7ff672f8344b.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_5939df69165f5a17b7b3fc22f2b84379.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_d48a1130ac5353f087bc6832653cb5e4.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_add52b08c9bb575ea3c192dc92ab0795.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_5dc8f1c37796576d89c0eee2e370c8a8.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "Documents/Document_cc10f932fa69506d861ed5301a1eed10.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "Documents/Document_cc0e11e7e8b85ffe9595bcb1e80c3ca3.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "Documents/Document_bc404208def452e3bc939326fe0fbe96.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_3ef8b5a276785a25904b403ed5460531.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_bef68f0168ab5e53a369a3fb23243b5b.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_217f86b636bf5e76a6be8c29f27fb7ee.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_8cec47f877e350c180fcf006135d0f84.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_ef6b2821688e5ff89f7e366b56865dc3.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_bbeebe322f6758abb6b5519c35c7a09e.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_fca631c89e2b55ca94597c2fdcdfbd2e.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_b38a01c536b651588db07585c2deb0f5.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_0d4c4d536dd15576a9c8e35be770069a.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_c75802ba476f5d0fb0090f5194b67cc2.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_102ccdccc3c355ce8af35d87f4fc0b78.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "Documents/Document_588baa78ea1052c5b7e490e09f23d83b.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "Documents/Document_724f906cd5355c37961ea8f9a14fddd2.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "Documents/Document_92f3964f2c5757988404aaa7a3218d48.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_ab3794b57b24564ead0a48d4f39abab2.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_d7383e291e795a4fa21c1891f9e15ca2.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "Documents/Document_6ce4ae3b783752de8bc58fc97e9d8bef.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_60aa778f95b859d38e1be174c5f5e5e4.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_ae0d4047f9a4534096c5ed9a17df3ddc.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_d4e8515fef9a53a09c68b9f05e579431.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "file": "Documents/Document_b89301fea04c5729a3b7320b2275f7a8.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_4bfe52f71ae05092950b9e3b9fec5865.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_68ffc01f724a595aa6caea9e6515792d.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_45cd62a6ba195cff8a9d9f0ddf78d920.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_652c2db04d4b518b809d78b02c32a2d1.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_dca584810ea55243b44ade66f27a8fdd.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_936795369c9b552194ba621cb42fd864.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_a686c19568475a4aa65e9d91f493177b.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_7fd3deaf62e15ca09695e7c7c526b856.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "Documents/Document_8f2c7fe5423e5de280bc55b9fbda2585.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "Documents/Document_8c65f7bd6e3756848e9d5cffb3ddd8a5.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "Documents/Document_6564203d2a9e5aee99b595bead8a07b0.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_410aa5e5b6635e85b00b1bd221aa27a5.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_45b89f87d39152b9bd38351ba1d63ccf.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_201850ff1fef59f392048fa71788d921.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_5a2583be601452969b945bf524afec09.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_855d5d16bf1b568f92b1c3622ca5d878.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_4f7ead14da7f5459b62230d883fb0764.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_b303313e2de357a6bbedd465deedf4ee.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_8e62933cf8375b9782475c2c78b404a9.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_0da6bdcb3f0b53f4add452a30924330d.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_a40a1b9f9940550fa3b47e2b60704006.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_6caee6ae85b054e7926810abff996e6a.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "Documents/Document_69142b9e2e395554a3b3032592b33997.xml",
+      "xml_path": "Document/Properties/StandardAttributes.DeletionMark.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "Documents/Document_7f5961ef6a475c3590849ce3c7a84bfd.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "Documents/Document_4fb126bd21685858bc8a3539f4cff7a8.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_12d6a50bd16b5508ba8e6a97f1d9512d.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_23116f03b2025f5e8d7b7cca5cd71de3.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "Documents/Document_619e0232acbb50759e3e9b948ef78663.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_cf7aa12880935a129d5ae36af1c3ddfc.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_929f3d5eec1b5e51865b7eb50fae0dcc.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_a655525d15be58118f6bcb248c5e48cc.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "file": "Documents/Document_1c3680a324b751c0b132c41de5be1b20.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_9c999e3a5808589b82e76417f42fc2e2.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_40ffba0f90e0500d8e82003a47c3347c.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_85c665bcb0aa506899b2a2b53d33e0e7.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_88d15676ee505f72b5b276ba0c57d9ee.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_ef7e9c4abe1c54b0a230628e1269d9ab.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_c389951f0d955adea183f8c76e34f425.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_0913c168ff0c5ae6b24e6cb551e0dbf6.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_87ba448aba095c28b5e81bdf91ff1abe.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "Documents/Document_b41dd4e9f18b50bdb10b9bb8e4b09d2e.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "Documents/Document_1abd6e47f1cd5a2ca20913d8dafd6216.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "Documents/Document_c48bb06730da5504beb6c65a968b82cd.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_54467560a00b5887bbeacbd05d1f6be3.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_548106f1f5c959d59df704276e49d6dd.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_880c5060874c5b638c19f0fd5441a810.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_93993b5d71655cbeb0e7b148686bb1a9.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_2a7d8097fe9853cf88238c45db48056d.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_e2a686d9bc8a545e9a36f2da4253be98.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_370fc6d53be55a239fe4daea8184c956.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_8f86c4df19dc5ddf9de220cbc670bd1e.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_95ae9d2638275765808926af26cdfb8a.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_ad50a3fd85fd58dc9e62d353739f60ed.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_deb93828772f5b0d86c9790803d83d2d.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "Documents/Document_50fc31808f3f5c9d99d2cdeafe528255.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Date.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "Documents/Document_5808a28047ba5a83bc03d925e321d9e8.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "Documents/Document_9718c396ef3754238af3ad23a6520fe8.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_a6efadb5d78b53609ad7337c5e4ade64.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_aa4990c925f45accb2a72ca2243b2fd5.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "Documents/Document_e05badc91fb55957b36c82f787b41c15.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_ae50971f48ad56b49c97e1caa837ac44.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_ce8780c2520e5121be92f9873016c22f.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_4524d4fb008050679c161c7bc22ae111.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">Document.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "file": "Documents/Document_b0786a69fdfd5932b15b875a100e7d0e.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_44c8c645ff0e51d5a0b6f10d1e29c522.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_772187e960b85481b30a5008f90d7513.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "Documents/Document_dc0369926db05e6bb78448dea5050484.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_70fefe534d575f88bb945662019f9f7b.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_3fb1bc46d592580eb5a00ccb4c6ef595.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>Document.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "file": "Documents/Document_d7756be0f42057798e0c682f3c6c5158.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_2b5653da7171517ab41ab2e5bc441b06.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_7b1b3e1f38ab52a4af491f2cb81a3a91.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "Documents/Document_b15df23c88205a07abacc834df026608.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "Documents/Document_ad1a564f2024551a833fbcdaecf4d98c.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "Documents/Document_8de2246f982e550085ff3d2c554118f8.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_6796afe1066650feac3f8539c6ff3f5f.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_001589da43ac5438bc9f126205aec022.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_4ee823ec7b055ffeb3fab1fc0ce53352.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "Documents/Document_c9b7dca61245525a9135ce5f7d531d26.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Documents/Document_34c24b2e1762554fb373b7106891392d.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_f3daaaaf4b995cf8801f3cdbcd238f7b.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "Documents/Document_1cabfbf91e61545e9293d4710d3f38ec.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_4546bb2af3e25293b4d09c4dc0d920e7.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_a3fdc665f8b65e7cae6186e6badf49ff.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "Documents/Document_ecd99d2707cd573185b5c8cb79f46b62.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "Documents/Document_f031280c08255666b01669fd8e711c73.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "Documents/Document_2170293aa87653b9a3d74ae2794a659b.xml",
+      "xml_path": "Document/Properties/StandardAttributes.Number.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 199,
+    "properties": [
+      {
+        "object": "Документ.Document_001589da43ac5438bc9f126205aec022",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "Документ.Document_0913c168ff0c5ae6b24e6cb551e0dbf6",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "Документ.Document_0ba3ba96b7d255f896c9d90ffc2966c3",
+        "property": "Подсказка"
+      },
+      {
+        "object": "Документ.Document_0d4c4d536dd15576a9c8e35be770069a",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "Документ.Document_0da6bdcb3f0b53f4add452a30924330d",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "Документ.Document_0faab5200c065eb4adc5e8735653b08e",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_102ccdccc3c355ce8af35d87f4fc0b78",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Документ.Document_11813b4576c654f5aad71fd1de7380cb",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Документ.Document_126164bc800b507fae6bb562bb93b2e1",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_12d6a50bd16b5508ba8e6a97f1d9512d",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Документ.Document_13c670693a915b2c89e2305bee203033",
+        "property": "Оперативное проведение"
+      },
+      {
+        "object": "Документ.Document_181ef7fea5cf56b2886e53b0acdace13",
+        "property": "Запись движений при проведении"
+      },
+      {
+        "object": "Документ.Document_1abd6e47f1cd5a2ca20913d8dafd6216",
+        "property": "Маска"
+      },
+      {
+        "object": "Документ.Document_1c3680a324b751c0b132c41de5be1b20",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_1c7ea7daaa8e507891882aa94fac91d7",
+        "property": "Тип номера"
+      },
+      {
+        "object": "Документ.Document_1cabfbf91e61545e9293d4710d3f38ec",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Документ.Document_201850ff1fef59f392048fa71788d921",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "Документ.Document_20bdca3826ef5dd79bdca0ac60b02a35",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "Документ.Document_21279e67a163579fa41de673fce911ad",
+        "property": "СвязиПараметровВыбора"
+      },
+      {
+        "object": "Документ.Document_2170293aa87653b9a3d74ae2794a659b",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Документ.Document_217f86b636bf5e76a6be8c29f27fb7ee",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "Документ.Document_23116f03b2025f5e8d7b7cca5cd71de3",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "Документ.Document_291d1f8abd4b5efc878b305df5203f83",
+        "property": "Контроль уникальности"
+      },
+      {
+        "object": "Документ.Document_2a7d8097fe9853cf88238c45db48056d",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Документ.Document_2afde123540d54059d1aab0e76e7b0df",
+        "property": "Обновлять историю данных сразу после записи"
+      },
+      {
+        "object": "Документ.Document_2b5653da7171517ab41ab2e5bc441b06",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "Документ.Document_2bb6f99ab9ff5f2f9dcddab34c780cec",
+        "property": "Режим получения данных выбора при вводе по строке"
+      },
+      {
+        "object": "Документ.Document_31c276373e015e6c8972149a358e1837",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Документ.Document_34c24b2e1762554fb373b7106891392d",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Документ.Document_350776b1f2095dd1bb5eb291ab06d0db",
+        "property": "Полнотекстовый поиск"
+      },
+      {
+        "object": "Документ.Document_365ccf2fa3045cf9834f7ff672f8344b",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_370fc6d53be55a239fe4daea8184c956",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Документ.Document_38d61759b001580d80323bb3e430845f",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_3d06a5c2d9b65ce19ed70c182f66438e",
+        "property": "Способ поиска строки при вводе по строке"
+      },
+      {
+        "object": "Документ.Document_3ef8b5a276785a25904b403ed5460531",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "Документ.Document_3fb1bc46d592580eb5a00ccb4c6ef595",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_40ffba0f90e0500d8e82003a47c3347c",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_410aa5e5b6635e85b00b1bd221aa27a5",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "Документ.Document_43eeb28bf1045df1a2299f864188ac37",
+        "property": "Проведение"
+      },
+      {
+        "object": "Документ.Document_44c8c645ff0e51d5a0b6f10d1e29c522",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_4524d4fb008050679c161c7bc22ae111",
+        "property": "СвязиПараметровВыбора"
+      },
+      {
+        "object": "Документ.Document_4546bb2af3e25293b4d09c4dc0d920e7",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Документ.Document_45b89f87d39152b9bd38351ba1d63ccf",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "Документ.Document_45cd62a6ba195cff8a9d9f0ddf78d920",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_49dd25381c8f56eaa14c2cfa8715b813",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Документ.Document_4bfe52f71ae05092950b9e3b9fec5865",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_4ee823ec7b055ffeb3fab1fc0ce53352",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "Документ.Document_4f7ead14da7f5459b62230d883fb0764",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Документ.Document_4fb126bd21685858bc8a3539f4cff7a8",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Документ.Document_503a5b06b28a57c5ad76e6f95d68472b",
+        "property": "Удаление движений"
+      },
+      {
+        "object": "Документ.Document_50a421ee5ded57fabaaed2d2237ae01f",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Документ.Document_50fc31808f3f5c9d99d2cdeafe528255",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Документ.Document_54467560a00b5887bbeacbd05d1f6be3",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "Документ.Document_548106f1f5c959d59df704276e49d6dd",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "Документ.Document_55fc997d42e556c5a0de04a942d2a8f1",
+        "property": "Заполнение последовательностей"
+      },
+      {
+        "object": "Документ.Document_57d1c0325a02550f9870b09e2436a2e0",
+        "property": "История выбора при вводе"
+      },
+      {
+        "object": "Документ.Document_5808a28047ba5a83bc03d925e321d9e8",
+        "property": "Подсказка"
+      },
+      {
+        "object": "Документ.Document_586791fe81d35851a0ee5b3d2e9347f0",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Документ.Document_588baa78ea1052c5b7e490e09f23d83b",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Документ.Document_58a47cf5d4b455e3b91c01a684cd9d49",
+        "property": "Характеристики"
+      },
+      {
+        "object": "Документ.Document_5939df69165f5a17b7b3fc22f2b84379",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_59d03eed4a0a5f6cb69592c27a1c4f2f",
+        "property": "Периодичность"
+      },
+      {
+        "object": "Документ.Document_59d0613feec55a29bec3b6887d820fd2",
+        "property": "Допустимая длина номера"
+      },
+      {
+        "object": "Документ.Document_5a2583be601452969b945bf524afec09",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "Документ.Document_5bd93ccefb0150c2bf2631df215d3acc",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Документ.Document_5dc8f1c37796576d89c0eee2e370c8a8",
+        "property": "Формат"
+      },
+      {
+        "object": "Документ.Document_60aa778f95b859d38e1be174c5f5e5e4",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Документ.Document_60c0f91f95ff56c8825d457bed387ba8",
+        "property": "Создание при вводе"
+      },
+      {
+        "object": "Документ.Document_619e0232acbb50759e3e9b948ef78663",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Документ.Document_61c32344af5b573181148ff1764c8836",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "Документ.Document_62dff1a760895aada7c37b50305780f4",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_63bcdb85370b5cc9b95ecc4c1cb30436",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Документ.Document_64916901eea65595a05d916d5e326ec5",
+        "property": "Автонумерация"
+      },
+      {
+        "object": "Документ.Document_652c2db04d4b518b809d78b02c32a2d1",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_6564203d2a9e5aee99b595bead8a07b0",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "Документ.Document_6796afe1066650feac3f8539c6ff3f5f",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "Документ.Document_689d972ad0755c94bf32e5cfbcd518d1",
+        "property": "Длина номера"
+      },
+      {
+        "object": "Документ.Document_68ffc01f724a595aa6caea9e6515792d",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_69142b9e2e395554a3b3032592b33997",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Документ.Document_69cb6e573ca154ee853d2c0158c03e97",
+        "property": "Периодичность"
+      },
+      {
+        "object": "Документ.Document_6c6f31e87f9f5657acf65b1978ec854d",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Документ.Document_6caee6ae85b054e7926810abff996e6a",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Документ.Document_6ce4ae3b783752de8bc58fc97e9d8bef",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Документ.Document_6e7354ccedec5e01a87b08275c2851a0",
+        "property": "Включать в содержание справки"
+      },
+      {
+        "object": "Документ.Document_6ea1f37da601582fa73ce2f08adb96a9",
+        "property": "Представление списка"
+      },
+      {
+        "object": "Документ.Document_6fb056b8b0e85a6bb13a499f77c0b609",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "Документ.Document_6fff414cbd52521fae29e65245671196",
+        "property": "Периодичность"
+      },
+      {
+        "object": "Документ.Document_70fefe534d575f88bb945662019f9f7b",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_724f906cd5355c37961ea8f9a14fddd2",
+        "property": "Подсказка"
+      },
+      {
+        "object": "Документ.Document_772187e960b85481b30a5008f90d7513",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_7b1b3e1f38ab52a4af491f2cb81a3a91",
+        "property": "Формат"
+      },
+      {
+        "object": "Документ.Document_7c683674283d53428842819f153993ee",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_7d494f45aaf85b54a641bcca335bf59f",
+        "property": "Маска"
+      },
+      {
+        "object": "Документ.Document_7f5961ef6a475c3590849ce3c7a84bfd",
+        "property": "Подсказка"
+      },
+      {
+        "object": "Документ.Document_7fd3deaf62e15ca09695e7c7c526b856",
+        "property": "Формат"
+      },
+      {
+        "object": "Документ.Document_80bae71f6eab53ba99d01e71a6d990e6",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_855d5d16bf1b568f92b1c3622ca5d878",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Документ.Document_85c665bcb0aa506899b2a2b53d33e0e7",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_86467c00d09e5fae9f687800a3c2f12e",
+        "property": "Прив. режим при проведении"
+      },
+      {
+        "object": "Документ.Document_87ba448aba095c28b5e81bdf91ff1abe",
+        "property": "Формат"
+      },
+      {
+        "object": "Документ.Document_87ea7907e1cd5e3fa39c2fa13798d400",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Документ.Document_880c5060874c5b638c19f0fd5441a810",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "Документ.Document_88d15676ee505f72b5b276ba0c57d9ee",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_8c65f7bd6e3756848e9d5cffb3ddd8a5",
+        "property": "Маска"
+      },
+      {
+        "object": "Документ.Document_8cec47f877e350c180fcf006135d0f84",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "Документ.Document_8de2246f982e550085ff3d2c554118f8",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "Документ.Document_8e62933cf8375b9782475c2c78b404a9",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Документ.Document_8efa69062f28540683d5c7b37198c156",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "Документ.Document_8f2c7fe5423e5de280bc55b9fbda2585",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "Документ.Document_8f86c4df19dc5ddf9de220cbc670bd1e",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Документ.Document_8fd6e924574254f382d0385f1fa78bd0",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Документ.Document_9040f9caa48057cfb6ea62274588bb5c",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "Документ.Document_915616e91b8859f09a6918a982ab78b7",
+        "property": "Пояснение"
+      },
+      {
+        "object": "Документ.Document_91b21f5ad84057988dea38d13a46eb65",
+        "property": "Длина номера"
+      },
+      {
+        "object": "Документ.Document_929f3d5eec1b5e51865b7eb50fae0dcc",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "Документ.Document_92f3964f2c5757988404aaa7a3218d48",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Документ.Document_936795369c9b552194ba621cb42fd864",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "Документ.Document_93993b5d71655cbeb0e7b148686bb1a9",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "Документ.Document_94517075616e5a17bd8bce576dc99986",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "Документ.Document_945794bd418f51828158f784d9b6954b",
+        "property": "Прив. режим при отмене проведения"
+      },
+      {
+        "object": "Документ.Document_94cf304e41845fbeb3317a5d4023b532",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Документ.Document_954d73c1c7205838a390c0d83b982100",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_95ae9d2638275765808926af26cdfb8a",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "Документ.Document_9718c396ef3754238af3ad23a6520fe8",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Документ.Document_9734c4b2de45549ab89e715c367ba84f",
+        "property": "Формат"
+      },
+      {
+        "object": "Документ.Document_9735ff5525d15f4b988f627fe82c7f72",
+        "property": "Подсказка"
+      },
+      {
+        "object": "Документ.Document_9c999e3a5808589b82e76417f42fc2e2",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_a3fdc665f8b65e7cae6186e6badf49ff",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "Документ.Document_a40a1b9f9940550fa3b47e2b60704006",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "Документ.Document_a45930722cb75b41ac5eff30e8bad916",
+        "property": "Использовать стандартные команды"
+      },
+      {
+        "object": "Документ.Document_a655525d15be58118f6bcb248c5e48cc",
+        "property": "СвязиПараметровВыбора"
+      },
+      {
+        "object": "Документ.Document_a686c19568475a4aa65e9d91f493177b",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "Документ.Document_a6efadb5d78b53609ad7337c5e4ade64",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Документ.Document_aa4990c925f45accb2a72ca2243b2fd5",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "Документ.Document_aaeb15926e01531aa685a7be847cba92",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "Документ.Document_ab3794b57b24564ead0a48d4f39abab2",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Документ.Document_accd859f60d35fcda96e14e842ab387a",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_ad1a564f2024551a833fbcdaecf4d98c",
+        "property": "Маска"
+      },
+      {
+        "object": "Документ.Document_ad50a3fd85fd58dc9e62d353739f60ed",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "Документ.Document_ad7fa026227a5c68b51cb10a07cc4e75",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_add52b08c9bb575ea3c192dc92ab0795",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "Документ.Document_ae0d4047f9a4534096c5ed9a17df3ddc",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "Документ.Document_ae50971f48ad56b49c97e1caa837ac44",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Документ.Document_b0786a69fdfd5932b15b875a100e7d0e",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_b15df23c88205a07abacc834df026608",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "Документ.Document_b28f8b9584e25b1eaaa5d80a50a99c3b",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Документ.Document_b303313e2de357a6bbedd465deedf4ee",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Документ.Document_b38a01c536b651588db07585c2deb0f5",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Документ.Document_b41dd4e9f18b50bdb10b9bb8e4b09d2e",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "Документ.Document_b5396232b98b59dbbc6575666b3362c3",
+        "property": "Выполнять обработку после записи версии истории данных"
+      },
+      {
+        "object": "Документ.Document_b6a881a88e1e5652b2ce3fa9b0f3b9e2",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "Документ.Document_b7840f730b4d5dafac8d73138cc659fd",
+        "property": "Представление объекта"
+      },
+      {
+        "object": "Документ.Document_b7ca102e43d15324ba24d6b55354ae48",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Документ.Document_b89301fea04c5729a3b7320b2275f7a8",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_bbeebe322f6758abb6b5519c35c7a09e",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Документ.Document_bc02b36dc2335ace81169bee09c730b4",
+        "property": "Полнотекстовый поиск при вводе по строке"
+      },
+      {
+        "object": "Документ.Document_bc404208def452e3bc939326fe0fbe96",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "Документ.Document_bdf7a360db9e513bae8290015ca8506f",
+        "property": "Длина номера"
+      },
+      {
+        "object": "Документ.Document_be599caf37e151bd926ef8ece08164b6",
+        "property": "СвязиПараметровВыбора"
+      },
+      {
+        "object": "Документ.Document_bef68f0168ab5e53a369a3fb23243b5b",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "Документ.Document_c2d5efdeca9e51248be7ddf4d80996ae",
+        "property": "Периодичность"
+      },
+      {
+        "object": "Документ.Document_c389951f0d955adea183f8c76e34f425",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "Документ.Document_c48bb06730da5504beb6c65a968b82cd",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "Документ.Document_c75802ba476f5d0fb0090f5194b67cc2",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "Документ.Document_c7b132badaf45f8aaf37cce6e9aa997d",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "Документ.Document_c7ced9bc32b9553f8dd6c03828daf4d5",
+        "property": "Расширенное представление объекта"
+      },
+      {
+        "object": "Документ.Document_c9b7dca61245525a9135ce5f7d531d26",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "Документ.Document_cc0e11e7e8b85ffe9595bcb1e80c3ca3",
+        "property": "Маска"
+      },
+      {
+        "object": "Документ.Document_cc10f932fa69506d861ed5301a1eed10",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "Документ.Document_ccf42e4012875c088c297f728d10d87a",
+        "property": "Создание при вводе"
+      },
+      {
+        "object": "Документ.Document_ce8780c2520e5121be92f9873016c22f",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "Документ.Document_cf7aa12880935a129d5ae36af1c3ddfc",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Документ.Document_d2a5abe183b8574ea12957ecadacbc6c",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "Документ.Document_d48a1130ac5353f087bc6832653cb5e4",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "Документ.Document_d4e8515fef9a53a09c68b9f05e579431",
+        "property": "СвязиПараметровВыбора"
+      },
+      {
+        "object": "Документ.Document_d58ebeda65e051e484c22f5e8617d082",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "Документ.Document_d604d74f6c9c51c6a5ff604323b3d065",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "Документ.Document_d7383e291e795a4fa21c1891f9e15ca2",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "Документ.Document_d7756be0f42057798e0c682f3c6c5158",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "Документ.Document_d868ca4dc43f57458269a0e273a5b7d5",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "Документ.Document_dc0369926db05e6bb78448dea5050484",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_dca584810ea55243b44ade66f27a8fdd",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_deb93828772f5b0d86c9790803d83d2d",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Документ.Document_e05badc91fb55957b36c82f787b41c15",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "Документ.Document_e1905fc4444d5bef8f6dddba210d86a9",
+        "property": "Расширенное представление списка"
+      },
+      {
+        "object": "Документ.Document_e2a686d9bc8a545e9a36f2da4253be98",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Документ.Document_e6c1177a652855bfbb41bb6df2b1c1a5",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "Документ.Document_e6c5a3729f70567bbe9ebf99cffb1099",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "Документ.Document_ecd99d2707cd573185b5c8cb79f46b62",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "Документ.Document_ed95cde153645aeeb41206c5f8e82e95",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "Документ.Document_ef6b2821688e5ff89f7e366b56865dc3",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Документ.Document_ef7e9c4abe1c54b0a230628e1269d9ab",
+        "property": "СвязьПоТипу"
+      },
+      {
+        "object": "Документ.Document_efe7df47648c5ce7b319e9feccb512e3",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "Документ.Document_f031280c08255666b01669fd8e711c73",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "Документ.Document_f28123068f76595eb640bfb6bb8fdb3e",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "Документ.Document_f3daaaaf4b995cf8801f3cdbcd238f7b",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "Документ.Document_f9cde1c0b6455b97aedeacae055e8a48",
+        "property": "Удаление движений"
+      },
+      {
+        "object": "Документ.Document_fca631c89e2b55ca94597c2fdcdfbd2e",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "Документ.Document_fe1de6f84427507cbe88b8d90296142a",
+        "property": "История данных"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "Документ.Document_001589da43ac5438bc9f126205aec022",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_001589da43ac5438bc9f126205aec022",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_0913c168ff0c5ae6b24e6cb551e0dbf6",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_0913c168ff0c5ae6b24e6cb551e0dbf6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_0ba3ba96b7d255f896c9d90ffc2966c3",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_0ba3ba96b7d255f896c9d90ffc2966c3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_0d4c4d536dd15576a9c8e35be770069a",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_0d4c4d536dd15576a9c8e35be770069a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_0da6bdcb3f0b53f4add452a30924330d",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_0da6bdcb3f0b53f4add452a30924330d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_0faab5200c065eb4adc5e8735653b08e",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_0faab5200c065eb4adc5e8735653b08e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_102ccdccc3c355ce8af35d87f4fc0b78",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_102ccdccc3c355ce8af35d87f4fc0b78",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_11813b4576c654f5aad71fd1de7380cb",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_11813b4576c654f5aad71fd1de7380cb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_126164bc800b507fae6bb562bb93b2e1",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_126164bc800b507fae6bb562bb93b2e1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_12d6a50bd16b5508ba8e6a97f1d9512d",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_12d6a50bd16b5508ba8e6a97f1d9512d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_13c670693a915b2c89e2305bee203033",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_13c670693a915b2c89e2305bee203033",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Оперативное проведение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_181ef7fea5cf56b2886e53b0acdace13",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_181ef7fea5cf56b2886e53b0acdace13",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Запись движений при проведении",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_1abd6e47f1cd5a2ca20913d8dafd6216",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_1abd6e47f1cd5a2ca20913d8dafd6216",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_1c3680a324b751c0b132c41de5be1b20",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_1c3680a324b751c0b132c41de5be1b20",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_1c7ea7daaa8e507891882aa94fac91d7",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_1c7ea7daaa8e507891882aa94fac91d7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип номера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_1cabfbf91e61545e9293d4710d3f38ec",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_1cabfbf91e61545e9293d4710d3f38ec",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_201850ff1fef59f392048fa71788d921",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_201850ff1fef59f392048fa71788d921",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_20bdca3826ef5dd79bdca0ac60b02a35",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_20bdca3826ef5dd79bdca0ac60b02a35",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_21279e67a163579fa41de673fce911ad",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_21279e67a163579fa41de673fce911ad",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязиПараметровВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_2170293aa87653b9a3d74ae2794a659b",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_2170293aa87653b9a3d74ae2794a659b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_217f86b636bf5e76a6be8c29f27fb7ee",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_217f86b636bf5e76a6be8c29f27fb7ee",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_23116f03b2025f5e8d7b7cca5cd71de3",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_23116f03b2025f5e8d7b7cca5cd71de3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_291d1f8abd4b5efc878b305df5203f83",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_291d1f8abd4b5efc878b305df5203f83",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Контроль уникальности",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_2a7d8097fe9853cf88238c45db48056d",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_2a7d8097fe9853cf88238c45db48056d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_2afde123540d54059d1aab0e76e7b0df",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_2afde123540d54059d1aab0e76e7b0df",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Обновлять историю данных сразу после записи",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_2b5653da7171517ab41ab2e5bc441b06",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_2b5653da7171517ab41ab2e5bc441b06",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_2bb6f99ab9ff5f2f9dcddab34c780cec",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_2bb6f99ab9ff5f2f9dcddab34c780cec",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим получения данных выбора при вводе по строке",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_31c276373e015e6c8972149a358e1837",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_31c276373e015e6c8972149a358e1837",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_34c24b2e1762554fb373b7106891392d",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_34c24b2e1762554fb373b7106891392d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_350776b1f2095dd1bb5eb291ab06d0db",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_350776b1f2095dd1bb5eb291ab06d0db",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Полнотекстовый поиск",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_365ccf2fa3045cf9834f7ff672f8344b",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_365ccf2fa3045cf9834f7ff672f8344b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_370fc6d53be55a239fe4daea8184c956",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_370fc6d53be55a239fe4daea8184c956",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_38d61759b001580d80323bb3e430845f",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_38d61759b001580d80323bb3e430845f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_3d06a5c2d9b65ce19ed70c182f66438e",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_3d06a5c2d9b65ce19ed70c182f66438e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Способ поиска строки при вводе по строке",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_3ef8b5a276785a25904b403ed5460531",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_3ef8b5a276785a25904b403ed5460531",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_3fb1bc46d592580eb5a00ccb4c6ef595",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_3fb1bc46d592580eb5a00ccb4c6ef595",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_40ffba0f90e0500d8e82003a47c3347c",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_40ffba0f90e0500d8e82003a47c3347c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_410aa5e5b6635e85b00b1bd221aa27a5",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_410aa5e5b6635e85b00b1bd221aa27a5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_43eeb28bf1045df1a2299f864188ac37",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_43eeb28bf1045df1a2299f864188ac37",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Проведение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_44c8c645ff0e51d5a0b6f10d1e29c522",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_44c8c645ff0e51d5a0b6f10d1e29c522",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_4524d4fb008050679c161c7bc22ae111",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_4524d4fb008050679c161c7bc22ae111",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязиПараметровВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_4546bb2af3e25293b4d09c4dc0d920e7",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_4546bb2af3e25293b4d09c4dc0d920e7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_45b89f87d39152b9bd38351ba1d63ccf",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_45b89f87d39152b9bd38351ba1d63ccf",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_45cd62a6ba195cff8a9d9f0ddf78d920",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_45cd62a6ba195cff8a9d9f0ddf78d920",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_49dd25381c8f56eaa14c2cfa8715b813",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_49dd25381c8f56eaa14c2cfa8715b813",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_4bfe52f71ae05092950b9e3b9fec5865",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_4bfe52f71ae05092950b9e3b9fec5865",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_4ee823ec7b055ffeb3fab1fc0ce53352",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_4ee823ec7b055ffeb3fab1fc0ce53352",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_4f7ead14da7f5459b62230d883fb0764",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_4f7ead14da7f5459b62230d883fb0764",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_4fb126bd21685858bc8a3539f4cff7a8",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_4fb126bd21685858bc8a3539f4cff7a8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_503a5b06b28a57c5ad76e6f95d68472b",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_503a5b06b28a57c5ad76e6f95d68472b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Удаление движений",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_50a421ee5ded57fabaaed2d2237ae01f",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_50a421ee5ded57fabaaed2d2237ae01f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_50fc31808f3f5c9d99d2cdeafe528255",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_50fc31808f3f5c9d99d2cdeafe528255",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_54467560a00b5887bbeacbd05d1f6be3",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_54467560a00b5887bbeacbd05d1f6be3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_548106f1f5c959d59df704276e49d6dd",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_548106f1f5c959d59df704276e49d6dd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_55fc997d42e556c5a0de04a942d2a8f1",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_55fc997d42e556c5a0de04a942d2a8f1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Заполнение последовательностей",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_57d1c0325a02550f9870b09e2436a2e0",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_57d1c0325a02550f9870b09e2436a2e0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "История выбора при вводе",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_5808a28047ba5a83bc03d925e321d9e8",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_5808a28047ba5a83bc03d925e321d9e8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_586791fe81d35851a0ee5b3d2e9347f0",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_586791fe81d35851a0ee5b3d2e9347f0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_588baa78ea1052c5b7e490e09f23d83b",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_588baa78ea1052c5b7e490e09f23d83b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_58a47cf5d4b455e3b91c01a684cd9d49",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_58a47cf5d4b455e3b91c01a684cd9d49",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Характеристики",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_5939df69165f5a17b7b3fc22f2b84379",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_5939df69165f5a17b7b3fc22f2b84379",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_59d03eed4a0a5f6cb69592c27a1c4f2f",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_59d03eed4a0a5f6cb69592c27a1c4f2f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_59d0613feec55a29bec3b6887d820fd2",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_59d0613feec55a29bec3b6887d820fd2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Допустимая длина номера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_5a2583be601452969b945bf524afec09",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_5a2583be601452969b945bf524afec09",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_5bd93ccefb0150c2bf2631df215d3acc",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_5bd93ccefb0150c2bf2631df215d3acc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_5dc8f1c37796576d89c0eee2e370c8a8",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_5dc8f1c37796576d89c0eee2e370c8a8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_60aa778f95b859d38e1be174c5f5e5e4",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_60aa778f95b859d38e1be174c5f5e5e4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_60c0f91f95ff56c8825d457bed387ba8",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_60c0f91f95ff56c8825d457bed387ba8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Создание при вводе",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_619e0232acbb50759e3e9b948ef78663",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_619e0232acbb50759e3e9b948ef78663",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_61c32344af5b573181148ff1764c8836",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_61c32344af5b573181148ff1764c8836",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_62dff1a760895aada7c37b50305780f4",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_62dff1a760895aada7c37b50305780f4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_63bcdb85370b5cc9b95ecc4c1cb30436",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_63bcdb85370b5cc9b95ecc4c1cb30436",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_64916901eea65595a05d916d5e326ec5",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_64916901eea65595a05d916d5e326ec5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Автонумерация",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_652c2db04d4b518b809d78b02c32a2d1",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_652c2db04d4b518b809d78b02c32a2d1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_6564203d2a9e5aee99b595bead8a07b0",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_6564203d2a9e5aee99b595bead8a07b0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_6796afe1066650feac3f8539c6ff3f5f",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_6796afe1066650feac3f8539c6ff3f5f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_689d972ad0755c94bf32e5cfbcd518d1",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_689d972ad0755c94bf32e5cfbcd518d1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Длина номера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_68ffc01f724a595aa6caea9e6515792d",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_68ffc01f724a595aa6caea9e6515792d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_69142b9e2e395554a3b3032592b33997",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_69142b9e2e395554a3b3032592b33997",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_69cb6e573ca154ee853d2c0158c03e97",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_69cb6e573ca154ee853d2c0158c03e97",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_6c6f31e87f9f5657acf65b1978ec854d",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_6c6f31e87f9f5657acf65b1978ec854d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_6caee6ae85b054e7926810abff996e6a",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_6caee6ae85b054e7926810abff996e6a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_6ce4ae3b783752de8bc58fc97e9d8bef",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_6ce4ae3b783752de8bc58fc97e9d8bef",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_6e7354ccedec5e01a87b08275c2851a0",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_6e7354ccedec5e01a87b08275c2851a0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Включать в содержание справки",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_6ea1f37da601582fa73ce2f08adb96a9",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_6ea1f37da601582fa73ce2f08adb96a9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_6fb056b8b0e85a6bb13a499f77c0b609",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_6fb056b8b0e85a6bb13a499f77c0b609",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_6fff414cbd52521fae29e65245671196",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_6fff414cbd52521fae29e65245671196",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_70fefe534d575f88bb945662019f9f7b",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_70fefe534d575f88bb945662019f9f7b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_724f906cd5355c37961ea8f9a14fddd2",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_724f906cd5355c37961ea8f9a14fddd2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_772187e960b85481b30a5008f90d7513",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_772187e960b85481b30a5008f90d7513",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_7b1b3e1f38ab52a4af491f2cb81a3a91",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_7b1b3e1f38ab52a4af491f2cb81a3a91",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_7c683674283d53428842819f153993ee",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_7c683674283d53428842819f153993ee",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_7d494f45aaf85b54a641bcca335bf59f",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_7d494f45aaf85b54a641bcca335bf59f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_7f5961ef6a475c3590849ce3c7a84bfd",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_7f5961ef6a475c3590849ce3c7a84bfd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_7fd3deaf62e15ca09695e7c7c526b856",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_7fd3deaf62e15ca09695e7c7c526b856",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_80bae71f6eab53ba99d01e71a6d990e6",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_80bae71f6eab53ba99d01e71a6d990e6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_855d5d16bf1b568f92b1c3622ca5d878",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_855d5d16bf1b568f92b1c3622ca5d878",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_85c665bcb0aa506899b2a2b53d33e0e7",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_85c665bcb0aa506899b2a2b53d33e0e7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_86467c00d09e5fae9f687800a3c2f12e",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_86467c00d09e5fae9f687800a3c2f12e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Прив. режим при проведении",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_87ba448aba095c28b5e81bdf91ff1abe",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_87ba448aba095c28b5e81bdf91ff1abe",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_87ea7907e1cd5e3fa39c2fa13798d400",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_87ea7907e1cd5e3fa39c2fa13798d400",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_880c5060874c5b638c19f0fd5441a810",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_880c5060874c5b638c19f0fd5441a810",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_88d15676ee505f72b5b276ba0c57d9ee",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_88d15676ee505f72b5b276ba0c57d9ee",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_8c65f7bd6e3756848e9d5cffb3ddd8a5",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_8c65f7bd6e3756848e9d5cffb3ddd8a5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_8cec47f877e350c180fcf006135d0f84",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_8cec47f877e350c180fcf006135d0f84",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_8de2246f982e550085ff3d2c554118f8",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_8de2246f982e550085ff3d2c554118f8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_8e62933cf8375b9782475c2c78b404a9",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_8e62933cf8375b9782475c2c78b404a9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_8efa69062f28540683d5c7b37198c156",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_8efa69062f28540683d5c7b37198c156",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_8f2c7fe5423e5de280bc55b9fbda2585",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_8f2c7fe5423e5de280bc55b9fbda2585",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_8f86c4df19dc5ddf9de220cbc670bd1e",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_8f86c4df19dc5ddf9de220cbc670bd1e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_8fd6e924574254f382d0385f1fa78bd0",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_8fd6e924574254f382d0385f1fa78bd0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_9040f9caa48057cfb6ea62274588bb5c",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_9040f9caa48057cfb6ea62274588bb5c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_915616e91b8859f09a6918a982ab78b7",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_915616e91b8859f09a6918a982ab78b7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_91b21f5ad84057988dea38d13a46eb65",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_91b21f5ad84057988dea38d13a46eb65",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Длина номера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_929f3d5eec1b5e51865b7eb50fae0dcc",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_929f3d5eec1b5e51865b7eb50fae0dcc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_92f3964f2c5757988404aaa7a3218d48",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_92f3964f2c5757988404aaa7a3218d48",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_936795369c9b552194ba621cb42fd864",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_936795369c9b552194ba621cb42fd864",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_93993b5d71655cbeb0e7b148686bb1a9",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_93993b5d71655cbeb0e7b148686bb1a9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_94517075616e5a17bd8bce576dc99986",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_94517075616e5a17bd8bce576dc99986",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_945794bd418f51828158f784d9b6954b",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_945794bd418f51828158f784d9b6954b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Прив. режим при отмене проведения",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_94cf304e41845fbeb3317a5d4023b532",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_94cf304e41845fbeb3317a5d4023b532",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_954d73c1c7205838a390c0d83b982100",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_954d73c1c7205838a390c0d83b982100",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_95ae9d2638275765808926af26cdfb8a",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_95ae9d2638275765808926af26cdfb8a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_9718c396ef3754238af3ad23a6520fe8",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_9718c396ef3754238af3ad23a6520fe8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_9734c4b2de45549ab89e715c367ba84f",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_9734c4b2de45549ab89e715c367ba84f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_9735ff5525d15f4b988f627fe82c7f72",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_9735ff5525d15f4b988f627fe82c7f72",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_9c999e3a5808589b82e76417f42fc2e2",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_9c999e3a5808589b82e76417f42fc2e2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_a3fdc665f8b65e7cae6186e6badf49ff",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_a3fdc665f8b65e7cae6186e6badf49ff",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_a40a1b9f9940550fa3b47e2b60704006",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_a40a1b9f9940550fa3b47e2b60704006",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_a45930722cb75b41ac5eff30e8bad916",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_a45930722cb75b41ac5eff30e8bad916",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать стандартные команды",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_a655525d15be58118f6bcb248c5e48cc",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_a655525d15be58118f6bcb248c5e48cc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязиПараметровВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_a686c19568475a4aa65e9d91f493177b",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_a686c19568475a4aa65e9d91f493177b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_a6efadb5d78b53609ad7337c5e4ade64",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_a6efadb5d78b53609ad7337c5e4ade64",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_aa4990c925f45accb2a72ca2243b2fd5",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_aa4990c925f45accb2a72ca2243b2fd5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_aaeb15926e01531aa685a7be847cba92",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_aaeb15926e01531aa685a7be847cba92",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ab3794b57b24564ead0a48d4f39abab2",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ab3794b57b24564ead0a48d4f39abab2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_accd859f60d35fcda96e14e842ab387a",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_accd859f60d35fcda96e14e842ab387a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ad1a564f2024551a833fbcdaecf4d98c",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ad1a564f2024551a833fbcdaecf4d98c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ad50a3fd85fd58dc9e62d353739f60ed",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ad50a3fd85fd58dc9e62d353739f60ed",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ad7fa026227a5c68b51cb10a07cc4e75",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ad7fa026227a5c68b51cb10a07cc4e75",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_add52b08c9bb575ea3c192dc92ab0795",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_add52b08c9bb575ea3c192dc92ab0795",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ae0d4047f9a4534096c5ed9a17df3ddc",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ae0d4047f9a4534096c5ed9a17df3ddc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ae50971f48ad56b49c97e1caa837ac44",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ae50971f48ad56b49c97e1caa837ac44",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_b0786a69fdfd5932b15b875a100e7d0e",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_b0786a69fdfd5932b15b875a100e7d0e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_b15df23c88205a07abacc834df026608",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_b15df23c88205a07abacc834df026608",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_b28f8b9584e25b1eaaa5d80a50a99c3b",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_b28f8b9584e25b1eaaa5d80a50a99c3b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_b303313e2de357a6bbedd465deedf4ee",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_b303313e2de357a6bbedd465deedf4ee",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_b38a01c536b651588db07585c2deb0f5",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_b38a01c536b651588db07585c2deb0f5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_b41dd4e9f18b50bdb10b9bb8e4b09d2e",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_b41dd4e9f18b50bdb10b9bb8e4b09d2e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_b5396232b98b59dbbc6575666b3362c3",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_b5396232b98b59dbbc6575666b3362c3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Выполнять обработку после записи версии истории данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_b6a881a88e1e5652b2ce3fa9b0f3b9e2",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_b6a881a88e1e5652b2ce3fa9b0f3b9e2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_b7840f730b4d5dafac8d73138cc659fd",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_b7840f730b4d5dafac8d73138cc659fd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Представление объекта",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_b7ca102e43d15324ba24d6b55354ae48",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_b7ca102e43d15324ba24d6b55354ae48",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_b89301fea04c5729a3b7320b2275f7a8",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_b89301fea04c5729a3b7320b2275f7a8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_bbeebe322f6758abb6b5519c35c7a09e",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_bbeebe322f6758abb6b5519c35c7a09e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_bc02b36dc2335ace81169bee09c730b4",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_bc02b36dc2335ace81169bee09c730b4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Полнотекстовый поиск при вводе по строке",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_bc404208def452e3bc939326fe0fbe96",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_bc404208def452e3bc939326fe0fbe96",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_bdf7a360db9e513bae8290015ca8506f",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_bdf7a360db9e513bae8290015ca8506f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Длина номера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_be599caf37e151bd926ef8ece08164b6",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_be599caf37e151bd926ef8ece08164b6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязиПараметровВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_bef68f0168ab5e53a369a3fb23243b5b",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_bef68f0168ab5e53a369a3fb23243b5b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_c2d5efdeca9e51248be7ddf4d80996ae",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_c2d5efdeca9e51248be7ddf4d80996ae",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_c389951f0d955adea183f8c76e34f425",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_c389951f0d955adea183f8c76e34f425",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_c48bb06730da5504beb6c65a968b82cd",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_c48bb06730da5504beb6c65a968b82cd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_c75802ba476f5d0fb0090f5194b67cc2",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_c75802ba476f5d0fb0090f5194b67cc2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_c7b132badaf45f8aaf37cce6e9aa997d",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_c7b132badaf45f8aaf37cce6e9aa997d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_c7ced9bc32b9553f8dd6c03828daf4d5",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_c7ced9bc32b9553f8dd6c03828daf4d5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление объекта",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_c9b7dca61245525a9135ce5f7d531d26",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_c9b7dca61245525a9135ce5f7d531d26",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_cc0e11e7e8b85ffe9595bcb1e80c3ca3",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_cc0e11e7e8b85ffe9595bcb1e80c3ca3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_cc10f932fa69506d861ed5301a1eed10",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_cc10f932fa69506d861ed5301a1eed10",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ccf42e4012875c088c297f728d10d87a",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ccf42e4012875c088c297f728d10d87a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Создание при вводе",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ce8780c2520e5121be92f9873016c22f",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ce8780c2520e5121be92f9873016c22f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_cf7aa12880935a129d5ae36af1c3ddfc",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_cf7aa12880935a129d5ae36af1c3ddfc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_d2a5abe183b8574ea12957ecadacbc6c",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_d2a5abe183b8574ea12957ecadacbc6c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_d48a1130ac5353f087bc6832653cb5e4",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_d48a1130ac5353f087bc6832653cb5e4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_d4e8515fef9a53a09c68b9f05e579431",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_d4e8515fef9a53a09c68b9f05e579431",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязиПараметровВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_d58ebeda65e051e484c22f5e8617d082",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_d58ebeda65e051e484c22f5e8617d082",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_d604d74f6c9c51c6a5ff604323b3d065",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_d604d74f6c9c51c6a5ff604323b3d065",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_d7383e291e795a4fa21c1891f9e15ca2",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_d7383e291e795a4fa21c1891f9e15ca2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_d7756be0f42057798e0c682f3c6c5158",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_d7756be0f42057798e0c682f3c6c5158",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_d868ca4dc43f57458269a0e273a5b7d5",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_d868ca4dc43f57458269a0e273a5b7d5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_dc0369926db05e6bb78448dea5050484",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_dc0369926db05e6bb78448dea5050484",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_dca584810ea55243b44ade66f27a8fdd",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_dca584810ea55243b44ade66f27a8fdd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_deb93828772f5b0d86c9790803d83d2d",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_deb93828772f5b0d86c9790803d83d2d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_e05badc91fb55957b36c82f787b41c15",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_e05badc91fb55957b36c82f787b41c15",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_e1905fc4444d5bef8f6dddba210d86a9",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_e1905fc4444d5bef8f6dddba210d86a9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_e2a686d9bc8a545e9a36f2da4253be98",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_e2a686d9bc8a545e9a36f2da4253be98",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_e6c1177a652855bfbb41bb6df2b1c1a5",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_e6c1177a652855bfbb41bb6df2b1c1a5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_e6c5a3729f70567bbe9ebf99cffb1099",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_e6c5a3729f70567bbe9ebf99cffb1099",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ecd99d2707cd573185b5c8cb79f46b62",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ecd99d2707cd573185b5c8cb79f46b62",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ed95cde153645aeeb41206c5f8e82e95",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ed95cde153645aeeb41206c5f8e82e95",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ef6b2821688e5ff89f7e366b56865dc3",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ef6b2821688e5ff89f7e366b56865dc3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_ef7e9c4abe1c54b0a230628e1269d9ab",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_ef7e9c4abe1c54b0a230628e1269d9ab",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СвязьПоТипу",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_efe7df47648c5ce7b319e9feccb512e3",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_efe7df47648c5ce7b319e9feccb512e3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_f031280c08255666b01669fd8e711c73",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_f031280c08255666b01669fd8e711c73",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_f28123068f76595eb640bfb6bb8fdb3e",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_f28123068f76595eb640bfb6bb8fdb3e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_f3daaaaf4b995cf8801f3cdbcd238f7b",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_f3daaaaf4b995cf8801f3cdbcd238f7b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_f9cde1c0b6455b97aedeacae055e8a48",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_f9cde1c0b6455b97aedeacae055e8a48",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Удаление движений",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_fca631c89e2b55ca94597c2fdcdfbd2e",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_fca631c89e2b55ca94597c2fdcdfbd2e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Document_fe1de6f84427507cbe88b8d90296142a",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Document_fe1de6f84427507cbe88b8d90296142a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "История данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 199
+    }
+  }
+}

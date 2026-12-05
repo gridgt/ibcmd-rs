@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "Bot",
+  "objects": 7,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "Bots/Bot_027e577cf21753d1bf9b970afdd42aa0.xml",
+      "xml_path": "Bot/Properties/Predefined",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Bots/Bot_5f90dbb30cd153d7bee8d5f483dc06dd.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "empty",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "Bots/Bot_1127348d16f256afa006df09b4d7cbd5.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "Bots/Bot_77981364887e5bc59978306d6d17230e.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "Bots/Bot_5c7e425a4108500ca5015385a7e5a502.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "Bots/Bot_e3cf571adee25fd3adfbeee064a66e0e.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "Bots/Bot_7531aa73a42252ccb25bf9df2e08500f.xml",
+      "xml_path": "Bot/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 7,
+    "properties": [
+      {
+        "object": "Бот.Bot_027e577cf21753d1bf9b970afdd42aa0",
+        "property": "Предопределенный"
+      },
+      {
+        "object": "Бот.Bot_1127348d16f256afa006df09b4d7cbd5",
+        "property": "Картинка"
+      },
+      {
+        "object": "Бот.Bot_5c7e425a4108500ca5015385a7e5a502",
+        "property": "Картинка"
+      },
+      {
+        "object": "Бот.Bot_5f90dbb30cd153d7bee8d5f483dc06dd",
+        "property": "Картинка"
+      },
+      {
+        "object": "Бот.Bot_7531aa73a42252ccb25bf9df2e08500f",
+        "property": "Картинка"
+      },
+      {
+        "object": "Бот.Bot_77981364887e5bc59978306d6d17230e",
+        "property": "Картинка"
+      },
+      {
+        "object": "Бот.Bot_e3cf571adee25fd3adfbeee064a66e0e",
+        "property": "Картинка"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "Бот.Bot_027e577cf21753d1bf9b970afdd42aa0",
+        "class_ru": "Бот",
+        "kind": null,
+        "name": "Bot_027e577cf21753d1bf9b970afdd42aa0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Предопределенный",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Бот.Bot_1127348d16f256afa006df09b4d7cbd5",
+        "class_ru": "Бот",
+        "kind": null,
+        "name": "Bot_1127348d16f256afa006df09b4d7cbd5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Бот.Bot_5c7e425a4108500ca5015385a7e5a502",
+        "class_ru": "Бот",
+        "kind": null,
+        "name": "Bot_5c7e425a4108500ca5015385a7e5a502",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Бот.Bot_5f90dbb30cd153d7bee8d5f483dc06dd",
+        "class_ru": "Бот",
+        "kind": null,
+        "name": "Bot_5f90dbb30cd153d7bee8d5f483dc06dd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Бот.Bot_7531aa73a42252ccb25bf9df2e08500f",
+        "class_ru": "Бот",
+        "kind": null,
+        "name": "Bot_7531aa73a42252ccb25bf9df2e08500f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Бот.Bot_77981364887e5bc59978306d6d17230e",
+        "class_ru": "Бот",
+        "kind": null,
+        "name": "Bot_77981364887e5bc59978306d6d17230e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Бот.Bot_e3cf571adee25fd3adfbeee064a66e0e",
+        "class_ru": "Бот",
+        "kind": null,
+        "name": "Bot_e3cf571adee25fd3adfbeee064a66e0e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 7
+    }
+  }
+}

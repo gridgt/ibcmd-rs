@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "CommonForm",
+  "objects": 6,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "CommonForms/CommonForm_ad2292046ef355f38ae024453e052d77.xml",
+      "xml_path": "CommonForm/Properties/FormType",
+      "left": "Ordinary",
+      "right": "Managed"
+    },
+    {
+      "file": "CommonForms/CommonForm_8063f29b352850a0a1ac454b07fad78f.xml",
+      "xml_path": "CommonForm/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonForms/CommonForm_aa8541fda1515a0db1054760fc74aa44.xml",
+      "xml_path": "CommonForm/Properties/UsePurposes",
+      "left": "<v8:Value xsi:type=\"app:ApplicationUsePurpose\">PlatformApplication</v8:Value>",
+      "right": "<v8:Value xsi:type=\"app:ApplicationUsePurpose\">PlatformApplication</v8:Value><v8:Value xsi:type=\"app:ApplicationUsePurpose\">MobilePlatformApplication</v8:Value>"
+    },
+    {
+      "file": "CommonForms/CommonForm_dce79258ba69520693255a1f24bf8e2f.xml",
+      "xml_path": "CommonForm/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonForms/CommonForm_a6511db3546253ad934384b082bbb80c.xml",
+      "xml_path": "CommonForm/Properties/ExtendedPresentation",
+      "left": "empty",
+      "right": "ExtendedPresentation"
+    },
+    {
+      "file": "CommonForms/CommonForm_342878bcfd7254888b11a43e765d4994.xml",
+      "xml_path": "CommonForm/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 6,
+    "properties": [
+      {
+        "object": "ОбщаяФорма.CommonForm_342878bcfd7254888b11a43e765d4994",
+        "property": "Пояснение"
+      },
+      {
+        "object": "ОбщаяФорма.CommonForm_8063f29b352850a0a1ac454b07fad78f",
+        "property": "Включать в содержание справки"
+      },
+      {
+        "object": "ОбщаяФорма.CommonForm_a6511db3546253ad934384b082bbb80c",
+        "property": "Расширенное представление"
+      },
+      {
+        "object": "ОбщаяФорма.CommonForm_aa8541fda1515a0db1054760fc74aa44",
+        "property": "Назначения использования"
+      },
+      {
+        "object": "ОбщаяФорма.CommonForm_ad2292046ef355f38ae024453e052d77",
+        "property": "Форма"
+      },
+      {
+        "object": "ОбщаяФорма.CommonForm_dce79258ba69520693255a1f24bf8e2f",
+        "property": "Использовать стандартные команды"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ОбщаяФорма.CommonForm_342878bcfd7254888b11a43e765d4994",
+        "class_ru": "ОбщаяФорма",
+        "kind": "CommonForm",
+        "name": "CommonForm_342878bcfd7254888b11a43e765d4994",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяФорма.CommonForm_8063f29b352850a0a1ac454b07fad78f",
+        "class_ru": "ОбщаяФорма",
+        "kind": "CommonForm",
+        "name": "CommonForm_8063f29b352850a0a1ac454b07fad78f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Включать в содержание справки",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяФорма.CommonForm_a6511db3546253ad934384b082bbb80c",
+        "class_ru": "ОбщаяФорма",
+        "kind": "CommonForm",
+        "name": "CommonForm_a6511db3546253ad934384b082bbb80c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяФорма.CommonForm_aa8541fda1515a0db1054760fc74aa44",
+        "class_ru": "ОбщаяФорма",
+        "kind": "CommonForm",
+        "name": "CommonForm_aa8541fda1515a0db1054760fc74aa44",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Назначения использования",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяФорма.CommonForm_ad2292046ef355f38ae024453e052d77",
+        "class_ru": "ОбщаяФорма",
+        "kind": "CommonForm",
+        "name": "CommonForm_ad2292046ef355f38ae024453e052d77",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Форма",
+            "state": "Изменено",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщаяФорма.CommonForm_dce79258ba69520693255a1f24bf8e2f",
+        "class_ru": "ОбщаяФорма",
+        "kind": "CommonForm",
+        "name": "CommonForm_dce79258ba69520693255a1f24bf8e2f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать стандартные команды",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 6
+    }
+  }
+}

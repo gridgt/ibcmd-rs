@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "WebSocketClient",
+  "objects": 10,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "WebSocketClients/WebSocketClient_9dc99cf7834f51b0aab49cf4537bbb5d.xml",
+      "xml_path": "WebSocketClient/Properties/Predefined",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "WebSocketClients/WebSocketClient_5f7b98119a25519baac9b9e356dfa812.xml",
+      "xml_path": "WebSocketClient/Properties/ServerURL",
+      "left": "empty",
+      "right": "ServerURL"
+    },
+    {
+      "file": "WebSocketClients/WebSocketClient_cb01dbfb57ae5246a6623a79848f7e5b.xml",
+      "xml_path": "WebSocketClient/Properties/User",
+      "left": "empty",
+      "right": "User"
+    },
+    {
+      "file": "WebSocketClients/WebSocketClient_0683c4e4345d5b2b9be605cf86fb4f63.xml",
+      "xml_path": "WebSocketClient/Properties/Password",
+      "left": "empty",
+      "right": "Password"
+    },
+    {
+      "file": "WebSocketClients/WebSocketClient_3e43c54554265adda75a50ef4f9c77e2.xml",
+      "xml_path": "WebSocketClient/Properties/UseOSProxy",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "WebSocketClients/WebSocketClient_c4f1a720be9954978d455420331bf9ab.xml",
+      "xml_path": "WebSocketClient/Properties/UseOSAuthentication",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "WebSocketClients/WebSocketClient_23fb7ebb76bc5933b9894064260bc4aa.xml",
+      "xml_path": "WebSocketClient/Properties/Timeout",
+      "left": "1",
+      "right": "10"
+    },
+    {
+      "file": "WebSocketClients/WebSocketClient_baf1fc1567a753edbeaf09bfc18ac313.xml",
+      "xml_path": "WebSocketClient/Properties/Timeout",
+      "left": "10",
+      "right": "60"
+    },
+    {
+      "file": "WebSocketClients/WebSocketClient_18dd9291643e51ada159525b21098546.xml",
+      "xml_path": "WebSocketClient/Properties/Timeout",
+      "left": "60",
+      "right": "600"
+    },
+    {
+      "file": "WebSocketClients/WebSocketClient_84653dd108685f34bb6a941284356f05.xml",
+      "xml_path": "WebSocketClient/Properties/AutoConnect",
+      "left": "true",
+      "right": "false"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 10,
+    "ignored": [],
+    "properties": [
+      {
+        "object": "WebSocketКлиент.WebSocketClient_0683c4e4345d5b2b9be605cf86fb4f63",
+        "property": "Пароль"
+      },
+      {
+        "object": "WebSocketКлиент.WebSocketClient_18dd9291643e51ada159525b21098546",
+        "property": "Таймаут (секунд)"
+      },
+      {
+        "object": "WebSocketКлиент.WebSocketClient_23fb7ebb76bc5933b9894064260bc4aa",
+        "property": "Таймаут (секунд)"
+      },
+      {
+        "object": "WebSocketКлиент.WebSocketClient_3e43c54554265adda75a50ef4f9c77e2",
+        "property": "Использовать прокси ОС"
+      },
+      {
+        "object": "WebSocketКлиент.WebSocketClient_5f7b98119a25519baac9b9e356dfa812",
+        "property": "URL сервера"
+      },
+      {
+        "object": "WebSocketКлиент.WebSocketClient_84653dd108685f34bb6a941284356f05",
+        "property": "Подключать автоматически"
+      },
+      {
+        "object": "WebSocketКлиент.WebSocketClient_9dc99cf7834f51b0aab49cf4537bbb5d",
+        "property": "Предопределенный"
+      },
+      {
+        "object": "WebSocketКлиент.WebSocketClient_baf1fc1567a753edbeaf09bfc18ac313",
+        "property": "Таймаут (секунд)"
+      },
+      {
+        "object": "WebSocketКлиент.WebSocketClient_c4f1a720be9954978d455420331bf9ab",
+        "property": "Использовать аутентификацию ОС"
+      },
+      {
+        "object": "WebSocketКлиент.WebSocketClient_cb01dbfb57ae5246a6623a79848f7e5b",
+        "property": "Пользователь"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "WebSocketКлиент.WebSocketClient_0683c4e4345d5b2b9be605cf86fb4f63",
+        "class_ru": "WebSocketКлиент",
+        "kind": null,
+        "name": "WebSocketClient_0683c4e4345d5b2b9be605cf86fb4f63",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пароль",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebSocketКлиент.WebSocketClient_18dd9291643e51ada159525b21098546",
+        "class_ru": "WebSocketКлиент",
+        "kind": null,
+        "name": "WebSocketClient_18dd9291643e51ada159525b21098546",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Таймаут (секунд)",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebSocketКлиент.WebSocketClient_23fb7ebb76bc5933b9894064260bc4aa",
+        "class_ru": "WebSocketКлиент",
+        "kind": null,
+        "name": "WebSocketClient_23fb7ebb76bc5933b9894064260bc4aa",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Таймаут (секунд)",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebSocketКлиент.WebSocketClient_3e43c54554265adda75a50ef4f9c77e2",
+        "class_ru": "WebSocketКлиент",
+        "kind": null,
+        "name": "WebSocketClient_3e43c54554265adda75a50ef4f9c77e2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать прокси ОС",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebSocketКлиент.WebSocketClient_5f7b98119a25519baac9b9e356dfa812",
+        "class_ru": "WebSocketКлиент",
+        "kind": null,
+        "name": "WebSocketClient_5f7b98119a25519baac9b9e356dfa812",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "URL сервера",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebSocketКлиент.WebSocketClient_84653dd108685f34bb6a941284356f05",
+        "class_ru": "WebSocketКлиент",
+        "kind": null,
+        "name": "WebSocketClient_84653dd108685f34bb6a941284356f05",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подключать автоматически",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebSocketКлиент.WebSocketClient_9dc99cf7834f51b0aab49cf4537bbb5d",
+        "class_ru": "WebSocketКлиент",
+        "kind": null,
+        "name": "WebSocketClient_9dc99cf7834f51b0aab49cf4537bbb5d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Предопределенный",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebSocketКлиент.WebSocketClient_baf1fc1567a753edbeaf09bfc18ac313",
+        "class_ru": "WebSocketКлиент",
+        "kind": null,
+        "name": "WebSocketClient_baf1fc1567a753edbeaf09bfc18ac313",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Таймаут (секунд)",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebSocketКлиент.WebSocketClient_c4f1a720be9954978d455420331bf9ab",
+        "class_ru": "WebSocketКлиент",
+        "kind": null,
+        "name": "WebSocketClient_c4f1a720be9954978d455420331bf9ab",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать аутентификацию ОС",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebSocketКлиент.WebSocketClient_cb01dbfb57ae5246a6623a79848f7e5b",
+        "class_ru": "WebSocketКлиент",
+        "kind": null,
+        "name": "WebSocketClient_cb01dbfb57ae5246a6623a79848f7e5b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пользователь",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 10
+    }
+  }
+}

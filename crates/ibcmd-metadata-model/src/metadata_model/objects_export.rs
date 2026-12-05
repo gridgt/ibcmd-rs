@@ -78,6 +78,7 @@ fn spec(kind: &str) -> Result<Spec> {
             CHART_OF_ACCOUNTS,
             &[
                 "Attribute",
+                "TabularSection",
                 "AccountingFlag",
                 "ExtDimensionAccountingFlag",
                 "Form",

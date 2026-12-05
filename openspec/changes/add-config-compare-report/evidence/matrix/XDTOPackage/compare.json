@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "XDTOPackage",
+  "objects": 1,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "XDTOPackages/XDTOPackage_0b40e19c4d075f79975ad29161c30477.xml",
+      "xml_path": "XDTOPackage/Properties/Namespace",
+      "left": "Namespace",
+      "right": "Namespace2"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 1,
+    "ignored": [],
+    "properties": [
+      {
+        "object": "ПакетXDTO.XDTOPackage_0b40e19c4d075f79975ad29161c30477",
+        "property": "URI пространства имен"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ПакетXDTO.XDTOPackage_0b40e19c4d075f79975ad29161c30477",
+        "class_ru": "ПакетXDTO",
+        "kind": "XDTOPackage",
+        "name": "XDTOPackage_0b40e19c4d075f79975ad29161c30477",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "URI пространства имен",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 1
+    }
+  }
+}

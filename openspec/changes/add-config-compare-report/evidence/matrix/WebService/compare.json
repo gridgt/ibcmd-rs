@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "WebService",
+  "objects": 8,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "WebServices/WebService_86971871ab445c9581185d77ebe5adf5.xml",
+      "xml_path": "WebService/Properties/Namespace",
+      "left": "Namespace",
+      "right": "Namespace2"
+    },
+    {
+      "file": "WebServices/WebService_dfb1734f10a35b779245233e42bdd2b3.xml",
+      "xml_path": "WebService/Properties/XDTOPackages",
+      "left": "<xr:Presentation/><xr:CheckState>0</xr:CheckState><xr:Value xsi:type=\"xs:string\">http://v8.1c.ru/8.1/data/core</xr:Value>",
+      "right": "<xr:Presentation/><xr:CheckState>0</xr:CheckState><xr:Value xsi:type=\"xs:string\">http://v8.1c.ru/8.1/data/core</xr:Value>|<xr:Presentation/><xr:CheckState>0</xr:CheckState><xr:Value xsi:type=\"xs:string\">http://v8.1c.ru/8.1/data/ui</xr:Value>"
+    },
+    {
+      "file": "WebServices/WebService_4dbbdc6e24215fb69ef89a02f94a550f.xml",
+      "xml_path": "WebService/Properties/DescriptorFileName",
+      "left": "DescriptorFileName",
+      "right": "DescriptorFileName2"
+    },
+    {
+      "file": "WebServices/WebService_b9be295069fd5af2a686eb692a385e2c.xml",
+      "xml_path": "WebService/Properties/ReuseSessions",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "WebServices/WebService_90e37ea1c39f55a5bc4b1db01a48f755.xml",
+      "xml_path": "WebService/Properties/ReuseSessions",
+      "left": "Use",
+      "right": "AutoUse"
+    },
+    {
+      "file": "WebServices/WebService_9e7348acd8165486ba36c5fda7e9a573.xml",
+      "xml_path": "WebService/Properties/SessionMaxAge",
+      "left": "1",
+      "right": "20"
+    },
+    {
+      "file": "WebServices/WebService_82d3edcdbea55712ae42d0a6e72b041a.xml",
+      "xml_path": "WebService/Properties/SessionMaxAge",
+      "left": "20",
+      "right": "60"
+    },
+    {
+      "file": "WebServices/WebService_32963531cac8553cacfd0fa0c9ab8bf5.xml",
+      "xml_path": "WebService/Properties/SessionMaxAge",
+      "left": "60",
+      "right": "600"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 8,
+    "ignored": [
+      "http://v8.1c.ru/8.1/data/ui"
+    ],
+    "properties": [
+      {
+        "object": "WebСервис.WebService_32963531cac8553cacfd0fa0c9ab8bf5",
+        "property": "Время жизни сеанса"
+      },
+      {
+        "object": "WebСервис.WebService_4dbbdc6e24215fb69ef89a02f94a550f",
+        "property": "Имя файла публикации"
+      },
+      {
+        "object": "WebСервис.WebService_82d3edcdbea55712ae42d0a6e72b041a",
+        "property": "Время жизни сеанса"
+      },
+      {
+        "object": "WebСервис.WebService_86971871ab445c9581185d77ebe5adf5",
+        "property": "URI пространства имен"
+      },
+      {
+        "object": "WebСервис.WebService_90e37ea1c39f55a5bc4b1db01a48f755",
+        "property": "Повторное использование сеансов"
+      },
+      {
+        "object": "WebСервис.WebService_9e7348acd8165486ba36c5fda7e9a573",
+        "property": "Время жизни сеанса"
+      },
+      {
+        "object": "WebСервис.WebService_b9be295069fd5af2a686eb692a385e2c",
+        "property": "Повторное использование сеансов"
+      },
+      {
+        "object": "WebСервис.WebService_dfb1734f10a35b779245233e42bdd2b3",
+        "property": "Пакеты XDTO"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "WebСервис.WebService_32963531cac8553cacfd0fa0c9ab8bf5",
+        "class_ru": "WebСервис",
+        "kind": "WebService",
+        "name": "WebService_32963531cac8553cacfd0fa0c9ab8bf5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Время жизни сеанса",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebСервис.WebService_4dbbdc6e24215fb69ef89a02f94a550f",
+        "class_ru": "WebСервис",
+        "kind": "WebService",
+        "name": "WebService_4dbbdc6e24215fb69ef89a02f94a550f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Имя файла публикации",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebСервис.WebService_82d3edcdbea55712ae42d0a6e72b041a",
+        "class_ru": "WebСервис",
+        "kind": "WebService",
+        "name": "WebService_82d3edcdbea55712ae42d0a6e72b041a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Время жизни сеанса",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebСервис.WebService_86971871ab445c9581185d77ebe5adf5",
+        "class_ru": "WebСервис",
+        "kind": "WebService",
+        "name": "WebService_86971871ab445c9581185d77ebe5adf5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "URI пространства имен",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebСервис.WebService_90e37ea1c39f55a5bc4b1db01a48f755",
+        "class_ru": "WebСервис",
+        "kind": "WebService",
+        "name": "WebService_90e37ea1c39f55a5bc4b1db01a48f755",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Повторное использование сеансов",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebСервис.WebService_9e7348acd8165486ba36c5fda7e9a573",
+        "class_ru": "WebСервис",
+        "kind": "WebService",
+        "name": "WebService_9e7348acd8165486ba36c5fda7e9a573",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Время жизни сеанса",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebСервис.WebService_b9be295069fd5af2a686eb692a385e2c",
+        "class_ru": "WebСервис",
+        "kind": "WebService",
+        "name": "WebService_b9be295069fd5af2a686eb692a385e2c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Повторное использование сеансов",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "WebСервис.WebService_dfb1734f10a35b779245233e42bdd2b3",
+        "class_ru": "WebСервис",
+        "kind": "WebService",
+        "name": "WebService_dfb1734f10a35b779245233e42bdd2b3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пакеты XDTO",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "http://v8.1c.ru/8.1/data/ui",
+        "class_ru": "http://v8.1c.ru/8",
+        "kind": null,
+        "name": "1/data/ui",
+        "state": "changed",
+        "properties": []
+      }
+    ],
+    "summary": {
+      "changed": 9
+    }
+  }
+}

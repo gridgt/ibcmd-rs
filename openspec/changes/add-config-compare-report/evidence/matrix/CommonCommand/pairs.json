@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "CommonCommand",
+  "collection": "CommonCommands",
+  "objects": 42,
+  "cases": [
+    {
+      "name": "CommonCommand_a798db470dee5e54850778dda3eb6973",
+      "uuid": "a798db47-0dee-5e54-8507-78dda3eb6973",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Group\",\"value\":\"CommandGroup.ГруппаКоманд_UpdateDBCfg->CommandGroup.ГруппаКоманд2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "Group",
+      "file": "CommonCommands/CommonCommand_a798db470dee5e54850778dda3eb6973.xml",
+      "xml_path": "CommonCommand/Properties/Group",
+      "left": "CommandGroup.ГруппаКоманд_UpdateDBCfg",
+      "right": "CommandGroup.ГруппаКоманд2_UpdateDBCfg"
+    },
+    {
+      "name": "CommonCommand_d8d38d970bed5fbb979ca385aeb21272",
+      "uuid": "d8d38d97-0bed-5fbb-979c-a385aeb21272",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Representation\",\"value\":\"Text->Picture\",\"role\":\"pair\"}",
+      "property": "Representation",
+      "file": "CommonCommands/CommonCommand_d8d38d970bed5fbb979ca385aeb21272.xml",
+      "xml_path": "CommonCommand/Properties/Representation",
+      "left": "Text",
+      "right": "Picture"
+    },
+    {
+      "name": "CommonCommand_58a2c9751c76582ca0ae5b497c278238",
+      "uuid": "58a2c975-1c76-582c-a0ae-5b497c278238",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Representation\",\"value\":\"Picture->PictureAndText\",\"role\":\"pair\"}",
+      "property": "Representation",
+      "file": "CommonCommands/CommonCommand_58a2c9751c76582ca0ae5b497c278238.xml",
+      "xml_path": "CommonCommand/Properties/Representation",
+      "left": "Picture",
+      "right": "PictureAndText"
+    },
+    {
+      "name": "CommonCommand_01ae4cb124895d19a12622b5d1d3f26a",
+      "uuid": "01ae4cb1-2489-5d19-a126-22b5d1d3f26a",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Representation\",\"value\":\"PictureAndText->Auto\",\"role\":\"pair\"}",
+      "property": "Representation",
+      "file": "CommonCommands/CommonCommand_01ae4cb124895d19a12622b5d1d3f26a.xml",
+      "xml_path": "CommonCommand/Properties/Representation",
+      "left": "PictureAndText",
+      "right": "Auto"
+    },
+    {
+      "name": "CommonCommand_fba8352c0984521e98efb71d796f111a",
+      "uuid": "fba8352c-0984-521e-98ef-b71d796f111a",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "ToolTip",
+      "file": "CommonCommands/CommonCommand_fba8352c0984521e98efb71d796f111a.xml",
+      "xml_path": "CommonCommand/Properties/ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "CommonCommand_a97585a36bac5928a57c63e1ff218dec",
+      "uuid": "a97585a3-6bac-5928-a57c-63e1ff218dec",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Picture\",\"value\":\"empty-><xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "CommonCommands/CommonCommand_a97585a36bac5928a57c63e1ff218dec.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "empty",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "CommonCommand_f670e4ade37a58399483d2ce22e1d31a",
+      "uuid": "f670e4ad-e37a-5839-9483-d2ce22e1d31a",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Picture\",\"value\":\"<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "CommonCommands/CommonCommand_f670e4ade37a58399483d2ce22e1d31a.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "CommonCommand_db0e424e056c57cc8dcdc6b07da6f868",
+      "uuid": "db0e424e-056c-57cc-8dcd-c6b07da6f868",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Picture\",\"value\":\"<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "CommonCommands/CommonCommand_db0e424e056c57cc8dcdc6b07da6f868.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "CommonCommand_1c3906c4c0a55f6fbc1e863e10ae7d01",
+      "uuid": "1c3906c4-c0a5-5f6f-bc1e-863e10ae7d01",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Picture\",\"value\":\"<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "CommonCommands/CommonCommand_1c3906c4c0a55f6fbc1e863e10ae7d01.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "CommonCommand_8f146a6626315a28aa468ab993c1b0f8",
+      "uuid": "8f146a66-2631-5a28-aa46-8ab993c1b0f8",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Picture\",\"value\":\"<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "CommonCommands/CommonCommand_8f146a6626315a28aa468ab993c1b0f8.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "CommonCommand_056df3b6786b56f19980547cba17b04d",
+      "uuid": "056df3b6-786b-56f1-9980-547cba17b04d",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Picture\",\"value\":\"<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "CommonCommands/CommonCommand_056df3b6786b56f19980547cba17b04d.xml",
+      "xml_path": "CommonCommand/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "CommonCommand_cf7fa8533dd75a42bd3c907808ab0e0b",
+      "uuid": "cf7fa853-3dd7-5a42-bd3c-907808ab0e0b",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"F11->Alt+S\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_cf7fa8533dd75a42bd3c907808ab0e0b.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F11",
+      "right": "Alt+S"
+    },
+    {
+      "name": "CommonCommand_d2b0a74797fc5f6abecded22541409d4",
+      "uuid": "d2b0a747-97fc-5f6a-becd-ed22541409d4",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"Alt+S->Ctrl+C\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_d2b0a74797fc5f6abecded22541409d4.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Alt+S",
+      "right": "Ctrl+C"
+    },
+    {
+      "name": "CommonCommand_8be51862a83a55e89743dd134c765360",
+      "uuid": "8be51862-a83a-55e8-9743-dd134c765360",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"Ctrl+C->Ctrl+F\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_8be51862a83a55e89743dd134c765360.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+C",
+      "right": "Ctrl+F"
+    },
+    {
+      "name": "CommonCommand_adb01da0a4ac5a09858de35e38090157",
+      "uuid": "adb01da0-a4ac-5a09-858d-e35e38090157",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"Ctrl+F->Ctrl+M\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_adb01da0a4ac5a09858de35e38090157.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+F",
+      "right": "Ctrl+M"
+    },
+    {
+      "name": "CommonCommand_f90820419a745532a4d7d7e54a6bc52a",
+      "uuid": "f9082041-9a74-5532-a4d7-d7e54a6bc52a",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"Ctrl+M->Ctrl+S\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_f90820419a745532a4d7d7e54a6bc52a.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+M",
+      "right": "Ctrl+S"
+    },
+    {
+      "name": "CommonCommand_f67ef322be555a06a5a16b732a8a2cdd",
+      "uuid": "f67ef322-be55-5a06-a5a1-6b732a8a2cdd",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"Ctrl+S->Ctrl+Shift+P\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_f67ef322be555a06a5a16b732a8a2cdd.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+S",
+      "right": "Ctrl+Shift+P"
+    },
+    {
+      "name": "CommonCommand_aad2c5ec7157559c9a7eb3f322de071e",
+      "uuid": "aad2c5ec-7157-559c-9a7e-b3f322de071e",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"Ctrl+Shift+P->Ctrl+Shift+S\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_aad2c5ec7157559c9a7eb3f322de071e.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+Shift+P",
+      "right": "Ctrl+Shift+S"
+    },
+    {
+      "name": "CommonCommand_1b541936a69659c39c455888977234ac",
+      "uuid": "1b541936-a696-59c3-9c45-5888977234ac",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"Ctrl+Shift+S->F1\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_1b541936a69659c39c455888977234ac.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Ctrl+Shift+S",
+      "right": "F1"
+    },
+    {
+      "name": "CommonCommand_82be364b7491571ebfe000a0729a1e29",
+      "uuid": "82be364b-7491-571e-bfe0-00a0729a1e29",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"F1->F2\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_82be364b7491571ebfe000a0729a1e29.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F1",
+      "right": "F2"
+    },
+    {
+      "name": "CommonCommand_bd2bd1bbea1c543581c099cb8f17be6a",
+      "uuid": "bd2bd1bb-ea1c-5435-81c0-99cb8f17be6a",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"F2->F3\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_bd2bd1bbea1c543581c099cb8f17be6a.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F2",
+      "right": "F3"
+    },
+    {
+      "name": "CommonCommand_6f116e3a8a95589c938f3433fbad2eb8",
+      "uuid": "6f116e3a-8a95-589c-938f-3433fbad2eb8",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"F3->F5\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_6f116e3a8a95589c938f3433fbad2eb8.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F3",
+      "right": "F5"
+    },
+    {
+      "name": "CommonCommand_c4e31a54754c5dffa11eac4de0d21b66",
+      "uuid": "c4e31a54-754c-5dff-a11e-ac4de0d21b66",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"F5->F7\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_c4e31a54754c5dffa11eac4de0d21b66.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F5",
+      "right": "F7"
+    },
+    {
+      "name": "CommonCommand_38587beb4564572e90649d2023b07313",
+      "uuid": "38587beb-4564-572e-9064-9d2023b07313",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"F7->F8\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_38587beb4564572e90649d2023b07313.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F7",
+      "right": "F8"
+    },
+    {
+      "name": "CommonCommand_a1e74e2c31cd5c56951e446b6ac668ca",
+      "uuid": "a1e74e2c-31cd-5c56-951e-446b6ac668ca",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"F8->F12\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_a1e74e2c31cd5c56951e446b6ac668ca.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F8",
+      "right": "F12"
+    },
+    {
+      "name": "CommonCommand_e169feda1da0581ab814bf04ef2c3801",
+      "uuid": "e169feda-1da0-581a-b814-bf04ef2c3801",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"F12->Num -\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_e169feda1da0581ab814bf04ef2c3801.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "F12",
+      "right": "Num -"
+    },
+    {
+      "name": "CommonCommand_566e457408f45bbabf7ad08550476f50",
+      "uuid": "566e4574-08f4-5bba-bf7a-d08550476f50",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"Num -->Num /\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_566e457408f45bbabf7ad08550476f50.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Num -",
+      "right": "Num /"
+    },
+    {
+      "name": "CommonCommand_d3c0afffc1595e07976d97689200d9e7",
+      "uuid": "d3c0afff-c159-5e07-976d-97689200d9e7",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"Shortcut\",\"value\":\"Num /->Num +\",\"role\":\"pair\"}",
+      "property": "Shortcut",
+      "file": "CommonCommands/CommonCommand_d3c0afffc1595e07976d97689200d9e7.xml",
+      "xml_path": "CommonCommand/Properties/Shortcut",
+      "left": "Num /",
+      "right": "Num +"
+    },
+    {
+      "name": "CommonCommand_977e0643ff1a50e5b70fefa434df7db1",
+      "uuid": "977e0643-ff1a-50e5-b70f-efa434df7db1",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"IncludeHelpInContents\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "IncludeHelpInContents",
+      "file": "CommonCommands/CommonCommand_977e0643ff1a50e5b70fefa434df7db1.xml",
+      "xml_path": "CommonCommand/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonCommand_a94d3728cd1c5334b97e06bd2c0c7c31",
+      "uuid": "a94d3728-cd1c-5334-b97e-06bd2c0c7c31",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"CommandParameterType\",\"value\":\"<v8:Type>xs:string</v8:Type>\\n<v8:StringQualifiers>\\n<v8:Length>10</v8:Length>\\n<v8:AllowedLength>Variable</v8:AllowedLength>\\n</v8:StringQualifiers>-><v8:Type>xs:decimal</v8:Type>\\n<v8:NumberQualifiers>\\n<v8:Digits>10</v8:Digits>\\n<v8:FractionDigits>0</v8:FractionDigits>\\n<v8:AllowedSign>Any</v8:AllowedSign>\\n</v8:NumberQualifiers>\",\"role\":\"pair\"}",
+      "property": "CommandParameterType",
+      "file": "CommonCommands/CommonCommand_a94d3728cd1c5334b97e06bd2c0c7c31.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>xs:string</v8:Type>\n<v8:StringQualifiers>\n<v8:Length>10</v8:Length>\n<v8:AllowedLength>Variable</v8:AllowedLength>\n</v8:StringQualifiers>",
+      "right": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>"
+    },
+    {
+      "name": "CommonCommand_b50d4fe0e4a250bcbbacce1e5d26d415",
+      "uuid": "b50d4fe0-e4a2-50bc-bbac-ce1e5d26d415",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"CommandParameterType\",\"value\":\"<v8:Type>xs:decimal</v8:Type>\\n<v8:NumberQualifiers>\\n<v8:Digits>10</v8:Digits>\\n<v8:FractionDigits>0</v8:FractionDigits>\\n<v8:AllowedSign>Any</v8:AllowedSign>\\n</v8:NumberQualifiers>-><v8:Type>xs:boolean</v8:Type>\",\"role\":\"pair\"}",
+      "property": "CommandParameterType",
+      "file": "CommonCommands/CommonCommand_b50d4fe0e4a250bcbbacce1e5d26d415.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>",
+      "right": "<v8:Type>xs:boolean</v8:Type>"
+    },
+    {
+      "name": "CommonCommand_132aa18c4ce8502ab3101b50fb48cc3a",
+      "uuid": "132aa18c-4ce8-502a-b310-1b50fb48cc3a",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"CommandParameterType\",\"value\":\"<v8:Type>xs:boolean</v8:Type>-><v8:Type>xs:dateTime</v8:Type>\\n<v8:DateQualifiers>\\n<v8:DateFractions>Date</v8:DateFractions>\\n</v8:DateQualifiers>\",\"role\":\"pair\"}",
+      "property": "CommandParameterType",
+      "file": "CommonCommands/CommonCommand_132aa18c4ce8502ab3101b50fb48cc3a.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>xs:boolean</v8:Type>",
+      "right": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>"
+    },
+    {
+      "name": "CommonCommand_7c4fdb0efec15d528e50688022253abe",
+      "uuid": "7c4fdb0e-fec1-5d52-8e50-688022253abe",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"CommandParameterType\",\"value\":\"<v8:Type>xs:dateTime</v8:Type>\\n<v8:DateQualifiers>\\n<v8:DateFractions>Date</v8:DateFractions>\\n</v8:DateQualifiers>-><v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "CommandParameterType",
+      "file": "CommonCommands/CommonCommand_7c4fdb0efec15d528e50688022253abe.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonCommand_adf43594c81657a1b7cbabc8ea647eed",
+      "uuid": "adf43594-c816-57a1-b7cb-abc8ea647eed",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"CommandParameterType\",\"value\":\"<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "CommandParameterType",
+      "file": "CommonCommands/CommonCommand_adf43594c81657a1b7cbabc8ea647eed.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonCommand_8f3ac6c79eb259a18ce8297d79bd7cc2",
+      "uuid": "8f3ac6c7-9eb2-59a1-8ce8-297d79bd7cc2",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"CommandParameterType\",\"value\":\"<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "CommandParameterType",
+      "file": "CommonCommands/CommonCommand_8f3ac6c79eb259a18ce8297d79bd7cc2.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonCommand_88330749baf15afd8a6b596e5b21d0db",
+      "uuid": "88330749-baf1-5afd-8a6b-596e5b21d0db",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"CommandParameterType\",\"value\":\"<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "CommandParameterType",
+      "file": "CommonCommands/CommonCommand_88330749baf15afd8a6b596e5b21d0db.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonCommand_8839118e8afe5bab8804a13ece6c69f1",
+      "uuid": "8839118e-8afe-5bab-8804-a13ece6c69f1",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"CommandParameterType\",\"value\":\"<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "CommandParameterType",
+      "file": "CommonCommands/CommonCommand_8839118e8afe5bab8804a13ece6c69f1.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonCommand_f864e27d7c485c11a152850f96a70095",
+      "uuid": "f864e27d-7c48-5c11-a152-850f96a70095",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"CommandParameterType\",\"value\":\"<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>-><v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "CommandParameterType",
+      "file": "CommonCommands/CommonCommand_f864e27d7c485c11a152850f96a70095.xml",
+      "xml_path": "CommonCommand/Properties/CommandParameterType",
+      "left": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "CommonCommand_0f56eafbb62955258832d7b428542a64",
+      "uuid": "0f56eafb-b629-5525-8832-d7b428542a64",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"ParameterUseMode\",\"value\":\"Single->Multiple\",\"role\":\"pair\"}",
+      "property": "ParameterUseMode",
+      "file": "CommonCommands/CommonCommand_0f56eafbb62955258832d7b428542a64.xml",
+      "xml_path": "CommonCommand/Properties/ParameterUseMode",
+      "left": "Single",
+      "right": "Multiple"
+    },
+    {
+      "name": "CommonCommand_7167009413d5571b93c52b6b7e9557ba",
+      "uuid": "71670094-13d5-571b-93c5-2b6b7e9557ba",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"ModifiesData\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "ModifiesData",
+      "file": "CommonCommands/CommonCommand_7167009413d5571b93c52b6b7e9557ba.xml",
+      "xml_path": "CommonCommand/Properties/ModifiesData",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonCommand_e4134cff11a65af3921e1d6602dfe82d",
+      "uuid": "e4134cff-11a6-5af3-921e-1d6602dfe82d",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"OnMainServerUnavalableBehavior\",\"value\":\"Auto->MakeDisable\",\"role\":\"pair\"}",
+      "property": "OnMainServerUnavalableBehavior",
+      "file": "CommonCommands/CommonCommand_e4134cff11a65af3921e1d6602dfe82d.xml",
+      "xml_path": "CommonCommand/Properties/OnMainServerUnavalableBehavior",
+      "left": "Auto",
+      "right": "MakeDisable"
+    },
+    {
+      "name": "CommonCommand_eee917393b3d5578ba2b1db64b09ee38",
+      "uuid": "eee91739-3b3d-5578-ba2b-1db64b09ee38",
+      "marker": "{\"kind\":\"CommonCommand\",\"property\":\"OnMainServerUnavalableBehavior\",\"value\":\"MakeDisable->DontChangeBehavior\",\"role\":\"pair\"}",
+      "property": "OnMainServerUnavalableBehavior",
+      "file": "CommonCommands/CommonCommand_eee917393b3d5578ba2b1db64b09ee38.xml",
+      "xml_path": "CommonCommand/Properties/OnMainServerUnavalableBehavior",
+      "left": "MakeDisable",
+      "right": "DontChangeBehavior"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "CommonCommand",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "CommonCommand",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "a4ed2beee4ebeae530236523e511d3667e25e9eaa0442201125cb0952a634251"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "468481427dff7542c86dcbae4f2f7f7dcf8d418ecbbb5e79edb1540c28c8d308"
+    }
+  }
+}

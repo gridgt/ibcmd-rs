@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "ExternalDataSource",
+  "objects": 2,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "ExternalDataSources/ExternalDataSource_8b42a4317f765e30b0856fef01c8f4d0.xml",
+      "xml_path": "ExternalDataSource/Properties/DataLockControlMode",
+      "left": "Automatic",
+      "right": "Managed"
+    },
+    {
+      "file": "ExternalDataSources/ExternalDataSource_b24c8780998356aeb4fdbb40ec65ac08.xml",
+      "xml_path": "ExternalDataSource/Properties/DataLockControlMode",
+      "left": "Managed",
+      "right": "AutomaticAndManaged"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 2,
+    "properties": [
+      {
+        "object": "ВнешнийИсточникДанных.ExternalDataSource_8b42a4317f765e30b0856fef01c8f4d0",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "ВнешнийИсточникДанных.ExternalDataSource_b24c8780998356aeb4fdbb40ec65ac08",
+        "property": "Режим управления блокировкой данных"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ВнешнийИсточникДанных.ExternalDataSource_8b42a4317f765e30b0856fef01c8f4d0",
+        "class_ru": "ВнешнийИсточникДанных",
+        "kind": "ExternalDataSource",
+        "name": "ExternalDataSource_8b42a4317f765e30b0856fef01c8f4d0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ВнешнийИсточникДанных.ExternalDataSource_b24c8780998356aeb4fdbb40ec65ac08",
+        "class_ru": "ВнешнийИсточникДанных",
+        "kind": "ExternalDataSource",
+        "name": "ExternalDataSource_b24c8780998356aeb4fdbb40ec65ac08",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 2
+    }
+  }
+}

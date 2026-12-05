@@ -23,6 +23,7 @@ use super::descriptor::{self, ObjectRef};
 use super::model::{Note, ObjectOp, Reason, ReasonClass, Verdict};
 use super::roles::{Effect, file_role};
 use super::rule_id::RuleId;
+use super::tree_diff::Change;
 
 /// A file of a tree.
 struct Entry {
@@ -89,29 +90,88 @@ fn is_metadata_xml(bytes: &[u8]) -> bool {
         .any(|window| window == b"<MetaDataObject")
 }
 
-struct Object {
-    rel: String,
-    uuid: String,
-    kind: String,
-    element: Element,
+/// One object of a configuration, already brought to the model.
+///
+/// The same type is produced by every source: an XML tree, a `.cf` and the
+/// active configuration of a database. The comparison below sees only this.
+#[derive(Debug, Clone)]
+pub struct TreeObject {
+    /// The object's file in an XML tree, or its canonical name for a source
+    /// without files (`Catalogs/X.xml`, `Catalog.X`).
+    pub rel: String,
+    /// `Catalog.X`, `Catalog.X.Form.F`, `Configuration`.
+    pub name: String,
+    pub uuid: String,
+    pub kind: String,
+    pub element: Element,
 }
 
-fn parse_object(rel: &str, bytes: &[u8]) -> Result<(String, Object)> {
-    let doc = MetadataXml::parse(bytes).with_context(|| format!("failed to parse {rel}"))?;
-    let element = doc.object()?.clone();
-    let uuid = element
-        .attr("uuid")
-        .map(str::to_ascii_lowercase)
-        .unwrap_or_else(|| rel.to_string());
-    Ok((
-        uuid.clone(),
-        Object {
-            rel: rel.to_string(),
+impl TreeObject {
+    /// An object whose file path is known: the name comes from the path.
+    pub fn from_element(rel: String, element: Element) -> Self {
+        let uuid = element
+            .attr("uuid")
+            .map(str::to_ascii_lowercase)
+            .unwrap_or_else(|| rel.clone());
+        let name = full_name(&rel);
+        Self {
+            rel,
+            name,
             uuid,
             kind: element.name.clone(),
             element,
-        },
-    ))
+        }
+    }
+
+    /// An object whose full name the source already knows (`.cf`, a
+    /// database): `rel` is only its stable identity in errors.
+    pub fn named(rel: String, name: String, element: Element) -> Self {
+        let uuid = element
+            .attr("uuid")
+            .map(str::to_ascii_lowercase)
+            .unwrap_or_else(|| rel.clone());
+        Self {
+            rel,
+            name,
+            uuid,
+            kind: element.name.clone(),
+            element,
+        }
+    }
+}
+
+/// The objects one source gives the comparison: the single contract between
+/// loading and diffing.
+#[derive(Debug, Clone, Default)]
+pub struct ConfigurationObjects {
+    /// By `rel`, so a source without files still has a stable key.
+    pub objects: BTreeMap<String, TreeObject>,
+    /// Objects the source could not read, with the reason.
+    pub unreadable: Vec<(String, String)>,
+}
+
+/// The platform's `/CompareCfg -MappingRule`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum MappingRule {
+    /// The platform's default: objects are paired by `Kind.Name`.
+    #[default]
+    ByObjectName,
+    /// Objects are paired by the `uuid` of their descriptor.
+    ByObjectIds,
+}
+
+fn object_key(object: &TreeObject, rule: MappingRule) -> String {
+    match rule {
+        MappingRule::ByObjectName => format!("{}\u{1f}{}", object.kind, object.name),
+        MappingRule::ByObjectIds => object.uuid.clone(),
+    }
+}
+
+fn parse_object(rel: &str, bytes: &[u8]) -> Result<(String, TreeObject)> {
+    let doc = MetadataXml::parse(bytes).with_context(|| format!("failed to parse {rel}"))?;
+    let element = doc.object()?.clone();
+    let object = TreeObject::from_element(rel.to_string(), element);
+    Ok((object.uuid.clone(), object))
 }
 
 enum Diff {
@@ -183,8 +243,8 @@ pub fn check_trees(old_root: &Path, new_root: &Path) -> Result<Verdict> {
     })?;
     verdict.stats.staged_rows = diffs.len();
 
-    let mut old_only = HashMap::<String, Object>::new();
-    let mut new_only = HashMap::<String, Object>::new();
+    let mut old_only = HashMap::<String, TreeObject>::new();
+    let mut new_only = HashMap::<String, TreeObject>::new();
     let mut files = Vec::<(String, Diff)>::new();
     for (rel, diff) in diffs {
         let diff = match diff {
@@ -410,7 +470,7 @@ fn unreadable(rel: &str, error: &anyhow::Error, verdict: &mut Verdict) {
     );
 }
 
-fn compare_pair(rel: &str, before: &Object, after: &Object, verdict: &mut Verdict) {
+fn compare_pair(rel: &str, before: &TreeObject, after: &TreeObject, verdict: &mut Verdict) {
     let name = full_name(rel);
     if before.kind != after.kind {
         descriptor::kind_changed(
@@ -448,6 +508,195 @@ fn body_owner(rel: &str) -> String {
     }
 }
 
+/// One object's raw differences between two trees: the platform's
+/// `/CompareCfg` input before any classification.
+#[derive(Debug, Clone)]
+pub struct ObjectDiff {
+    /// The descriptor's XML element (`Catalog`).
+    pub kind: String,
+    /// `Catalog.X`, the full name `check_trees` reports too.
+    pub name: String,
+    /// The descriptor's uuid.
+    pub id: String,
+    /// The descriptor's file in the tree it was read from.
+    pub file_name: String,
+    pub op: ObjectOp,
+    /// The descriptor's element changes; empty for an added or removed object.
+    pub changes: Vec<Change>,
+    /// The model on each side, for a report that has to print a structured
+    /// property (`Тип`, `Состав`) that leaves alone cannot describe.
+    pub before_element: Option<Element>,
+    pub after_element: Option<Element>,
+}
+
+/// What `diff_trees` found.
+#[derive(Debug, Clone, Default)]
+pub struct TreeDiff {
+    pub objects: Vec<ObjectDiff>,
+    /// The files nobody could read, with the error.
+    pub unreadable: Vec<(String, String)>,
+}
+
+/// Reads a source tree into the one contract the comparison consumes.
+///
+/// Only metadata XML is read; body files are not part of the descriptor
+/// comparison. A file that cannot be read or parsed is kept in `unreadable`
+/// instead of failing the whole source.
+pub fn read_tree_objects(root: &Path) -> Result<ConfigurationObjects> {
+    let entries = list(root)?;
+    let mut out = ConfigurationObjects::default();
+    let mut seen = HashMap::<String, String>::new();
+    for (rel, entry) in entries {
+        if !rel.ends_with(".xml") {
+            continue;
+        }
+        let bytes = match fs::read(&entry.path) {
+            Ok(bytes) => bytes,
+            Err(error) => {
+                out.unreadable.push((
+                    rel.clone(),
+                    format!("failed to read {}: {error}", entry.path.display()),
+                ));
+                continue;
+            }
+        };
+        if !is_metadata_xml(&bytes) {
+            continue;
+        }
+        match parse_object(&rel, &bytes) {
+            Ok((uuid, object)) => {
+                if let Some(first) = seen.insert(uuid.clone(), rel.clone()) {
+                    out.unreadable.push((
+                        rel,
+                        format!("the same object (uuid {uuid}) is also in {first}"),
+                    ));
+                    continue;
+                }
+                out.objects.insert(rel, object);
+            }
+            Err(error) => out.unreadable.push((rel, format!("{error:#}"))),
+        }
+    }
+    out.unreadable.sort();
+    Ok(out)
+}
+
+/// Compares two already-loaded sources by `uuid`. The comparison sees no
+/// paths, no archives and no database: only [`ConfigurationObjects`].
+pub fn diff_objects(old: &ConfigurationObjects, new: &ConfigurationObjects) -> TreeDiff {
+    diff_objects_by(old, new, MappingRule::ByObjectIds)
+}
+
+/// Compares two already-loaded sources with the platform's mapping rule.
+pub fn diff_objects_by(
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    rule: MappingRule,
+) -> TreeDiff {
+    let mut out = TreeDiff {
+        objects: Vec::new(),
+        unreadable: old
+            .unreadable
+            .iter()
+            .chain(new.unreadable.iter())
+            .cloned()
+            .collect(),
+    };
+    let old_by_key = old
+        .objects
+        .values()
+        .map(|object| (object_key(object, rule), object))
+        .collect::<HashMap<_, _>>();
+    let new_by_key = new
+        .objects
+        .values()
+        .map(|object| (object_key(object, rule), object))
+        .collect::<HashMap<_, _>>();
+    let mut old_only = HashMap::<String, TreeObject>::new();
+    let mut new_only = HashMap::<String, TreeObject>::new();
+    let mut pairs = Vec::<(TreeObject, TreeObject)>::new();
+    for (key, before) in &old_by_key {
+        match new_by_key.get(key) {
+            Some(after) => {
+                let changes = if before.kind == after.kind {
+                    super::tree_diff::diff(&before.element, &after.element)
+                } else {
+                    Vec::new()
+                };
+                // A common object whose model is equal is not a change, even
+                // when its file moved.
+                if changes.is_empty() && before.kind == after.kind {
+                    continue;
+                }
+                pairs.push(((*before).clone(), (*after).clone()));
+            }
+            None => {
+                old_only.insert(key.clone(), (*before).clone());
+            }
+        }
+    }
+    for (key, after) in &new_by_key {
+        if !old_by_key.contains_key(key) {
+            new_only.insert(key.clone(), (*after).clone());
+        }
+    }
+    for (before, after) in pairs {
+        out.objects.push(ObjectDiff {
+            kind: after.kind.clone(),
+            name: after.name.clone(),
+            id: after.uuid.clone(),
+            file_name: after.rel.clone(),
+            op: ObjectOp::Changed,
+            changes: if before.kind == after.kind {
+                super::tree_diff::diff(&before.element, &after.element)
+            } else {
+                Vec::new()
+            },
+            before_element: Some(before.element),
+            after_element: Some(after.element),
+        });
+    }
+    for object in old_only.into_values() {
+        out.objects.push(ObjectDiff {
+            kind: object.kind,
+            name: object.name,
+            id: object.uuid,
+            file_name: object.rel,
+            op: ObjectOp::Removed,
+            changes: Vec::new(),
+            before_element: Some(object.element),
+            after_element: None,
+        });
+    }
+    for object in new_only.into_values() {
+        out.objects.push(ObjectDiff {
+            kind: object.kind,
+            name: object.name,
+            id: object.uuid,
+            file_name: object.rel,
+            op: ObjectOp::Added,
+            changes: Vec::new(),
+            before_element: None,
+            after_element: Some(object.element),
+        });
+    }
+    out.objects
+        .sort_by(|left, right| left.name.cmp(&right.name));
+    out
+}
+
+/// Compares two XML trees and returns every object that differs with its raw
+/// element changes: the input of a report that names what changed and with
+/// which values, without the restructuring rules.
+///
+/// Descriptors are matched by `uuid`, so a moved object is one object.
+/// Body files (modules, forms, templates) are not compared: they carry no
+/// descriptor of their own.
+pub fn diff_trees(old_root: &Path, new_root: &Path) -> Result<TreeDiff> {
+    let old = read_tree_objects(old_root)?;
+    let new = read_tree_objects(new_root)?;
+    Ok(diff_objects(&old, &new))
+}
 #[cfg(test)]
 #[path = "trees_tests.rs"]
 mod tests;

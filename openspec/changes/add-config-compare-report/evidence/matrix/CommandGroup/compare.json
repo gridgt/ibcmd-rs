@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "CommandGroup",
+  "objects": 13,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "CommandGroups/CommandGroup_c02a640b43b552ec81451f75742dcbc7.xml",
+      "xml_path": "CommandGroup/Properties/Representation",
+      "left": "Text",
+      "right": "Picture"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_215c0f909c3256b39418ea9f079c36cb.xml",
+      "xml_path": "CommandGroup/Properties/Representation",
+      "left": "Picture",
+      "right": "PictureAndText"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_5d24710db62c56619bc9de53849bca68.xml",
+      "xml_path": "CommandGroup/Properties/Representation",
+      "left": "PictureAndText",
+      "right": "Auto"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_3c33e75ae9d65ffbbe23c4be27d71f7d.xml",
+      "xml_path": "CommandGroup/Properties/ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_edfd4792ac6f50c08ebdb872121cbd65.xml",
+      "xml_path": "CommandGroup/Properties/Picture",
+      "left": "empty",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_f3e5c89044c25201a2bd20e9ff0107ed.xml",
+      "xml_path": "CommandGroup/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_cfd5dd8f29ba5a36a6f27311d06e4a40.xml",
+      "xml_path": "CommandGroup/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_9761d1efa21f5629be19621cbbbbcb55.xml",
+      "xml_path": "CommandGroup/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_7f3940bea7db5fa09e9c57244e95141b.xml",
+      "xml_path": "CommandGroup/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_e8ba9d0406365e3b845e4f96a6d26ced.xml",
+      "xml_path": "CommandGroup/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_7fba60f4d42c5a0bb6ef951dcd75136b.xml",
+      "xml_path": "CommandGroup/Properties/Category",
+      "left": "NavigationPanel",
+      "right": "ActionsPanel"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_352a72503803593f8d30960d6271628d.xml",
+      "xml_path": "CommandGroup/Properties/Category",
+      "left": "ActionsPanel",
+      "right": "FormNavigationPanel"
+    },
+    {
+      "file": "CommandGroups/CommandGroup_f7000007c7ec591186af56b12a278d7a.xml",
+      "xml_path": "CommandGroup/Properties/Category",
+      "left": "FormNavigationPanel",
+      "right": "FormCommandBar"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 13,
+    "properties": [
+      {
+        "object": "ГруппаКоманд.CommandGroup_215c0f909c3256b39418ea9f079c36cb",
+        "property": "Отображение"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_352a72503803593f8d30960d6271628d",
+        "property": "Категория"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_3c33e75ae9d65ffbbe23c4be27d71f7d",
+        "property": "Подсказка"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_5d24710db62c56619bc9de53849bca68",
+        "property": "Отображение"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_7f3940bea7db5fa09e9c57244e95141b",
+        "property": "Картинка"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_7fba60f4d42c5a0bb6ef951dcd75136b",
+        "property": "Категория"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_9761d1efa21f5629be19621cbbbbcb55",
+        "property": "Картинка"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_c02a640b43b552ec81451f75742dcbc7",
+        "property": "Отображение"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_cfd5dd8f29ba5a36a6f27311d06e4a40",
+        "property": "Картинка"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_e8ba9d0406365e3b845e4f96a6d26ced",
+        "property": "Картинка"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_edfd4792ac6f50c08ebdb872121cbd65",
+        "property": "Картинка"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_f3e5c89044c25201a2bd20e9ff0107ed",
+        "property": "Картинка"
+      },
+      {
+        "object": "ГруппаКоманд.CommandGroup_f7000007c7ec591186af56b12a278d7a",
+        "property": "Категория"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_215c0f909c3256b39418ea9f079c36cb",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_215c0f909c3256b39418ea9f079c36cb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Отображение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_352a72503803593f8d30960d6271628d",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_352a72503803593f8d30960d6271628d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Категория",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_3c33e75ae9d65ffbbe23c4be27d71f7d",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_3c33e75ae9d65ffbbe23c4be27d71f7d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_5d24710db62c56619bc9de53849bca68",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_5d24710db62c56619bc9de53849bca68",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Отображение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_7f3940bea7db5fa09e9c57244e95141b",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_7f3940bea7db5fa09e9c57244e95141b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_7fba60f4d42c5a0bb6ef951dcd75136b",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_7fba60f4d42c5a0bb6ef951dcd75136b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Категория",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_9761d1efa21f5629be19621cbbbbcb55",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_9761d1efa21f5629be19621cbbbbcb55",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_c02a640b43b552ec81451f75742dcbc7",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_c02a640b43b552ec81451f75742dcbc7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Отображение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_cfd5dd8f29ba5a36a6f27311d06e4a40",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_cfd5dd8f29ba5a36a6f27311d06e4a40",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_e8ba9d0406365e3b845e4f96a6d26ced",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_e8ba9d0406365e3b845e4f96a6d26ced",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_edfd4792ac6f50c08ebdb872121cbd65",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_edfd4792ac6f50c08ebdb872121cbd65",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_f3e5c89044c25201a2bd20e9ff0107ed",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_f3e5c89044c25201a2bd20e9ff0107ed",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ГруппаКоманд.CommandGroup_f7000007c7ec591186af56b12a278d7a",
+        "class_ru": "ГруппаКоманд",
+        "kind": null,
+        "name": "CommandGroup_f7000007c7ec591186af56b12a278d7a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Категория",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 13
+    }
+  }
+}

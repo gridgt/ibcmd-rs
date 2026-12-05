@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "StyleItem",
+  "collection": "StyleItems",
+  "objects": 2,
+  "cases": [
+    {
+      "name": "StyleItem_f56afd50efe95a31b4c98d216b8803fa",
+      "uuid": "f56afd50-efe9-5a31-b4c9-8d216b8803fa",
+      "marker": "{\"kind\":\"StyleItem\",\"property\":\"Type\",\"value\":\"Color->Font\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "StyleItems/StyleItem_f56afd50efe95a31b4c98d216b8803fa.xml",
+      "xml_path": "StyleItem/Properties/Type",
+      "left": "Color",
+      "right": "Font"
+    },
+    {
+      "name": "StyleItem_842b340d28a25a37b7dd5b9e48f9a77a",
+      "uuid": "842b340d-28a2-5a37-b7dd-5b9e48f9a77a",
+      "marker": "{\"kind\":\"StyleItem\",\"property\":\"Type\",\"value\":\"Font->Border\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "StyleItems/StyleItem_842b340d28a25a37b7dd5b9e48f9a77a.xml",
+      "xml_path": "StyleItem/Properties/Type",
+      "left": "Font",
+      "right": "Border"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "StyleItem",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "StyleItem",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "StyleItem",
+      "property": "Value",
+      "reason": "вариант с телом/стилем: вне пары M1"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "c3d2a19c3efbf026e7e757d36ffe513c122663c5d0ff591537b40195a5aab5b3"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "dd3794ad9e552e4dedd86a5f855ceceebbd8ba07c7b5a7304bf001eb377009e4"
+    }
+  }
+}

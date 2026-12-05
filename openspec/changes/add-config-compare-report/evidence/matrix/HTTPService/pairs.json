@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "HTTPService",
+  "collection": "HTTPServices",
+  "objects": 6,
+  "cases": [
+    {
+      "name": "HTTPService_cf62ee4954fe56929a6207361aca9737",
+      "uuid": "cf62ee49-54fe-5692-9a62-07361aca9737",
+      "marker": "{\"kind\":\"HTTPService\",\"property\":\"RootURL\",\"value\":\"RootURL->RootURL2\",\"role\":\"pair\"}",
+      "property": "RootURL",
+      "file": "HTTPServices/HTTPService_cf62ee4954fe56929a6207361aca9737.xml",
+      "xml_path": "HTTPService/Properties/RootURL",
+      "left": "RootURL",
+      "right": "RootURL2"
+    },
+    {
+      "name": "HTTPService_13be739ec7dd53608a9b3d2890e372da",
+      "uuid": "13be739e-c7dd-5360-8a9b-3d2890e372da",
+      "marker": "{\"kind\":\"HTTPService\",\"property\":\"ReuseSessions\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "ReuseSessions",
+      "file": "HTTPServices/HTTPService_13be739ec7dd53608a9b3d2890e372da.xml",
+      "xml_path": "HTTPService/Properties/ReuseSessions",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "HTTPService_dcded2d4c3fa55dcb5345a9546168c77",
+      "uuid": "dcded2d4-c3fa-55dc-b534-5a9546168c77",
+      "marker": "{\"kind\":\"HTTPService\",\"property\":\"ReuseSessions\",\"value\":\"Use->AutoUse\",\"role\":\"pair\"}",
+      "property": "ReuseSessions",
+      "file": "HTTPServices/HTTPService_dcded2d4c3fa55dcb5345a9546168c77.xml",
+      "xml_path": "HTTPService/Properties/ReuseSessions",
+      "left": "Use",
+      "right": "AutoUse"
+    },
+    {
+      "name": "HTTPService_b0c627604804568291d210036f0d5642",
+      "uuid": "b0c62760-4804-5682-91d2-10036f0d5642",
+      "marker": "{\"kind\":\"HTTPService\",\"property\":\"SessionMaxAge\",\"value\":\"1->20\",\"role\":\"pair\"}",
+      "property": "SessionMaxAge",
+      "file": "HTTPServices/HTTPService_b0c627604804568291d210036f0d5642.xml",
+      "xml_path": "HTTPService/Properties/SessionMaxAge",
+      "left": "1",
+      "right": "20"
+    },
+    {
+      "name": "HTTPService_49a0732dd1915e488a6aa3a55c5cfb9c",
+      "uuid": "49a0732d-d191-5e48-8a6a-a3a55c5cfb9c",
+      "marker": "{\"kind\":\"HTTPService\",\"property\":\"SessionMaxAge\",\"value\":\"20->60\",\"role\":\"pair\"}",
+      "property": "SessionMaxAge",
+      "file": "HTTPServices/HTTPService_49a0732dd1915e488a6aa3a55c5cfb9c.xml",
+      "xml_path": "HTTPService/Properties/SessionMaxAge",
+      "left": "20",
+      "right": "60"
+    },
+    {
+      "name": "HTTPService_ba9ca0f61e6456118da4e0fdf2527f1a",
+      "uuid": "ba9ca0f6-1e64-5611-8da4-e0fdf2527f1a",
+      "marker": "{\"kind\":\"HTTPService\",\"property\":\"SessionMaxAge\",\"value\":\"60->600\",\"role\":\"pair\"}",
+      "property": "SessionMaxAge",
+      "file": "HTTPServices/HTTPService_ba9ca0f61e6456118da4e0fdf2527f1a.xml",
+      "xml_path": "HTTPService/Properties/SessionMaxAge",
+      "left": "60",
+      "right": "600"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "HTTPService",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "HTTPService",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "398548a1488ee52fd1436f4658e7a345d36005e45554dffd820ad6c2f667a750"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "cde4195791f88604f79f839a558df4f0fc15f3555a53d9c28575b82058a2b508"
+    }
+  }
+}

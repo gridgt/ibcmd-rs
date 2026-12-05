@@ -687,6 +687,8 @@ dependencies = [
  "clap",
  "flate2",
  "ibcmd-1c-text",
+ "ibcmd-cf",
+ "ibcmd-core",
  "ibcmd-metadata-model",
  "ibcmd-module-blob",
  "ibcmd-parallel",
@@ -791,6 +793,16 @@ dependencies = [
  "sha2",
  "tiberius",
  "uuid",
+]
+
+[[package]]
+name = "ibcmd-config-compare"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "ibcmd-apply-check",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -1149,6 +1161,7 @@ dependencies = [
  "ibcmd-compiler-families",
  "ibcmd-compiler-readiness",
  "ibcmd-config-apply",
+ "ibcmd-config-compare",
  "ibcmd-core",
  "ibcmd-dump",
  "ibcmd-dump-readers",

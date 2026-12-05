@@ -363,6 +363,18 @@ pub(super) fn read_active<'a>(
     Ok(Active { rows, inputs })
 }
 
+/// The active configuration of a database as the same [`Inputs`] the check
+/// uses. The configuration itself is only read; nothing is written.
+pub fn read_active_inputs(
+    sql: &SqlExec,
+    database: &str,
+    xml_version: Option<&str>,
+) -> Result<Inputs> {
+    let client = client_of(sql)?;
+    let Active { inputs, .. } = read_active(client, database, xml_version)?;
+    Ok(inputs)
+}
+
 /// Counts logical staged files without reading Config or the staged payloads.
 pub fn staged_row_count(sql: &SqlExec, database: &str) -> Result<i64> {
     let table = qualified(database, "ConfigSave");

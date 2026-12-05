@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "Subsystem",
+  "collection": "Subsystems",
+  "objects": 10,
+  "cases": [
+    {
+      "name": "Subsystem_9a1cf5741812561d8d12cbcfcc4f5d5f",
+      "uuid": "9a1cf574-1812-561d-8d12-cbcfcc4f5d5f",
+      "marker": "{\"kind\":\"Subsystem\",\"property\":\"IncludeHelpInContents\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "IncludeHelpInContents",
+      "file": "Subsystems/Subsystem_9a1cf5741812561d8d12cbcfcc4f5d5f.xml",
+      "xml_path": "Subsystem/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Subsystem_03b080461502508cb569b8206acc9645",
+      "uuid": "03b08046-1502-508c-b569-b8206acc9645",
+      "marker": "{\"kind\":\"Subsystem\",\"property\":\"UseOneCommand\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UseOneCommand",
+      "file": "Subsystems/Subsystem_03b080461502508cb569b8206acc9645.xml",
+      "xml_path": "Subsystem/Properties/UseOneCommand",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Subsystem_55bb6650a62f5cd4b5b75b746e83da56",
+      "uuid": "55bb6650-a62f-5cd4-b5b7-5b746e83da56",
+      "marker": "{\"kind\":\"Subsystem\",\"property\":\"IncludeInCommandInterface\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "IncludeInCommandInterface",
+      "file": "Subsystems/Subsystem_55bb6650a62f5cd4b5b75b746e83da56.xml",
+      "xml_path": "Subsystem/Properties/IncludeInCommandInterface",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "Subsystem_2748ff5454f15d7ea33355218f99bdb9",
+      "uuid": "2748ff54-54f1-5d7e-a333-55218f99bdb9",
+      "marker": "{\"kind\":\"Subsystem\",\"property\":\"Explanation\",\"value\":\"empty->Explanation\",\"role\":\"pair\"}",
+      "property": "Explanation",
+      "file": "Subsystems/Subsystem_2748ff5454f15d7ea33355218f99bdb9.xml",
+      "xml_path": "Subsystem/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "name": "Subsystem_692da55a2d0f59d4a4cb09e815b6f793",
+      "uuid": "692da55a-2d0f-59d4-a4cb-09e815b6f793",
+      "marker": "{\"kind\":\"Subsystem\",\"property\":\"Picture\",\"value\":\"empty-><xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Subsystems/Subsystem_692da55a2d0f59d4a4cb09e815b6f793.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "empty",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "Subsystem_bc1c4a8e45a6564b867bcac6f092a00d",
+      "uuid": "bc1c4a8e-45a6-564b-867b-cac6f092a00d",
+      "marker": "{\"kind\":\"Subsystem\",\"property\":\"Picture\",\"value\":\"<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Subsystems/Subsystem_bc1c4a8e45a6564b867bcac6f092a00d.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "Subsystem_9fbdf7654789518bb68c8f0f745cf817",
+      "uuid": "9fbdf765-4789-518b-b68c-8f0f745cf817",
+      "marker": "{\"kind\":\"Subsystem\",\"property\":\"Picture\",\"value\":\"<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Subsystems/Subsystem_9fbdf7654789518bb68c8f0f745cf817.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "Subsystem_b1b18a3b0040514fb061f15eadf903b8",
+      "uuid": "b1b18a3b-0040-514f-b061-f15eadf903b8",
+      "marker": "{\"kind\":\"Subsystem\",\"property\":\"Picture\",\"value\":\"<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Subsystems/Subsystem_b1b18a3b0040514fb061f15eadf903b8.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "Subsystem_a6c01aab293c524289c947b5b4111498",
+      "uuid": "a6c01aab-293c-5242-89c9-47b5b4111498",
+      "marker": "{\"kind\":\"Subsystem\",\"property\":\"Picture\",\"value\":\"<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Subsystems/Subsystem_a6c01aab293c524289c947b5b4111498.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "name": "Subsystem_09e69ffc09d457b1ab1b72fd10516ae1",
+      "uuid": "09e69ffc-09d4-57b1-ab1b-72fd10516ae1",
+      "marker": "{\"kind\":\"Subsystem\",\"property\":\"Picture\",\"value\":\"<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>-><xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>\",\"role\":\"pair\"}",
+      "property": "Picture",
+      "file": "Subsystems/Subsystem_09e69ffc09d457b1ab1b72fd10516ae1.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "Subsystem",
+      "property": "Content",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "Subsystem",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "Subsystem",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "f7de8871e52458daa68174b0b4872b53d9ba683c1df2b7b1d5eb6a3ca7779db2"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "92d3238d9ceea57168e8ed8471ae410a89ee3565ce859961ae61f9ab21ebd1a5"
+    }
+  }
+}

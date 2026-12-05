@@ -41,6 +41,7 @@ members = [
     "crates/ibcmd-metadata-model",
     "crates/ibcmd-mssql-live",
     "crates/ibcmd-apply-check",
+    "crates/ibcmd-config-compare",
     "crates/ibcmd-cancel",
     "crates/ibcmd-dynamic-generation",
     "crates/ibcmd-config-apply",
@@ -99,6 +100,7 @@ ibcmd-dump-readers = { path = "crates/ibcmd-dump-readers" }
 ibcmd-metadata-model = { path = "crates/ibcmd-metadata-model" }
 ibcmd-mssql-live = { path = "crates/ibcmd-mssql-live" }
 ibcmd-apply-check = { path = "crates/ibcmd-apply-check" }
+ibcmd-config-compare = { path = "crates/ibcmd-config-compare" }
 ibcmd-cancel = { path = "crates/ibcmd-cancel" }
 ibcmd-dynamic-generation = { path = "crates/ibcmd-dynamic-generation" }
 ibcmd-config-apply = { path = "crates/ibcmd-config-apply" }

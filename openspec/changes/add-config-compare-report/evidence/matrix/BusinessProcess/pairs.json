@@ -1,0 +1,2661 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "BusinessProcess",
+  "collection": "BusinessProcesses",
+  "objects": 258,
+  "cases": [
+    {
+      "name": "BusinessProcess_3e8b6544251d517cb13945bb8e3376ae",
+      "uuid": "3e8b6544-251d-517c-b139-45bb8e3376ae",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"UseStandardCommands\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UseStandardCommands",
+      "file": "BusinessProcesses/BusinessProcess_3e8b6544251d517cb13945bb8e3376ae.xml",
+      "xml_path": "BusinessProcess/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_0670be49431f56b5bc4d13952fb76d83",
+      "uuid": "0670be49-431f-56b5-bc4d-13952fb76d83",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"EditType\",\"value\":\"InList->InDialog\",\"role\":\"pair\"}",
+      "property": "EditType",
+      "file": "BusinessProcesses/BusinessProcess_0670be49431f56b5bc4d13952fb76d83.xml",
+      "xml_path": "BusinessProcess/Properties/EditType",
+      "left": "InList",
+      "right": "InDialog"
+    },
+    {
+      "name": "BusinessProcess_bc4956e3434752509b0aecada60cf055",
+      "uuid": "bc4956e3-4347-5250-9b0a-ecada60cf055",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"EditType\",\"value\":\"InDialog->BothWays\",\"role\":\"pair\"}",
+      "property": "EditType",
+      "file": "BusinessProcesses/BusinessProcess_bc4956e3434752509b0aecada60cf055.xml",
+      "xml_path": "BusinessProcess/Properties/EditType",
+      "left": "InDialog",
+      "right": "BothWays"
+    },
+    {
+      "name": "BusinessProcess_1081dd42b71956d5bb54d0f7503b658c",
+      "uuid": "1081dd42-b719-56d5-bb54-d0f7503b658c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_1081dd42b71956d5bb54d0f7503b658c.xml",
+      "xml_path": "BusinessProcess/Properties/CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_601e795de2f2561eb8f91b89dbc768ff",
+      "uuid": "601e795d-e2f2-561e-b8f9-1b89dbc768ff",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_601e795de2f2561eb8f91b89dbc768ff.xml",
+      "xml_path": "BusinessProcess/Properties/CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_a54a5b88b71a588497bb09f3d498db22",
+      "uuid": "a54a5b88-b71a-5884-97bb-09f3d498db22",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"SearchStringModeOnInputByString\",\"value\":\"Begin->AnyPart\",\"role\":\"pair\"}",
+      "property": "SearchStringModeOnInputByString",
+      "file": "BusinessProcesses/BusinessProcess_a54a5b88b71a588497bb09f3d498db22.xml",
+      "xml_path": "BusinessProcess/Properties/SearchStringModeOnInputByString",
+      "left": "Begin",
+      "right": "AnyPart"
+    },
+    {
+      "name": "BusinessProcess_62deb3da40335d21aa84ba2b306b7c4e",
+      "uuid": "62deb3da-4033-5d21-aa84-ba2b306b7c4e",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"ChoiceDataGetModeOnInputByString\",\"value\":\"Directly->Background\",\"role\":\"pair\"}",
+      "property": "ChoiceDataGetModeOnInputByString",
+      "file": "BusinessProcesses/BusinessProcess_62deb3da40335d21aa84ba2b306b7c4e.xml",
+      "xml_path": "BusinessProcess/Properties/ChoiceDataGetModeOnInputByString",
+      "left": "Directly",
+      "right": "Background"
+    },
+    {
+      "name": "BusinessProcess_62bb0bbc7bab5b82aca244a1a832330a",
+      "uuid": "62bb0bbc-7bab-5b82-aca2-44a1a832330a",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"FullTextSearchOnInputByString\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "FullTextSearchOnInputByString",
+      "file": "BusinessProcesses/BusinessProcess_62bb0bbc7bab5b82aca244a1a832330a.xml",
+      "xml_path": "BusinessProcess/Properties/FullTextSearchOnInputByString",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_474dff161bb353dbb8d0d54f8a169527",
+      "uuid": "474dff16-1bb3-53db-b8d0-d54f8a169527",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "ChoiceHistoryOnInput",
+      "file": "BusinessProcesses/BusinessProcess_474dff161bb353dbb8d0d54f8a169527.xml",
+      "xml_path": "BusinessProcess/Properties/ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_a5b64fbbeaa2530587d83876551b89c9",
+      "uuid": "a5b64fbb-eaa2-5305-87d8-3876551b89c9",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"NumberType\",\"value\":\"Number->String\",\"role\":\"pair\"}",
+      "property": "NumberType",
+      "file": "BusinessProcesses/BusinessProcess_a5b64fbbeaa2530587d83876551b89c9.xml",
+      "xml_path": "BusinessProcess/Properties/NumberType",
+      "left": "Number",
+      "right": "String"
+    },
+    {
+      "name": "BusinessProcess_8abdb3dcbb5e504596a2eacc3f92b933",
+      "uuid": "8abdb3dc-bb5e-5045-96a2-eacc3f92b933",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"NumberLength\",\"value\":\"1->9\",\"role\":\"pair\"}",
+      "property": "NumberLength",
+      "file": "BusinessProcesses/BusinessProcess_8abdb3dcbb5e504596a2eacc3f92b933.xml",
+      "xml_path": "BusinessProcess/Properties/NumberLength",
+      "left": "1",
+      "right": "9"
+    },
+    {
+      "name": "BusinessProcess_a041e6aa210b589497c603ecabdcd176",
+      "uuid": "a041e6aa-210b-5894-97c6-03ecabdcd176",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"NumberLength\",\"value\":\"9->100\",\"role\":\"pair\"}",
+      "property": "NumberLength",
+      "file": "BusinessProcesses/BusinessProcess_a041e6aa210b589497c603ecabdcd176.xml",
+      "xml_path": "BusinessProcess/Properties/NumberLength",
+      "left": "9",
+      "right": "100"
+    },
+    {
+      "name": "BusinessProcess_58b524dc3f4d5ff3ab26c176faf7a4eb",
+      "uuid": "58b524dc-3f4d-5ff3-ab26-c176faf7a4eb",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"NumberLength\",\"value\":\"100->634\",\"role\":\"pair\"}",
+      "property": "NumberLength",
+      "file": "BusinessProcesses/BusinessProcess_58b524dc3f4d5ff3ab26c176faf7a4eb.xml",
+      "xml_path": "BusinessProcess/Properties/NumberLength",
+      "left": "100",
+      "right": "634"
+    },
+    {
+      "name": "BusinessProcess_bde31ffaf2015471b684f6894ace4d9c",
+      "uuid": "bde31ffa-f201-5471-b684-f6894ace4d9c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"NumberAllowedLength\",\"value\":\"Fixed->Variable\",\"role\":\"pair\"}",
+      "property": "NumberAllowedLength",
+      "file": "BusinessProcesses/BusinessProcess_bde31ffaf2015471b684f6894ace4d9c.xml",
+      "xml_path": "BusinessProcess/Properties/NumberAllowedLength",
+      "left": "Fixed",
+      "right": "Variable"
+    },
+    {
+      "name": "BusinessProcess_7efde762549158f4bc1e376fe62a1986",
+      "uuid": "7efde762-5491-58f4-bc1e-376fe62a1986",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"CheckUnique\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "CheckUnique",
+      "file": "BusinessProcesses/BusinessProcess_7efde762549158f4bc1e376fe62a1986.xml",
+      "xml_path": "BusinessProcess/Properties/CheckUnique",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_12854d451e0f526da9aec452513ddd89",
+      "uuid": "12854d45-1e0f-526d-a9ae-c452513ddd89",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"Characteristics\",\"value\":\"empty-><xr:Characteristic><xr:CharacteristicTypes from=\\\"\\\"><xr:KeyField>-1</xr:KeyField><xr:TypesFilterField>-1</xr:TypesFilterField><xr:TypesFilterValue xsi:nil=\\\"true\\\"/><xr:DataPathField>-1</xr:DataPathField><xr:MultipleValuesUseField>-1</xr:MultipleValuesUseField></xr:CharacteristicTypes><xr:CharacteristicValues from=\\\"\\\"><xr:ObjectField>-1</xr:ObjectField><xr:TypeField>-1</xr:TypeField><xr:ValueField>-1</xr:ValueField><xr:MultipleValuesKeyField>-1</xr:MultipleValuesKeyField><xr:MultipleValuesOrderField>-1</xr:MultipleValuesOrderField></xr:CharacteristicValues></xr:Characteristic>\",\"role\":\"pair\"}",
+      "property": "Characteristics",
+      "file": "BusinessProcesses/BusinessProcess_12854d451e0f526da9aec452513ddd89.xml",
+      "xml_path": "BusinessProcess/Properties/Characteristics",
+      "left": "empty",
+      "right": "<xr:Characteristic><xr:CharacteristicTypes from=\"\"><xr:KeyField>-1</xr:KeyField><xr:TypesFilterField>-1</xr:TypesFilterField><xr:TypesFilterValue xsi:nil=\"true\"/><xr:DataPathField>-1</xr:DataPathField><xr:MultipleValuesUseField>-1</xr:MultipleValuesUseField></xr:CharacteristicTypes><xr:CharacteristicValues from=\"\"><xr:ObjectField>-1</xr:ObjectField><xr:TypeField>-1</xr:TypeField><xr:ValueField>-1</xr:ValueField><xr:MultipleValuesKeyField>-1</xr:MultipleValuesKeyField><xr:MultipleValuesOrderField>-1</xr:MultipleValuesOrderField></xr:CharacteristicValues></xr:Characteristic>"
+    },
+    {
+      "name": "BusinessProcess_bddea3a8184f5c0595f366661722360a",
+      "uuid": "bddea3a8-184f-5c05-95f3-66661722360a",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"Autonumbering\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "Autonumbering",
+      "file": "BusinessProcesses/BusinessProcess_bddea3a8184f5c0595f366661722360a.xml",
+      "xml_path": "BusinessProcess/Properties/Autonumbering",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_ff10f17cd6c650ca80c78fd3fa2c8760",
+      "uuid": "ff10f17c-d6c6-50ca-80c7-8fd3fa2c8760",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"NumberPeriodicity\",\"value\":\"Nonperiodical->Year\",\"role\":\"pair\"}",
+      "property": "NumberPeriodicity",
+      "file": "BusinessProcesses/BusinessProcess_ff10f17cd6c650ca80c78fd3fa2c8760.xml",
+      "xml_path": "BusinessProcess/Properties/NumberPeriodicity",
+      "left": "Nonperiodical",
+      "right": "Year"
+    },
+    {
+      "name": "BusinessProcess_0bb2422c5ff25ec7bf004030097cb84d",
+      "uuid": "0bb2422c-5ff2-5ec7-bf00-4030097cb84d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"NumberPeriodicity\",\"value\":\"Year->Quarter\",\"role\":\"pair\"}",
+      "property": "NumberPeriodicity",
+      "file": "BusinessProcesses/BusinessProcess_0bb2422c5ff25ec7bf004030097cb84d.xml",
+      "xml_path": "BusinessProcess/Properties/NumberPeriodicity",
+      "left": "Year",
+      "right": "Quarter"
+    },
+    {
+      "name": "BusinessProcess_408f7a4e2c6e5ea4bb250d304b5a0400",
+      "uuid": "408f7a4e-2c6e-5ea4-bb25-0d304b5a0400",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"NumberPeriodicity\",\"value\":\"Quarter->Month\",\"role\":\"pair\"}",
+      "property": "NumberPeriodicity",
+      "file": "BusinessProcesses/BusinessProcess_408f7a4e2c6e5ea4bb250d304b5a0400.xml",
+      "xml_path": "BusinessProcess/Properties/NumberPeriodicity",
+      "left": "Quarter",
+      "right": "Month"
+    },
+    {
+      "name": "BusinessProcess_d899dfd709a750e9a630b714294a6a5c",
+      "uuid": "d899dfd7-09a7-50e9-a630-b714294a6a5c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"NumberPeriodicity\",\"value\":\"Month->Day\",\"role\":\"pair\"}",
+      "property": "NumberPeriodicity",
+      "file": "BusinessProcesses/BusinessProcess_d899dfd709a750e9a630b714294a6a5c.xml",
+      "xml_path": "BusinessProcess/Properties/NumberPeriodicity",
+      "left": "Month",
+      "right": "Day"
+    },
+    {
+      "name": "BusinessProcess_928af66d909052fbbd47d157700ca645",
+      "uuid": "928af66d-9090-52fb-bd47-d157700ca645",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"CreateTaskInPrivilegedMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "CreateTaskInPrivilegedMode",
+      "file": "BusinessProcesses/BusinessProcess_928af66d909052fbbd47d157700ca645.xml",
+      "xml_path": "BusinessProcess/Properties/CreateTaskInPrivilegedMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_a90305cf0c4d5d8b9331b5ad2db666ac",
+      "uuid": "a90305cf-0c4d-5d8b-9331-b5ad2db666ac",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"DataLockControlMode\",\"value\":\"Automatic->Managed\",\"role\":\"pair\"}",
+      "property": "DataLockControlMode",
+      "file": "BusinessProcesses/BusinessProcess_a90305cf0c4d5d8b9331b5ad2db666ac.xml",
+      "xml_path": "BusinessProcess/Properties/DataLockControlMode",
+      "left": "Automatic",
+      "right": "Managed"
+    },
+    {
+      "name": "BusinessProcess_e6a31dbd7b5f518f810c652ad0a23399",
+      "uuid": "e6a31dbd-7b5f-518f-810c-652ad0a23399",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"DataLockControlMode\",\"value\":\"Managed->AutomaticAndManaged\",\"role\":\"pair\"}",
+      "property": "DataLockControlMode",
+      "file": "BusinessProcesses/BusinessProcess_e6a31dbd7b5f518f810c652ad0a23399.xml",
+      "xml_path": "BusinessProcess/Properties/DataLockControlMode",
+      "left": "Managed",
+      "right": "AutomaticAndManaged"
+    },
+    {
+      "name": "BusinessProcess_126e87d4793d53088a2d9ad7ed6b1d50",
+      "uuid": "126e87d4-793d-5308-8a2d-9ad7ed6b1d50",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"IncludeHelpInContents\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "IncludeHelpInContents",
+      "file": "BusinessProcesses/BusinessProcess_126e87d4793d53088a2d9ad7ed6b1d50.xml",
+      "xml_path": "BusinessProcess/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_5fdd150046c2550b88ae939b0ff723c4",
+      "uuid": "5fdd1500-46c2-550b-88ae-939b0ff723c4",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "FullTextSearch",
+      "file": "BusinessProcesses/BusinessProcess_5fdd150046c2550b88ae939b0ff723c4.xml",
+      "xml_path": "BusinessProcess/Properties/FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_8a2c529145385fa29cabeb4d43f87e63",
+      "uuid": "8a2c5291-4538-5fa2-9cab-eb4d43f87e63",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"ObjectPresentation\",\"value\":\"empty->ObjectPresentation\",\"role\":\"pair\"}",
+      "property": "ObjectPresentation",
+      "file": "BusinessProcesses/BusinessProcess_8a2c529145385fa29cabeb4d43f87e63.xml",
+      "xml_path": "BusinessProcess/Properties/ObjectPresentation",
+      "left": "empty",
+      "right": "ObjectPresentation"
+    },
+    {
+      "name": "BusinessProcess_006b3900c9f05d2e8aa104fd0cf808aa",
+      "uuid": "006b3900-c9f0-5d2e-8aa1-04fd0cf808aa",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"ExtendedObjectPresentation\",\"value\":\"empty->ExtendedObjectPresentation\",\"role\":\"pair\"}",
+      "property": "ExtendedObjectPresentation",
+      "file": "BusinessProcesses/BusinessProcess_006b3900c9f05d2e8aa104fd0cf808aa.xml",
+      "xml_path": "BusinessProcess/Properties/ExtendedObjectPresentation",
+      "left": "empty",
+      "right": "ExtendedObjectPresentation"
+    },
+    {
+      "name": "BusinessProcess_4f5ee2b2a71b55a3a2defaebd8546893",
+      "uuid": "4f5ee2b2-a71b-55a3-a2de-faebd8546893",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"ListPresentation\",\"value\":\"empty->ListPresentation\",\"role\":\"pair\"}",
+      "property": "ListPresentation",
+      "file": "BusinessProcesses/BusinessProcess_4f5ee2b2a71b55a3a2defaebd8546893.xml",
+      "xml_path": "BusinessProcess/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "name": "BusinessProcess_92e00858add556999495a0490e03dc1d",
+      "uuid": "92e00858-add5-5699-9495-a0490e03dc1d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"ExtendedListPresentation\",\"value\":\"empty->ExtendedListPresentation\",\"role\":\"pair\"}",
+      "property": "ExtendedListPresentation",
+      "file": "BusinessProcesses/BusinessProcess_92e00858add556999495a0490e03dc1d.xml",
+      "xml_path": "BusinessProcess/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "name": "BusinessProcess_679b0302f4235789a8c805ec65d34c12",
+      "uuid": "679b0302-f423-5789-a8c8-05ec65d34c12",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"Explanation\",\"value\":\"empty->Explanation\",\"role\":\"pair\"}",
+      "property": "Explanation",
+      "file": "BusinessProcesses/BusinessProcess_679b0302f4235789a8c805ec65d34c12.xml",
+      "xml_path": "BusinessProcess/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "name": "BusinessProcess_f36582d951f05b948276b843a2c62204",
+      "uuid": "f36582d9-51f0-5b94-8276-b843a2c62204",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "DataHistory",
+      "file": "BusinessProcesses/BusinessProcess_f36582d951f05b948276b843a2c62204.xml",
+      "xml_path": "BusinessProcess/Properties/DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_675bea457b0c5ea7a7b1f0ca8f6b8db9",
+      "uuid": "675bea45-7b0c-5ea7-a7b1-f0ca8f6b8db9",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"UpdateDataHistoryImmediatelyAfterWrite\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "UpdateDataHistoryImmediatelyAfterWrite",
+      "file": "BusinessProcesses/BusinessProcess_675bea457b0c5ea7a7b1f0ca8f6b8db9.xml",
+      "xml_path": "BusinessProcess/Properties/UpdateDataHistoryImmediatelyAfterWrite",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_181817d2d1c750d28f13455734d76163",
+      "uuid": "181817d2-d1c7-50d2-8f13-455734d76163",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"ExecuteAfterWriteDataHistoryVersionProcessing\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "ExecuteAfterWriteDataHistoryVersionProcessing",
+      "file": "BusinessProcesses/BusinessProcess_181817d2d1c750d28f13455734d76163.xml",
+      "xml_path": "BusinessProcess/Properties/ExecuteAfterWriteDataHistoryVersionProcessing",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_3d07eb82b55550d6ba2dd10378d1a468",
+      "uuid": "3d07eb82-b555-50d6-ba2d-d10378d1a468",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.ToolTip",
+      "file": "BusinessProcesses/BusinessProcess_3d07eb82b55550d6ba2dd10378d1a468.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "BusinessProcess_24b309715455589f8ba8bc22665ea75a",
+      "uuid": "24b30971-5455-589f-8ba8-bc22665ea75a",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_24b309715455589f8ba8bc22665ea75a.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_0e1a7762e7435b6aa829cd7895391d97",
+      "uuid": "0e1a7762-e743-5b6a-a829-cd7895391d97",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_0e1a7762e7435b6aa829cd7895391d97.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_d100afcb1a035106a66e9c5f423d32a5",
+      "uuid": "d100afcb-1a03-5106-a66e-9c5f423d32a5",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.FillChecking",
+      "file": "BusinessProcesses/BusinessProcess_d100afcb1a035106a66e9c5f423d32a5.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "BusinessProcess_3560a325457b51fea6070ab818777412",
+      "uuid": "3560a325-457b-51fe-a607-0ab818777412",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_3560a325457b51fea6070ab818777412.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_2ac10d31160358d28722bd7df72e8e8f",
+      "uuid": "2ac10d31-1603-58d2-8722-bd7df72e8e8f",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_2ac10d31160358d28722bd7df72e8e8f.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_e372bf14a60850a89dea03e749cb55f2",
+      "uuid": "e372bf14-a608-50a8-9dea-03e749cb55f2",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.FillFromFillingValue",
+      "file": "BusinessProcesses/BusinessProcess_e372bf14a60850a89dea03e749cb55f2.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_850238bea0885035899538da51821011",
+      "uuid": "850238be-a088-5035-8995-38da51821011",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.ChoiceParameterLinks",
+      "file": "BusinessProcesses/BusinessProcess_850238bea0885035899538da51821011.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "BusinessProcess_2c1cb4baf9e4516b94785f5252c1ecac",
+      "uuid": "2c1cb4ba-f9e4-516b-9478-5f5252c1ecac",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_2c1cb4baf9e4516b94785f5252c1ecac.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_9e511c3f70a654e2828825bdbdfea6e9",
+      "uuid": "9e511c3f-70a6-54e2-8288-25bdbdfea6e9",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_9e511c3f70a654e2828825bdbdfea6e9.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_4928bbc9d4d857899f1476214499d176",
+      "uuid": "4928bbc9-d4d8-5789-9f14-76214499d176",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_4928bbc9d4d857899f1476214499d176.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_d550ba901f28518ba9a673eb22d63132",
+      "uuid": "d550ba90-1f28-518b-a9a6-73eb22d63132",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_d550ba901f28518ba9a673eb22d63132.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_027ce0bfc8fe556abedc351a382d9f21",
+      "uuid": "027ce0bf-c8fe-556a-bedc-351a382d9f21",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_027ce0bfc8fe556abedc351a382d9f21.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_41be58eefbfa5067984e85ddca7497e2",
+      "uuid": "41be58ee-fbfa-5067-984e-85ddca7497e2",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_41be58eefbfa5067984e85ddca7497e2.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_b04d7f97db6f56bc8839e9c0c0ef048b",
+      "uuid": "b04d7f97-db6f-56bc-8839-e9c0c0ef048b",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.FullTextSearch",
+      "file": "BusinessProcesses/BusinessProcess_b04d7f97db6f56bc8839e9c0c0ef048b.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_bf37a9807a405e3eb302c08ad457d629",
+      "uuid": "bf37a980-7a40-5e3e-b302-c08ad457d629",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.PasswordMode",
+      "file": "BusinessProcesses/BusinessProcess_bf37a9807a405e3eb302c08ad457d629.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_8da745020a885d9e88adee4aca0ea910",
+      "uuid": "8da74502-0a88-5d9e-88ad-ee4aca0ea910",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.Format",
+      "file": "BusinessProcesses/BusinessProcess_8da745020a885d9e88adee4aca0ea910.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "BusinessProcess_12224848879c5f2a8bb628054ecdec5f",
+      "uuid": "12224848-879c-5f2a-8bb6-28054ecdec5f",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.EditFormat",
+      "file": "BusinessProcesses/BusinessProcess_12224848879c5f2a8bb628054ecdec5f.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "BusinessProcess_fb8a9ba78e995641a68fad284296bed4",
+      "uuid": "fb8a9ba7-8e99-5641-a68f-ad284296bed4",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.Mask",
+      "file": "BusinessProcesses/BusinessProcess_fb8a9ba78e995641a68fad284296bed4.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "BusinessProcess_9df635cd31fb50248d96d14ca3822f91",
+      "uuid": "9df635cd-31fb-5024-8d96-d14ca3822f91",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.MultiLine",
+      "file": "BusinessProcesses/BusinessProcess_9df635cd31fb50248d96d14ca3822f91.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_989567dd25e45db68c81b2713fab90a4",
+      "uuid": "989567dd-25e4-5db6-8c81-b2713fab90a4",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.ExtendedEdit",
+      "file": "BusinessProcesses/BusinessProcess_989567dd25e45db68c81b2713fab90a4.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_d60b845b49095958a5851d368d1d93c5",
+      "uuid": "d60b845b-4909-5958-a585-1d368d1d93c5",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.MinValue",
+      "file": "BusinessProcesses/BusinessProcess_d60b845b49095958a5851d368d1d93c5.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_565f17284c3d5cf7ad8e8365e04d8137",
+      "uuid": "565f1728-4c3d-5cf7-ad8e-8365e04d8137",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.MaxValue",
+      "file": "BusinessProcesses/BusinessProcess_565f17284c3d5cf7ad8e8365e04d8137.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_5cec54d8ca675e85874f51c678cdfd7d",
+      "uuid": "5cec54d8-ca67-5e85-874f-51c678cdfd7d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.MarkNegatives",
+      "file": "BusinessProcesses/BusinessProcess_5cec54d8ca675e85874f51c678cdfd7d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_46972889e8325f128a3168a1aaf3dda3",
+      "uuid": "46972889-e832-5f12-8a31-68a1aaf3dda3",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_46972889e8325f128a3168a1aaf3dda3.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_69a4b711ef7258e699cfa3a0dcc27a79",
+      "uuid": "69a4b711-ef72-58e6-99cf-a3a0dcc27a79",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_69a4b711ef7258e699cfa3a0dcc27a79.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_94e5e6b52f3d5a15849e6bcf42c06f44",
+      "uuid": "94e5e6b5-2f3d-5a15-849e-6bcf42c06f44",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_94e5e6b52f3d5a15849e6bcf42c06f44.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_66bef276a21458689c4020cabebd69ec",
+      "uuid": "66bef276-a214-5868-9c40-20cabebd69ec",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_66bef276a21458689c4020cabebd69ec.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_6698d6e6d9325549879a3ece198bd099",
+      "uuid": "6698d6e6-d932-5549-879a-3ece198bd099",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.ChoiceHistoryOnInput",
+      "file": "BusinessProcesses/BusinessProcess_6698d6e6d9325549879a3ece198bd099.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_f001d5cd38dd5c4593f228b9691c0fda",
+      "uuid": "f001d5cd-38dd-5c45-93f2-28b9691c0fda",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.DataHistory",
+      "file": "BusinessProcesses/BusinessProcess_f001d5cd38dd5c4593f228b9691c0fda.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_ba5a044fe1e159c9a6d5f637ba290f61",
+      "uuid": "ba5a044f-e1e1-59c9-a6d5-f637ba290f61",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_ba5a044fe1e159c9a6d5f637ba290f61.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "BusinessProcess_108b17b727735d768e4ab98184387f48",
+      "uuid": "108b17b7-2773-5d76-8e4a-b98184387f48",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Started.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Started.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_108b17b727735d768e4ab98184387f48.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Started.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "BusinessProcess_909d68f58f0d57a2835ddb0615685a41",
+      "uuid": "909d68f5-8f0d-57a2-835d-db0615685a41",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.ToolTip",
+      "file": "BusinessProcesses/BusinessProcess_909d68f58f0d57a2835ddb0615685a41.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "BusinessProcess_2c1971accabe51e285c947317388bb60",
+      "uuid": "2c1971ac-cabe-51e2-85c9-47317388bb60",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_2c1971accabe51e285c947317388bb60.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_7b1966f368e452eaba4d4df41ebca2ff",
+      "uuid": "7b1966f3-68e4-52ea-ba4d-4df41ebca2ff",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_7b1966f368e452eaba4d4df41ebca2ff.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_249fcec0b10b511189b387045e34ac2d",
+      "uuid": "249fcec0-b10b-5111-89b3-87045e34ac2d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.FillChecking",
+      "file": "BusinessProcesses/BusinessProcess_249fcec0b10b511189b387045e34ac2d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "BusinessProcess_b7f5eb4291a05815b83c0ceb18ae7f70",
+      "uuid": "b7f5eb42-91a0-5815-b83c-0ceb18ae7f70",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_b7f5eb4291a05815b83c0ceb18ae7f70.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_f88ced32228151d3bf0f8b06f8551204",
+      "uuid": "f88ced32-2281-51d3-bf0f-8b06f8551204",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_f88ced32228151d3bf0f8b06f8551204.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_76d8c8d7b9f658feb528406ec10081dc",
+      "uuid": "76d8c8d7-b9f6-58fe-b528-406ec10081dc",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.FillFromFillingValue",
+      "file": "BusinessProcesses/BusinessProcess_76d8c8d7b9f658feb528406ec10081dc.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_66de4c6a72685b9481e69084bf349f23",
+      "uuid": "66de4c6a-7268-5b94-81e6-9084bf349f23",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.ChoiceParameterLinks",
+      "file": "BusinessProcesses/BusinessProcess_66de4c6a72685b9481e69084bf349f23.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "BusinessProcess_0d3a65c44608574baf47a88af7cf60c8",
+      "uuid": "0d3a65c4-4608-574b-af47-a88af7cf60c8",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_0d3a65c44608574baf47a88af7cf60c8.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_4478a6e9773a54f1ad84fb9387ccbbf3",
+      "uuid": "4478a6e9-773a-54f1-ad84-fb9387ccbbf3",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_4478a6e9773a54f1ad84fb9387ccbbf3.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_6a2760b3d955558da3ace60de84175da",
+      "uuid": "6a2760b3-d955-558d-a3ac-e60de84175da",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_6a2760b3d955558da3ace60de84175da.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_d8a6123b10365678bbaa03e0de34f8b6",
+      "uuid": "d8a6123b-1036-5678-bbaa-03e0de34f8b6",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_d8a6123b10365678bbaa03e0de34f8b6.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_9663946a793a5117bf4662793c20cc90",
+      "uuid": "9663946a-793a-5117-bf46-62793c20cc90",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_9663946a793a5117bf4662793c20cc90.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_27b85f47f5975d5392a7834b73435a5c",
+      "uuid": "27b85f47-f597-5d53-92a7-834b73435a5c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_27b85f47f5975d5392a7834b73435a5c.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_a8a0ec09b9505b2ba4dafc62e3f0059c",
+      "uuid": "a8a0ec09-b950-5b2b-a4da-fc62e3f0059c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.FullTextSearch",
+      "file": "BusinessProcesses/BusinessProcess_a8a0ec09b9505b2ba4dafc62e3f0059c.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_f75f3deb968059dbba3fb3aed8bd2d01",
+      "uuid": "f75f3deb-9680-59db-ba3f-b3aed8bd2d01",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.PasswordMode",
+      "file": "BusinessProcesses/BusinessProcess_f75f3deb968059dbba3fb3aed8bd2d01.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_138a60f660e25dfda5feb77b0e1aa1df",
+      "uuid": "138a60f6-60e2-5dfd-a5fe-b77b0e1aa1df",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.Format",
+      "file": "BusinessProcesses/BusinessProcess_138a60f660e25dfda5feb77b0e1aa1df.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "BusinessProcess_8529e4f748065a00a7d2add8961b4cec",
+      "uuid": "8529e4f7-4806-5a00-a7d2-add8961b4cec",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.EditFormat",
+      "file": "BusinessProcesses/BusinessProcess_8529e4f748065a00a7d2add8961b4cec.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "BusinessProcess_1f47f43134205291bd73c2121cf70ed5",
+      "uuid": "1f47f431-3420-5291-bd73-c2121cf70ed5",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.Mask",
+      "file": "BusinessProcesses/BusinessProcess_1f47f43134205291bd73c2121cf70ed5.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "BusinessProcess_b95f3c7f60f55bd1a59fb9439afc8f6b",
+      "uuid": "b95f3c7f-60f5-5bd1-a59f-b9439afc8f6b",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.MultiLine",
+      "file": "BusinessProcesses/BusinessProcess_b95f3c7f60f55bd1a59fb9439afc8f6b.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_9bd6c89a257558648022a5857bd63b4d",
+      "uuid": "9bd6c89a-2575-5864-8022-a5857bd63b4d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.ExtendedEdit",
+      "file": "BusinessProcesses/BusinessProcess_9bd6c89a257558648022a5857bd63b4d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_77237865ba295623b67d3796b2607da4",
+      "uuid": "77237865-ba29-5623-b67d-3796b2607da4",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.MinValue",
+      "file": "BusinessProcesses/BusinessProcess_77237865ba295623b67d3796b2607da4.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_acc02ade6d5454c293fca70003c81adb",
+      "uuid": "acc02ade-6d54-54c2-93fc-a70003c81adb",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.MaxValue",
+      "file": "BusinessProcesses/BusinessProcess_acc02ade6d5454c293fca70003c81adb.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_68b37ab0b2dc5897be61aead47a7a753",
+      "uuid": "68b37ab0-b2dc-5897-be61-aead47a7a753",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.MarkNegatives",
+      "file": "BusinessProcesses/BusinessProcess_68b37ab0b2dc5897be61aead47a7a753.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_c821d755edec58808bcedbb04ffd055a",
+      "uuid": "c821d755-edec-5880-8bce-dbb04ffd055a",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_c821d755edec58808bcedbb04ffd055a.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_26561279b2cd5349848542871753bf6a",
+      "uuid": "26561279-b2cd-5349-8485-42871753bf6a",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_26561279b2cd5349848542871753bf6a.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_b095905761e35a4a9e70ed1a62e29ca3",
+      "uuid": "b0959057-61e3-5a4a-9e70-ed1a62e29ca3",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_b095905761e35a4a9e70ed1a62e29ca3.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_efab4e7ef86d508089613fd59159001f",
+      "uuid": "efab4e7e-f86d-5080-8961-3fd59159001f",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_efab4e7ef86d508089613fd59159001f.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_8b98803ca71b51279afdad8501963543",
+      "uuid": "8b98803c-a71b-5127-9afd-ad8501963543",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.ChoiceHistoryOnInput",
+      "file": "BusinessProcesses/BusinessProcess_8b98803ca71b51279afdad8501963543.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_e01f06beb30e5098aaf4fdd637206d33",
+      "uuid": "e01f06be-b30e-5098-aaf4-fdd637206d33",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.DataHistory",
+      "file": "BusinessProcesses/BusinessProcess_e01f06beb30e5098aaf4fdd637206d33.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_1e05879ad6b95795ae7255c0c83258ce",
+      "uuid": "1e05879a-d6b9-5795-ae72-55c0c83258ce",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_1e05879ad6b95795ae7255c0c83258ce.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "BusinessProcess_3f655a6ac3995ee8b51837b2d50bac10",
+      "uuid": "3f655a6a-c399-5ee8-b518-37b2d50bac10",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.HeadTask.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.HeadTask.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_3f655a6ac3995ee8b51837b2d50bac10.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.HeadTask.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "BusinessProcess_9c41190653f657ba86ab21d5ed249e9c",
+      "uuid": "9c411906-53f6-57ba-86ab-21d5ed249e9c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.ToolTip",
+      "file": "BusinessProcesses/BusinessProcess_9c41190653f657ba86ab21d5ed249e9c.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "BusinessProcess_62996ecf6e5559759c085b8df28ef3fd",
+      "uuid": "62996ecf-6e55-5975-9c08-5b8df28ef3fd",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_62996ecf6e5559759c085b8df28ef3fd.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_1c0390f7aa7150d0aba26bb177d6e6f2",
+      "uuid": "1c0390f7-aa71-50d0-aba2-6bb177d6e6f2",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_1c0390f7aa7150d0aba26bb177d6e6f2.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_9dbd7ad2e2715096b83ea222c60124e7",
+      "uuid": "9dbd7ad2-e271-5096-b83e-a222c60124e7",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.FillChecking",
+      "file": "BusinessProcesses/BusinessProcess_9dbd7ad2e2715096b83ea222c60124e7.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "BusinessProcess_7a8fbcf5d5445c0eb0dddd489d422b24",
+      "uuid": "7a8fbcf5-d544-5c0e-b0dd-dd489d422b24",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_7a8fbcf5d5445c0eb0dddd489d422b24.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_a42c697b68235d60b80842a9472401d0",
+      "uuid": "a42c697b-6823-5d60-b808-42a9472401d0",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_a42c697b68235d60b80842a9472401d0.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_06d13d903d5558e59372058266eebf67",
+      "uuid": "06d13d90-3d55-58e5-9372-058266eebf67",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.FillFromFillingValue",
+      "file": "BusinessProcesses/BusinessProcess_06d13d903d5558e59372058266eebf67.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_f15cadb71b9e5224ad2eda29af616b82",
+      "uuid": "f15cadb7-1b9e-5224-ad2e-da29af616b82",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.ChoiceParameterLinks",
+      "file": "BusinessProcesses/BusinessProcess_f15cadb71b9e5224ad2eda29af616b82.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "BusinessProcess_d84beb843dcf56439fe06c3f47603da3",
+      "uuid": "d84beb84-3dcf-5643-9fe0-6c3f47603da3",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_d84beb843dcf56439fe06c3f47603da3.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_1b4a0141407e5bcbade7bdce5eb90419",
+      "uuid": "1b4a0141-407e-5bcb-ade7-bdce5eb90419",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_1b4a0141407e5bcbade7bdce5eb90419.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_289998428ad2589bb5eeacbe58d029fa",
+      "uuid": "28999842-8ad2-589b-b5ee-acbe58d029fa",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_289998428ad2589bb5eeacbe58d029fa.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_7793449610ec5b9290b05724ce8b17ec",
+      "uuid": "77934496-10ec-5b92-90b0-5724ce8b17ec",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_7793449610ec5b9290b05724ce8b17ec.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_1713886a6feb573a83fb4d00cf68d795",
+      "uuid": "1713886a-6feb-573a-83fb-4d00cf68d795",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_1713886a6feb573a83fb4d00cf68d795.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_c3fd91d2fa2e53a791fc96eb7710198a",
+      "uuid": "c3fd91d2-fa2e-53a7-91fc-96eb7710198a",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_c3fd91d2fa2e53a791fc96eb7710198a.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_3277d9974ef95ec0b8ec5be3ca471d11",
+      "uuid": "3277d997-4ef9-5ec0-b8ec-5be3ca471d11",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.FullTextSearch",
+      "file": "BusinessProcesses/BusinessProcess_3277d9974ef95ec0b8ec5be3ca471d11.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_851acc8e0b79525ebc97df5ef4559e4b",
+      "uuid": "851acc8e-0b79-525e-bc97-df5ef4559e4b",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.PasswordMode",
+      "file": "BusinessProcesses/BusinessProcess_851acc8e0b79525ebc97df5ef4559e4b.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_35ead3db2afb5829b21951e5dd2f969d",
+      "uuid": "35ead3db-2afb-5829-b219-51e5dd2f969d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.Format",
+      "file": "BusinessProcesses/BusinessProcess_35ead3db2afb5829b21951e5dd2f969d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "BusinessProcess_2cea78f2d7675c49955042f2336b1f88",
+      "uuid": "2cea78f2-d767-5c49-9550-42f2336b1f88",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.EditFormat",
+      "file": "BusinessProcesses/BusinessProcess_2cea78f2d7675c49955042f2336b1f88.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "BusinessProcess_32561b2ff9e45586858281b296b5e770",
+      "uuid": "32561b2f-f9e4-5586-8582-81b296b5e770",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.Mask",
+      "file": "BusinessProcesses/BusinessProcess_32561b2ff9e45586858281b296b5e770.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "BusinessProcess_178e634b85a35eb9902cd2e4ba4c9f47",
+      "uuid": "178e634b-85a3-5eb9-902c-d2e4ba4c9f47",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.MultiLine",
+      "file": "BusinessProcesses/BusinessProcess_178e634b85a35eb9902cd2e4ba4c9f47.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_a3c46a13df245b07bf76c50fcc3d0c7f",
+      "uuid": "a3c46a13-df24-5b07-bf76-c50fcc3d0c7f",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.ExtendedEdit",
+      "file": "BusinessProcesses/BusinessProcess_a3c46a13df245b07bf76c50fcc3d0c7f.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_7496d44468d3528299e81068f909b48d",
+      "uuid": "7496d444-68d3-5282-99e8-1068f909b48d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.MinValue",
+      "file": "BusinessProcesses/BusinessProcess_7496d44468d3528299e81068f909b48d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_d05e8bcf4ee153838c924c91447baf25",
+      "uuid": "d05e8bcf-4ee1-5383-8c92-4c91447baf25",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.MaxValue",
+      "file": "BusinessProcesses/BusinessProcess_d05e8bcf4ee153838c924c91447baf25.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_20dcf6f17f5e551d865407cba8ac2523",
+      "uuid": "20dcf6f1-7f5e-551d-8654-07cba8ac2523",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.MarkNegatives",
+      "file": "BusinessProcesses/BusinessProcess_20dcf6f17f5e551d865407cba8ac2523.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_71d917351613537ab694dfa101e59899",
+      "uuid": "71d91735-1613-537a-b694-dfa101e59899",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_71d917351613537ab694dfa101e59899.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_df15b0cf659b52a699f12012aedffcfe",
+      "uuid": "df15b0cf-659b-52a6-99f1-2012aedffcfe",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_df15b0cf659b52a699f12012aedffcfe.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_5e77d03ac3125958b252214ca12f25ad",
+      "uuid": "5e77d03a-c312-5958-b252-214ca12f25ad",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_5e77d03ac3125958b252214ca12f25ad.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_b2caeac6dc445697a136902e75e7e81c",
+      "uuid": "b2caeac6-dc44-5697-a136-902e75e7e81c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_b2caeac6dc445697a136902e75e7e81c.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_d385c16e6e905ab7a82e420901eda0ca",
+      "uuid": "d385c16e-6e90-5ab7-a82e-420901eda0ca",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.ChoiceHistoryOnInput",
+      "file": "BusinessProcesses/BusinessProcess_d385c16e6e905ab7a82e420901eda0ca.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_cb406b592b335349860407f58b72db34",
+      "uuid": "cb406b59-2b33-5349-8604-07f58b72db34",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.DataHistory",
+      "file": "BusinessProcesses/BusinessProcess_cb406b592b335349860407f58b72db34.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_ce0d8a44ff9256d887005b624f477aa5",
+      "uuid": "ce0d8a44-ff92-56d8-8700-5b624f477aa5",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_ce0d8a44ff9256d887005b624f477aa5.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "BusinessProcess_64511db4d09c575d90b97ec5bd08bd02",
+      "uuid": "64511db4-d09c-575d-90b9-7ec5bd08bd02",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Completed.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Completed.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_64511db4d09c575d90b97ec5bd08bd02.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Completed.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "BusinessProcess_772a27dfa3f1528a939668f5dd97ffb4",
+      "uuid": "772a27df-a3f1-528a-9396-68f5dd97ffb4",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ToolTip",
+      "file": "BusinessProcesses/BusinessProcess_772a27dfa3f1528a939668f5dd97ffb4.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "BusinessProcess_32b5357fe5ed57bc9a1258bc2f89b704",
+      "uuid": "32b5357f-e5ed-57bc-9a12-58bc2f89b704",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_32b5357fe5ed57bc9a1258bc2f89b704.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_57d528395ca950a786605f1a37db73c2",
+      "uuid": "57d52839-5ca9-50a7-8660-5f1a37db73c2",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_57d528395ca950a786605f1a37db73c2.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_6f3d7313e4ba5484bff6f53aeb932575",
+      "uuid": "6f3d7313-e4ba-5484-bff6-f53aeb932575",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillChecking",
+      "file": "BusinessProcesses/BusinessProcess_6f3d7313e4ba5484bff6f53aeb932575.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "BusinessProcess_22c3ac6e7f0e5775a2e984bad64c2a54",
+      "uuid": "22c3ac6e-7f0e-5775-a2e9-84bad64c2a54",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_22c3ac6e7f0e5775a2e984bad64c2a54.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_7ce9051cbd1f56338c5594f32b1c9166",
+      "uuid": "7ce9051c-bd1f-5633-8c55-94f32b1c9166",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_7ce9051cbd1f56338c5594f32b1c9166.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_d8ba586e2eca5359a5de2ede81e40cca",
+      "uuid": "d8ba586e-2eca-5359-a5de-2ede81e40cca",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FillFromFillingValue",
+      "file": "BusinessProcesses/BusinessProcess_d8ba586e2eca5359a5de2ede81e40cca.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_f1432b321fd85ecda948079567ada99b",
+      "uuid": "f1432b32-1fd8-5ecd-a948-079567ada99b",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameterLinks",
+      "file": "BusinessProcesses/BusinessProcess_f1432b321fd85ecda948079567ada99b.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "BusinessProcess_3a61969955165c5d84852fe31529972b",
+      "uuid": "3a619699-5516-5c5d-8485-2fe31529972b",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_3a61969955165c5d84852fe31529972b.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_3eee944b112f547db0cd1dcb1d6c9513",
+      "uuid": "3eee944b-112f-547d-b0cd-1dcb1d6c9513",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_3eee944b112f547db0cd1dcb1d6c9513.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_e11d1e0fb7a55e689ac62d960237e427",
+      "uuid": "e11d1e0f-b7a5-5e68-9ac6-2d960237e427",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_e11d1e0fb7a55e689ac62d960237e427.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_ad6d8ff38d2f5b93831c3b9726da1f31",
+      "uuid": "ad6d8ff3-8d2f-5b93-831c-3b9726da1f31",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_ad6d8ff38d2f5b93831c3b9726da1f31.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_461bdc26c0cc56949d4dceb88b4f4bed",
+      "uuid": "461bdc26-c0cc-5694-9d4d-ceb88b4f4bed",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_461bdc26c0cc56949d4dceb88b4f4bed.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_597309a6e3bb5655a6342a1ce6f0e741",
+      "uuid": "597309a6-e3bb-5655-a634-2a1ce6f0e741",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_597309a6e3bb5655a6342a1ce6f0e741.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_b4f6ab6546d450eeb1720eadf59e32cd",
+      "uuid": "b4f6ab65-46d4-50ee-b172-0eadf59e32cd",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.FullTextSearch",
+      "file": "BusinessProcesses/BusinessProcess_b4f6ab6546d450eeb1720eadf59e32cd.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_1b303c28d1a256ea80c592c67bdfea3a",
+      "uuid": "1b303c28-d1a2-56ea-80c5-92c67bdfea3a",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.PasswordMode",
+      "file": "BusinessProcesses/BusinessProcess_1b303c28d1a256ea80c592c67bdfea3a.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_bded68bf7f6a521d8912161422b0fffb",
+      "uuid": "bded68bf-7f6a-521d-8912-161422b0fffb",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.Format",
+      "file": "BusinessProcesses/BusinessProcess_bded68bf7f6a521d8912161422b0fffb.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "BusinessProcess_08d545ffeec75717a027edcd622c37b1",
+      "uuid": "08d545ff-eec7-5717-a027-edcd622c37b1",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.EditFormat",
+      "file": "BusinessProcesses/BusinessProcess_08d545ffeec75717a027edcd622c37b1.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "BusinessProcess_77db6c353dc85ed6984d010bd13e0793",
+      "uuid": "77db6c35-3dc8-5ed6-984d-010bd13e0793",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.Mask",
+      "file": "BusinessProcesses/BusinessProcess_77db6c353dc85ed6984d010bd13e0793.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "BusinessProcess_f54adb80319b5f3f97cfa933e68c8c1d",
+      "uuid": "f54adb80-319b-5f3f-97cf-a933e68c8c1d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MultiLine",
+      "file": "BusinessProcesses/BusinessProcess_f54adb80319b5f3f97cfa933e68c8c1d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_ee163e02c83855298de82eee47cd5018",
+      "uuid": "ee163e02-c838-5529-8de8-2eee47cd5018",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ExtendedEdit",
+      "file": "BusinessProcesses/BusinessProcess_ee163e02c83855298de82eee47cd5018.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_45d88fe0a59d5044b0b8ffb566b1eddf",
+      "uuid": "45d88fe0-a59d-5044-b0b8-ffb566b1eddf",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MinValue",
+      "file": "BusinessProcesses/BusinessProcess_45d88fe0a59d5044b0b8ffb566b1eddf.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_bf5f9a083e7655b29552a08cd7388e3b",
+      "uuid": "bf5f9a08-3e76-55b2-9552-a08cd7388e3b",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MaxValue",
+      "file": "BusinessProcesses/BusinessProcess_bf5f9a083e7655b29552a08cd7388e3b.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_15a79c77ef9f5a49a62b735874a58910",
+      "uuid": "15a79c77-ef9f-5a49-a62b-735874a58910",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.MarkNegatives",
+      "file": "BusinessProcesses/BusinessProcess_15a79c77ef9f5a49a62b735874a58910.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_1585900bbd6757f4b37cb22657386b2f",
+      "uuid": "1585900b-bd67-57f4-b37c-b22657386b2f",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_1585900bbd6757f4b37cb22657386b2f.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_0e767ba396685798aedfe9d737a4e787",
+      "uuid": "0e767ba3-9668-5798-aedf-e9d737a4e787",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_0e767ba396685798aedfe9d737a4e787.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_7871d0028ee45eb2ae1e224431651e9e",
+      "uuid": "7871d002-8ee4-5eb2-ae1e-224431651e9e",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_7871d0028ee45eb2ae1e224431651e9e.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_6ffc31b3905f5b0b90c8d2e4c1c24309",
+      "uuid": "6ffc31b3-905f-5b0b-90c8-d2e4c1c24309",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_6ffc31b3905f5b0b90c8d2e4c1c24309.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_d72d146d7574554f8c55233e65892ed3",
+      "uuid": "d72d146d-7574-554f-8c55-233e65892ed3",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.ChoiceHistoryOnInput",
+      "file": "BusinessProcesses/BusinessProcess_d72d146d7574554f8c55233e65892ed3.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_3b96bf9665135ca5b616e4077be229e1",
+      "uuid": "3b96bf96-6513-5ca5-b616-e4077be229e1",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.DataHistory",
+      "file": "BusinessProcesses/BusinessProcess_3b96bf9665135ca5b616e4077be229e1.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_0879cb1f82945b1d8ba4f44bd488cd5b",
+      "uuid": "0879cb1f-8294-5b1d-8ba4-f44bd488cd5b",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_0879cb1f82945b1d8ba4f44bd488cd5b.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "BusinessProcess_f4bce0de68fd5a11ac082c003c38025c",
+      "uuid": "f4bce0de-68fd-5a11-ac08-2c003c38025c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Ref.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Ref.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_f4bce0de68fd5a11ac082c003c38025c.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Ref.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "BusinessProcess_6ce445efe2c05d6d98d355be1f86fb86",
+      "uuid": "6ce445ef-e2c0-5d6d-98d3-55be1f86fb86",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ToolTip",
+      "file": "BusinessProcesses/BusinessProcess_6ce445efe2c05d6d98d355be1f86fb86.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "BusinessProcess_e429647755c55b66bdeb6d59245954c6",
+      "uuid": "e4296477-55c5-5b66-bdeb-6d59245954c6",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_e429647755c55b66bdeb6d59245954c6.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_e1a334dae32f51acabb8b89a2913f103",
+      "uuid": "e1a334da-e32f-51ac-abb8-b89a2913f103",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_e1a334dae32f51acabb8b89a2913f103.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_a2e1071828b05e77aaaec5c4c49d944f",
+      "uuid": "a2e10718-28b0-5e77-aaae-c5c4c49d944f",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillChecking",
+      "file": "BusinessProcesses/BusinessProcess_a2e1071828b05e77aaaec5c4c49d944f.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "BusinessProcess_90941dfe5a125afcaaa7b1f3dc2c0c2f",
+      "uuid": "90941dfe-5a12-5afc-aaa7-b1f3dc2c0c2f",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_90941dfe5a125afcaaa7b1f3dc2c0c2f.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_c3004f044acc5a9dbbf6a58d7664ec30",
+      "uuid": "c3004f04-4acc-5a9d-bbf6-a58d7664ec30",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_c3004f044acc5a9dbbf6a58d7664ec30.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_b466f66767e554b0a320c0def5327907",
+      "uuid": "b466f667-67e5-54b0-a320-c0def5327907",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FillFromFillingValue",
+      "file": "BusinessProcesses/BusinessProcess_b466f66767e554b0a320c0def5327907.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_d582879b3394504191cf9bf3a830075a",
+      "uuid": "d582879b-3394-5041-91cf-9bf3a830075a",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameterLinks",
+      "file": "BusinessProcesses/BusinessProcess_d582879b3394504191cf9bf3a830075a.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "BusinessProcess_d353861f94ea56ad942ab32c72af4793",
+      "uuid": "d353861f-94ea-56ad-942a-b32c72af4793",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_d353861f94ea56ad942ab32c72af4793.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_e11919192c7e5c96bfe249398f433143",
+      "uuid": "e1191919-2c7e-5c96-bfe2-49398f433143",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_e11919192c7e5c96bfe249398f433143.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_b258408a5c675613a64dd4e182eb30ec",
+      "uuid": "b258408a-5c67-5613-a64d-d4e182eb30ec",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_b258408a5c675613a64dd4e182eb30ec.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_0d87a22a9b045f7684f3df6526ed133f",
+      "uuid": "0d87a22a-9b04-5f76-84f3-df6526ed133f",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_0d87a22a9b045f7684f3df6526ed133f.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_d249ee8f210e552f903d1ef28348fe28",
+      "uuid": "d249ee8f-210e-552f-903d-1ef28348fe28",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_d249ee8f210e552f903d1ef28348fe28.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_c6bf6a8b983f5013b05217ab77cc75c5",
+      "uuid": "c6bf6a8b-983f-5013-b052-17ab77cc75c5",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_c6bf6a8b983f5013b05217ab77cc75c5.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_4ad0e0830d145cd39ff338a2d6f144c3",
+      "uuid": "4ad0e083-0d14-5cd3-9ff3-38a2d6f144c3",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.FullTextSearch",
+      "file": "BusinessProcesses/BusinessProcess_4ad0e0830d145cd39ff338a2d6f144c3.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_6d697a2fb900555eb33f8e7bfbf92b76",
+      "uuid": "6d697a2f-b900-555e-b33f-8e7bfbf92b76",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.PasswordMode",
+      "file": "BusinessProcesses/BusinessProcess_6d697a2fb900555eb33f8e7bfbf92b76.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_dbe9543227b858b0a4bfd45bd4ac296c",
+      "uuid": "dbe95432-27b8-58b0-a4bf-d45bd4ac296c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.Format",
+      "file": "BusinessProcesses/BusinessProcess_dbe9543227b858b0a4bfd45bd4ac296c.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "BusinessProcess_c8a82bc15dff5af39ed38a7b54503bc3",
+      "uuid": "c8a82bc1-5dff-5af3-9ed3-8a7b54503bc3",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.EditFormat",
+      "file": "BusinessProcesses/BusinessProcess_c8a82bc15dff5af39ed38a7b54503bc3.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "BusinessProcess_90bae25dd92c5172a177c30ce4e0aeb5",
+      "uuid": "90bae25d-d92c-5172-a177-c30ce4e0aeb5",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.Mask",
+      "file": "BusinessProcesses/BusinessProcess_90bae25dd92c5172a177c30ce4e0aeb5.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "BusinessProcess_1ac937ac90fc5a8a9ee88dc98692bc61",
+      "uuid": "1ac937ac-90fc-5a8a-9ee8-8dc98692bc61",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MultiLine",
+      "file": "BusinessProcesses/BusinessProcess_1ac937ac90fc5a8a9ee88dc98692bc61.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_8afa25bbe94a5389908507fe1ed105d4",
+      "uuid": "8afa25bb-e94a-5389-9085-07fe1ed105d4",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ExtendedEdit",
+      "file": "BusinessProcesses/BusinessProcess_8afa25bbe94a5389908507fe1ed105d4.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_c2cc4931a7605baaae1fa3f4a3260a34",
+      "uuid": "c2cc4931-a760-5baa-ae1f-a3f4a3260a34",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MinValue",
+      "file": "BusinessProcesses/BusinessProcess_c2cc4931a7605baaae1fa3f4a3260a34.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_8457969b16515b99b5124f95f77b6887",
+      "uuid": "8457969b-1651-5b99-b512-4f95f77b6887",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MaxValue",
+      "file": "BusinessProcesses/BusinessProcess_8457969b16515b99b5124f95f77b6887.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_7f317e743f035925995ce4c5feaef319",
+      "uuid": "7f317e74-3f03-5925-995c-e4c5feaef319",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.MarkNegatives",
+      "file": "BusinessProcesses/BusinessProcess_7f317e743f035925995ce4c5feaef319.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_2421ea12a7f8558abed8d0b1231567a7",
+      "uuid": "2421ea12-a7f8-558a-bed8-d0b1231567a7",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_2421ea12a7f8558abed8d0b1231567a7.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_7022eef03fbb5a75b3b3f6fecf51b06c",
+      "uuid": "7022eef0-3fbb-5a75-b3b3-f6fecf51b06c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_7022eef03fbb5a75b3b3f6fecf51b06c.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_9c96adb045245983bcdf8af1fb81cc71",
+      "uuid": "9c96adb0-4524-5983-bcdf-8af1fb81cc71",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_9c96adb045245983bcdf8af1fb81cc71.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_dadfbd151ef85175a17488d85be0296b",
+      "uuid": "dadfbd15-1ef8-5175-a174-88d85be0296b",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_dadfbd151ef85175a17488d85be0296b.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_308bf27f18c15cce8b3eaa04304cc228",
+      "uuid": "308bf27f-18c1-5cce-8b3e-aa04304cc228",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.ChoiceHistoryOnInput",
+      "file": "BusinessProcesses/BusinessProcess_308bf27f18c15cce8b3eaa04304cc228.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_82f8460ee9cc52a5b3665781b6e18c2b",
+      "uuid": "82f8460e-e9cc-52a5-b366-5781b6e18c2b",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.DataHistory",
+      "file": "BusinessProcesses/BusinessProcess_82f8460ee9cc52a5b3665781b6e18c2b.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_ee11e3f43c565cf18a6687f9152b748c",
+      "uuid": "ee11e3f4-3c56-5cf1-8a66-87f9152b748c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_ee11e3f43c565cf18a6687f9152b748c.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "BusinessProcess_784ef2469d235a279ef8b22b510c318d",
+      "uuid": "784ef246-9d23-5a27-9ef8-b22b510c318d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.DeletionMark.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.DeletionMark.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_784ef2469d235a279ef8b22b510c318d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.DeletionMark.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "BusinessProcess_ac342867c45c54f8868d366108d29f13",
+      "uuid": "ac342867-c45c-54f8-868d-366108d29f13",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ToolTip",
+      "file": "BusinessProcesses/BusinessProcess_ac342867c45c54f8868d366108d29f13.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "BusinessProcess_64b731490f9e55ee88a4e4be704a3f43",
+      "uuid": "64b73149-0f9e-55ee-88a4-e4be704a3f43",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_64b731490f9e55ee88a4e4be704a3f43.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_f5a0bf6a5a0b5432a756fd8d7412f531",
+      "uuid": "f5a0bf6a-5a0b-5432-a756-fd8d7412f531",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_f5a0bf6a5a0b5432a756fd8d7412f531.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_7c4ce74868a1534cb69c872426eaa5ee",
+      "uuid": "7c4ce748-68a1-534c-b69c-872426eaa5ee",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillChecking",
+      "file": "BusinessProcesses/BusinessProcess_7c4ce74868a1534cb69c872426eaa5ee.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "BusinessProcess_a113faf9a26f597e9ca124b33b9be709",
+      "uuid": "a113faf9-a26f-597e-9ca1-24b33b9be709",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_a113faf9a26f597e9ca124b33b9be709.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_babda08a0f975e4d9ad01cb064945af8",
+      "uuid": "babda08a-0f97-5e4d-9ad0-1cb064945af8",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_babda08a0f975e4d9ad01cb064945af8.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_e8f2d4c428d459b8a1aa944c3f83438c",
+      "uuid": "e8f2d4c4-28d4-59b8-a1aa-944c3f83438c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FillFromFillingValue",
+      "file": "BusinessProcesses/BusinessProcess_e8f2d4c428d459b8a1aa944c3f83438c.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_05f626d801985fffb572daad3df8e8d1",
+      "uuid": "05f626d8-0198-5fff-b572-daad3df8e8d1",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameterLinks",
+      "file": "BusinessProcesses/BusinessProcess_05f626d801985fffb572daad3df8e8d1.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "BusinessProcess_aeb4033e8b305d888444d3534a2b5415",
+      "uuid": "aeb4033e-8b30-5d88-8444-d3534a2b5415",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_aeb4033e8b305d888444d3534a2b5415.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_72e40f17e211547eaac84e8ff0f6aeef",
+      "uuid": "72e40f17-e211-547e-aac8-4e8ff0f6aeef",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_72e40f17e211547eaac84e8ff0f6aeef.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_9b5cf3afcc5453ed96b6944ff17e7c1d",
+      "uuid": "9b5cf3af-cc54-53ed-96b6-944ff17e7c1d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_9b5cf3afcc5453ed96b6944ff17e7c1d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_a16ada23022f568b8181181c98b0a130",
+      "uuid": "a16ada23-022f-568b-8181-181c98b0a130",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_a16ada23022f568b8181181c98b0a130.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_d00f4b2a960e54d8bf5591e7aeb2bd04",
+      "uuid": "d00f4b2a-960e-54d8-bf55-91e7aeb2bd04",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_d00f4b2a960e54d8bf5591e7aeb2bd04.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_1d05a6c94d3359478a7b36d7f6741971",
+      "uuid": "1d05a6c9-4d33-5947-8a7b-36d7f6741971",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_1d05a6c94d3359478a7b36d7f6741971.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_e42c7d9870c85003a7859b3ba9f5918f",
+      "uuid": "e42c7d98-70c8-5003-a785-9b3ba9f5918f",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.FullTextSearch",
+      "file": "BusinessProcesses/BusinessProcess_e42c7d9870c85003a7859b3ba9f5918f.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_9288146b72875e11b76d5267092f4eff",
+      "uuid": "9288146b-7287-5e11-b76d-5267092f4eff",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.PasswordMode",
+      "file": "BusinessProcesses/BusinessProcess_9288146b72875e11b76d5267092f4eff.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_812ed1421ddf575cb3b282e6f01ecbff",
+      "uuid": "812ed142-1ddf-575c-b3b2-82e6f01ecbff",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.Format",
+      "file": "BusinessProcesses/BusinessProcess_812ed1421ddf575cb3b282e6f01ecbff.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "BusinessProcess_f6d1aaf0868a5eadb38346f3053cf031",
+      "uuid": "f6d1aaf0-868a-5ead-b383-46f3053cf031",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.EditFormat",
+      "file": "BusinessProcesses/BusinessProcess_f6d1aaf0868a5eadb38346f3053cf031.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "BusinessProcess_de1c037a9d6559c2ba3dd09bd7744da2",
+      "uuid": "de1c037a-9d65-59c2-ba3d-d09bd7744da2",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.Mask",
+      "file": "BusinessProcesses/BusinessProcess_de1c037a9d6559c2ba3dd09bd7744da2.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "BusinessProcess_118970d27b8d54d39e0ae773212ef9be",
+      "uuid": "118970d2-7b8d-54d3-9e0a-e773212ef9be",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MultiLine",
+      "file": "BusinessProcesses/BusinessProcess_118970d27b8d54d39e0ae773212ef9be.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_053ea45b4d1857d6a4576a29c8bb603a",
+      "uuid": "053ea45b-4d18-57d6-a457-6a29c8bb603a",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ExtendedEdit",
+      "file": "BusinessProcesses/BusinessProcess_053ea45b4d1857d6a4576a29c8bb603a.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_31afbc6f598a5b6ca8c74b5eb5ebe83c",
+      "uuid": "31afbc6f-598a-5b6c-a8c7-4b5eb5ebe83c",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MinValue",
+      "file": "BusinessProcesses/BusinessProcess_31afbc6f598a5b6ca8c74b5eb5ebe83c.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_a034a2b69d0b5d4dbadd011921a608fd",
+      "uuid": "a034a2b6-9d0b-5d4d-badd-011921a608fd",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MaxValue",
+      "file": "BusinessProcesses/BusinessProcess_a034a2b69d0b5d4dbadd011921a608fd.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_e35187e9fdfc5ae897e4211d6273e1f1",
+      "uuid": "e35187e9-fdfc-5ae8-97e4-211d6273e1f1",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.MarkNegatives",
+      "file": "BusinessProcesses/BusinessProcess_e35187e9fdfc5ae897e4211d6273e1f1.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_24a2f650206151c5936bff0d5a8c9981",
+      "uuid": "24a2f650-2061-51c5-936b-ff0d5a8c9981",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_24a2f650206151c5936bff0d5a8c9981.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_667d889b6bc45a488f8dc6d502cfb8c5",
+      "uuid": "667d889b-6bc4-5a48-8f8d-c6d502cfb8c5",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_667d889b6bc45a488f8dc6d502cfb8c5.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_3ccddca2eca05111b827a38c75c7c15e",
+      "uuid": "3ccddca2-eca0-5111-b827-a38c75c7c15e",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_3ccddca2eca05111b827a38c75c7c15e.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_1ac802b4fa125ee79091140c4a2b3b74",
+      "uuid": "1ac802b4-fa12-5ee7-9091-140c4a2b3b74",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_1ac802b4fa125ee79091140c4a2b3b74.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_0e2ed9711c9b56cf8772db24dcf36b50",
+      "uuid": "0e2ed971-1c9b-56cf-8772-db24dcf36b50",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.ChoiceHistoryOnInput",
+      "file": "BusinessProcesses/BusinessProcess_0e2ed9711c9b56cf8772db24dcf36b50.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_cdc0faed33865692b8ab2a5d68839d71",
+      "uuid": "cdc0faed-3386-5692-b8ab-2a5d68839d71",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.DataHistory",
+      "file": "BusinessProcesses/BusinessProcess_cdc0faed33865692b8ab2a5d68839d71.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_203c6a2c510d586dbeec778dbadc3acc",
+      "uuid": "203c6a2c-510d-586d-beec-778dbadc3acc",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_203c6a2c510d586dbeec778dbadc3acc.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "BusinessProcess_824dfc76d70b54a4ad724053e57a7eed",
+      "uuid": "824dfc76-d70b-54a4-ad72-4053e57a7eed",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Date.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Date.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_824dfc76d70b54a4ad724053e57a7eed.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Date.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "name": "BusinessProcess_db5386480cea5bc88777f0742775926d",
+      "uuid": "db538648-0cea-5bc8-8777-f0742775926d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.ToolTip\",\"value\":\"empty->ToolTip\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ToolTip",
+      "file": "BusinessProcesses/BusinessProcess_db5386480cea5bc88777f0742775926d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "name": "BusinessProcess_4549cef831035fceb8859dc17d9a7ded",
+      "uuid": "4549cef8-3103-5fce-b885-9dc17d9a7ded",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.QuickChoice\",\"value\":\"Auto->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_4549cef831035fceb8859dc17d9a7ded.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_9d3a7107af6553b79180b1737030aa6b",
+      "uuid": "9d3a7107-af65-53b7-9180-b1737030aa6b",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.QuickChoice\",\"value\":\"Use->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.QuickChoice",
+      "file": "BusinessProcesses/BusinessProcess_9d3a7107af6553b79180b1737030aa6b.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_fab7623302705cd98c9254192db07a8d",
+      "uuid": "fab76233-0270-5cd9-8c92-54192db07a8d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.FillChecking\",\"value\":\"DontCheck->ShowError\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillChecking",
+      "file": "BusinessProcesses/BusinessProcess_fab7623302705cd98c9254192db07a8d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "name": "BusinessProcess_82306f6a45dd543185e0144e588de6cd",
+      "uuid": "82306f6a-45dd-5431-85e0-144e588de6cd",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.FillValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_82306f6a45dd543185e0144e588de6cd.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_cd693b3c6dd255be85e54b6a80f29e60",
+      "uuid": "cd693b3c-6dd2-55be-85e5-4b6a80f29e60",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.FillValue\",\"value\":\"A->Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillValue",
+      "file": "BusinessProcesses/BusinessProcess_cd693b3c6dd255be85e54b6a80f29e60.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_7e844237767353209bb4eae0ffc6719e",
+      "uuid": "7e844237-7673-5320-9bb4-eae0ffc6719e",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.FillFromFillingValue\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FillFromFillingValue",
+      "file": "BusinessProcesses/BusinessProcess_7e844237767353209bb4eae0ffc6719e.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_43455415b08a5a9a95a5fbcc4baafd9d",
+      "uuid": "43455415-b08a-5a9a-95a5-fbcc4baafd9d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.ChoiceParameterLinks\",\"value\":\"<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>-><xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.Владелец</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>Clear</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\\n<xr:Link>\\n\\t\\t\\t\\t\\t\\t\\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\\n\\t\\t\\t\\t\\t\\t\\t<xr:DataPath xsi:type=\\\"xs:string\\\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t\\t<xr:ValueChange>DontChange</xr:ValueChange>\\n\\t\\t\\t\\t\\t\\t</xr:Link>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameterLinks",
+      "file": "BusinessProcesses/BusinessProcess_43455415b08a5a9a95a5fbcc4baafd9d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.ChoiceParameterLinks",
+      "left": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>",
+      "right": "<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.Владелец</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>Clear</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>\n<xr:Link>\n\t\t\t\t\t\t\t<xr:Name>Отбор.ПометкаУдаления</xr:Name>\n\t\t\t\t\t\t\t<xr:DataPath xsi:type=\"xs:string\">BusinessProcess.@OWNER@.StandardAttribute.DeletionMark</xr:DataPath>\n\t\t\t\t\t\t\t<xr:ValueChange>DontChange</xr:ValueChange>\n\t\t\t\t\t\t</xr:Link>"
+    },
+    {
+      "name": "BusinessProcess_611132513bb351b39933515f177a5269",
+      "uuid": "61113251-3bb3-51b3-9933-515f177a5269",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.ChoiceParameters\",\"value\":\"empty-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_611132513bb351b39933515f177a5269.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_09b19a2a6d8b569e89660021e2d1b339",
+      "uuid": "09b19a2a-6d8b-569e-8966-0021e2d1b339",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:boolean\\\">false</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_09b19a2a6d8b569e89660021e2d1b339.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_78e8b60ba1455eb5b8cbdb94e2f0396d",
+      "uuid": "78e8b60b-a145-5eb5-b8cb-db94e2f0396d",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.ChoiceParameters\",\"value\":\"<app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xs:string\\\">Значение</app:value></app:item>-><app:item name=\\\"Отбор.ПараметрМатрицы\\\"><app:value xsi:type=\\\"xr:DesignTimeRef\\\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceParameters",
+      "file": "BusinessProcesses/BusinessProcess_78e8b60ba1455eb5b8cbdb94e2f0396d.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "name": "BusinessProcess_84e3c0c2d22059688a952eb689dd3649",
+      "uuid": "84e3c0c2-d220-5968-8a95-2eb689dd3649",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>0</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_84e3c0c2d22059688a952eb689dd3649.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>0</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_d1a85bb2e96f56b7bf80400313c545a1",
+      "uuid": "d1a85bb2-e96f-56b7-bf80-400313c545a1",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>1</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_d1a85bb2e96f56b7bf80400313c545a1.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>1</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_e1824d478005560a8909b3b941455dbe",
+      "uuid": "e1824d47-8005-560a-8909-b3b941455dbe",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.LinkByType\",\"value\":\"<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>2</xr:LinkItem>-><xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\\n\\t\\t\\t\\t\\t\\t<xr:LinkItem>3</xr:LinkItem>\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.LinkByType",
+      "file": "BusinessProcesses/BusinessProcess_e1824d478005560a8909b3b941455dbe.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.LinkByType",
+      "left": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>2</xr:LinkItem>",
+      "right": "<xr:DataPath>BusinessProcess.@OWNER@.StandardAttribute.Ref</xr:DataPath>\n\t\t\t\t\t\t<xr:LinkItem>3</xr:LinkItem>"
+    },
+    {
+      "name": "BusinessProcess_a4d6d1d5809e54a4b13300a752e98505",
+      "uuid": "a4d6d1d5-809e-54a4-b133-00a752e98505",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.FullTextSearch\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.FullTextSearch",
+      "file": "BusinessProcesses/BusinessProcess_a4d6d1d5809e54a4b13300a752e98505.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_8fe19a454fa05664ab1992595ddcb0c3",
+      "uuid": "8fe19a45-4fa0-5664-ab19-92595ddcb0c3",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.PasswordMode\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.PasswordMode",
+      "file": "BusinessProcesses/BusinessProcess_8fe19a454fa05664ab1992595ddcb0c3.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_bf5baf8c7e3d5d849998cbbf9596b302",
+      "uuid": "bf5baf8c-7e3d-5d84-9998-cbbf9596b302",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.Format\",\"value\":\"empty->Format\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.Format",
+      "file": "BusinessProcesses/BusinessProcess_bf5baf8c7e3d5d849998cbbf9596b302.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "name": "BusinessProcess_422905f73d615cdba85e0a0d3760ebb5",
+      "uuid": "422905f7-3d61-5cdb-a85e-0a0d3760ebb5",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.EditFormat\",\"value\":\"empty->EditFormat\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.EditFormat",
+      "file": "BusinessProcesses/BusinessProcess_422905f73d615cdba85e0a0d3760ebb5.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "name": "BusinessProcess_0174e9bedee45f85b030c98993c4ff54",
+      "uuid": "0174e9be-dee4-5f85-b030-c98993c4ff54",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.Mask\",\"value\":\"empty->Mask\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.Mask",
+      "file": "BusinessProcesses/BusinessProcess_0174e9bedee45f85b030c98993c4ff54.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "name": "BusinessProcess_e020e9fca54d504f812c03cc51a771ce",
+      "uuid": "e020e9fc-a54d-504f-812c-03cc51a771ce",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.MultiLine\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MultiLine",
+      "file": "BusinessProcesses/BusinessProcess_e020e9fca54d504f812c03cc51a771ce.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_4dfbf753f26d5b1fb7853ab78040a7fe",
+      "uuid": "4dfbf753-f26d-5b1f-b785-3ab78040a7fe",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.ExtendedEdit\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ExtendedEdit",
+      "file": "BusinessProcesses/BusinessProcess_4dfbf753f26d5b1fb7853ab78040a7fe.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_a1f26f7851b251438f6b45151e1c67df",
+      "uuid": "a1f26f78-51b2-5143-8f6b-45151e1c67df",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.MinValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MinValue",
+      "file": "BusinessProcesses/BusinessProcess_a1f26f7851b251438f6b45151e1c67df.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_53799c2baea1557989177953e8bea1da",
+      "uuid": "53799c2b-aea1-5579-8917-7953e8bea1da",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.MaxValue\",\"value\":\"empty->A\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MaxValue",
+      "file": "BusinessProcesses/BusinessProcess_53799c2baea1557989177953e8bea1da.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "name": "BusinessProcess_bac2da5432905b4dbf9d1679a2d1877e",
+      "uuid": "bac2da54-3290-5b4d-bf9d-1679a2d1877e",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.MarkNegatives\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.MarkNegatives",
+      "file": "BusinessProcesses/BusinessProcess_bac2da5432905b4dbf9d1679a2d1877e.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "BusinessProcess_080243b86d255d83ac05f9df30cd7a18",
+      "uuid": "080243b8-6d25-5d83-ac05-f9df30cd7a18",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.ChoiceForm\",\"value\":\"empty->CommonForm.ОбщаяФорма_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_080243b86d255d83ac05f9df30cd7a18.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_2f5b054ae4c5555f94894c009f0313e8",
+      "uuid": "2f5b054a-e4c5-555f-9489-4c009f0313e8",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.ChoiceForm\",\"value\":\"CommonForm.ОбщаяФорма_UpdateDBCfg->CommonForm.ОбщаяФорма2_UpdateDBCfg\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceForm",
+      "file": "BusinessProcesses/BusinessProcess_2f5b054ae4c5555f94894c009f0313e8.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "name": "BusinessProcess_afb58bd6a88d5597af119047d5e92378",
+      "uuid": "afb58bd6-a88d-5597-af11-9047d5e92378",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.CreateOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_afb58bd6a88d5597af119047d5e92378.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_2ec2f8aa68715d568b7418ae7d7d9f44",
+      "uuid": "2ec2f8aa-6871-5d56-8b74-18ae7d7d9f44",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.CreateOnInput\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.CreateOnInput",
+      "file": "BusinessProcesses/BusinessProcess_2ec2f8aa68715d568b7418ae7d7d9f44.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_74f3d0a3bec75688b86e049d6ff05c10",
+      "uuid": "74f3d0a3-bec7-5688-b86e-049d6ff05c10",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.ChoiceHistoryOnInput\",\"value\":\"Auto->DontUse\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.ChoiceHistoryOnInput",
+      "file": "BusinessProcesses/BusinessProcess_74f3d0a3bec75688b86e049d6ff05c10.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "name": "BusinessProcess_ea53c72df6b3530a8f332a359850cac5",
+      "uuid": "ea53c72d-f6b3-530a-8f33-2a359850cac5",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.DataHistory\",\"value\":\"DontUse->Use\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.DataHistory",
+      "file": "BusinessProcesses/BusinessProcess_ea53c72df6b3530a8f332a359850cac5.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "name": "BusinessProcess_107bca03deb25f8f8bcd196462a42ff3",
+      "uuid": "107bca03-deb2-5f8f-8bcd-196462a42ff3",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.TypeReductionMode\",\"value\":\"TransformValues->DeleteData\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_107bca03deb25f8f8bcd196462a42ff3.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "name": "BusinessProcess_18bcd00bad185530b797dc3de2deb8ad",
+      "uuid": "18bcd00b-ad18-5530-b797-dc3de2deb8ad",
+      "marker": "{\"kind\":\"BusinessProcess\",\"property\":\"StandardAttributes.Number.TypeReductionMode\",\"value\":\"DeleteData->Deny\",\"role\":\"pair\"}",
+      "property": "StandardAttributes.Number.TypeReductionMode",
+      "file": "BusinessProcesses/BusinessProcess_18bcd00bad185530b797dc3de2deb8ad.xml",
+      "xml_path": "BusinessProcess/Properties/StandardAttributes.Number.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "BusinessProcess",
+      "property": "AuxiliaryChoiceForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "BusinessProcess",
+      "property": "AuxiliaryListForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "BusinessProcess",
+      "property": "AuxiliaryObjectForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "BusinessProcess",
+      "property": "BasedOn",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "BusinessProcess",
+      "property": "DataLockFields",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "BusinessProcess",
+      "property": "DefaultChoiceForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "BusinessProcess",
+      "property": "DefaultListForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "BusinessProcess",
+      "property": "DefaultObjectForm",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "BusinessProcess",
+      "property": "InputByString",
+      "reason": "значение-ссылка: строится от имени варианта"
+    },
+    {
+      "kind": "BusinessProcess",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "BusinessProcess",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "BusinessProcess",
+      "property": "Task",
+      "reason": "значение-ссылка: строится от имени варианта"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "e18586b38e7126152727335cb59c7a180c6a15d6f85bd5ab9785d8e174f5fd25"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "7ccba9c6a57f4e86bac2e96e451a13f874315d313272e5410c2ffebc050b963d"
+    }
+  }
+}

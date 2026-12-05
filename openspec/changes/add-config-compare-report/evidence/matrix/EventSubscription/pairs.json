@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "EventSubscription",
+  "collection": "EventSubscriptions",
+  "objects": 10,
+  "cases": [
+    {
+      "name": "EventSubscription_a6f90df4505e51e081399ca0651672b6",
+      "uuid": "a6f90df4-505e-51e0-8139-9ca0651672b6",
+      "marker": "{\"kind\":\"EventSubscription\",\"property\":\"Source\",\"value\":\"<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:DocumentObject.Документ_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Source",
+      "file": "EventSubscriptions/EventSubscription_a6f90df4505e51e081399ca0651672b6.xml",
+      "xml_path": "EventSubscription/Properties/Source",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentObject.Документ_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "EventSubscription_15395b12fc3b579baba7b7fa6ded7056",
+      "uuid": "15395b12-fc3b-579b-aba7-b7fa6ded7056",
+      "marker": "{\"kind\":\"EventSubscription\",\"property\":\"Event\",\"value\":\"BeforeWrite->BeforeDelete\",\"role\":\"pair\"}",
+      "property": "Event",
+      "file": "EventSubscriptions/EventSubscription_15395b12fc3b579baba7b7fa6ded7056.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "BeforeWrite",
+      "right": "BeforeDelete"
+    },
+    {
+      "name": "EventSubscription_8b57c4242c645fa9acf94af606b84653",
+      "uuid": "8b57c424-2c64-5fa9-acf9-4af606b84653",
+      "marker": "{\"kind\":\"EventSubscription\",\"property\":\"Event\",\"value\":\"BeforeDelete->FillCheckProcessing\",\"role\":\"pair\"}",
+      "property": "Event",
+      "file": "EventSubscriptions/EventSubscription_8b57c4242c645fa9acf94af606b84653.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "BeforeDelete",
+      "right": "FillCheckProcessing"
+    },
+    {
+      "name": "EventSubscription_5b6bef725c465631bd2f991e7cbad6ac",
+      "uuid": "5b6bef72-5c46-5631-bd2f-991e7cbad6ac",
+      "marker": "{\"kind\":\"EventSubscription\",\"property\":\"Event\",\"value\":\"FillCheckProcessing->Filling\",\"role\":\"pair\"}",
+      "property": "Event",
+      "file": "EventSubscriptions/EventSubscription_5b6bef725c465631bd2f991e7cbad6ac.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "FillCheckProcessing",
+      "right": "Filling"
+    },
+    {
+      "name": "EventSubscription_4d30877143e1580c800f6a6f9e61ac20",
+      "uuid": "4d308771-43e1-580c-800f-6a6f9e61ac20",
+      "marker": "{\"kind\":\"EventSubscription\",\"property\":\"Event\",\"value\":\"Filling->OnCopy\",\"role\":\"pair\"}",
+      "property": "Event",
+      "file": "EventSubscriptions/EventSubscription_4d30877143e1580c800f6a6f9e61ac20.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "Filling",
+      "right": "OnCopy"
+    },
+    {
+      "name": "EventSubscription_8b0c9980a0cc53819a5ab576a8f90caa",
+      "uuid": "8b0c9980-a0cc-5381-9a5a-b576a8f90caa",
+      "marker": "{\"kind\":\"EventSubscription\",\"property\":\"Event\",\"value\":\"OnCopy->OnSetNewNumber\",\"role\":\"pair\"}",
+      "property": "Event",
+      "file": "EventSubscriptions/EventSubscription_8b0c9980a0cc53819a5ab576a8f90caa.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "OnCopy",
+      "right": "OnSetNewNumber"
+    },
+    {
+      "name": "EventSubscription_6ca45232c1775ddb937831b97ce3035e",
+      "uuid": "6ca45232-c177-5ddb-9378-31b97ce3035e",
+      "marker": "{\"kind\":\"EventSubscription\",\"property\":\"Event\",\"value\":\"OnSetNewNumber->OnWrite\",\"role\":\"pair\"}",
+      "property": "Event",
+      "file": "EventSubscriptions/EventSubscription_6ca45232c1775ddb937831b97ce3035e.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "OnSetNewNumber",
+      "right": "OnWrite"
+    },
+    {
+      "name": "EventSubscription_5d061c38039e5b65ae3550f7b88076e1",
+      "uuid": "5d061c38-039e-5b65-ae35-50f7b88076e1",
+      "marker": "{\"kind\":\"EventSubscription\",\"property\":\"Event\",\"value\":\"OnWrite->Posting\",\"role\":\"pair\"}",
+      "property": "Event",
+      "file": "EventSubscriptions/EventSubscription_5d061c38039e5b65ae3550f7b88076e1.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "OnWrite",
+      "right": "Posting"
+    },
+    {
+      "name": "EventSubscription_5218178c93b45639bda55ac4c45acbf9",
+      "uuid": "5218178c-93b4-5639-bda5-5ac4c45acbf9",
+      "marker": "{\"kind\":\"EventSubscription\",\"property\":\"Event\",\"value\":\"Posting->UndoPosting\",\"role\":\"pair\"}",
+      "property": "Event",
+      "file": "EventSubscriptions/EventSubscription_5218178c93b45639bda55ac4c45acbf9.xml",
+      "xml_path": "EventSubscription/Properties/Event",
+      "left": "Posting",
+      "right": "UndoPosting"
+    },
+    {
+      "name": "EventSubscription_a7434f06bce95a9f95368ccefe02f20c",
+      "uuid": "a7434f06-bce9-5a9f-9536-8ccefe02f20c",
+      "marker": "{\"kind\":\"EventSubscription\",\"property\":\"Handler\",\"value\":\"CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПриЗаписи->CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПередЗаписью\",\"role\":\"pair\"}",
+      "property": "Handler",
+      "file": "EventSubscriptions/EventSubscription_a7434f06bce95a9f95368ccefe02f20c.xml",
+      "xml_path": "EventSubscription/Properties/Handler",
+      "left": "CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПриЗаписи",
+      "right": "CommonModule.ОбщийМодуль_UpdateDBCfg.ПодпискаНаСобытие1ПередЗаписью"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "EventSubscription",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "EventSubscription",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "bc8df4af3c6911811b455d134ca83d7555c78cc12e1182f59b1d854f22b16447"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "59c1a472e89394b851d5ae9bd72cd977fa09831163b7dbae7129fad60153b2e8"
+    }
+  }
+}

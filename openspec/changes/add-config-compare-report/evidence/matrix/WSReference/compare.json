@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "WSReference",
+  "objects": 1,
+  "excluded": 2,
+  "delta": [
+    {
+      "file": "WSReferences/WSReference_da0db1d622ea5de4ad294c9151744501.xml",
+      "xml_path": "WSReference/Properties/LocationURL",
+      "left": "empty",
+      "right": "LocationURL"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 1,
+    "ignored": [],
+    "properties": [
+      {
+        "object": "WSСсылка.WSReference_da0db1d622ea5de4ad294c9151744501",
+        "property": "URL источника"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "WSСсылка.WSReference_da0db1d622ea5de4ad294c9151744501",
+        "class_ru": "WSСсылка",
+        "kind": null,
+        "name": "WSReference_da0db1d622ea5de4ad294c9151744501",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "URL источника",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 1
+    }
+  }
+}

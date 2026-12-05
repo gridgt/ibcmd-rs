@@ -1,0 +1,3253 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "InformationRegister",
+  "objects": 134,
+  "excluded": 24,
+  "delta": [
+    {
+      "file": "InformationRegisters/InformationRegister_0af3a68e8aba538893ee73bf135af954.xml",
+      "xml_path": "InformationRegister/Properties/UseStandardCommands",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_dbd30443e92250199ebc407571e14885.xml",
+      "xml_path": "InformationRegister/Properties/EditType",
+      "left": "InList",
+      "right": "InDialog"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_b4f0a99e815a5950a5c95520a7f2e349.xml",
+      "xml_path": "InformationRegister/Properties/EditType",
+      "left": "InDialog",
+      "right": "BothWays"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_016e6ada9d8d5336bd72e9a957b55ee3.xml",
+      "xml_path": "InformationRegister/Properties/InformationRegisterPeriodicity",
+      "left": "Nonperiodical",
+      "right": "Second"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_db468d2dca9855f29bc7c104a55cedbe.xml",
+      "xml_path": "InformationRegister/Properties/InformationRegisterPeriodicity",
+      "left": "Second",
+      "right": "Day"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_0b855f1e5d08564d9c85a70c5ba83155.xml",
+      "xml_path": "InformationRegister/Properties/InformationRegisterPeriodicity",
+      "left": "Day",
+      "right": "Month"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_f5312d1ef33257a1b23b2a7c6e86dc35.xml",
+      "xml_path": "InformationRegister/Properties/InformationRegisterPeriodicity",
+      "left": "Month",
+      "right": "Quarter"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_309f7915592a59f89394e5cb58ea5563.xml",
+      "xml_path": "InformationRegister/Properties/InformationRegisterPeriodicity",
+      "left": "Quarter",
+      "right": "Year"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_c31e276851b4520ead7127e7466284ec.xml",
+      "xml_path": "InformationRegister/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_4fd6f562e7fc55488919c280be6b26ed.xml",
+      "xml_path": "InformationRegister/Properties/DataLockControlMode",
+      "left": "Automatic",
+      "right": "Managed"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_065f347119f750ef996752a6095163ba.xml",
+      "xml_path": "InformationRegister/Properties/DataLockControlMode",
+      "left": "Managed",
+      "right": "AutomaticAndManaged"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_70c28af3fa945fc6baa238a86247fd55.xml",
+      "xml_path": "InformationRegister/Properties/FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_48c7ba40f829576cb1d2a4a93151b5b9.xml",
+      "xml_path": "InformationRegister/Properties/EnableTotalsSliceFirst",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_b5a8e644169057bfa17d74527639aa92.xml",
+      "xml_path": "InformationRegister/Properties/EnableTotalsSliceLast",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_98a99a30011f5c67b88773967230a867.xml",
+      "xml_path": "InformationRegister/Properties/RecordPresentation",
+      "left": "empty",
+      "right": "RecordPresentation"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_f99256634c7d5c768012fc26b8253ee4.xml",
+      "xml_path": "InformationRegister/Properties/ExtendedRecordPresentation",
+      "left": "empty",
+      "right": "ExtendedRecordPresentation"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_5c7489801a9951aab6157da500fba3df.xml",
+      "xml_path": "InformationRegister/Properties/ListPresentation",
+      "left": "empty",
+      "right": "ListPresentation"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_49d12fd73b4956909da18fa22af39074.xml",
+      "xml_path": "InformationRegister/Properties/ExtendedListPresentation",
+      "left": "empty",
+      "right": "ExtendedListPresentation"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_57e457483f4b5abfad7f2bb5e59c5f3a.xml",
+      "xml_path": "InformationRegister/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_2952036bdc185e6b9db85c2582b37af5.xml",
+      "xml_path": "InformationRegister/Properties/DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_f289d9ddcf865bf198963b1c43449d49.xml",
+      "xml_path": "InformationRegister/Properties/UpdateDataHistoryImmediatelyAfterWrite",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_2d44d28f705c5b459267e0a1e763ad1a.xml",
+      "xml_path": "InformationRegister/Properties/ExecuteAfterWriteDataHistoryVersionProcessing",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_70734ace3f4e5fcf8de4ffbc01c9cead.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_148482b8157755eabbee5524453a4139.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_b5cd8066474e5c7f855a86492d1213e6.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_96a154c541e757f195b0d62cf47b6e19.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_90072c74c1e554a2b40efb96f3610271.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_72ef08d019b7571d8350396c87b81694.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_016779279a22521585841d08a4a24eab.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_be03e4670382546bbafb2c1c54e010f6.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_fd4cb664a0f65e3aa9fd32f6c95d25e4.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_317334dcac8e540cabba8358b7167b72.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_4521bad8686f5c9d99af041928a7d2d2.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_7205c92553aa57e3948bb40a3a568a1e.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_5e57e7ef0f3355e19ed73f04b733191e.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_73543ba477955183b881931eb64b221b.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_b00461c96c89582185dc408132b6caca.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_7cd8092dac7b52d9a4547337ed3761b7.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_533e825672815ac49f6d8de3284def52.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_b8b7baed3ecf5a759703dcc10494714f.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_c5f19fea28515d57b2ff62f2e40b0b98.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_255bd1a475b35b4d84129eed74bf1905.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_39a8047339575e2aa6742fea35debba1.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_8d3c477f42a25397af7e97d3df96a4f9.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_97ef9a7b0f2f5d63a206909bc022645a.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_61121cc382105bc89e9c077f6c8ff39f.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_cdf59b9def5852418be52ab386430634.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_67c88b9fa69f535ea1a20f0bda3fd31f.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_c94750767de65360885ff3a213dd7025.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_14897fea069c593eb8b6700fe6d3ff0b.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Active.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_625430310e845a418ed202f9939ad20e.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_8c920e7e38265e85824401f3bfca69bb.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_ef4e0ce643325227893834564c8662b8.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_63c8d43a84365c66a2e6460165df7281.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_c58055bb133f548b99f27a14f3f4b778.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_0310e2f3f1d75baa90dcd0dc8021834b.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_0fb57aa0711b58b1ac064bbc2936a9b9.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_05e723c210415df881f8fa37b0d6c041.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_764576acefc75240ade0834f534005b5.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_c5ae6f03eca558088cb0a9985b3e3d70.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_e41e3e1bddb25538bc32791b1117b866.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_6ab8f2b16a195b7cb690d40ef63c4f9b.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_d84fb69b98705a6dbe708865902d3d30.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_ef2dee77c3e95de6ab4a4a4be8db3f5e.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_7bccb15ee9265fa5a48a518e88356e9a.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_a99caec7d96d5ac8be02e04a20de4178.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_de912c6067c1585ba7251a7b5e249ba8.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_ab9fce5a35795dc39bcf39e20ca56dce.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_249b950d67f55a72a5216d9fbab0699f.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_28b85a9e21e157aa8cf2c312d5318c16.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_54b623135bc35d5e9fa9059bc5d8ec51.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_7fb9a0dc55555e52a1d1272e09a43b2d.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_289d37fcda315f04843d943365d82609.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_f2e397761f8e5b128012cd1112f7d7fd.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_df8f99f8c7815db8baf130599b1c3e5b.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_6413f5d30ef25c9bbd9f674c170cb106.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_6bedb8a6e8e25aa6b4304beba3e6dc80.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_91e0952f3b765686aa089965f3afdc53.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.LineNumber.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_409a727e4185548bb5e529a0b87ae019.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_3323a89cb6d95c629ccb11afd0a0c87e.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_815be8de9c1b55b5becc2cd9c2fd537d.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_74a677741783598287cdf6baebeacb75.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_7dcbcd09d89c57e497270bff0f9e60cc.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_a68eb558f24e50519c0220c63f616da6.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_d8944342af9d542b865d14fd57c1d2ca.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_77a36a511b1a5943837491a351ef8e13.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_8ced7877c7d85ad6817d270296d8f089.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_9bcc403270795b9c803f091f63614025.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_437d2c8abe9b5dd4b46a640e1831f83d.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_292756c796d655d781c93fab79d8d06b.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_36d31a442228575d825df2eee87e2a21.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_2660af742a1754d6bab219a7cea00123.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_0a2102b077945d799c4a99a9c035ef47.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_5539b4585fca5c3db3fc09e5c0772ea0.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_3ecf6ad71efd5744b1a4e0d05b28b33a.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_cb681626f2f7578b8c64211821d91c29.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_8f8d4774bf1b5cd9ba84ee6e49ae9192.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_f31d49757a4b546689f2d218c7ffd68a.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_4bba1270969d53feba4ab8d2067e01dd.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_9d47e1a24ae35467a79ccea02c7133c1.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_92058c0e5ac25ed68ecb6d32150d787f.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_d32e283bc77e55a9a758d1f9dbed8d10.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_1a92011863f8509fb200e06b5bc655e4.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_139242efe8545b7fbbcaf7bedda48e20.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_7f464676d0fd55ac8c87f042f2748095.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_2e114bb3996e56abb394c85ff18cdbe9.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Recorder.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_2f5c755bc1725be59a5bbfd960c1e22c.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_cae87e37706e57ae8d5ec87d81fe9777.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_bd4d96edd0e253f6b31f5156394f8115.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_1818466d71485b13b3e0efea046f17bc.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_ccb945ca4cac515b948206a0984cf088.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_b1e79700303257d8b1d2c69b46207d70.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_04faac89abba53ed88f36c5410d448ba.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_b0fc44c0ddcd530fbc221741ecfa2d8d.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_e05ebd3139b5547b93991f4faadb65d1.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_cec2c1ef96855e30a3ee509004db8728.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_ed797be43ed35596a4227db40700ae28.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_e326255cd970563ea53f84c964064be0.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_77ab8912f51e5893aa2bb82ddee61b65.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_c9d36b2677e757168c595f4920556ec1.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_8d92bb54a44459d8885ab9483ce3b269.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_8a7920791e155b37963cace5d273ae6e.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_e4cac32327155266a4b1bd0d097df515.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_a563deda402952789f6dfeb07eff4049.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_ba6ae4c31f5c5652802ecd82c22af11e.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_0fb251aa098153a29f78b4a641111475.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_cf25a8f891035e98a1f688dd53b06739.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.ChoiceForm",
+      "left": "empty",
+      "right": "CommonForm.ОбщаяФорма_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_703cd937ce7e50be879f5d0a12fe9d84.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.ChoiceForm",
+      "left": "CommonForm.ОбщаяФорма_UpdateDBCfg",
+      "right": "CommonForm.ОбщаяФорма2_UpdateDBCfg"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_445e4697351650c19c2bb577df3688cf.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_6c611a09636051ce9c99313b01b1de5d.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_9e7196786f8f57a4805a88eee34e08c3.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_852decca465f5c66939864ed26f5b3db.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_ecc84366fd6c569cb4f98347bcf5256d.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.TypeReductionMode",
+      "left": "TransformValues",
+      "right": "DeleteData"
+    },
+    {
+      "file": "InformationRegisters/InformationRegister_b6e85fd80fad5ef09804adf6f833e01c.xml",
+      "xml_path": "InformationRegister/Properties/StandardAttributes.Period.TypeReductionMode",
+      "left": "DeleteData",
+      "right": "Deny"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 134,
+    "properties": [
+      {
+        "object": "РегистрСведений.InformationRegister_016779279a22521585841d08a4a24eab",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_016e6ada9d8d5336bd72e9a957b55ee3",
+        "property": "Периодичность"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_0310e2f3f1d75baa90dcd0dc8021834b",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_04faac89abba53ed88f36c5410d448ba",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_05e723c210415df881f8fa37b0d6c041",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_065f347119f750ef996752a6095163ba",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_0a2102b077945d799c4a99a9c035ef47",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_0af3a68e8aba538893ee73bf135af954",
+        "property": "Использовать стандартные команды"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_0b855f1e5d08564d9c85a70c5ba83155",
+        "property": "Периодичность"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_0fb251aa098153a29f78b4a641111475",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_0fb57aa0711b58b1ac064bbc2936a9b9",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_139242efe8545b7fbbcaf7bedda48e20",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_148482b8157755eabbee5524453a4139",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_14897fea069c593eb8b6700fe6d3ff0b",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_1818466d71485b13b3e0efea046f17bc",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_1a92011863f8509fb200e06b5bc655e4",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_249b950d67f55a72a5216d9fbab0699f",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_255bd1a475b35b4d84129eed74bf1905",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_2660af742a1754d6bab219a7cea00123",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_289d37fcda315f04843d943365d82609",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_28b85a9e21e157aa8cf2c312d5318c16",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_292756c796d655d781c93fab79d8d06b",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_2952036bdc185e6b9db85c2582b37af5",
+        "property": "История данных"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_2d44d28f705c5b459267e0a1e763ad1a",
+        "property": "Выполнять обработку после записи версии истории данных"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_2e114bb3996e56abb394c85ff18cdbe9",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_2f5c755bc1725be59a5bbfd960c1e22c",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_309f7915592a59f89394e5cb58ea5563",
+        "property": "Периодичность"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_317334dcac8e540cabba8358b7167b72",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_3323a89cb6d95c629ccb11afd0a0c87e",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_36d31a442228575d825df2eee87e2a21",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_39a8047339575e2aa6742fea35debba1",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_3ecf6ad71efd5744b1a4e0d05b28b33a",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_409a727e4185548bb5e529a0b87ae019",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_437d2c8abe9b5dd4b46a640e1831f83d",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_445e4697351650c19c2bb577df3688cf",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_4521bad8686f5c9d99af041928a7d2d2",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_48c7ba40f829576cb1d2a4a93151b5b9",
+        "property": "Разрешить итоги: срез первых"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_49d12fd73b4956909da18fa22af39074",
+        "property": "Расширенное представление списка"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_4bba1270969d53feba4ab8d2067e01dd",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_4fd6f562e7fc55488919c280be6b26ed",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_533e825672815ac49f6d8de3284def52",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_54b623135bc35d5e9fa9059bc5d8ec51",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_5539b4585fca5c3db3fc09e5c0772ea0",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_57e457483f4b5abfad7f2bb5e59c5f3a",
+        "property": "Пояснение"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_5c7489801a9951aab6157da500fba3df",
+        "property": "Представление списка"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_5e57e7ef0f3355e19ed73f04b733191e",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_61121cc382105bc89e9c077f6c8ff39f",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_625430310e845a418ed202f9939ad20e",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_63c8d43a84365c66a2e6460165df7281",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_6413f5d30ef25c9bbd9f674c170cb106",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_67c88b9fa69f535ea1a20f0bda3fd31f",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_6ab8f2b16a195b7cb690d40ef63c4f9b",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_6bedb8a6e8e25aa6b4304beba3e6dc80",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_6c611a09636051ce9c99313b01b1de5d",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_703cd937ce7e50be879f5d0a12fe9d84",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_70734ace3f4e5fcf8de4ffbc01c9cead",
+        "property": "Подсказка"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_70c28af3fa945fc6baa238a86247fd55",
+        "property": "Полнотекстовый поиск"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_7205c92553aa57e3948bb40a3a568a1e",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_72ef08d019b7571d8350396c87b81694",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_73543ba477955183b881931eb64b221b",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_74a677741783598287cdf6baebeacb75",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_764576acefc75240ade0834f534005b5",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_77a36a511b1a5943837491a351ef8e13",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_77ab8912f51e5893aa2bb82ddee61b65",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_7bccb15ee9265fa5a48a518e88356e9a",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_7cd8092dac7b52d9a4547337ed3761b7",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_7dcbcd09d89c57e497270bff0f9e60cc",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_7f464676d0fd55ac8c87f042f2748095",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_7fb9a0dc55555e52a1d1272e09a43b2d",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_815be8de9c1b55b5becc2cd9c2fd537d",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_852decca465f5c66939864ed26f5b3db",
+        "property": "ИсторияДанных"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_8a7920791e155b37963cace5d273ae6e",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_8c920e7e38265e85824401f3bfca69bb",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_8ced7877c7d85ad6817d270296d8f089",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_8d3c477f42a25397af7e97d3df96a4f9",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_8d92bb54a44459d8885ab9483ce3b269",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_8f8d4774bf1b5cd9ba84ee6e49ae9192",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_90072c74c1e554a2b40efb96f3610271",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_91e0952f3b765686aa089965f3afdc53",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_92058c0e5ac25ed68ecb6d32150d787f",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_96a154c541e757f195b0d62cf47b6e19",
+        "property": "ПроверкаЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_97ef9a7b0f2f5d63a206909bc022645a",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_98a99a30011f5c67b88773967230a867",
+        "property": "Представление записи"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_9bcc403270795b9c803f091f63614025",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_9d47e1a24ae35467a79ccea02c7133c1",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_9e7196786f8f57a4805a88eee34e08c3",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_a563deda402952789f6dfeb07eff4049",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_a68eb558f24e50519c0220c63f616da6",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_a99caec7d96d5ac8be02e04a20de4178",
+        "property": "МногострочныйРежим"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_ab9fce5a35795dc39bcf39e20ca56dce",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_b00461c96c89582185dc408132b6caca",
+        "property": "Маска"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_b0fc44c0ddcd530fbc221741ecfa2d8d",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_b1e79700303257d8b1d2c69b46207d70",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_b4f0a99e815a5950a5c95520a7f2e349",
+        "property": "Способ редактирования"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_b5a8e644169057bfa17d74527639aa92",
+        "property": "Разрешить итоги: срез последних"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_b5cd8066474e5c7f855a86492d1213e6",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_b6e85fd80fad5ef09804adf6f833e01c",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_b8b7baed3ecf5a759703dcc10494714f",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_ba6ae4c31f5c5652802ecd82c22af11e",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_bd4d96edd0e253f6b31f5156394f8115",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_be03e4670382546bbafb2c1c54e010f6",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_c31e276851b4520ead7127e7466284ec",
+        "property": "Включать в содержание справки"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_c58055bb133f548b99f27a14f3f4b778",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_c5ae6f03eca558088cb0a9985b3e3d70",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_c5f19fea28515d57b2ff62f2e40b0b98",
+        "property": "МаксимальноеЗначение"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_c94750767de65360885ff3a213dd7025",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_c9d36b2677e757168c595f4920556ec1",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_cae87e37706e57ae8d5ec87d81fe9777",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_cb681626f2f7578b8c64211821d91c29",
+        "property": "МинимальноеЗначение"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_ccb945ca4cac515b948206a0984cf088",
+        "property": "ЗначениеЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_cdf59b9def5852418be52ab386430634",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_cec2c1ef96855e30a3ee509004db8728",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_cf25a8f891035e98a1f688dd53b06739",
+        "property": "ФормаВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_d32e283bc77e55a9a758d1f9dbed8d10",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_d84fb69b98705a6dbe708865902d3d30",
+        "property": "Формат"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_d8944342af9d542b865d14fd57c1d2ca",
+        "property": "ЗаполнятьИзДанныхЗаполнения"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_db468d2dca9855f29bc7c104a55cedbe",
+        "property": "Периодичность"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_dbd30443e92250199ebc407571e14885",
+        "property": "Способ редактирования"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_de912c6067c1585ba7251a7b5e249ba8",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_df8f99f8c7815db8baf130599b1c3e5b",
+        "property": "ИсторияВыбораПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_e05ebd3139b5547b93991f4faadb65d1",
+        "property": "ПараметрыВыбора"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_e326255cd970563ea53f84c964064be0",
+        "property": "РежимПароля"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_e41e3e1bddb25538bc32791b1117b866",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_e4cac32327155266a4b1bd0d097df515",
+        "property": "РасширенноеРедактирование"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_ecc84366fd6c569cb4f98347bcf5256d",
+        "property": "РежимСокращенияТипа"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_ed797be43ed35596a4227db40700ae28",
+        "property": "ПолнотекстовыйПоиск"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_ef2dee77c3e95de6ab4a4a4be8db3f5e",
+        "property": "ФорматРедактирования"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_ef4e0ce643325227893834564c8662b8",
+        "property": "БыстрыйВыбор"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_f289d9ddcf865bf198963b1c43449d49",
+        "property": "Обновлять историю данных сразу после записи"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_f2e397761f8e5b128012cd1112f7d7fd",
+        "property": "СозданиеПриВводе"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_f31d49757a4b546689f2d218c7ffd68a",
+        "property": "ВыделятьОтрицательные"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_f5312d1ef33257a1b23b2a7c6e86dc35",
+        "property": "Периодичность"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_f99256634c7d5c768012fc26b8253ee4",
+        "property": "Расширенное представление записи"
+      },
+      {
+        "object": "РегистрСведений.InformationRegister_fd4cb664a0f65e3aa9fd32f6c95d25e4",
+        "property": "ПараметрыВыбора"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "РегистрСведений.InformationRegister_016779279a22521585841d08a4a24eab",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_016779279a22521585841d08a4a24eab",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_016e6ada9d8d5336bd72e9a957b55ee3",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_016e6ada9d8d5336bd72e9a957b55ee3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_0310e2f3f1d75baa90dcd0dc8021834b",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_0310e2f3f1d75baa90dcd0dc8021834b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_04faac89abba53ed88f36c5410d448ba",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_04faac89abba53ed88f36c5410d448ba",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_05e723c210415df881f8fa37b0d6c041",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_05e723c210415df881f8fa37b0d6c041",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_065f347119f750ef996752a6095163ba",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_065f347119f750ef996752a6095163ba",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_0a2102b077945d799c4a99a9c035ef47",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_0a2102b077945d799c4a99a9c035ef47",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_0af3a68e8aba538893ee73bf135af954",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_0af3a68e8aba538893ee73bf135af954",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использовать стандартные команды",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_0b855f1e5d08564d9c85a70c5ba83155",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_0b855f1e5d08564d9c85a70c5ba83155",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_0fb251aa098153a29f78b4a641111475",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_0fb251aa098153a29f78b4a641111475",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_0fb57aa0711b58b1ac064bbc2936a9b9",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_0fb57aa0711b58b1ac064bbc2936a9b9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_139242efe8545b7fbbcaf7bedda48e20",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_139242efe8545b7fbbcaf7bedda48e20",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_148482b8157755eabbee5524453a4139",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_148482b8157755eabbee5524453a4139",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_14897fea069c593eb8b6700fe6d3ff0b",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_14897fea069c593eb8b6700fe6d3ff0b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_1818466d71485b13b3e0efea046f17bc",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_1818466d71485b13b3e0efea046f17bc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_1a92011863f8509fb200e06b5bc655e4",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_1a92011863f8509fb200e06b5bc655e4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_249b950d67f55a72a5216d9fbab0699f",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_249b950d67f55a72a5216d9fbab0699f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_255bd1a475b35b4d84129eed74bf1905",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_255bd1a475b35b4d84129eed74bf1905",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_2660af742a1754d6bab219a7cea00123",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_2660af742a1754d6bab219a7cea00123",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_289d37fcda315f04843d943365d82609",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_289d37fcda315f04843d943365d82609",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_28b85a9e21e157aa8cf2c312d5318c16",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_28b85a9e21e157aa8cf2c312d5318c16",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_292756c796d655d781c93fab79d8d06b",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_292756c796d655d781c93fab79d8d06b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_2952036bdc185e6b9db85c2582b37af5",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_2952036bdc185e6b9db85c2582b37af5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "История данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_2d44d28f705c5b459267e0a1e763ad1a",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_2d44d28f705c5b459267e0a1e763ad1a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Выполнять обработку после записи версии истории данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_2e114bb3996e56abb394c85ff18cdbe9",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_2e114bb3996e56abb394c85ff18cdbe9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_2f5c755bc1725be59a5bbfd960c1e22c",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_2f5c755bc1725be59a5bbfd960c1e22c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_309f7915592a59f89394e5cb58ea5563",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_309f7915592a59f89394e5cb58ea5563",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_317334dcac8e540cabba8358b7167b72",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_317334dcac8e540cabba8358b7167b72",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_3323a89cb6d95c629ccb11afd0a0c87e",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_3323a89cb6d95c629ccb11afd0a0c87e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_36d31a442228575d825df2eee87e2a21",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_36d31a442228575d825df2eee87e2a21",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_39a8047339575e2aa6742fea35debba1",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_39a8047339575e2aa6742fea35debba1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_3ecf6ad71efd5744b1a4e0d05b28b33a",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_3ecf6ad71efd5744b1a4e0d05b28b33a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_409a727e4185548bb5e529a0b87ae019",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_409a727e4185548bb5e529a0b87ae019",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_437d2c8abe9b5dd4b46a640e1831f83d",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_437d2c8abe9b5dd4b46a640e1831f83d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_445e4697351650c19c2bb577df3688cf",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_445e4697351650c19c2bb577df3688cf",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_4521bad8686f5c9d99af041928a7d2d2",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_4521bad8686f5c9d99af041928a7d2d2",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_48c7ba40f829576cb1d2a4a93151b5b9",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_48c7ba40f829576cb1d2a4a93151b5b9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Разрешить итоги: срез первых",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_49d12fd73b4956909da18fa22af39074",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_49d12fd73b4956909da18fa22af39074",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_4bba1270969d53feba4ab8d2067e01dd",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_4bba1270969d53feba4ab8d2067e01dd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_4fd6f562e7fc55488919c280be6b26ed",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_4fd6f562e7fc55488919c280be6b26ed",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_533e825672815ac49f6d8de3284def52",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_533e825672815ac49f6d8de3284def52",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_54b623135bc35d5e9fa9059bc5d8ec51",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_54b623135bc35d5e9fa9059bc5d8ec51",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_5539b4585fca5c3db3fc09e5c0772ea0",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_5539b4585fca5c3db3fc09e5c0772ea0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_57e457483f4b5abfad7f2bb5e59c5f3a",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_57e457483f4b5abfad7f2bb5e59c5f3a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_5c7489801a9951aab6157da500fba3df",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_5c7489801a9951aab6157da500fba3df",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Представление списка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_5e57e7ef0f3355e19ed73f04b733191e",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_5e57e7ef0f3355e19ed73f04b733191e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_61121cc382105bc89e9c077f6c8ff39f",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_61121cc382105bc89e9c077f6c8ff39f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_625430310e845a418ed202f9939ad20e",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_625430310e845a418ed202f9939ad20e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_63c8d43a84365c66a2e6460165df7281",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_63c8d43a84365c66a2e6460165df7281",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_6413f5d30ef25c9bbd9f674c170cb106",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_6413f5d30ef25c9bbd9f674c170cb106",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_67c88b9fa69f535ea1a20f0bda3fd31f",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_67c88b9fa69f535ea1a20f0bda3fd31f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_6ab8f2b16a195b7cb690d40ef63c4f9b",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_6ab8f2b16a195b7cb690d40ef63c4f9b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_6bedb8a6e8e25aa6b4304beba3e6dc80",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_6bedb8a6e8e25aa6b4304beba3e6dc80",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_6c611a09636051ce9c99313b01b1de5d",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_6c611a09636051ce9c99313b01b1de5d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_703cd937ce7e50be879f5d0a12fe9d84",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_703cd937ce7e50be879f5d0a12fe9d84",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_70734ace3f4e5fcf8de4ffbc01c9cead",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_70734ace3f4e5fcf8de4ffbc01c9cead",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_70c28af3fa945fc6baa238a86247fd55",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_70c28af3fa945fc6baa238a86247fd55",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Полнотекстовый поиск",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_7205c92553aa57e3948bb40a3a568a1e",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_7205c92553aa57e3948bb40a3a568a1e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_72ef08d019b7571d8350396c87b81694",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_72ef08d019b7571d8350396c87b81694",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_73543ba477955183b881931eb64b221b",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_73543ba477955183b881931eb64b221b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_74a677741783598287cdf6baebeacb75",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_74a677741783598287cdf6baebeacb75",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_764576acefc75240ade0834f534005b5",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_764576acefc75240ade0834f534005b5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_77a36a511b1a5943837491a351ef8e13",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_77a36a511b1a5943837491a351ef8e13",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_77ab8912f51e5893aa2bb82ddee61b65",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_77ab8912f51e5893aa2bb82ddee61b65",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_7bccb15ee9265fa5a48a518e88356e9a",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_7bccb15ee9265fa5a48a518e88356e9a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_7cd8092dac7b52d9a4547337ed3761b7",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_7cd8092dac7b52d9a4547337ed3761b7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_7dcbcd09d89c57e497270bff0f9e60cc",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_7dcbcd09d89c57e497270bff0f9e60cc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_7f464676d0fd55ac8c87f042f2748095",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_7f464676d0fd55ac8c87f042f2748095",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_7fb9a0dc55555e52a1d1272e09a43b2d",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_7fb9a0dc55555e52a1d1272e09a43b2d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_815be8de9c1b55b5becc2cd9c2fd537d",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_815be8de9c1b55b5becc2cd9c2fd537d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_852decca465f5c66939864ed26f5b3db",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_852decca465f5c66939864ed26f5b3db",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияДанных",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_8a7920791e155b37963cace5d273ae6e",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_8a7920791e155b37963cace5d273ae6e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_8c920e7e38265e85824401f3bfca69bb",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_8c920e7e38265e85824401f3bfca69bb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_8ced7877c7d85ad6817d270296d8f089",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_8ced7877c7d85ad6817d270296d8f089",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_8d3c477f42a25397af7e97d3df96a4f9",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_8d3c477f42a25397af7e97d3df96a4f9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_8d92bb54a44459d8885ab9483ce3b269",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_8d92bb54a44459d8885ab9483ce3b269",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_8f8d4774bf1b5cd9ba84ee6e49ae9192",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_8f8d4774bf1b5cd9ba84ee6e49ae9192",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_90072c74c1e554a2b40efb96f3610271",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_90072c74c1e554a2b40efb96f3610271",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_91e0952f3b765686aa089965f3afdc53",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_91e0952f3b765686aa089965f3afdc53",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_92058c0e5ac25ed68ecb6d32150d787f",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_92058c0e5ac25ed68ecb6d32150d787f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_96a154c541e757f195b0d62cf47b6e19",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_96a154c541e757f195b0d62cf47b6e19",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПроверкаЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_97ef9a7b0f2f5d63a206909bc022645a",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_97ef9a7b0f2f5d63a206909bc022645a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_98a99a30011f5c67b88773967230a867",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_98a99a30011f5c67b88773967230a867",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Представление записи",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_9bcc403270795b9c803f091f63614025",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_9bcc403270795b9c803f091f63614025",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_9d47e1a24ae35467a79ccea02c7133c1",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_9d47e1a24ae35467a79ccea02c7133c1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_9e7196786f8f57a4805a88eee34e08c3",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_9e7196786f8f57a4805a88eee34e08c3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_a563deda402952789f6dfeb07eff4049",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_a563deda402952789f6dfeb07eff4049",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_a68eb558f24e50519c0220c63f616da6",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_a68eb558f24e50519c0220c63f616da6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_a99caec7d96d5ac8be02e04a20de4178",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_a99caec7d96d5ac8be02e04a20de4178",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МногострочныйРежим",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_ab9fce5a35795dc39bcf39e20ca56dce",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_ab9fce5a35795dc39bcf39e20ca56dce",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_b00461c96c89582185dc408132b6caca",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_b00461c96c89582185dc408132b6caca",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_b0fc44c0ddcd530fbc221741ecfa2d8d",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_b0fc44c0ddcd530fbc221741ecfa2d8d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_b1e79700303257d8b1d2c69b46207d70",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_b1e79700303257d8b1d2c69b46207d70",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_b4f0a99e815a5950a5c95520a7f2e349",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_b4f0a99e815a5950a5c95520a7f2e349",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Способ редактирования",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_b5a8e644169057bfa17d74527639aa92",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_b5a8e644169057bfa17d74527639aa92",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Разрешить итоги: срез последних",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_b5cd8066474e5c7f855a86492d1213e6",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_b5cd8066474e5c7f855a86492d1213e6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_b6e85fd80fad5ef09804adf6f833e01c",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_b6e85fd80fad5ef09804adf6f833e01c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_b8b7baed3ecf5a759703dcc10494714f",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_b8b7baed3ecf5a759703dcc10494714f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_ba6ae4c31f5c5652802ecd82c22af11e",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_ba6ae4c31f5c5652802ecd82c22af11e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_bd4d96edd0e253f6b31f5156394f8115",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_bd4d96edd0e253f6b31f5156394f8115",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_be03e4670382546bbafb2c1c54e010f6",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_be03e4670382546bbafb2c1c54e010f6",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_c31e276851b4520ead7127e7466284ec",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_c31e276851b4520ead7127e7466284ec",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Включать в содержание справки",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_c58055bb133f548b99f27a14f3f4b778",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_c58055bb133f548b99f27a14f3f4b778",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_c5ae6f03eca558088cb0a9985b3e3d70",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_c5ae6f03eca558088cb0a9985b3e3d70",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_c5f19fea28515d57b2ff62f2e40b0b98",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_c5f19fea28515d57b2ff62f2e40b0b98",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МаксимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_c94750767de65360885ff3a213dd7025",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_c94750767de65360885ff3a213dd7025",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_c9d36b2677e757168c595f4920556ec1",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_c9d36b2677e757168c595f4920556ec1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_cae87e37706e57ae8d5ec87d81fe9777",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_cae87e37706e57ae8d5ec87d81fe9777",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_cb681626f2f7578b8c64211821d91c29",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_cb681626f2f7578b8c64211821d91c29",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "МинимальноеЗначение",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_ccb945ca4cac515b948206a0984cf088",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_ccb945ca4cac515b948206a0984cf088",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗначениеЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_cdf59b9def5852418be52ab386430634",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_cdf59b9def5852418be52ab386430634",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_cec2c1ef96855e30a3ee509004db8728",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_cec2c1ef96855e30a3ee509004db8728",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_cf25a8f891035e98a1f688dd53b06739",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_cf25a8f891035e98a1f688dd53b06739",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФормаВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_d32e283bc77e55a9a758d1f9dbed8d10",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_d32e283bc77e55a9a758d1f9dbed8d10",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_d84fb69b98705a6dbe708865902d3d30",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_d84fb69b98705a6dbe708865902d3d30",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_d8944342af9d542b865d14fd57c1d2ca",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_d8944342af9d542b865d14fd57c1d2ca",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ЗаполнятьИзДанныхЗаполнения",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_db468d2dca9855f29bc7c104a55cedbe",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_db468d2dca9855f29bc7c104a55cedbe",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_dbd30443e92250199ebc407571e14885",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_dbd30443e92250199ebc407571e14885",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Способ редактирования",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_de912c6067c1585ba7251a7b5e249ba8",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_de912c6067c1585ba7251a7b5e249ba8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_df8f99f8c7815db8baf130599b1c3e5b",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_df8f99f8c7815db8baf130599b1c3e5b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ИсторияВыбораПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_e05ebd3139b5547b93991f4faadb65d1",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_e05ebd3139b5547b93991f4faadb65d1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_e326255cd970563ea53f84c964064be0",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_e326255cd970563ea53f84c964064be0",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимПароля",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_e41e3e1bddb25538bc32791b1117b866",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_e41e3e1bddb25538bc32791b1117b866",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_e4cac32327155266a4b1bd0d097df515",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_e4cac32327155266a4b1bd0d097df515",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РасширенноеРедактирование",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_ecc84366fd6c569cb4f98347bcf5256d",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_ecc84366fd6c569cb4f98347bcf5256d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "РежимСокращенияТипа",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_ed797be43ed35596a4227db40700ae28",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_ed797be43ed35596a4227db40700ae28",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПолнотекстовыйПоиск",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_ef2dee77c3e95de6ab4a4a4be8db3f5e",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_ef2dee77c3e95de6ab4a4a4be8db3f5e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ФорматРедактирования",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_ef4e0ce643325227893834564c8662b8",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_ef4e0ce643325227893834564c8662b8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "БыстрыйВыбор",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_f289d9ddcf865bf198963b1c43449d49",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_f289d9ddcf865bf198963b1c43449d49",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Обновлять историю данных сразу после записи",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_f2e397761f8e5b128012cd1112f7d7fd",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_f2e397761f8e5b128012cd1112f7d7fd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "СозданиеПриВводе",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_f31d49757a4b546689f2d218c7ffd68a",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_f31d49757a4b546689f2d218c7ffd68a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ВыделятьОтрицательные",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_f5312d1ef33257a1b23b2a7c6e86dc35",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_f5312d1ef33257a1b23b2a7c6e86dc35",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Периодичность",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_f99256634c7d5c768012fc26b8253ee4",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_f99256634c7d5c768012fc26b8253ee4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное представление записи",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "РегистрСведений.InformationRegister_fd4cb664a0f65e3aa9fd32f6c95d25e4",
+        "class_ru": "РегистрСведений",
+        "kind": "InformationRegister",
+        "name": "InformationRegister_fd4cb664a0f65e3aa9fd32f6c95d25e4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "ПараметрыВыбора",
+            "state": "Различаются значения",
+            "depth": 5
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 134
+    }
+  }
+}

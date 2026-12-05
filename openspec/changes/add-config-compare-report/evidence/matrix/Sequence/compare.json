@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "Sequence",
+  "objects": 3,
+  "excluded": 4,
+  "delta": [
+    {
+      "file": "Sequences/Sequence_9017e02f24aa52b28ffacef87e4a56e7.xml",
+      "xml_path": "Sequence/Properties/MoveBoundaryOnPosting",
+      "left": "Move",
+      "right": "DontMove"
+    },
+    {
+      "file": "Sequences/Sequence_742f4242dc33586ba098bf14190539ec.xml",
+      "xml_path": "Sequence/Properties/DataLockControlMode",
+      "left": "Automatic",
+      "right": "Managed"
+    },
+    {
+      "file": "Sequences/Sequence_474ab90a94fe5a3f81eb910f28054d65.xml",
+      "xml_path": "Sequence/Properties/DataLockControlMode",
+      "left": "Managed",
+      "right": "AutomaticAndManaged"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 3,
+    "properties": [
+      {
+        "object": "Последовательность.Sequence_474ab90a94fe5a3f81eb910f28054d65",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "Последовательность.Sequence_742f4242dc33586ba098bf14190539ec",
+        "property": "Режим управления блокировкой данных"
+      },
+      {
+        "object": "Последовательность.Sequence_9017e02f24aa52b28ffacef87e4a56e7",
+        "property": "Перемещение границы при проведении"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "Последовательность.Sequence_474ab90a94fe5a3f81eb910f28054d65",
+        "class_ru": "Последовательность",
+        "kind": "Sequence",
+        "name": "Sequence_474ab90a94fe5a3f81eb910f28054d65",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Последовательность.Sequence_742f4242dc33586ba098bf14190539ec",
+        "class_ru": "Последовательность",
+        "kind": "Sequence",
+        "name": "Sequence_742f4242dc33586ba098bf14190539ec",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим управления блокировкой данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Последовательность.Sequence_9017e02f24aa52b28ffacef87e4a56e7",
+        "class_ru": "Последовательность",
+        "kind": "Sequence",
+        "name": "Sequence_9017e02f24aa52b28ffacef87e4a56e7",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Перемещение границы при проведении",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 3
+    }
+  }
+}

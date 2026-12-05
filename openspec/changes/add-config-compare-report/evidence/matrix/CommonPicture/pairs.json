@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "CommonPicture",
+  "collection": "CommonPictures",
+  "objects": 2,
+  "cases": [
+    {
+      "name": "CommonPicture_f34fa0a1d7c9510bb91b5af4840090eb",
+      "uuid": "f34fa0a1-d7c9-510b-b91b-5af4840090eb",
+      "marker": "{\"kind\":\"CommonPicture\",\"property\":\"AvailabilityForChoice\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "AvailabilityForChoice",
+      "file": "CommonPictures/CommonPicture_f34fa0a1d7c9510bb91b5af4840090eb.xml",
+      "xml_path": "CommonPicture/Properties/AvailabilityForChoice",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "name": "CommonPicture_6073988e1ed257fa8c571629295d60d5",
+      "uuid": "6073988e-1ed2-57fa-8c57-1629295d60d5",
+      "marker": "{\"kind\":\"CommonPicture\",\"property\":\"AvailabilityForAppearance\",\"value\":\"true->false\",\"role\":\"pair\"}",
+      "property": "AvailabilityForAppearance",
+      "file": "CommonPictures/CommonPicture_6073988e1ed257fa8c571629295d60d5.xml",
+      "xml_path": "CommonPicture/Properties/AvailabilityForAppearance",
+      "left": "true",
+      "right": "false"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "CommonPicture",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "CommonPicture",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "5158760194cf147a6430dcea13d23f5825010e64c8eb3e21493ade7d2293fedc"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "246785a409aca7e67a0202fd6b6c3e90cb6f9af59d95181eff41533b62e81d83"
+    }
+  }
+}

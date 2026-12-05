@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "Subsystem",
+  "objects": 10,
+  "excluded": 3,
+  "delta": [
+    {
+      "file": "Subsystems/Subsystem_9a1cf5741812561d8d12cbcfcc4f5d5f.xml",
+      "xml_path": "Subsystem/Properties/IncludeHelpInContents",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Subsystems/Subsystem_03b080461502508cb569b8206acc9645.xml",
+      "xml_path": "Subsystem/Properties/UseOneCommand",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Subsystems/Subsystem_55bb6650a62f5cd4b5b75b746e83da56.xml",
+      "xml_path": "Subsystem/Properties/IncludeInCommandInterface",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "Subsystems/Subsystem_2748ff5454f15d7ea33355218f99bdb9.xml",
+      "xml_path": "Subsystem/Properties/Explanation",
+      "left": "empty",
+      "right": "Explanation"
+    },
+    {
+      "file": "Subsystems/Subsystem_692da55a2d0f59d4a4cb09e815b6f793.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "empty",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "Subsystems/Subsystem_bc1c4a8e45a6564b867bcac6f092a00d.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "Subsystems/Subsystem_9fbdf7654789518bb68c8f0f745cf817.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "<xr:Ref>CommonPicture.ОбщаяКартинка2_UpdateDBCfg</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "Subsystems/Subsystem_b1b18a3b0040514fb061f15eadf903b8.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.Information</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "Subsystems/Subsystem_a6c01aab293c524289c947b5b4111498.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogInformation</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    },
+    {
+      "file": "Subsystems/Subsystem_09e69ffc09d457b1ab1b72fd10516ae1.xml",
+      "xml_path": "Subsystem/Properties/Picture",
+      "left": "<xr:Ref>StdPicture.DialogQuestion</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>",
+      "right": "<xr:Ref>StdPicture.DialogStop</xr:Ref><xr:LoadTransparent>true</xr:LoadTransparent>"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 10,
+    "properties": [
+      {
+        "object": "Подсистема.Subsystem_03b080461502508cb569b8206acc9645",
+        "property": "Подсистема с одной командой"
+      },
+      {
+        "object": "Подсистема.Subsystem_09e69ffc09d457b1ab1b72fd10516ae1",
+        "property": "Картинка"
+      },
+      {
+        "object": "Подсистема.Subsystem_2748ff5454f15d7ea33355218f99bdb9",
+        "property": "Пояснение"
+      },
+      {
+        "object": "Подсистема.Subsystem_55bb6650a62f5cd4b5b75b746e83da56",
+        "property": "Включать в командный интерфейс"
+      },
+      {
+        "object": "Подсистема.Subsystem_692da55a2d0f59d4a4cb09e815b6f793",
+        "property": "Картинка"
+      },
+      {
+        "object": "Подсистема.Subsystem_9a1cf5741812561d8d12cbcfcc4f5d5f",
+        "property": "Включать в содержание справки"
+      },
+      {
+        "object": "Подсистема.Subsystem_9fbdf7654789518bb68c8f0f745cf817",
+        "property": "Картинка"
+      },
+      {
+        "object": "Подсистема.Subsystem_a6c01aab293c524289c947b5b4111498",
+        "property": "Картинка"
+      },
+      {
+        "object": "Подсистема.Subsystem_b1b18a3b0040514fb061f15eadf903b8",
+        "property": "Картинка"
+      },
+      {
+        "object": "Подсистема.Subsystem_bc1c4a8e45a6564b867bcac6f092a00d",
+        "property": "Картинка"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "Подсистема.Subsystem_03b080461502508cb569b8206acc9645",
+        "class_ru": "Подсистема",
+        "kind": "Subsystem",
+        "name": "Subsystem_03b080461502508cb569b8206acc9645",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсистема с одной командой",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Подсистема.Subsystem_09e69ffc09d457b1ab1b72fd10516ae1",
+        "class_ru": "Подсистема",
+        "kind": "Subsystem",
+        "name": "Subsystem_09e69ffc09d457b1ab1b72fd10516ae1",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Подсистема.Subsystem_2748ff5454f15d7ea33355218f99bdb9",
+        "class_ru": "Подсистема",
+        "kind": "Subsystem",
+        "name": "Subsystem_2748ff5454f15d7ea33355218f99bdb9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Пояснение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Подсистема.Subsystem_55bb6650a62f5cd4b5b75b746e83da56",
+        "class_ru": "Подсистема",
+        "kind": "Subsystem",
+        "name": "Subsystem_55bb6650a62f5cd4b5b75b746e83da56",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Включать в командный интерфейс",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Подсистема.Subsystem_692da55a2d0f59d4a4cb09e815b6f793",
+        "class_ru": "Подсистема",
+        "kind": "Subsystem",
+        "name": "Subsystem_692da55a2d0f59d4a4cb09e815b6f793",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Подсистема.Subsystem_9a1cf5741812561d8d12cbcfcc4f5d5f",
+        "class_ru": "Подсистема",
+        "kind": "Subsystem",
+        "name": "Subsystem_9a1cf5741812561d8d12cbcfcc4f5d5f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Включать в содержание справки",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Подсистема.Subsystem_9fbdf7654789518bb68c8f0f745cf817",
+        "class_ru": "Подсистема",
+        "kind": "Subsystem",
+        "name": "Subsystem_9fbdf7654789518bb68c8f0f745cf817",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Подсистема.Subsystem_a6c01aab293c524289c947b5b4111498",
+        "class_ru": "Подсистема",
+        "kind": "Subsystem",
+        "name": "Subsystem_a6c01aab293c524289c947b5b4111498",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Подсистема.Subsystem_b1b18a3b0040514fb061f15eadf903b8",
+        "class_ru": "Подсистема",
+        "kind": "Subsystem",
+        "name": "Subsystem_b1b18a3b0040514fb061f15eadf903b8",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "Подсистема.Subsystem_bc1c4a8e45a6564b867bcac6f092a00d",
+        "class_ru": "Подсистема",
+        "kind": "Subsystem",
+        "name": "Subsystem_bc1c4a8e45a6564b867bcac6f092a00d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Картинка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 10
+    }
+  }
+}

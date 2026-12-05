@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "DefinedType",
+  "collection": "DefinedTypes",
+  "objects": 7,
+  "cases": [
+    {
+      "name": "DefinedType_22cb37ef45905374bdc9d0f7a1ab1b04",
+      "uuid": "22cb37ef-4590-5374-bdc9-d0f7a1ab1b04",
+      "marker": "{\"kind\":\"DefinedType\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:string</v8:Type>\\n<v8:StringQualifiers>\\n<v8:Length>10</v8:Length>\\n<v8:AllowedLength>Variable</v8:AllowedLength>\\n</v8:StringQualifiers>-><v8:Type>xs:decimal</v8:Type>\\n<v8:NumberQualifiers>\\n<v8:Digits>10</v8:Digits>\\n<v8:FractionDigits>0</v8:FractionDigits>\\n<v8:AllowedSign>Any</v8:AllowedSign>\\n</v8:NumberQualifiers>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "DefinedTypes/DefinedType_22cb37ef45905374bdc9d0f7a1ab1b04.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>xs:string</v8:Type>\n<v8:StringQualifiers>\n<v8:Length>10</v8:Length>\n<v8:AllowedLength>Variable</v8:AllowedLength>\n</v8:StringQualifiers>",
+      "right": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>"
+    },
+    {
+      "name": "DefinedType_933dfe7145df5583a081b1b81dced1c7",
+      "uuid": "933dfe71-45df-5583-a081-b1b81dced1c7",
+      "marker": "{\"kind\":\"DefinedType\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:decimal</v8:Type>\\n<v8:NumberQualifiers>\\n<v8:Digits>10</v8:Digits>\\n<v8:FractionDigits>0</v8:FractionDigits>\\n<v8:AllowedSign>Any</v8:AllowedSign>\\n</v8:NumberQualifiers>-><v8:Type>xs:boolean</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "DefinedTypes/DefinedType_933dfe7145df5583a081b1b81dced1c7.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>",
+      "right": "<v8:Type>xs:boolean</v8:Type>"
+    },
+    {
+      "name": "DefinedType_c6b2880c58805dcabbefafb0d3c83904",
+      "uuid": "c6b2880c-5880-5dca-bbef-afb0d3c83904",
+      "marker": "{\"kind\":\"DefinedType\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:boolean</v8:Type>-><v8:Type>xs:dateTime</v8:Type>\\n<v8:DateQualifiers>\\n<v8:DateFractions>Date</v8:DateFractions>\\n</v8:DateQualifiers>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "DefinedTypes/DefinedType_c6b2880c58805dcabbefafb0d3c83904.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>xs:boolean</v8:Type>",
+      "right": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>"
+    },
+    {
+      "name": "DefinedType_aa11e073d091585495846a5246d302dc",
+      "uuid": "aa11e073-d091-5854-9584-6a5246d302dc",
+      "marker": "{\"kind\":\"DefinedType\",\"property\":\"Type\",\"value\":\"<v8:Type>xs:dateTime</v8:Type>\\n<v8:DateQualifiers>\\n<v8:DateFractions>Date</v8:DateFractions>\\n</v8:DateQualifiers>-><v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "DefinedTypes/DefinedType_aa11e073d091585495846a5246d302dc.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "DefinedType_2df507d6bfb75bce9315bdca6bb67f45",
+      "uuid": "2df507d6-bfb7-5bce-9315-bdca6bb67f45",
+      "marker": "{\"kind\":\"DefinedType\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "DefinedTypes/DefinedType_2df507d6bfb75bce9315bdca6bb67f45.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "DefinedType_ee77b577150d5bb5ab398e40a464034f",
+      "uuid": "ee77b577-150d-5bb5-ab39-8e40a464034f",
+      "marker": "{\"kind\":\"DefinedType\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>-><v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "DefinedTypes/DefinedType_ee77b577150d5bb5ab398e40a464034f.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "name": "DefinedType_453b3d9242a35cfa8546c61afe6298df",
+      "uuid": "453b3d92-42a3-5cfa-8546-c61afe6298df",
+      "marker": "{\"kind\":\"DefinedType\",\"property\":\"Type\",\"value\":\"<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>-><v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>\\n<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>\",\"role\":\"pair\"}",
+      "property": "Type",
+      "file": "DefinedTypes/DefinedType_453b3d9242a35cfa8546c61afe6298df.xml",
+      "xml_path": "DefinedType/Properties/Type",
+      "left": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>\n<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "DefinedType",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "DefinedType",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "4957b551f4a18178731cb7526601c75a29740f64023cb7464dce862d53490249"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "c970437caef3a8207f8f071cf6dc448e2da030d20eacfaf222b2bb3d356c13da"
+    }
+  }
+}

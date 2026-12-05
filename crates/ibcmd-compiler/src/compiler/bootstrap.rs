@@ -221,6 +221,14 @@ struct ConfigurationProjection {
     /// Raw `<DefaultLanguage>` reference text (`Language.<name>`), resolved to
     /// an object UUID only once the canonical inventory exists.
     default_language: Option<String>,
+    /// Raw `CommonForm.<name>` references of the data history and
+    /// collaboration defaults, resolved with the same inventory.
+    default_data_history_change_history_form: Option<String>,
+    default_data_history_version_data_form: Option<String>,
+    default_data_history_version_differences_form: Option<String>,
+    default_collaboration_system_users_choice_form: Option<String>,
+    /// Raw `Kind.Name` items of `AdditionalFullTextSearchDictionaries`.
+    additional_full_text_search_dictionaries: Vec<String>,
 }
 
 /// Compiles one complete, bounded source tree for an explicitly selected XML
@@ -612,6 +620,73 @@ fn compile_source_tree_mode(
         configuration.properties.default_language = Some(resolve_configuration_default_language(
             &canonical, reference,
         )?);
+    }
+    for (raw, property, slot) in [
+        (
+            configuration
+                .default_data_history_change_history_form
+                .clone(),
+            "DefaultDataHistoryChangeHistoryForm",
+            &mut configuration
+                .properties
+                .default_data_history_change_history_form,
+        ),
+        (
+            configuration.default_data_history_version_data_form.clone(),
+            "DefaultDataHistoryVersionDataForm",
+            &mut configuration
+                .properties
+                .default_data_history_version_data_form,
+        ),
+        (
+            configuration
+                .default_data_history_version_differences_form
+                .clone(),
+            "DefaultDataHistoryVersionDifferencesForm",
+            &mut configuration
+                .properties
+                .default_data_history_version_differences_form,
+        ),
+        (
+            configuration
+                .default_collaboration_system_users_choice_form
+                .clone(),
+            "DefaultCollaborationSystemUsersChoiceForm",
+            &mut configuration
+                .properties
+                .default_collaboration_system_users_choice_form,
+        ),
+    ] {
+        if let Some(reference) = raw.as_deref() {
+            *slot = Some(resolve_configuration_reference(
+                &canonical,
+                "CommonForm",
+                property,
+                reference,
+            )?);
+        }
+    }
+    for reference in configuration
+        .additional_full_text_search_dictionaries
+        .clone()
+    {
+        let kind = reference
+            .split_once('.')
+            .map(|(kind, _)| kind)
+            .ok_or_else(|| {
+                BootstrapCompileError::InvalidConfiguration(format!(
+                    "AdditionalFullTextSearchDictionaries item `{reference}` is not Kind.Name"
+                ))
+            })?;
+        configuration
+            .properties
+            .additional_full_text_search_dictionaries
+            .push(resolve_configuration_reference(
+                &canonical,
+                kind,
+                "AdditionalFullTextSearchDictionaries",
+                &reference,
+            )?);
     }
     let validated = validate_configuration(&canonical)
         .map_err(|source| BootstrapCompileError::Canonical(format!("{source:?}")))?;
@@ -1371,6 +1446,11 @@ fn project_configuration(
     })?;
     let mut properties = ConfigurationBodyProperties::minimal("", target_compatibility);
     let mut default_language = None::<String>;
+    let mut default_data_history_change_history_form = None::<String>;
+    let mut default_data_history_version_data_form = None::<String>;
+    let mut default_data_history_version_differences_form = None::<String>;
+    let mut default_collaboration_system_users_choice_form = None::<String>;
+    let mut additional_full_text_search_dictionaries = Vec::new();
     let mut seen = BTreeSet::new();
     for element in child_elements(properties_element)? {
         let name = element.name().local();
@@ -1391,6 +1471,74 @@ fn project_configuration(
             "Synonym" => properties.synonyms = localized(element)?,
             "Comment" => properties.comment = simple_text(element)?,
             "NamePrefix" => properties.name_prefix = simple_text(element)?,
+            "KeepMappingToExtendedConfigurationObjectsByIDs" => {
+                properties.keep_mapping_to_extended_configuration_objects_by_ids =
+                    simple_text(element)? == "true";
+            }
+            "BinaryDataStorageMode" => {
+                properties.binary_data_storage_use_mode = simple_text(element)? == "Use";
+            }
+            "BinaryDataBlockStorageUseMode" => {
+                properties.binary_data_block_storage_use_mode = simple_text(element)? == "Use";
+            }
+            "DatabaseTablespacesUseMode" => {
+                properties.database_tablespaces_use_mode = simple_text(element)? == "Use";
+            }
+            "ConfigurationExtensionPurpose" => {
+                properties.configuration_extension_purpose = match simple_text(element)?.as_str() {
+                    "Patch" => 0,
+                    "Customization" => 1,
+                    "AddOn" => 2,
+                    value => {
+                        return Err(BootstrapCompileError::InvalidConfiguration(format!(
+                            "unsupported ConfigurationExtensionPurpose `{value}`"
+                        )));
+                    }
+                };
+            }
+            "MainClientApplicationWindowMode" => {
+                properties.main_client_application_window_mode =
+                    match simple_text(element)?.as_str() {
+                        "Normal" => 0,
+                        "Workplace" => 1,
+                        "FullscreenWorkplace" => 2,
+                        "Kiosk" => 3,
+                        "EmbeddedWorkplace" => 4,
+                        value => {
+                            return Err(BootstrapCompileError::InvalidConfiguration(format!(
+                                "unsupported MainClientApplicationWindowMode `{value}`"
+                            )));
+                        }
+                    };
+            }
+            "DefaultDataHistoryChangeHistoryForm" => {
+                let reference = simple_text(element)?;
+                default_data_history_change_history_form =
+                    (!reference.is_empty()).then_some(reference);
+            }
+            "DefaultDataHistoryVersionDataForm" => {
+                let reference = simple_text(element)?;
+                default_data_history_version_data_form =
+                    (!reference.is_empty()).then_some(reference);
+            }
+            "DefaultDataHistoryVersionDifferencesForm" => {
+                let reference = simple_text(element)?;
+                default_data_history_version_differences_form =
+                    (!reference.is_empty()).then_some(reference);
+            }
+            "DefaultCollaborationSystemUsersChoiceForm" => {
+                let reference = simple_text(element)?;
+                default_collaboration_system_users_choice_form =
+                    (!reference.is_empty()).then_some(reference);
+            }
+            "AdditionalFullTextSearchDictionaries" => {
+                for item in child_elements(element)? {
+                    let reference = simple_text(item)?;
+                    if !reference.is_empty() {
+                        additional_full_text_search_dictionaries.push(reference);
+                    }
+                }
+            }
             "DefaultRunMode" => {
                 properties.default_run_mode = match simple_text(element)?.as_str() {
                     "ManagedApplication" => ConfigurationRunMode::ManagedApplication,
@@ -1583,6 +1731,11 @@ fn project_configuration(
         properties,
         children,
         default_language,
+        default_data_history_change_history_form,
+        default_data_history_version_data_form,
+        default_data_history_version_differences_form,
+        default_collaboration_system_users_choice_form,
+        additional_full_text_search_dictionaries,
     })
 }
 
@@ -1712,26 +1865,54 @@ fn resolve_configuration_default_language(
     canonical: &CanonicalConfiguration,
     reference: &str,
 ) -> Result<ObjectUuid, BootstrapCompileError> {
+    resolve_configuration_reference(canonical, "Language", "DefaultLanguage", reference)
+}
+
+fn resolve_configuration_reference(
+    canonical: &CanonicalConfiguration,
+    kind: &str,
+    property: &str,
+    reference: &str,
+) -> Result<ObjectUuid, BootstrapCompileError> {
+    let prefix = format!("{kind}.");
     let name = reference
-        .strip_prefix("Language.")
-        .ok_or_else(|| property_not_projectable("DefaultLanguage", reference.to_owned()))?;
+        .strip_prefix(&prefix)
+        .ok_or_else(|| property_not_projectable(property, reference.to_owned()))?;
     canonical
         .objects()
         .iter()
         .find(|object| {
             object.owner().is_none()
-                && object.kind().as_str() == "Language"
+                && object.kind().as_str() == kind
                 && object_name(object) == Some(name)
         })
         .map(|object| object.identity().uuid())
         .ok_or_else(|| {
             BootstrapCompileError::InvalidConfiguration(format!(
-                "Configuration DefaultLanguage names `{reference}`, which the source tree does not contain"
+                "Configuration {property} names `{reference}`, which the source tree does not contain"
             ))
         })
 }
 
 fn compatibility_token(value: &str) -> Result<u32, BootstrapCompileError> {
+    // `<CompatibilityMode>DontUse</CompatibilityMode>` is *not* the platform's
+    // "Не использовать" mode (that one stores the platform's own version:
+    // 80327 on 8.3.27, 80501 on 8.5.1). It is the legacy XML spelling of
+    // compatibility 8.3.8: both platforms imported it into tuple field 26 as
+    // 80308 and exported `Version8_3_8` back.
+    const LEGACY_DONT_USE_COMPATIBILITY: u32 = 80308;
+    if value == "DontUse" {
+        return Ok(LEGACY_DONT_USE_COMPATIBILITY);
+    }
+    // The 8.1 / 8.2 modes are stored as small legacy codes, not packed
+    // versions (measured on both 8.3.27 and 8.5.1, same codes and same XML
+    // names on export).
+    match value {
+        "Version8_1" => return Ok(1),
+        "Version8_2_13" => return Ok(2),
+        "Version8_2_16" => return Ok(0),
+        _ => {}
+    }
     let parts = value
         .strip_prefix("Version")
         .ok_or_else(|| {
@@ -2885,6 +3066,19 @@ EndProcedure",
     // REVERSE-GATE-R2-CONFIG-PROJECTION-01
     // ------------------------------------------------------------------
 
+    /// `DontUse` is the legacy XML spelling of compatibility 8.3.8: the
+    /// platform (8.5.1.1150) stored `80308` for it and printed `Version8_3_8`
+    /// back, so the token must not be refused.
+    #[test]
+    fn dont_use_compatibility_is_8_3_8() {
+        assert_eq!(compatibility_token("DontUse").unwrap(), 80308);
+        assert_eq!(compatibility_token("Version8_3_8").unwrap(), 80308);
+        // Legacy small codes, measured on both 8.3.27 and 8.5.1.
+        assert_eq!(compatibility_token("Version8_1").unwrap(), 1);
+        assert_eq!(compatibility_token("Version8_2_13").unwrap(), 2);
+        assert_eq!(compatibility_token("Version8_2_16").unwrap(), 0);
+    }
+
     /// The load direction must accept, name for name, every Configuration
     /// `<Properties>` element the platform's own export writes. This is the
     /// coverage assertion: nothing in a real native document falls through to
@@ -2988,12 +3182,6 @@ EndProcedure",
                 "<DataLockControlMode>Automatic</DataLockControlMode>",
                 "DataLockControlMode",
                 "Automatic",
-            ),
-            (
-                "<MainClientApplicationWindowMode>Normal</MainClientApplicationWindowMode>",
-                "<MainClientApplicationWindowMode>FullscreenWorkplace</MainClientApplicationWindowMode>",
-                "MainClientApplicationWindowMode",
-                "FullscreenWorkplace",
             ),
             (
                 "<ObjectAutonumerationMode>NotAutoFree</ObjectAutonumerationMode>",

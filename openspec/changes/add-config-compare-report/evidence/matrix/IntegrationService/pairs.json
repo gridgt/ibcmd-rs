@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "case": "matrix/pair",
+  "kind": "IntegrationService",
+  "collection": "IntegrationServices",
+  "objects": 1,
+  "cases": [
+    {
+      "name": "IntegrationService_d34991e01632502593a281be3a40dd5b",
+      "uuid": "d34991e0-1632-5025-93a2-81be3a40dd5b",
+      "marker": "{\"kind\":\"IntegrationService\",\"property\":\"ExternalIntegrationServiceAddress\",\"value\":\"empty->ExternalIntegrationServiceAddress\",\"role\":\"pair\"}",
+      "property": "ExternalIntegrationServiceAddress",
+      "file": "IntegrationServices/IntegrationService_d34991e01632502593a281be3a40dd5b.xml",
+      "xml_path": "IntegrationService/Properties/ExternalIntegrationServiceAddress",
+      "left": "empty",
+      "right": "ExternalIntegrationServiceAddress"
+    }
+  ],
+  "excluded": [
+    {
+      "kind": "IntegrationService",
+      "property": "MainAddressingAttribute",
+      "reason": "selfPath: путь на сам вариант"
+    },
+    {
+      "kind": "IntegrationService",
+      "property": "MainDataCompositionSchema",
+      "reason": "selfPath: путь на сам вариант"
+    }
+  ],
+  "sides": {
+    "left": {
+      "tree": "left",
+      "inputs_sha256": "7a0d19185d6f8febbc013d9a3ee48b308f66ddd47d14e2ac78a4f20c8f129b5b"
+    },
+    "right": {
+      "tree": "right",
+      "inputs_sha256": "988f753ad8b8f4efa560dbd1c47214ef93288f27cb87848a6e5dbec04f298f2d"
+    }
+  }
+}

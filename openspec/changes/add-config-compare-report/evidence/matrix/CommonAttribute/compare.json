@@ -1,0 +1,1222 @@
+{
+  "schema_version": 1,
+  "kind": "pair-matrix",
+  "set": "CommonAttribute",
+  "objects": 43,
+  "excluded": 11,
+  "delta": [
+    {
+      "file": "CommonAttributes/CommonAttribute_ff03dac8f8b95459a90a54c6ec6de00c.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>xs:string</v8:Type>\n<v8:StringQualifiers>\n<v8:Length>10</v8:Length>\n<v8:AllowedLength>Variable</v8:AllowedLength>\n</v8:StringQualifiers>",
+      "right": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_3a09b63d43445eff8f0ee5540f508b64.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>xs:decimal</v8:Type>\n<v8:NumberQualifiers>\n<v8:Digits>10</v8:Digits>\n<v8:FractionDigits>0</v8:FractionDigits>\n<v8:AllowedSign>Any</v8:AllowedSign>\n</v8:NumberQualifiers>",
+      "right": "<v8:Type>xs:boolean</v8:Type>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_09bda3aa6177510b8edc6b2d15ef43ee.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>xs:boolean</v8:Type>",
+      "right": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_e3e3e19f68ea5a199985fa0533072dcf.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>xs:dateTime</v8:Type>\n<v8:DateQualifiers>\n<v8:DateFractions>Date</v8:DateFractions>\n</v8:DateQualifiers>",
+      "right": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_834fdcd967eb5c89bc41149b778276bf.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogRef.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_666315a9f8db50698bb855931276a442.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogObject.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_b73cc89349105e8dbda8453ae227743f.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogSelection.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_8ab692085d4f5f7bbe3967c30c6bec14.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>cfg:CatalogList.Справочник_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_bc5d3a86b21b5dbaa41b68d5954c3acc.xml",
+      "xml_path": "CommonAttribute/Properties/Type",
+      "left": "<v8:Type>cfg:ConstantManager.Константа_UpdateDBCfg</v8:Type>",
+      "right": "<v8:Type>cfg:DocumentRef.Документ_UpdateDBCfg</v8:Type>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_7760e65d31a65335b81bbcbb39aee747.xml",
+      "xml_path": "CommonAttribute/Properties/PasswordMode",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_077174f79ae952e49626db824d93c32b.xml",
+      "xml_path": "CommonAttribute/Properties/Format",
+      "left": "empty",
+      "right": "Format"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_0056e0152b4954228f538098139a352b.xml",
+      "xml_path": "CommonAttribute/Properties/EditFormat",
+      "left": "empty",
+      "right": "EditFormat"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_dbb5bb0c22415aa284a1bd063f6ca75a.xml",
+      "xml_path": "CommonAttribute/Properties/ToolTip",
+      "left": "empty",
+      "right": "ToolTip"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_dc695976743f566ea2b973fcb468366d.xml",
+      "xml_path": "CommonAttribute/Properties/MarkNegatives",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_5035c6a5c74c56f1a6119e397a781afe.xml",
+      "xml_path": "CommonAttribute/Properties/Mask",
+      "left": "empty",
+      "right": "Mask"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_4093f9177d7055d1ac31daf0defe0c64.xml",
+      "xml_path": "CommonAttribute/Properties/MultiLine",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_07a18474f44155848d5e3a2338ae1f58.xml",
+      "xml_path": "CommonAttribute/Properties/ExtendedEdit",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_d5d260c85f6b5eb4bd4089a0bafc545f.xml",
+      "xml_path": "CommonAttribute/Properties/MinValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_50eff087d6985dfe9a5ed5f20e3dd956.xml",
+      "xml_path": "CommonAttribute/Properties/MaxValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_d2db29e2b15656ddb2a32d8c16f2dc2e.xml",
+      "xml_path": "CommonAttribute/Properties/FillFromFillingValue",
+      "left": "true",
+      "right": "false"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_3cb194d3fe1c5d9c83c2f8f3eb07684a.xml",
+      "xml_path": "CommonAttribute/Properties/FillValue",
+      "left": "empty",
+      "right": "A"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_5d5bbd04187b5365b4bba740c19ddbdd.xml",
+      "xml_path": "CommonAttribute/Properties/FillValue",
+      "left": "A",
+      "right": "Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_46fdadf707bd53f9a8ea21302f01051d.xml",
+      "xml_path": "CommonAttribute/Properties/FillChecking",
+      "left": "DontCheck",
+      "right": "ShowError"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_c8ea81d1bb345abba69daf396567c106.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceFoldersAndItems",
+      "left": "Items",
+      "right": "Folders"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_66a608031ab65233aad6050166372aae.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceFoldersAndItems",
+      "left": "Folders",
+      "right": "FoldersAndItems"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_c2e7ff04b46c5d498c623aa19ea6c662.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceParameters",
+      "left": "empty",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_95feb3ef242155cf99567d675d9bd6f3.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:boolean\">false</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_2ef03af213dd547c9b1835a03f5d61fb.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceParameters",
+      "left": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xs:string\">Значение</app:value></app:item>",
+      "right": "<app:item name=\"Отбор.ПараметрМатрицы\"><app:value xsi:type=\"xr:DesignTimeRef\">Enum.Перечисление_UpdateDBCfg.EnumValue.Значение_UpdateDBCfg</app:value></app:item>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_71be71c8c53d5f70a03f13c0e0cd3d74.xml",
+      "xml_path": "CommonAttribute/Properties/QuickChoice",
+      "left": "Auto",
+      "right": "Use"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_4d48b05af9c75f5bac8715018261e2ca.xml",
+      "xml_path": "CommonAttribute/Properties/QuickChoice",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_1d3d64d0c72e50bbaf2aeabb2e0b0983.xml",
+      "xml_path": "CommonAttribute/Properties/CreateOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_6533755db3445490bda3379c4e5bc4a5.xml",
+      "xml_path": "CommonAttribute/Properties/CreateOnInput",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_192301b5d5a85965bd16f386b5d2a6d3.xml",
+      "xml_path": "CommonAttribute/Properties/ChoiceHistoryOnInput",
+      "left": "Auto",
+      "right": "DontUse"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_ccf35f7b7abb56ff867ebb62f01cecbd.xml",
+      "xml_path": "CommonAttribute/Properties/Content",
+      "left": "empty",
+      "right": "<xr:Metadata>Catalog.Справочник_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>|<xr:Metadata>Catalog.Справочник2_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>|<xr:Metadata>Document.Документ_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>|<xr:Metadata>Document.Документ2_UpdateDBCfg</xr:Metadata><xr:Use>Use</xr:Use><xr:ConditionalSeparation/>"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_dc64c58a49445474ab63d1e7605110f9.xml",
+      "xml_path": "CommonAttribute/Properties/AutoUse",
+      "left": "Use",
+      "right": "DontUse"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_8f4ca70bb8b95cc3bb090497772da0a4.xml",
+      "xml_path": "CommonAttribute/Properties/SeparatedDataUse",
+      "left": "Independently",
+      "right": "IndependentlyAndSimultaneously"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_b66d742e8f01520ebb7c78bfb8fb1b27.xml",
+      "xml_path": "CommonAttribute/Properties/UsersSeparation",
+      "left": "Separate",
+      "right": "DontUse"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_2b88ff77605353ba99ead546abe6a0e5.xml",
+      "xml_path": "CommonAttribute/Properties/AuthenticationSeparation",
+      "left": "Separate",
+      "right": "DontUse"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_ed6b0ef92e6b58419da9f7e838088f7f.xml",
+      "xml_path": "CommonAttribute/Properties/ConfigurationExtensionsSeparation",
+      "left": "Separate",
+      "right": "DontUse"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_56fbfa177ed655f9b6afcda117678485.xml",
+      "xml_path": "CommonAttribute/Properties/Indexing",
+      "left": "DontIndex",
+      "right": "Index"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_bf9ad8dcb14b5e9bb782ddd3a8e26a91.xml",
+      "xml_path": "CommonAttribute/Properties/Indexing",
+      "left": "Index",
+      "right": "IndexWithAdditionalOrder"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_04676b6dfcb25166bdf2e4ab35cc3ecc.xml",
+      "xml_path": "CommonAttribute/Properties/FullTextSearch",
+      "left": "DontUse",
+      "right": "Use"
+    },
+    {
+      "file": "CommonAttributes/CommonAttribute_5e6ff757101851d086c3effe690674cb.xml",
+      "xml_path": "CommonAttribute/Properties/DataHistory",
+      "left": "DontUse",
+      "right": "Use"
+    }
+  ],
+  "evidence": {
+    "status": "platform_proven",
+    "platform_version": "8.3.27.2214",
+    "source_version": "2.20",
+    "mapping": "ByObjectIDs",
+    "report_type": "Full",
+    "rounds": "left cf + right cf -> /CompareCfg (read-only)"
+  },
+  "compare": {
+    "objects": 43,
+    "ignored": [
+      "СправочникВыборка.Справочник_UpdateDBCfg",
+      "СправочникОбъект.Справочник_UpdateDBCfg",
+      "КонстантаМенеджер.Константа_UpdateDBCfg",
+      "СправочникСписок.Справочник_UpdateDBCfg",
+      "ДокументСсылка.Документ_UpdateDBCfg",
+      "Документ.Документ2_UpdateDBCfg",
+      "Документ.Документ_UpdateDBCfg",
+      "Справочник.Справочник2_UpdateDBCfg",
+      "Справочник.Справочник_UpdateDBCfg",
+      "СправочникСсылка.Справочник_UpdateDBCfg"
+    ],
+    "platform_delta": [
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_ff03dac8f8b95459a90a54c6ec6de00c",
+        "property": "Тип",
+        "extra": [
+          "Значение заполнения"
+        ],
+        "reason": "зависимое свойство платформы"
+      }
+    ],
+    "properties": [
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_0056e0152b4954228f538098139a352b",
+        "property": "Формат редактирования"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_04676b6dfcb25166bdf2e4ab35cc3ecc",
+        "property": "Полнотекстовый поиск"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_077174f79ae952e49626db824d93c32b",
+        "property": "Формат"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_07a18474f44155848d5e3a2338ae1f58",
+        "property": "Расширенное редактирование"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_09bda3aa6177510b8edc6b2d15ef43ee",
+        "property": "Тип"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_192301b5d5a85965bd16f386b5d2a6d3",
+        "property": "История выбора при вводе"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_1d3d64d0c72e50bbaf2aeabb2e0b0983",
+        "property": "Создание при вводе"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_2b88ff77605353ba99ead546abe6a0e5",
+        "property": "Разделение аутентификации"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_2ef03af213dd547c9b1835a03f5d61fb",
+        "property": "Параметры выбора"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_3a09b63d43445eff8f0ee5540f508b64",
+        "property": "Тип"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_3cb194d3fe1c5d9c83c2f8f3eb07684a",
+        "property": "Значение заполнения"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_4093f9177d7055d1ac31daf0defe0c64",
+        "property": "Многострочный режим"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_46fdadf707bd53f9a8ea21302f01051d",
+        "property": "Проверка заполнения"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_4d48b05af9c75f5bac8715018261e2ca",
+        "property": "Быстрый выбор"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_5035c6a5c74c56f1a6119e397a781afe",
+        "property": "Маска"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_50eff087d6985dfe9a5ed5f20e3dd956",
+        "property": "Максимальное значение"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_56fbfa177ed655f9b6afcda117678485",
+        "property": "Индексировать"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_5d5bbd04187b5365b4bba740c19ddbdd",
+        "property": "Значение заполнения"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_5e6ff757101851d086c3effe690674cb",
+        "property": "История данных"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_6533755db3445490bda3379c4e5bc4a5",
+        "property": "Создание при вводе"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_666315a9f8db50698bb855931276a442",
+        "property": "Тип"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_66a608031ab65233aad6050166372aae",
+        "property": "Выбор групп и элементов"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_71be71c8c53d5f70a03f13c0e0cd3d74",
+        "property": "Быстрый выбор"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_7760e65d31a65335b81bbcbb39aee747",
+        "property": "Режим пароля"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_834fdcd967eb5c89bc41149b778276bf",
+        "property": "Тип"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_8ab692085d4f5f7bbe3967c30c6bec14",
+        "property": "Тип"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_8f4ca70bb8b95cc3bb090497772da0a4",
+        "property": "Использование разделяемых данных"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_95feb3ef242155cf99567d675d9bd6f3",
+        "property": "Параметры выбора"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_b66d742e8f01520ebb7c78bfb8fb1b27",
+        "property": "Разделение пользователей"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_b73cc89349105e8dbda8453ae227743f",
+        "property": "Тип"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_bc5d3a86b21b5dbaa41b68d5954c3acc",
+        "property": "Тип"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_bf9ad8dcb14b5e9bb782ddd3a8e26a91",
+        "property": "Индексировать"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_c2e7ff04b46c5d498c623aa19ea6c662",
+        "property": "Параметры выбора"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_c8ea81d1bb345abba69daf396567c106",
+        "property": "Выбор групп и элементов"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_ccf35f7b7abb56ff867ebb62f01cecbd",
+        "property": "Документы"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_d2db29e2b15656ddb2a32d8c16f2dc2e",
+        "property": "Заполнять из данных заполнения"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_d5d260c85f6b5eb4bd4089a0bafc545f",
+        "property": "Минимальное значение"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_dbb5bb0c22415aa284a1bd063f6ca75a",
+        "property": "Подсказка"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_dc64c58a49445474ab63d1e7605110f9",
+        "property": "Автоиспользование"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_dc695976743f566ea2b973fcb468366d",
+        "property": "Выделять отрицательные"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_e3e3e19f68ea5a199985fa0533072dcf",
+        "property": "Тип"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_ed6b0ef92e6b58419da9f7e838088f7f",
+        "property": "Разделение расширений конфигурации"
+      },
+      {
+        "object": "ОбщийРеквизит.CommonAttribute_ff03dac8f8b95459a90a54c6ec6de00c",
+        "property": "Тип"
+      }
+    ]
+  },
+  "report": {
+    "configuration": {
+      "full_name": "Конфигурация.Конфигурация",
+      "class_ru": "Конфигурация",
+      "kind": "Configuration",
+      "name": "Конфигурация",
+      "state": "changed",
+      "properties": []
+    },
+    "objects": [
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_0056e0152b4954228f538098139a352b",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_0056e0152b4954228f538098139a352b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат редактирования",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_04676b6dfcb25166bdf2e4ab35cc3ecc",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_04676b6dfcb25166bdf2e4ab35cc3ecc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Полнотекстовый поиск",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_077174f79ae952e49626db824d93c32b",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_077174f79ae952e49626db824d93c32b",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Формат",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_07a18474f44155848d5e3a2338ae1f58",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_07a18474f44155848d5e3a2338ae1f58",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Расширенное редактирование",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_09bda3aa6177510b8edc6b2d15ef43ee",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_09bda3aa6177510b8edc6b2d15ef43ee",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_192301b5d5a85965bd16f386b5d2a6d3",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_192301b5d5a85965bd16f386b5d2a6d3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "История выбора при вводе",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_1d3d64d0c72e50bbaf2aeabb2e0b0983",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_1d3d64d0c72e50bbaf2aeabb2e0b0983",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Создание при вводе",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_2b88ff77605353ba99ead546abe6a0e5",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_2b88ff77605353ba99ead546abe6a0e5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Разделение аутентификации",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_2ef03af213dd547c9b1835a03f5d61fb",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_2ef03af213dd547c9b1835a03f5d61fb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Параметры выбора",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_3a09b63d43445eff8f0ee5540f508b64",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_3a09b63d43445eff8f0ee5540f508b64",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_3cb194d3fe1c5d9c83c2f8f3eb07684a",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_3cb194d3fe1c5d9c83c2f8f3eb07684a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Значение заполнения",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_4093f9177d7055d1ac31daf0defe0c64",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_4093f9177d7055d1ac31daf0defe0c64",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Многострочный режим",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_46fdadf707bd53f9a8ea21302f01051d",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_46fdadf707bd53f9a8ea21302f01051d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Проверка заполнения",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_4d48b05af9c75f5bac8715018261e2ca",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_4d48b05af9c75f5bac8715018261e2ca",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Быстрый выбор",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_5035c6a5c74c56f1a6119e397a781afe",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_5035c6a5c74c56f1a6119e397a781afe",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Маска",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_50eff087d6985dfe9a5ed5f20e3dd956",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_50eff087d6985dfe9a5ed5f20e3dd956",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Максимальное значение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_56fbfa177ed655f9b6afcda117678485",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_56fbfa177ed655f9b6afcda117678485",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Индексировать",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_5d5bbd04187b5365b4bba740c19ddbdd",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_5d5bbd04187b5365b4bba740c19ddbdd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Значение заполнения",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_5e6ff757101851d086c3effe690674cb",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_5e6ff757101851d086c3effe690674cb",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "История данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_6533755db3445490bda3379c4e5bc4a5",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_6533755db3445490bda3379c4e5bc4a5",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Создание при вводе",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_666315a9f8db50698bb855931276a442",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_666315a9f8db50698bb855931276a442",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникОбъект.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникОбъект",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникВыборка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникВыборка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_66a608031ab65233aad6050166372aae",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_66a608031ab65233aad6050166372aae",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Выбор групп и элементов",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_71be71c8c53d5f70a03f13c0e0cd3d74",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_71be71c8c53d5f70a03f13c0e0cd3d74",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Быстрый выбор",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_7760e65d31a65335b81bbcbb39aee747",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_7760e65d31a65335b81bbcbb39aee747",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Режим пароля",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_834fdcd967eb5c89bc41149b778276bf",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_834fdcd967eb5c89bc41149b778276bf",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСсылка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСсылка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникОбъект.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникОбъект",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_8ab692085d4f5f7bbe3967c30c6bec14",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_8ab692085d4f5f7bbe3967c30c6bec14",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСписок.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСписок",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "КонстантаМенеджер.Константа_UpdateDBCfg",
+        "class_ru": "КонстантаМенеджер",
+        "kind": null,
+        "name": "Константа_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_8f4ca70bb8b95cc3bb090497772da0a4",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_8f4ca70bb8b95cc3bb090497772da0a4",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Использование разделяемых данных",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_95feb3ef242155cf99567d675d9bd6f3",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_95feb3ef242155cf99567d675d9bd6f3",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Параметры выбора",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_b66d742e8f01520ebb7c78bfb8fb1b27",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_b66d742e8f01520ebb7c78bfb8fb1b27",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Разделение пользователей",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_b73cc89349105e8dbda8453ae227743f",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_b73cc89349105e8dbda8453ae227743f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникВыборка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникВыборка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "СправочникСписок.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСписок",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_bc5d3a86b21b5dbaa41b68d5954c3acc",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_bc5d3a86b21b5dbaa41b68d5954c3acc",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "КонстантаМенеджер.Константа_UpdateDBCfg",
+        "class_ru": "КонстантаМенеджер",
+        "kind": null,
+        "name": "Константа_UpdateDBCfg",
+        "state": "only_in_first",
+        "properties": []
+      },
+      {
+        "full_name": "ДокументСсылка.Документ_UpdateDBCfg",
+        "class_ru": "ДокументСсылка",
+        "kind": null,
+        "name": "Документ_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_bf9ad8dcb14b5e9bb782ddd3a8e26a91",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_bf9ad8dcb14b5e9bb782ddd3a8e26a91",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Индексировать",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_c2e7ff04b46c5d498c623aa19ea6c662",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_c2e7ff04b46c5d498c623aa19ea6c662",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Параметры выбора",
+            "state": "Различается набор значений",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_c8ea81d1bb345abba69daf396567c106",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_c8ea81d1bb345abba69daf396567c106",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Выбор групп и элементов",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_ccf35f7b7abb56ff867ebb62f01cecbd",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_ccf35f7b7abb56ff867ebb62f01cecbd",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Состав",
+            "state": "changed",
+            "depth": 3
+          },
+          {
+            "name": "Документы",
+            "state": "changed",
+            "depth": 4
+          }
+        ]
+      },
+      {
+        "full_name": "Документ.Документ2_UpdateDBCfg",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Документ2_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Документ.Документ_UpdateDBCfg",
+        "class_ru": "Документ",
+        "kind": "Document",
+        "name": "Документ_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Справочник.Справочник2_UpdateDBCfg",
+        "class_ru": "Справочник",
+        "kind": "Catalog",
+        "name": "Справочник2_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "Справочник.Справочник_UpdateDBCfg",
+        "class_ru": "Справочник",
+        "kind": "Catalog",
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_d2db29e2b15656ddb2a32d8c16f2dc2e",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_d2db29e2b15656ddb2a32d8c16f2dc2e",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Заполнять из данных заполнения",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_d5d260c85f6b5eb4bd4089a0bafc545f",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_d5d260c85f6b5eb4bd4089a0bafc545f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Минимальное значение",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_dbb5bb0c22415aa284a1bd063f6ca75a",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_dbb5bb0c22415aa284a1bd063f6ca75a",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Подсказка",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_dc64c58a49445474ab63d1e7605110f9",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_dc64c58a49445474ab63d1e7605110f9",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Автоиспользование",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_dc695976743f566ea2b973fcb468366d",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_dc695976743f566ea2b973fcb468366d",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Выделять отрицательные",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_e3e3e19f68ea5a199985fa0533072dcf",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_e3e3e19f68ea5a199985fa0533072dcf",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "СправочникСсылка.Справочник_UpdateDBCfg",
+        "class_ru": "СправочникСсылка",
+        "kind": null,
+        "name": "Справочник_UpdateDBCfg",
+        "state": "changed",
+        "properties": []
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_ed6b0ef92e6b58419da9f7e838088f7f",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_ed6b0ef92e6b58419da9f7e838088f7f",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Разделение расширений конфигурации",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      },
+      {
+        "full_name": "ОбщийРеквизит.CommonAttribute_ff03dac8f8b95459a90a54c6ec6de00c",
+        "class_ru": "ОбщийРеквизит",
+        "kind": null,
+        "name": "CommonAttribute_ff03dac8f8b95459a90a54c6ec6de00c",
+        "state": "changed",
+        "properties": [
+          {
+            "name": "Тип",
+            "state": "changed",
+            "depth": 3
+          },
+          {
+            "name": "Значение заполнения",
+            "state": "Различаются значения",
+            "depth": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "changed": 53,
+      "only_in_first": 5
+    }
+  }
+}
