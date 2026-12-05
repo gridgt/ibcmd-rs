@@ -104,6 +104,10 @@ pub struct TreeObject {
     pub uuid: String,
     pub kind: String,
     pub element: Element,
+    /// The object's `Ext` files by path relative to `Ext` (`ObjectModule.bsl`,
+    /// `Help/ru.html`, ...). Empty unless the source was asked for bodies; a
+    /// descriptor never carries them.
+    pub ext: BTreeMap<String, Vec<u8>>,
 }
 
 impl TreeObject {
@@ -120,6 +124,7 @@ impl TreeObject {
             uuid,
             kind: element.name.clone(),
             element,
+            ext: BTreeMap::new(),
         }
     }
 
@@ -136,6 +141,7 @@ impl TreeObject {
             uuid,
             kind: element.name.clone(),
             element,
+            ext: BTreeMap::new(),
         }
     }
 }
@@ -539,10 +545,53 @@ pub struct TreeDiff {
 
 /// Reads a source tree into the one contract the comparison consumes.
 ///
-/// Only metadata XML is read; body files are not part of the descriptor
-/// comparison. A file that cannot be read or parsed is kept in `unreadable`
-/// instead of failing the whole source.
+/// Where the `Ext` folder of the object in `rel` lies: `Catalogs/X.xml` owns
+/// `Catalogs/X/Ext`, the configuration's own `Configuration.xml` owns `Ext`.
+fn ext_dir(root: &Path, rel: &str) -> PathBuf {
+    if rel == "Configuration.xml" {
+        return root.join("Ext");
+    }
+    let stem = rel.strip_suffix(".xml").unwrap_or(rel);
+    root.join(stem).join("Ext")
+}
+
+/// The files of one `Ext` folder, by `/`-separated path relative to it.
+fn read_ext_files(dir: &Path) -> BTreeMap<String, Vec<u8>> {
+    let mut out = BTreeMap::new();
+    if !dir.is_dir() {
+        return out;
+    }
+    for entry in WalkDir::new(dir).follow_links(false) {
+        let entry = match entry {
+            Ok(entry) => entry,
+            Err(_) => continue,
+        };
+        if !entry.file_type().is_file() {
+            continue;
+        }
+        let Ok(relative) = entry.path().strip_prefix(dir) else {
+            continue;
+        };
+        let key = relative.to_string_lossy().replace('\\', "/");
+        if let Ok(bytes) = fs::read(entry.path()) {
+            out.insert(key, bytes);
+        }
+    }
+    out
+}
+
+/// Reads an XML tree. Descriptors only: bodies are not part of the
+/// descriptor comparison.
 pub fn read_tree_objects(root: &Path) -> Result<ConfigurationObjects> {
+    read_tree_objects_with(root, false)
+}
+
+/// Reads an XML tree; with `bodies` also reads each object's `Ext` files.
+///
+/// Only metadata XML is read as descriptors; body files are not part of the
+/// descriptor comparison. A file that cannot be read or parsed is kept in
+/// `unreadable` instead of failing the whole source.
+pub fn read_tree_objects_with(root: &Path, bodies: bool) -> Result<ConfigurationObjects> {
     let entries = list(root)?;
     let mut out = ConfigurationObjects::default();
     let mut seen = HashMap::<String, String>::new();
@@ -564,13 +613,16 @@ pub fn read_tree_objects(root: &Path) -> Result<ConfigurationObjects> {
             continue;
         }
         match parse_object(&rel, &bytes) {
-            Ok((uuid, object)) => {
+            Ok((uuid, mut object)) => {
                 if let Some(first) = seen.insert(uuid.clone(), rel.clone()) {
                     out.unreadable.push((
                         rel,
                         format!("the same object (uuid {uuid}) is also in {first}"),
                     ));
                     continue;
+                }
+                if bodies {
+                    object.ext = read_ext_files(&ext_dir(root, &rel));
                 }
                 out.objects.insert(rel, object);
             }

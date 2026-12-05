@@ -172,6 +172,9 @@ pub struct PropertyNode {
     pub variants: Vec<Variant>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub children: Vec<PropertyNode>,
+    /// Rendered body lines, present only for a body property.
+    #[serde(skip)]
+    pub body_text: Option<crate::body_text::BodyTextInfo>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -180,6 +183,10 @@ pub struct ObjectNode {
     pub kind: String,
     pub name: String,
     pub status: Status,
+    /// The canonical full name the diff paired (`Catalog.X`); the text
+    /// writer and the body attachment need it, the JSON does not.
+    #[serde(skip)]
+    pub full: String,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub properties: Vec<PropertyNode>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -191,6 +198,11 @@ pub struct Report {
     pub objects: Vec<ObjectNode>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub unreadable: Vec<(String, String)>,
+    /// Body differences, present only when the source was loaded with
+    /// bodies. The text writer ignores them until the platform's body
+    /// rendering is implemented; JSON exposes the list.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub bodies: Vec<crate::bodies::BodyNode>,
 }
 
 /// The object's name split into `(kind tag, name)` pairs.
@@ -231,6 +243,7 @@ fn group(nodes: &mut Vec<PropertyNode>, name: &str) -> usize {
                 change: None,
                 variants: Vec::new(),
                 children: Vec::new(),
+                body_text: None,
             });
             nodes.len() - 1
         }
@@ -244,6 +257,7 @@ fn insert_property(nodes: &mut Vec<PropertyNode>, groups: &[String], leaf: Prope
             change: Some(leaf),
             variants: Vec::new(),
             children: Vec::new(),
+            body_text: None,
         });
         return;
     };
@@ -424,6 +438,7 @@ fn type_node(
         }),
         variants,
         children: Vec::new(),
+        body_text: None,
     })
 }
 
@@ -635,6 +650,7 @@ fn list_leaf(object_kind: &str, name: String, status: Status) -> PropertyNode {
         change: Some(group_property(object_kind, &name, status)),
         variants: Vec::new(),
         children: Vec::new(),
+        body_text: None,
     }
 }
 
@@ -732,6 +748,7 @@ fn content_node(
                 change: Some(group_property(object_kind, group, Status::Changed)),
                 variants: Vec::new(),
                 children: leaves,
+                body_text: None,
             });
         }
     }
@@ -741,6 +758,7 @@ fn content_node(
         change: Some(group_property(object_kind, &name, Status::Changed)),
         variants: Vec::new(),
         children,
+        body_text: None,
     }
 }
 
@@ -818,6 +836,7 @@ fn reference_node(
                 change: Some(group_property(object_kind, group, Status::Changed)),
                 variants: Vec::new(),
                 children: leaves,
+                body_text: None,
             });
         }
     }
@@ -827,6 +846,7 @@ fn reference_node(
         change: Some(group_property(object_kind, &name, Status::Changed)),
         variants: Vec::new(),
         children,
+        body_text: None,
     }
 }
 
@@ -956,6 +976,7 @@ fn config_text_node(
         }),
         variants: Vec::new(),
         children: Vec::new(),
+        body_text: None,
     })
 }
 
@@ -1002,6 +1023,7 @@ fn packages_node(
         change: Some(group_property(object_kind, &name, Status::Changed)),
         variants: Vec::new(),
         children,
+        body_text: None,
     }
 }
 
@@ -1058,6 +1080,7 @@ fn properties_of(
                 }),
                 variants: Vec::new(),
                 children: Vec::new(),
+                body_text: None,
             });
         }
     }
@@ -1340,6 +1363,7 @@ fn properties_of(
             change: None,
             variants: Vec::new(),
             children: Vec::new(),
+            body_text: None,
         });
     }
     if object_kind == "Configuration" {
@@ -1415,6 +1439,38 @@ fn find_path(
     walk(roots, wanted, 0, &mut path, labels).then_some(path)
 }
 
+/// Attaches one rendered body property to the object whose canonical full
+/// name is `full`. The object is already in the report (the caller adds a
+/// body-only object to the diff first).
+pub fn attach_body_property(
+    report: &mut Report,
+    full: &str,
+    property: PropertyNode,
+    first: bool,
+) -> bool {
+    fn find<'a>(nodes: &'a mut Vec<ObjectNode>, full: &str) -> Option<&'a mut ObjectNode> {
+        for node in nodes {
+            if node.full == full {
+                return Some(node);
+            }
+            if let Some(found) = find(&mut node.children, full) {
+                return Some(found);
+            }
+        }
+        None
+    }
+    if let Some(node) = find(&mut report.objects, full) {
+        if first {
+            node.properties.insert(0, property);
+        } else {
+            node.properties.push(property);
+        }
+        true
+    } else {
+        false
+    }
+}
+
 pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
     let mut entries = diff.objects.iter().collect::<Vec<&ObjectDiff>>();
     entries.sort_by_key(|object| pairs(&object.name).len());
@@ -1448,6 +1504,7 @@ pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
             kind: labels.kind(kind).to_owned(),
             name: name.to_owned(),
             status: status_of(object.op),
+            full: full.clone(),
             properties,
             children: Vec::new(),
         };
@@ -1474,6 +1531,7 @@ pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
     Report {
         objects: roots,
         unreadable: diff.unreadable.clone(),
+        bodies: Vec::new(),
     }
 }
 

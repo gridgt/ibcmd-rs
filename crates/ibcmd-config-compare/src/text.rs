@@ -145,6 +145,19 @@ fn render_property(
     report_type: ReportType,
 ) {
     let tabs = "\t".repeat(depth);
+    if let Some(body) = &node.body_text {
+        if let Some(marker) = body.marker {
+            let _ = writeln!(out, "{tabs}- {}{}", marker.marker(), node.name);
+        } else if matches!(report_type, ReportType::Brief) || body.always_brief {
+            let _ = writeln!(out, "{tabs}- {} - {}", node.name, texts.changed);
+        } else {
+            let _ = writeln!(out, "{tabs}- {} - {}", node.name, texts.values_differ);
+            for line in &body.lines {
+                let _ = writeln!(out, "{tabs}\t{line}");
+            }
+        }
+        return;
+    }
     let Some(change) = &node.change else {
         if matches!(report_type, ReportType::Brief) && has_changes(node) {
             let _ = writeln!(out, "{tabs}- {} - {}", node.name, texts.changed);
@@ -293,6 +306,7 @@ mod tests {
                 kind: "ОбщийМакет".to_owned(),
                 name: "Pictures".to_owned(),
                 status: Status::Changed,
+                full: "CommonTemplate.Pictures".to_owned(),
                 properties: vec![PropertyNode {
                     name: "Комментарий".to_owned(),
                     change: Some(Property {
@@ -307,10 +321,12 @@ mod tests {
                     }),
                     variants: Vec::new(),
                     children: Vec::new(),
+                    body_text: None,
                 }],
                 children: Vec::new(),
             }],
             unreadable: Vec::new(),
+            bodies: Vec::new(),
         }
     }
 
