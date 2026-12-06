@@ -95,8 +95,10 @@ pub fn diff_bodies(old: &ConfigurationObjects, new: &ConfigurationObjects) -> Ve
         if before.is_none() || after.is_none() {
             continue;
         }
-        let name = after
-            .or(before)
+        // A renamed object keeps the first side's name, the same identity
+        // `diff_objects` reports it under.
+        let name = before
+            .or(after)
             .map(|object| object.name.clone())
             .unwrap_or_default();
         for role in role_names(before, after) {

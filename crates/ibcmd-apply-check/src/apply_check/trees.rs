@@ -693,9 +693,11 @@ pub fn diff_objects_by(
         }
     }
     for (before, after) in pairs {
+        // A renamed object keeps the first side's name, as the platform's
+        // comparison does; the pairing is by identity, not by spelling.
         out.objects.push(ObjectDiff {
-            kind: after.kind.clone(),
-            name: after.name.clone(),
+            kind: before.kind.clone(),
+            name: before.name.clone(),
             id: after.uuid.clone(),
             file_name: after.rel.clone(),
             op: ObjectOp::Changed,
