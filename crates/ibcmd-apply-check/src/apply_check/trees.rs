@@ -553,6 +553,12 @@ pub struct ObjectDiff {
     /// model did not. The platform prints its header and `^Порядок объекта
     /// изменен` under it.
     pub order_changed: bool,
+    /// The object was added only to nest a changed child; it carries no
+    /// changes of its own. It disappears when no child remains.
+    pub placeholder: bool,
+    /// The object was split out of an owner's inline children; its own
+    /// changes may all have moved to further child objects.
+    pub expanded: bool,
 }
 
 /// What `diff_trees` found.
@@ -729,6 +735,8 @@ pub fn diff_objects_by(
             before_element: Some(before.element),
             after_element: Some(after.element),
             order_changed: false,
+            placeholder: false,
+            expanded: false,
         });
     }
     for object in old_only.into_values() {
@@ -742,6 +750,8 @@ pub fn diff_objects_by(
             before_element: Some(object.element),
             after_element: None,
             order_changed: false,
+            placeholder: false,
+            expanded: false,
         });
     }
     for object in new_only.into_values() {
@@ -755,6 +765,8 @@ pub fn diff_objects_by(
             before_element: None,
             after_element: Some(object.element),
             order_changed: false,
+            placeholder: false,
+            expanded: false,
         });
     }
     out.objects

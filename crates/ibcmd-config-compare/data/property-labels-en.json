@@ -443,6 +443,7 @@
   "Document|RealTimePosting": "Real-time posting",
   "Document|RegisterRecordsDeletion": "Delete register records",
   "Document|RegisterRecordsWritingOnPost": "Write register records on post",
+  "Document|RegisterRecords": "Register records",
   "Document|SearchStringModeOnInputByString": "Search mode",
   "Document|SequenceFilling": "Sequence filling",
   "Document|UnpostInPrivilegedMode": "Unpost in privileged mode",

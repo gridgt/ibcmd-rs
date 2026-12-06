@@ -1,7 +1,7 @@
 //! The report tree: objects nested by ownership, properties nested by the
 //! platform's groups (`Стандартные реквизиты → Родитель → ФормаВыбора`).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::sync::LazyLock;
 
 use ibcmd_apply_check::apply_check::{Change, ChangeOp, Element, ObjectDiff, ObjectOp, TreeDiff};
@@ -1149,6 +1149,200 @@ fn packages_node(
     }
 }
 
+/// A property the older record layouts do not store: the platform reads an
+/// absent or empty element as this evidenced default and prints no change.
+enum EvidencedDefault {
+    Empty,
+    Text(&'static str),
+}
+
+fn evidenced_default(kind: &str, name: &str) -> Option<EvidencedDefault> {
+    if kind == "Configuration" {
+        use ibcmd_schema::ConfigurationPropertyEvidencedDefault as Schema;
+        return match ibcmd_schema::configuration_v85_projection::default_property(name)? {
+            Schema::Empty => Some(EvidencedDefault::Empty),
+            Schema::Text(text) => Some(EvidencedDefault::Text(text)),
+            Schema::Block(_) => None,
+        };
+    }
+    Some(match (kind, name) {
+        ("Form" | "CommonForm", "UseInInterfaceCompatibilityMode") => EvidencedDefault::Text("Any"),
+        ("EnumValue", "Color") => EvidencedDefault::Text("auto"),
+        (
+            "Report",
+            "AuxiliaryVariantForm"
+            | "AuxiliaryObjectForm"
+            | "AuxiliaryListForm"
+            | "AuxiliaryChoiceForm",
+        ) => EvidencedDefault::Empty,
+        _ => return None,
+    })
+}
+
+fn normalized_property(element: Option<&Element>, name: &str, default: &str) -> Option<String> {
+    let Some(property) = element
+        .and_then(|element| element.child("Properties"))
+        .and_then(|properties| properties.child(name))
+    else {
+        return Some(default.to_owned());
+    };
+    if !property.children.is_empty() {
+        return Some(format!("<{} children>", property.children.len()));
+    }
+    let text = property.text.trim();
+    Some(if text.is_empty() {
+        default.to_owned()
+    } else {
+        text.to_owned()
+    })
+}
+
+fn is_evidenced_default(
+    change: &Change,
+    kind: &str,
+    before: Option<&Element>,
+    after: Option<&Element>,
+) -> bool {
+    let mut segments = change.path.iter();
+    let mut name = None;
+    while let Some(segment) = segments.next() {
+        if segment.name == "Properties" {
+            name = segments.next().map(|segment| segment.name.as_str());
+            break;
+        }
+    }
+    let Some(name) = name else {
+        return false;
+    };
+    let Some(default) = evidenced_default(kind, name) else {
+        return false;
+    };
+    let default = match default {
+        EvidencedDefault::Empty => "",
+        EvidencedDefault::Text(text) => text,
+    };
+    normalized_property(before, name, default) == normalized_property(after, name, default)
+}
+
+fn register_record_items(element: Option<&Element>) -> BTreeSet<String> {
+    let Some(list) = element
+        .and_then(|element| element.child("Properties"))
+        .and_then(|properties| properties.child("RegisterRecords"))
+    else {
+        return BTreeSet::new();
+    };
+    list.children
+        .iter()
+        .filter(|child| child.name == "Item")
+        .map(|child| child.text.trim().to_owned())
+        .filter(|text| !text.is_empty())
+        .collect()
+}
+
+fn register_records_group(kind: &str) -> (&'static str, usize) {
+    match kind {
+        "AccountingRegister" => ("РегистрыБухгалтерии", 0),
+        "AccumulationRegister" => ("РегистрыНакопления", 1),
+        "CalculationRegister" => ("РегистрыРасчета", 2),
+        "InformationRegister" => ("РегистрыСведений", 3),
+        _ => ("Регистры", 4),
+    }
+}
+
+fn register_record_leaf(
+    kind: &str,
+    name: &str,
+    status: Status,
+    labels: &dyn Labels,
+) -> PropertyNode {
+    let label = format!("{}.{}", labels.kind(kind), name);
+    PropertyNode {
+        name: label.clone(),
+        change: Some(Property {
+            name: label,
+            owner: "Document".to_owned(),
+            xml_name: "RegisterRecords".to_owned(),
+            status,
+            group_only: true,
+            localized: false,
+            first: None,
+            second: None,
+        }),
+        variants: Vec::new(),
+        children: Vec::new(),
+        inline: None,
+        body_text: None,
+    }
+}
+
+fn add_register_item(
+    groups: &mut BTreeMap<usize, (&'static str, Vec<PropertyNode>)>,
+    item: &str,
+    status: Status,
+    labels: &dyn Labels,
+) {
+    let Some((kind, name)) = item.split_once('.') else {
+        return;
+    };
+    let (label, rank) = register_records_group(kind);
+    groups
+        .entry(rank)
+        .or_insert_with(|| (label, Vec::new()))
+        .1
+        .push(register_record_leaf(kind, name, status, labels));
+}
+
+/// The platform groups a document's records (`Движения`) by register kind and
+/// prints each added or removed register as an object header.
+fn register_records_node(
+    object_kind: &str,
+    before: Option<&Element>,
+    after: Option<&Element>,
+    labels: &dyn Labels,
+) -> Option<PropertyNode> {
+    // A one-sided object prints its header and added children only: the
+    // platform does not print its properties.
+    let (before, after) = (before?, after?);
+    let old = register_record_items(Some(before));
+    let new = register_record_items(Some(after));
+    if old == new {
+        return None;
+    }
+    let mut groups = BTreeMap::<usize, (&'static str, Vec<PropertyNode>)>::new();
+    for item in old.difference(&new) {
+        add_register_item(&mut groups, item, Status::FirstOnly, labels);
+    }
+    for item in new.difference(&old) {
+        add_register_item(&mut groups, item, Status::SecondOnly, labels);
+    }
+    if groups.is_empty() {
+        return None;
+    }
+    let children = groups
+        .into_values()
+        .map(|(label, children)| PropertyNode {
+            name: label.to_owned(),
+            change: Some(group_property("Document", label, Status::Changed)),
+            variants: Vec::new(),
+            children,
+            inline: None,
+            body_text: None,
+        })
+        .collect();
+    Some(PropertyNode {
+        name: labels.property(object_kind, "RegisterRecords").to_owned(),
+        change: Some(group_property(
+            object_kind,
+            "RegisterRecords",
+            Status::Changed,
+        )),
+        variants: Vec::new(),
+        children,
+        inline: None,
+        body_text: None,
+    })
+}
+
 fn properties_of(
     changes: &[Change],
     object_kind: &str,
@@ -1251,6 +1445,10 @@ fn properties_of(
                 handled_references.push(tag);
             }
         }
+    }
+    if let Some(node) = register_records_node(object_kind, before, after, labels) {
+        nodes.push(node);
+        handled_references.push("RegisterRecords");
     }
     for change in changes {
         // A nested metadata object is reported as an object of its own, not
@@ -1610,11 +1808,50 @@ fn configuration_name(diff: &TreeDiff) -> Option<String> {
 }
 
 pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
+    // An object whose only differences are evidenced defaults prints nothing,
+    // and its ancestors do not become headers for a dropped leaf either.
+    let mut dropped = HashSet::new();
+    let mut kept_prefixes = HashSet::new();
+    let mut by_depth = diff.objects.iter().collect::<Vec<_>>();
+    by_depth.sort_by_key(|object| std::cmp::Reverse(object.name.matches('.').count()));
+    for object in by_depth {
+        let all_default = object.op == ObjectOp::Changed
+            && !object.changes.is_empty()
+            && object.changes.iter().all(|change| {
+                is_evidenced_default(
+                    change,
+                    &object.kind,
+                    object.before_element.as_ref(),
+                    object.after_element.as_ref(),
+                )
+            });
+        let droppable = object.placeholder
+            || all_default
+            || (object.expanded && object.op == ObjectOp::Changed && object.changes.is_empty());
+        if droppable && !kept_prefixes.contains(&object.name) {
+            dropped.insert(object.name.clone());
+            continue;
+        }
+        let segments = object.name.split('.').collect::<Vec<_>>();
+        let mut prefix = String::new();
+        for index in 0..(segments.len() / 2).saturating_sub(1) {
+            if index > 0 {
+                prefix.push('.');
+            }
+            prefix.push_str(segments[index * 2]);
+            prefix.push('.');
+            prefix.push_str(segments[index * 2 + 1]);
+            kept_prefixes.insert(prefix.clone());
+        }
+    }
     let mut entries = diff.objects.iter().collect::<Vec<&ObjectDiff>>();
     entries.sort_by_key(|object| pairs(&object.name).len());
     let mut roots = Vec::<ObjectNode>::new();
     let mut index = BTreeMap::<String, Vec<usize>>::new();
     for object in entries {
+        if dropped.contains(&object.name) {
+            continue;
+        }
         let pairs = pairs(&object.name);
         let (kind, name, full) = if let Some((kind, name)) = pairs.last().copied() {
             (kind, name.to_owned(), object.name.clone())
@@ -1628,8 +1865,21 @@ pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
         } else {
             continue;
         };
+        let changes = object
+            .changes
+            .iter()
+            .filter(|change| {
+                !is_evidenced_default(
+                    change,
+                    &object.kind,
+                    object.before_element.as_ref(),
+                    object.after_element.as_ref(),
+                )
+            })
+            .cloned()
+            .collect::<Vec<_>>();
         let mut properties = properties_of(
-            &object.changes,
+            &changes,
             &object.kind,
             object.before_element.as_ref(),
             object.after_element.as_ref(),
@@ -1726,6 +1976,8 @@ mod tests {
             before_element: None,
             after_element: None,
             order_changed: false,
+            placeholder: false,
+            expanded: false,
         }
     }
 

@@ -98,6 +98,7 @@ fn split_changes(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
     if groups.is_empty() {
         return;
     }
+    object.expanded = true;
     object.changes.retain(|change| child_of(change).is_none());
     for key in order {
         let changes = groups.remove(&key).expect("the key was just collected");
@@ -143,6 +144,8 @@ fn split_changes(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
             before_element: before.cloned(),
             after_element: after.cloned(),
             order_changed: false,
+            placeholder: false,
+            expanded: true,
         };
         expand(&mut child, out);
         out.push(child);
@@ -227,6 +230,8 @@ mod tests {
             before_element: None,
             after_element: None,
             order_changed: false,
+            placeholder: false,
+            expanded: false,
         }
     }
 
@@ -364,6 +369,8 @@ fn add_children(
             before_element: (op == ObjectOp::Removed).then(|| child.clone()),
             after_element: (op == ObjectOp::Added).then(|| child.clone()),
             order_changed: false,
+            placeholder: false,
+            expanded: true,
         });
     }
 }

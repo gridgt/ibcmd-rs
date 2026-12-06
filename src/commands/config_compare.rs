@@ -515,6 +515,8 @@ fn add_body_only_objects(
             before_element: before.map(|object| object.element.clone()),
             after_element: after.map(|object| object.element.clone()),
             order_changed: false,
+            placeholder: false,
+            expanded: false,
         });
         present.insert(object.name.clone());
     }
@@ -570,6 +572,8 @@ fn add_missing_ancestors(
                 before_element: Some(container.element.clone()),
                 after_element: Some(container.element.clone()),
                 order_changed: false,
+                placeholder: true,
+                expanded: false,
             });
             present.insert(ancestor);
         }
@@ -1401,6 +1405,8 @@ fn build_for_texts(
             before_element: Some(before.element.clone()),
             after_element: Some(after.element.clone()),
             order_changed: false,
+            placeholder: false,
+            expanded: false,
         });
     }
     let body_nodes = bodies
@@ -1571,6 +1577,8 @@ fn add_order_changes(
             before_element: Some(object.element.clone()),
             after_element: Some(object.element.clone()),
             order_changed: true,
+            placeholder: false,
+            expanded: false,
         });
     }
     diff.objects.extend(additions);

@@ -536,6 +536,7 @@ const PROPERTIES: &[(&str, &str, &str)] = &[
     ("Document", "RealTimePosting", "Оперативное проведение"),
     ("Document", "RegisterRecordsDeletion", "Удаление движений"),
     ("Document", "RegisterRecordsWritingOnPost", "Запись движений при проведении"),
+    ("Document", "RegisterRecords", "Движения"),
     ("Document", "SearchStringModeOnInputByString", "Способ поиска строки при вводе по строке"),
     ("Document", "SequenceFilling", "Заполнение последовательностей"),
     ("Document", "UnpostInPrivilegedMode", "Прив. режим при отмене проведения"),
