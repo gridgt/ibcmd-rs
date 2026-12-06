@@ -742,14 +742,10 @@ pub(crate) fn decode(kind: &str, row: &Brace, context: &ExportContext) -> Result
             let fields = list(stored)?;
             let declared = number(item(fields, 1)?)? as usize;
             for stored_item in fields.iter().skip(2).take(declared) {
-                children.children.push(decode_child(
-                    kind,
-                    &spec,
-                    content,
-                    stored_item,
-                    owner,
-                    context,
-                )?);
+                children.children.push(
+                    decode_child(kind, &spec, content, stored_item, owner, context)
+                        .with_context(|| format!("collection {class}"))?,
+                );
             }
         }
     }
@@ -1260,7 +1256,8 @@ fn tabular_section(
     if atom(item(record, 0)?)? != "11" {
         bail!("not a tabular section record: {}", short(item(wrapped, 1)?));
     }
-    let head = header(item(list(item(record, 5)?)?, 1)?)?;
+    let head =
+        header(item(list(item(record, 5)?)?, 1)?).with_context(|| "tabular section header")?;
     let object_name = owner
         .full_name
         .split_once('.')
@@ -1296,7 +1293,9 @@ fn tabular_section(
         &codes,
         owner,
         context,
-    )? {
+    )
+    .with_context(|| "tabular section standard attributes")?
+    {
         properties.children.push(block);
     }
     let (usage, length) = match wrapper {
@@ -1619,7 +1618,8 @@ pub(crate) fn names(kind: &str, row: &Brace) -> Result<ObjectNames> {
                 Coll::TabularSections { .. } => {
                     let section = list(stored_item)?;
                     let record = list(item(list(item(section, 0)?)?, 1)?)?;
-                    let head = header(item(list(item(record, 5)?)?, 1)?)?;
+                    let head = header(item(list(item(record, 5)?)?, 1)?)
+                        .with_context(|| "tabular section header")?;
                     let section_full = format!("{full_name}.TabularSection.{}", head.name);
                     for (category, type_index) in [("TabularSection", 1), ("TabularSectionRow", 3)]
                     {

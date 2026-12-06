@@ -5,7 +5,7 @@
 //! direction encoder (`md_base`, `localized`, `types.rs`, `attribute.rs`, the
 //! standard-attribute bag of `objects_parts.rs`) and writes XML elements.
 
-use anyhow::{Result, anyhow, bail};
+use anyhow::{Context, Result, anyhow, bail};
 
 use super::super::brace::Brace;
 use super::{
@@ -238,7 +238,10 @@ fn standard_attribute(
             .ok_or_else(|| anyhow!("standard attribute {name} has no {key}"))
     };
     // `{"#",<type>,<payload>}` -> payload.
-    let payload = |key: &str| -> Result<&Brace> { item(list(get(key)?)?, 2) };
+    let payload = |key: &str| -> Result<&Brace> {
+        item(list(get(key)?)?, 2)
+            .with_context(|| format!("standard attribute {name} property {key}"))
+    };
     // `{"#",<type>,{<type>,<code>}}` -> code.
     let nested = |key: &str| -> Result<&Brace> { item(list(payload(key)?)?, 1) };
     let flag = |key: &str| -> Result<&'static str> { bool_text(item(list(get(key)?)?, 1)?) };
@@ -248,17 +251,32 @@ fn standard_attribute(
         let reference = list(payload("6c4f7074-e7d4-48eb-b31b-132873666262")?)?;
         reference_name(atom(item(reference, 1)?)?, names)?
     };
-    let type_reduction = match values.get("3b10624f-1e3d-495d-8093-25225efc5313") {
+    // A row that does not store a property, or stores the `Undefined` typed
+    // value, leaves the property at its default.
+    let undefined = |key: &str| -> Result<bool> {
+        match values.get(key) {
+            None => Ok(true),
+            Some(value) => Ok(matches!(
+                list(value)?.first().and_then(Brace::as_str),
+                Some("U")
+            )),
+        }
+    };
+    let type_reduction = if undefined("3b10624f-1e3d-495d-8093-25225efc5313")? {
         // Rows before 8.3.27 do not store it: a catalog's owner denies, every
         // other standard attribute transforms.
-        None if name == "Owner" => "Deny",
-        None => "TransformValues",
-        Some(_) => match number(nested("3b10624f-1e3d-495d-8093-25225efc5313")?)? {
+        if name == "Owner" {
+            "Deny"
+        } else {
+            "TransformValues"
+        }
+    } else {
+        match number(nested("3b10624f-1e3d-495d-8093-25225efc5313")?)? {
             0 => "TransformValues",
             1 => "DeleteData",
             2 => "Deny",
             other => bail!("unknown TypeReductionMode {other}"),
-        },
+        }
     };
     Ok(el("xr:StandardAttribute")
         .attr("name", name)
