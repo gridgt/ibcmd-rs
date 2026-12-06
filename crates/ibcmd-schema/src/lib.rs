@@ -6225,6 +6225,34 @@ impl ConfigurationPropertiesEvidencedDefaultBlockPolicy {
         9
     }
 
+    /// Tuple fields of the remaining default forms: `DefaultDynamicListSettingsForm`
+    /// (35) and the data-history/collaboration forms (46, 47, 48, 50). They
+    /// carry a design-time `CommonForm` uuid the platform prints back, like
+    /// the three default report forms.
+    pub fn default_dynamic_list_settings_form_tuple_field(&self) -> usize {
+        35
+    }
+
+    /// See [`Self::default_dynamic_list_settings_form_tuple_field`].
+    pub fn default_data_history_change_history_form_tuple_field(&self) -> usize {
+        46
+    }
+
+    /// See [`Self::default_dynamic_list_settings_form_tuple_field`].
+    pub fn default_data_history_version_data_form_tuple_field(&self) -> usize {
+        47
+    }
+
+    /// See [`Self::default_dynamic_list_settings_form_tuple_field`].
+    pub fn default_data_history_version_differences_form_tuple_field(&self) -> usize {
+        48
+    }
+
+    /// See [`Self::default_dynamic_list_settings_form_tuple_field`].
+    pub fn default_collaboration_system_users_choice_form_tuple_field(&self) -> usize {
+        50
+    }
+
     /// Tuple fields of the 61-field Configuration `<Properties>` tuple that
     /// no reader decodes and that therefore stay proven -- rather than
     /// assumed -- only by requiring byte identity with the evidenced
@@ -6235,8 +6263,7 @@ impl ConfigurationPropertiesEvidencedDefaultBlockPolicy {
     /// [`Self::tuple_fields_without_properties_output`]).
     pub fn unproven_tuple_fields(&self) -> &'static [usize] {
         &[
-            0, 9, 11, 17, 18, 19, 20, 21, 27, 34, 35, 42, 44, 45, 46, 47, 48, 49, 50, 52, 54, 55,
-            56, 57, 58, 60,
+            0, 9, 11, 17, 18, 19, 20, 21, 27, 34, 42, 44, 45, 49, 52, 54, 55, 56, 57, 58, 60,
         ]
     }
 

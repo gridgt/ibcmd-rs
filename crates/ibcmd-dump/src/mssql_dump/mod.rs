@@ -12440,6 +12440,16 @@ struct ConfigurationProperties {
     default_report_settings_form: Option<ConfigurationRootReference>,
     /// `<DefaultSearchForm>`, decoded from tuple field 37 on the same terms.
     default_search_form: Option<ConfigurationRootReference>,
+    /// The dynamic-list settings form and the data-history/collaboration
+    /// forms, decoded from tuple fields 35, 46, 47, 48 and 50.
+    default_dynamic_list_settings_form: Option<ConfigurationRootReference>,
+    default_data_history_change_history_form: Option<ConfigurationRootReference>,
+    default_data_history_version_data_form: Option<ConfigurationRootReference>,
+    default_data_history_version_differences_form: Option<ConfigurationRootReference>,
+    default_collaboration_system_users_choice_form: Option<ConfigurationRootReference>,
+    /// `<DefaultConstantsForm>`, from the CommonForm section header's second
+    /// identity slot (not the properties tuple).
+    default_constants_form: Option<ConfigurationRootReference>,
     used_mobile_application_functionalities: Vec<ConfigurationMobileApplicationFunctionality>,
     used_mobile_application_permission_messages:
         Vec<ConfigurationMobileApplicationPermissionMessage>,
@@ -38270,14 +38280,37 @@ fn format_configuration_source_xml(
         ] {
             push_optional_root_reference_xml(&mut insert, name, reference.as_ref());
         }
-        let segment = policy.default_forms_and_permissions_segment();
-        let mut search_form = String::new();
-        push_optional_root_reference_xml(
-            &mut search_form,
-            "DefaultSearchForm",
-            properties.default_search_form.as_ref(),
-        );
-        insert.push_str(&segment.replacen("\t\t\t<DefaultSearchForm/>\r\n", &search_form, 1));
+        let mut segment = policy.default_forms_and_permissions_segment().to_owned();
+        for (name, reference) in [
+            ("DefaultSearchForm", &properties.default_search_form),
+            (
+                "DefaultDynamicListSettingsForm",
+                &properties.default_dynamic_list_settings_form,
+            ),
+            (
+                "DefaultDataHistoryChangeHistoryForm",
+                &properties.default_data_history_change_history_form,
+            ),
+            (
+                "DefaultDataHistoryVersionDataForm",
+                &properties.default_data_history_version_data_form,
+            ),
+            (
+                "DefaultDataHistoryVersionDifferencesForm",
+                &properties.default_data_history_version_differences_form,
+            ),
+            (
+                "DefaultCollaborationSystemUsersChoiceForm",
+                &properties.default_collaboration_system_users_choice_form,
+            ),
+        ] {
+            let mut replacement = String::new();
+            push_optional_root_reference_xml(&mut replacement, name, reference.as_ref());
+            if !replacement.is_empty() {
+                segment = segment.replacen(&format!("\t\t\t<{name}/>\r\n"), &replacement, 1);
+            }
+        }
+        insert.push_str(&segment);
         push_used_mobile_application_functionalities_xml(
             &mut insert,
             &properties.used_mobile_application_functionalities,
@@ -38382,10 +38415,20 @@ fn format_configuration_source_xml(
         properties.compatibility_mode.as_deref(),
     );
     if evidenced.is_some() {
-        insert.push_str(
-            ibcmd_schema::configuration_properties_evidenced_default_block_policy()
-                .default_constants_form_segment(),
+        let mut default_constants_form = String::new();
+        push_optional_root_reference_xml(
+            &mut default_constants_form,
+            "DefaultConstantsForm",
+            properties.default_constants_form.as_ref(),
         );
+        if default_constants_form.is_empty() {
+            insert.push_str(
+                ibcmd_schema::configuration_properties_evidenced_default_block_policy()
+                    .default_constants_form_segment(),
+            );
+        } else {
+            insert.push_str(&default_constants_form);
+        }
     }
     insert_metadata_properties_xml(&mut xml, &insert);
     xml

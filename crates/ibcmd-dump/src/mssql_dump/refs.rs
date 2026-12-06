@@ -3625,6 +3625,29 @@ pub(super) fn extension_root_parts(
     })
 }
 
+/// The CommonForm section's header identity: `{ {1,0,<object id>}, <form> }`.
+/// Its second member is `DefaultConstantsForm`, which the properties tuple
+/// does not store.
+fn configuration_common_form_identity(text: &str) -> Option<Vec<&str>> {
+    let envelope = parse_configuration_root_envelope(text)?;
+    for section in &envelope.sections {
+        let fields = split_1c_braced_fields(section.trim(), 0)?;
+        if fields.first()?.trim() != "9fcd25a0-4822-11d4-9414-008048da11f9" {
+            continue;
+        }
+        let body = split_1c_braced_fields(fields.get(1)?.trim(), 0)?;
+        if body.first()?.trim() != "6" {
+            return None;
+        }
+        let inner = split_1c_braced_fields(body.get(1)?.trim(), 0)?;
+        if inner.first()?.trim() != "1" {
+            return None;
+        }
+        return split_1c_braced_fields(inner.get(1)?.trim(), 0);
+    }
+    None
+}
+
 pub(super) fn extract_configuration_source_xml(
     text: &str,
     uuid: &str,
@@ -3766,6 +3789,26 @@ pub(super) fn extract_configuration_source_xml(
                 policy.default_search_form_tuple_field(),
                 &mut properties.default_search_form,
             ),
+            (
+                policy.default_dynamic_list_settings_form_tuple_field(),
+                &mut properties.default_dynamic_list_settings_form,
+            ),
+            (
+                policy.default_data_history_change_history_form_tuple_field(),
+                &mut properties.default_data_history_change_history_form,
+            ),
+            (
+                policy.default_data_history_version_data_form_tuple_field(),
+                &mut properties.default_data_history_version_data_form,
+            ),
+            (
+                policy.default_data_history_version_differences_form_tuple_field(),
+                &mut properties.default_data_history_version_differences_form,
+            ),
+            (
+                policy.default_collaboration_system_users_choice_form_tuple_field(),
+                &mut properties.default_collaboration_system_users_choice_form,
+            ),
         ] {
             *target = parse_configuration_root_reference_slot(
                 property_fields,
@@ -3781,6 +3824,15 @@ pub(super) fn extract_configuration_source_xml(
                 return None;
             }
         }
+    }
+    if let Some(identity) = configuration_common_form_identity(text) {
+        let reference =
+            parse_configuration_root_reference_slot(&identity, 1, object_refs, "CommonForm.");
+        let stored = identity.get(1).map(|field| field.trim());
+        if reference.is_none() && stored.and_then(parse_non_zero_uuid).is_some() {
+            return None;
+        }
+        properties.default_constants_form = reference;
     }
     let root_layout = parse_configuration_root_layout(text, uuid);
     let child_objects = if root_layout.is_none() {
@@ -3992,6 +4044,12 @@ pub(super) fn parse_configuration_properties_from_text(
         default_report_variant_form: None,
         default_report_settings_form: None,
         default_search_form: None,
+        default_dynamic_list_settings_form: None,
+        default_data_history_change_history_form: None,
+        default_data_history_version_data_form: None,
+        default_data_history_version_differences_form: None,
+        default_collaboration_system_users_choice_form: None,
+        default_constants_form: None,
         used_mobile_application_functionalities: Vec::new(),
         used_mobile_application_permission_messages: Vec::new(),
         allowed_incoming_share_request_types: Vec::new(),

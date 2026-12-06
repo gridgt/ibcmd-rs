@@ -394,7 +394,7 @@ mod tests {
         // mobile functionalities and AllowedIncomingShareRequestTypes.
         let decoded = [
             1usize, 2, 3, 4, 5, 6, 7, 8, 10, 13, 14, 15, 16, 22, 23, 24, 25, 26, 28, 29, 30, 31,
-            32, 33, 36, 37, 38, 39, 41, 43, 53, 59,
+            32, 33, 35, 36, 37, 38, 39, 41, 43, 46, 47, 48, 50, 53, 59,
         ];
         let mut seen = vec![0usize; 61];
         for index in decoded
@@ -499,16 +499,23 @@ mod tests {
 
     /// Gate negative, second flavor: the same must hold in a corpus that
     /// already carries non-default values at the six known coordinates, so
-    /// the mismatch cannot be confused with one of them. Byte 2700 is inside
-    /// tuple field 46, another nil-uuid field no reader decodes.
+    /// the mismatch cannot be confused with one of them. Field 49 is still a
+    /// nil-uuid field no reader decodes; the reference slots 35, 46, 47, 48
+    /// and 50 are decoded by `extract_configuration_source_xml` instead.
     #[test]
     fn mutating_an_unproven_field_in_a_non_default_probe_still_fails_closed() {
-        let mut text = load(T3_ENUM_GROUP_B64);
-        let mutated_byte = text[2700];
-        text[2700] = if mutated_byte == b'0' { b'9' } else { b'0' };
+        let text = load(T3_ENUM_GROUP_B64);
+        let mut fields = fields_of(&text);
+        let original = fields[49].to_string();
+        let mutated = if original.contains('0') {
+            original.replacen('0', "1", 1)
+        } else {
+            original.replacen('1', "0", 1)
+        };
+        fields[49] = &mutated;
         assert_eq!(
-            parse(&text),
-            Err(ConfigurationPropertiesEvidenceError::UnprovenFieldMismatch { field: 46 })
+            parse_configuration_properties_evidenced_default_block(&fields),
+            Err(ConfigurationPropertiesEvidenceError::UnprovenFieldMismatch { field: 49 })
         );
     }
 
