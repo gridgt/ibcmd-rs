@@ -334,8 +334,15 @@ fn hunks(rows: &[Row]) -> Vec<Hunk> {
         let end = index;
         let mut start = start;
         let one_sided = rows[start..end].iter().all(Row::one_sided);
-        if one_sided && end == rows.len() && start > 0 {
-            // The previous row is common (a non-equal row would be in the run).
+        // The previous row is common (a non-equal row would be in the run).
+        // The platform absorbs it only when it carries text: a blank last
+        // common line stays outside the appended/deleted block.
+        let previous_blank = start > 0
+            && rows[start - 1]
+                .left
+                .as_deref()
+                .is_some_and(|line| line.trim_end_matches('\n').is_empty());
+        if one_sided && end == rows.len() && start > 0 && !previous_blank {
             start -= 1;
         }
         let left = rows[start..end]
@@ -485,7 +492,12 @@ pub fn help_lines(bytes: Option<&[u8]>) -> Vec<String> {
 }
 
 fn quote(line: &str) -> String {
-    format!("\"{}\"", line.trim_end_matches('\n'))
+    // The platform prints a tab as the middle dot, so indentation survives a
+    // text report without depending on tab stops.
+    format!(
+        "\"{}\"",
+        line.trim_end_matches('\n').replace('\t', "\u{00b7}")
+    )
 }
 
 /// The report lines of a diff, without indentation.
@@ -530,6 +542,7 @@ pub fn render(diff: &TextDiff, texts: &Texts) -> Vec<String> {
 mod tests {
     use super::*;
     use crate::text::{MAIN_VS_FILE_TEXTS, Texts};
+    use crate::values::Language;
 
     fn text(lines: &[&str]) -> Vec<u8> {
         format!("\u{feff}{}", lines.join("\r\n")).into_bytes()
@@ -802,6 +815,7 @@ mod tests {
     #[test]
     fn texts_without_side_names_still_render() {
         let static_texts = Texts {
+            language: Language::Russian,
             configuration: "",
             object_changed: "",
             order_changed: "",
@@ -823,6 +837,10 @@ mod tests {
             record_set_module: "",
             value_manager_module: "",
             command_module: "",
+            ordinary_application_module: "",
+            managed_application_module: "",
+            external_connection_module: "",
+            session_module: "",
             module: "",
             additional_indexes: "",
             picture: "",

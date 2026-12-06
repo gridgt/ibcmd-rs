@@ -42,6 +42,8 @@ pub fn compile(object: &ObjectXml<'_>, context: &DescriptorContext) -> Result<Br
 /// the oldest shape to the newest.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum ConfigurationShape {
+    /// `{66,...}`: 59 fields, the older supply layout.
+    V66,
     /// `{67,...}`: 60 fields.
     V67,
     /// `{68,...}`: 61 fields.
@@ -64,6 +66,7 @@ impl ConfigurationShape {
 
     fn tag(self) -> i64 {
         match self {
+            Self::V66 => 66,
             Self::V67 => 67,
             Self::V68 => 68,
             Self::V76 => 76,
@@ -1023,7 +1026,7 @@ fn properties_tuple(
         share_request_types(p)?,
     ];
     match shape {
-        ConfigurationShape::V67 => {}
+        ConfigurationShape::V66 | ConfigurationShape::V67 => {}
         ConfigurationShape::V68 => fields.push(enum_of(
             p,
             "BinaryDataBlockStorageUseMode",
@@ -1466,7 +1469,14 @@ fn permission_flags(
     descriptions: &BTreeMap<u32, &Brace>,
     shape: ConfigurationShape,
 ) -> Brace {
-    let ids = (1..=38u32)
+    // The older `{66}` layout stops at id 34 (the later capability ids 35..38
+    // are absent there even though the functionality table already lists them).
+    let last = if shape == ConfigurationShape::V66 {
+        34
+    } else {
+        38
+    };
+    let ids = (1..=last)
         .filter(|id| !matches!(id, 4))
         // 15 is a V76 capability, printed only when the configuration
         // actually sets it (the 8.5 sample and the 8.3.27 corpus both omit

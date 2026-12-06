@@ -15,6 +15,13 @@ use std::sync::LazyLock;
 
 use serde::Deserialize;
 
+/// The report language of the vocabulary lookup.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Language {
+    Russian,
+    English,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Form {
     /// A presentation without `Значение:`: a reference, an enumeration, a
@@ -62,6 +69,8 @@ impl Presentation {
 /// `openspec/changes/add-config-compare-report/evidence/matrix`; the key is
 /// never an object kind or a test case.
 const ENUM_PRESENTATIONS: &str = include_str!("../data/enum-presentations.json");
+/// The same vocabulary in the platform's English report language.
+const ENUM_PRESENTATIONS_EN: &str = include_str!("../data/enum-presentations-en.json");
 /// EventSubscription's event names are a closed platform vocabulary.
 const EVENT_PRESENTATIONS: &str = include_str!("../data/event-presentations.json");
 /// The measured form of a property's value (`Значение:` or bare, quotes or
@@ -79,6 +88,12 @@ struct Vocabulary {
 static ENUMS: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
     serde_json::from_str::<Vocabulary>(ENUM_PRESENTATIONS)
         .expect("the bundled enumeration vocabulary is valid JSON")
+        .entries
+});
+
+static ENUMS_EN: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
+    serde_json::from_str::<Vocabulary>(ENUM_PRESENTATIONS_EN)
+        .expect("the bundled English enumeration vocabulary is valid JSON")
         .entries
 });
 
@@ -128,8 +143,12 @@ fn property_form(owner: &str, tag: &str) -> Option<&'static str> {
     FORMS.get(&format!("{owner}|{tag}")).map(String::as_str)
 }
 
-fn enum_presentation(tag: &str, token: &str) -> Option<&'static str> {
-    ENUMS.get(&format!("{tag}|{token}")).map(String::as_str)
+fn enum_presentation(tag: &str, token: &str, language: Language) -> Option<&'static str> {
+    let table = match language {
+        Language::Russian => &*ENUMS,
+        Language::English => &*ENUMS_EN,
+    };
+    table.get(&format!("{tag}|{token}")).map(String::as_str)
 }
 
 pub fn event_presentation(token: &str) -> Option<&'static str> {
@@ -277,11 +296,11 @@ fn is_bare_token(value: &str) -> bool {
             .all(|ch| ch.is_ascii_alphanumeric() || ch == '_')
 }
 
-fn presentation_text(value: &str, tag: &str) -> String {
+fn presentation_text(value: &str, tag: &str, language: Language) -> String {
     if value.starts_with('<') && (value.contains("<xr:Ref>") || value.contains("<xr:Value>")) {
         return reference_value(value).text;
     }
-    if let Some(presentation) = enum_presentation(tag, value) {
+    if let Some(presentation) = enum_presentation(tag, value, language) {
         return presentation.to_owned();
     }
     if value.contains('.')
@@ -302,7 +321,35 @@ fn prefixed_owner(owner: &str) -> bool {
     matches!(owner, "CommonAttribute" | "Constant")
 }
 
-pub fn render(raw: &str, owner: &str, tag: &str) -> Presentation {
+fn invalid_value(language: Language) -> &'static str {
+    match language {
+        Language::Russian => "Ошибочное значение",
+        Language::English => "Erroneous value",
+    }
+}
+
+fn no_picture(language: Language) -> &'static str {
+    match language {
+        Language::Russian => "Нет картинки",
+        Language::English => "No picture",
+    }
+}
+
+fn empty_value(language: Language) -> &'static str {
+    match language {
+        Language::Russian => "Пустое значение",
+        Language::English => "Empty value",
+    }
+}
+
+pub fn render(raw: &str, owner: &str, tag: &str, language: Language) -> Presentation {
+    // A standard attribute's own properties share the forms of an ordinary
+    // attribute; the report's own vocabulary keeps their names separately.
+    let owner = if owner == "StandardAttribute" {
+        "Attribute"
+    } else {
+        owner
+    };
     let value = raw.trim();
     // A preformatted line (the common-attribute fill value carries its own
     // `Значение:` prefix and quotes); print it exactly as measured.
@@ -343,7 +390,7 @@ pub fn render(raw: &str, owner: &str, tag: &str) -> Presentation {
             Form::Bare
         };
         if value.is_empty() {
-            return Presentation::new(form, "Ошибочное значение");
+            return Presentation::new(form, invalid_value(language));
         }
         if is_number(value) {
             return Presentation::new(Form::Prefixed, value);
@@ -362,9 +409,9 @@ pub fn render(raw: &str, owner: &str, tag: &str) -> Presentation {
     if tag == "FillValue" {
         if value.is_empty() {
             return if owner == "CommonAttribute" {
-                Presentation::new(Form::Prefixed, "Ошибочное значение")
+                Presentation::new(Form::Prefixed, invalid_value(language))
             } else {
-                Presentation::new(Form::Bare, "Ошибочное значение")
+                Presentation::new(Form::Bare, invalid_value(language))
             };
         }
         if is_number(value) {
@@ -414,7 +461,7 @@ pub fn render(raw: &str, owner: &str, tag: &str) -> Presentation {
     }
     if value.is_empty() {
         if tag == "Picture" {
-            return Presentation::new(Form::Bare, "Нет картинки");
+            return Presentation::new(Form::Bare, no_picture(language));
         }
         if is_localizable_tag(tag) {
             return Presentation::new(Form::Empty, "");
@@ -422,7 +469,7 @@ pub fn render(raw: &str, owner: &str, tag: &str) -> Presentation {
         return match property_form(owner, tag) {
             // A reference/enumeration property with no value is a presentation,
             // not an empty quoted string.
-            Some("bare") => Presentation::new(Form::Bare, "Пустое значение"),
+            Some("bare") => Presentation::new(Form::Bare, empty_value(language)),
             Some("prefixed") => Presentation::new(Form::Empty, ""),
             Some("localized") => Presentation::new(Form::Nothing, ""),
             _ => Presentation::new(Form::Quoted, ""),
@@ -487,14 +534,16 @@ pub fn render(raw: &str, owner: &str, tag: &str) -> Presentation {
     }
     if let Some(form) = property_form(owner, tag) {
         return match form {
-            "bare" => Presentation::new(Form::Bare, presentation_text(value, tag)),
-            "prefixed" => Presentation::new(Form::Prefixed, presentation_text(value, tag)),
+            "bare" => Presentation::new(Form::Bare, presentation_text(value, tag, language)),
+            "prefixed" => {
+                Presentation::new(Form::Prefixed, presentation_text(value, tag, language))
+            }
             "quoted" => Presentation::new(Form::Quoted, value),
             "localized" => Presentation::new(Form::Localized, value),
             _ => Presentation::new(Form::Quoted, value),
         };
     }
-    if let Some(presentation) = enum_presentation(tag, value) {
+    if let Some(presentation) = enum_presentation(tag, value, language) {
         return Presentation::new(Form::Bare, presentation);
     }
     if is_number(value) {
@@ -516,11 +565,11 @@ mod tests {
     #[test]
     fn a_string_is_quoted_and_a_number_is_prefixed() {
         assert_eq!(
-            render("changed", "Catalog", "Comment"),
+            render("changed", "Catalog", "Comment", Language::Russian),
             Presentation::new(Form::Quoted, "changed")
         );
         assert_eq!(
-            render("20", "Catalog", "Length"),
+            render("20", "Catalog", "Length", Language::Russian),
             Presentation::new(Form::Prefixed, "20")
         );
     }
@@ -528,11 +577,16 @@ mod tests {
     #[test]
     fn a_boolean_is_classified_not_baked() {
         assert_eq!(
-            render("true", "Catalog", "QuickChoice"),
+            render("true", "Catalog", "QuickChoice", Language::Russian),
             Presentation::new(Form::Boolean(true), "")
         );
         assert_eq!(
-            render("false", "Attribute", "FillFromFillingValue"),
+            render(
+                "false",
+                "Attribute",
+                "FillFromFillingValue",
+                Language::Russian
+            ),
             Presentation::new(Form::Boolean(false), "")
         );
     }
@@ -540,13 +594,18 @@ mod tests {
     #[test]
     fn an_enumeration_uses_the_property_vocabulary() {
         assert_eq!(
-            render("DontUse", "Catalog", "FullTextSearch"),
+            render("DontUse", "Catalog", "FullTextSearch", Language::Russian),
             Presentation::new(Form::Bare, "Не использовать")
         );
         // An unmeasured member keeps the bare form instead of becoming a
         // quoted string.
         assert_eq!(
-            render("SomeNewMode", "Catalog", "FullTextSearch"),
+            render(
+                "SomeNewMode",
+                "Catalog",
+                "FullTextSearch",
+                Language::Russian
+            ),
             Presentation::new(Form::Bare, "SomeNewMode")
         );
     }
@@ -554,14 +613,20 @@ mod tests {
     #[test]
     fn a_reference_is_its_presentation_not_xml() {
         assert_eq!(
-            render("<xr:Ref>CommonForm.Форма</xr:Ref>", "Catalog", "ChoiceForm"),
+            render(
+                "<xr:Ref>CommonForm.Форма</xr:Ref>",
+                "Catalog",
+                "ChoiceForm",
+                Language::Russian
+            ),
             Presentation::new(Form::Bare, "Форма")
         );
         assert_eq!(
             render(
                 "Enum.Перечисление.EnumValue.Значение",
                 "Catalog",
-                "FillValue"
+                "FillValue",
+                Language::Russian,
             ),
             Presentation::new(Form::Bare, "ПеречислениеСсылка.Перечисление.Значение")
         );
@@ -570,18 +635,19 @@ mod tests {
     #[test]
     fn an_empty_or_structured_value_is_not_a_quoted_string() {
         assert_eq!(
-            render("", "Catalog", "Comment"),
+            render("", "Catalog", "Comment", Language::Russian),
             Presentation::new(Form::Quoted, "")
         );
         assert_eq!(
-            render("", "Catalog", "ObjectPresentation"),
+            render("", "Catalog", "ObjectPresentation", Language::Russian),
             Presentation::new(Form::Empty, "")
         );
         assert_eq!(
             render(
                 "<xr:DataPath>Catalog.X</xr:DataPath>",
                 "Catalog",
-                "LinkByType"
+                "LinkByType",
+                Language::Russian,
             ),
             Presentation::new(Form::Nothing, "")
         );

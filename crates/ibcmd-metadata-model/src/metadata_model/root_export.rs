@@ -186,6 +186,7 @@ fn read_row(row: &Brace) -> Result<RootRow<'_>> {
     }
     let tuple = tuple.ok_or_else(|| anyhow!("the Configuration row has no properties"))?;
     let shape = match (atom(item(tuple, 0)?)?, tuple.len()) {
+        ("66", 59) => ConfigurationShape::V66,
         ("67", 60) => ConfigurationShape::V67,
         ("68", 61) => ConfigurationShape::V68,
         ("76", 77) => ConfigurationShape::V76,
@@ -298,6 +299,31 @@ fn v76_defaults_of_8_3(tuple: &[Brace]) -> Result<bool> {
         ("0", "1") => Ok(false),
         (a, b) => bail!("Configuration fields 67, 68 hold {a}, {b}; no known configuration does"),
     }
+}
+
+/// A bucket map the compiler writes: checked as key -> value pairs, ignoring
+/// bucket order. Some layouts leave the `Undefined` (`{"U"}`) row out.
+fn expect_map(tuple: &[Brace], index: usize, expected: &Brace, drop_undefined: bool) -> Result<()> {
+    fn buckets(items: &[Brace], drop_undefined: bool) -> Result<BTreeMap<String, String>> {
+        let mut map = BTreeMap::new();
+        for entry in items.iter().skip(1) {
+            let pair = list(entry)?;
+            let key = serialize(item(pair, 0)?).replace("\r\n", "");
+            if drop_undefined && key == "{\"U\"}" {
+                continue;
+            }
+            map.insert(key, serialize(item(pair, 1)?).replace("\r\n", ""));
+        }
+        Ok(map)
+    }
+    let found = buckets(list(item(tuple, index)?)?, drop_undefined)?;
+    let want = buckets(list(expected)?, drop_undefined)?;
+    if found != want {
+        bail!(
+            "Configuration field {index} holds a permission map the mobile functionality table does not imply"
+        );
+    }
+    Ok(())
 }
 
 /// A field the compiler writes as a constant: checked, not decoded.
@@ -524,6 +550,7 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
         expect(t, index, expected)?;
     }
     match shape {
+        ConfigurationShape::V66 => {}
         ConfigurationShape::V67 => {}
         ConfigurationShape::V68 => {}
         ConfigurationShape::V76 => {
@@ -556,13 +583,18 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     // `ConfigurationExtensionCompatibilityMode`.
     let compat_26 = packed(t, 26)?;
     let compat_43 = packed(t, 43)?;
+    // The 59-field `{66}` supply layout keeps the configuration's
+    // compatibility in field 26 and the saving platform's edition in field 43
+    // (2 and 80307 in the ir supply, dumped by 8.3.27 as 8.2.13 and 8.3.27),
+    // so the two fields are not expected to agree there.
+    let older_v66 = shape == ConfigurationShape::V66;
     let staged = compat_43 > compat_26
         && shape == ConfigurationShape::V68
         && own_shape == ConfigurationShape::V68;
     // An 8.5.1 tree saved from XML 2.21 keeps the configuration's own
     // compatibility in field 26 and the platform edition in 43.
     let split_v76 = shape == ConfigurationShape::V76;
-    if compat_26 != compat_43 && !staged && !split_v76 {
+    if compat_26 != compat_43 && !staged && !split_v76 && !older_v66 {
         bail!(
             "Configuration fields 26 and 43 hold {compat_26} and {compat_43}; no corpus shows which one the platform prints"
         );
@@ -578,9 +610,7 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     // an older tuple, an ordinary V76, and the staged V68 row (a filled 2.20
     // tree with 80327 in 26 and 80501 in 43 exports Version8_3_27 from the
     // 8.3.27 platform, i.e. the reader's edition).
-    let extension_compatibility = if shape < own_shape
-        || shape == ConfigurationShape::V76
-        || staged
+    let extension_compatibility = if shape < own_shape || shape == ConfigurationShape::V76 || staged
     {
         // Ordinary V76 at stored 80327/80327 still prints 80501 when read
         // by 8.5 (native 8.5.1.1529). The reader edition is independent of
@@ -630,15 +660,23 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
 
     // Mobile functionalities, and the permission fields derived from them.
     let table = list(item(t, 53)?)?;
-    if atom(item(table, 0)?)? != "2" {
-        bail!("the mobile functionality table does not open with 2");
+    // The older `{66}` layout opens the table with `1`; the newer layouts
+    // open it with `2`. The pair count follows.
+    let table_head = atom(item(table, 0)?)?;
+    if !matches!(table_head, "1" | "2") {
+        bail!("the mobile functionality table opens with {table_head}");
     }
     let pairs = number(item(table, 1)?)? as usize;
-    let expected_pairs = match shape {
-        ConfigurationShape::V67 => FUNCTIONALITIES.len() - 1,
-        _ => FUNCTIONALITIES.len(),
+    // Old supplies wrote the table before the last capability existed, so the
+    // `{66}` layout may hold either the full list or all but the last entry.
+    let pairs_ok = match shape {
+        ConfigurationShape::V66 => {
+            pairs == FUNCTIONALITIES.len() || pairs == FUNCTIONALITIES.len() - 1
+        }
+        ConfigurationShape::V67 => pairs == FUNCTIONALITIES.len() - 1,
+        _ => pairs == FUNCTIONALITIES.len(),
     };
-    if pairs != expected_pairs || table.len() < 2 + pairs + 1 {
+    if !pairs_ok || table.len() < 2 + pairs + 1 {
         bail!(
             "the mobile functionality table holds {pairs} pairs in {} members",
             table.len()
@@ -664,7 +702,7 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
         .get(tail_start..)
         .ok_or_else(|| anyhow!("missing mobile tail"))?;
     let mut messages = Vec::new();
-    if shape == ConfigurationShape::V67 {
+    if matches!(shape, ConfigurationShape::V66 | ConfigurationShape::V67) {
         let [flag] = tail else {
             bail!("legacy mobile tail has extra members");
         };
@@ -722,9 +760,14 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
             legacy_permissions.insert(legacy);
         }
     }
-    let expected_40 =
-        serialize(&permission_table(&permissions, used.contains(&40))).replace("\r\n", "");
-    expect(t, 40, &expected_40)?;
+    let expected_40 = permission_table(&permissions, used.contains(&40));
+    if shape == ConfigurationShape::V66 {
+        // The older supply layout stores its own bucket order and leaves the
+        // `Undefined` row out; the key -> flag map is the same.
+        expect_map(t, 40, &expected_40, true)?;
+    } else {
+        expect(t, 40, &serialize(&expected_40).replace("\r\n", ""))?;
+    }
     let descriptions = messages
         .iter()
         .map(|(id, _, description)| {
@@ -763,8 +806,9 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
         );
     }
 
-    // Incoming share request types.
-    let share = list(item(t, 59)?)?;
+    // Incoming share request types. The older `{66}` shape has no field 59.
+    let share_default = Brace::list(vec![Brace::atom(0)]);
+    let share = list(t.get(59).unwrap_or(&share_default))?;
     let share_count = number(item(share, 0)?)? as usize;
     if share.len() != 1 + share_count {
         bail!(
@@ -1090,11 +1134,11 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     // `DataLockControlMode` (the 8.3.27 native export of a filled 2.20 tree
     // and the 8.5.1 export agree).
     let mut binary_data = Vec::new();
-    if t.len() > 60 {
+    if t.len() > 57 {
         if atom(item(t, 57)?)? == "1" {
             binary_data.push(leaf("BinaryDataStorageMode", "Use"));
         }
-        if atom(item(t, 60)?)? == "0" {
+        if t.len() > 60 && atom(item(t, 60)?)? == "0" {
             binary_data.push(leaf("BinaryDataBlockStorageUseMode", "Use"));
         }
     }

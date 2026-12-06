@@ -8,6 +8,7 @@ use ibcmd_apply_check::apply_check::{Change, ChangeOp, Element, ObjectDiff, Obje
 use serde::{Deserialize, Serialize};
 
 use crate::labels::Labels;
+use crate::values::Language;
 use crate::values::{event_presentation, is_localizable_tag};
 
 /// The platform's Russian names and defaults of the mobile application
@@ -306,24 +307,42 @@ fn first_type(element: Option<&Element>) -> Option<&str> {
 /// The platform's `Значение:` line for a common attribute's fill value. The
 /// value is invalid (`Ошибочное значение`) when nil or when the attribute's
 /// type cannot hold an empty value; an empty string keeps its `""` literal.
-fn fill_value_display(element: Option<&Element>, type_name: Option<&str>) -> String {
+fn value_prefix(language: Language) -> &'static str {
+    match language {
+        Language::Russian => "Значение",
+        Language::English => "Value",
+    }
+}
+
+fn invalid_value(language: Language) -> &'static str {
+    match language {
+        Language::Russian => "Ошибочное значение",
+        Language::English => "Erroneous value",
+    }
+}
+
+fn fill_value_display(
+    element: Option<&Element>,
+    type_name: Option<&str>,
+    language: Language,
+) -> String {
     let Some(element) = element.and_then(|element| element.path(&["Properties", "FillValue"]))
     else {
-        return "Значение: Ошибочное значение".to_owned();
+        return format!("{}: {}", value_prefix(language), invalid_value(language));
     };
     if element.is_nil() {
-        return "Значение: Ошибочное значение".to_owned();
+        return format!("{}: {}", value_prefix(language), invalid_value(language));
     }
     let text = element.text.trim();
     if text.is_empty() {
         return if type_name == Some("xs:string") {
-            "Значение: \"\"".to_owned()
+            format!("{}: \"\"", value_prefix(language))
         } else {
-            "Значение: Ошибочное значение".to_owned()
+            format!("{}: {}", value_prefix(language), invalid_value(language))
         };
     }
-    let presentation = crate::values::render(text, "CommonAttribute", "FillValue");
-    format!("Значение: {}", presentation.text)
+    let presentation = crate::values::render(text, "CommonAttribute", "FillValue", language);
+    format!("{}: {}", value_prefix(language), presentation.text)
 }
 
 fn element_at_path<'a>(
@@ -422,11 +441,11 @@ fn type_node(
     // (`Число(10, 0)`, `Дата(Дата)`) — on every kind, not just a constant.
     let old = before
         .and_then(|element| element.path(&["Properties", structured]))
-        .map(|element| type_variants(element, false, false))
+        .map(|element| type_variants(element, false, false, labels.language()))
         .unwrap_or_default();
     let new = after
         .and_then(|element| element.path(&["Properties", structured]))
-        .map(|element| type_variants(element, true, true))
+        .map(|element| type_variants(element, true, true, labels.language()))
         .unwrap_or_default();
     let mut variants = Vec::new();
     for name in &old {
@@ -465,7 +484,12 @@ fn type_node(
     })
 }
 
-fn type_variants(element: &Element, show_qualifiers: bool, show_date: bool) -> Vec<String> {
+fn type_variants(
+    element: &Element,
+    show_qualifiers: bool,
+    show_date: bool,
+    language: Language,
+) -> Vec<String> {
     let qualifiers = element.child("NumberQualifiers");
     let date_qualifiers = element.child("DateQualifiers");
     let sole_type = element.children_named("Type").count() <= 1;
@@ -479,6 +503,7 @@ fn type_variants(element: &Element, show_qualifiers: bool, show_date: bool) -> V
             date_qualifiers,
             show_qualifiers,
             show_date,
+            language,
         );
         if !out.contains(&name) {
             out.push(name);
@@ -491,6 +516,7 @@ fn type_variants(element: &Element, show_qualifiers: bool, show_date: bool) -> V
             date_qualifiers,
             show_qualifiers,
             show_date,
+            language,
         ));
     }
     out
@@ -502,6 +528,7 @@ fn type_name(
     date_qualifiers: Option<&Element>,
     show_qualifiers: bool,
     show_date: bool,
+    language: Language,
 ) -> String {
     let raw = raw.trim();
     if let Some(reference) = raw.strip_prefix("cfg:") {
@@ -532,8 +559,20 @@ fn type_name(
                 return "Дата".to_owned();
             }
             match date_qualifiers.and_then(|value| value.child_text("DateFractions")) {
-                Some("Date") => "Дата(Дата)".to_owned(),
-                Some("DateTime") => "Дата(ДатаВремя)".to_owned(),
+                Some("Date") => {
+                    if language == Language::English {
+                        "Дата(Date)".to_owned()
+                    } else {
+                        "Дата(Дата)".to_owned()
+                    }
+                }
+                Some("DateTime") => {
+                    if language == Language::English {
+                        "Дата(DateTime)".to_owned()
+                    } else {
+                        "Дата(ДатаВремя)".to_owned()
+                    }
+                }
                 Some(fraction) => format!("Дата({fraction})"),
                 None => "Дата".to_owned(),
             }
@@ -634,7 +673,7 @@ fn choice_parameters(element: Option<&Element>) -> String {
         .join(", ")
 }
 
-fn use_purposes(element: Option<&Element>, object_kind: &str) -> String {
+fn use_purposes(element: Option<&Element>, object_kind: &str, language: Language) -> String {
     let Some(element) = element.and_then(|element| element.path(&["Properties", "UsePurposes"]))
     else {
         return String::new();
@@ -644,8 +683,14 @@ fn use_purposes(element: Option<&Element>, object_kind: &str) -> String {
         .iter()
         .filter(|child| child.name == "Value")
         .map(|child| match child.text.trim() {
-            "PlatformApplication" => "Приложение для платформы",
-            "MobilePlatformApplication" => "Приложение для мобильной платформы",
+            "PlatformApplication" => match language {
+                Language::Russian => "Приложение для платформы",
+                Language::English => "PC application",
+            },
+            "MobilePlatformApplication" => match language {
+                Language::Russian => "Приложение для мобильной платформы",
+                Language::English => "Mobile platform application",
+            },
             other => other,
         })
         .filter(|name| !name.is_empty())
@@ -1092,8 +1137,8 @@ fn properties_of(
                 .is_some_and(|segment| segment.name.starts_with('@'))
     });
     if has_type_group && object_kind == "CommonAttribute" && !fill_value_changed {
-        let old = fill_value_display(before, first_type(before));
-        let new = fill_value_display(after, first_type(after));
+        let old = fill_value_display(before, first_type(before), labels.language());
+        let new = fill_value_display(after, first_type(after), labels.language());
         if old != new {
             let name = labels.property(object_kind, "FillValue").to_owned();
             nodes.push(PropertyNode {
@@ -1260,9 +1305,9 @@ fn properties_of(
                 }
                 "StandardTabularSection" => {
                     let name = segment.label.clone().unwrap_or_default();
-                    let label = labels.property(&owner, &name).to_owned();
+                    let label = labels.standard_attribute(&owner, &name).to_owned();
                     path.push((name, label));
-                    owner = "Attribute".to_owned();
+                    owner = "StandardAttribute".to_owned();
                     inside_standard_tabular_section = true;
                 }
                 "StandardAttributes" => {
@@ -1270,22 +1315,22 @@ fn properties_of(
                         let label = labels.property(&owner, "StandardAttributes").to_owned();
                         path.push(("StandardAttributes".to_owned(), label));
                     }
-                    owner = "Attribute".to_owned();
+                    owner = "StandardAttribute".to_owned();
                 }
                 "StandardAttribute" => {
                     let name = segment.label.clone().unwrap_or_default();
-                    let specific = labels.property(object_kind, &name);
+                    let specific = labels.standard_attribute(object_kind, &name);
                     let label = if specific != name {
                         specific
                     } else if inside_standard_tabular_section {
-                        let section = labels.property("StandardTabularSection", &name);
+                        let section = labels.standard_attribute("StandardTabularSection", &name);
                         if section != name {
                             section
                         } else {
-                            labels.property("Attribute", &name)
+                            labels.standard_attribute("Attribute", &name)
                         }
                     } else {
-                        labels.property("Attribute", &name)
+                        labels.standard_attribute("Attribute", &name)
                     }
                     .to_owned();
                     path.push((name, label));
@@ -1320,8 +1365,8 @@ fn properties_of(
             )
         } else if tag == "UsePurposes" {
             (
-                Some(use_purposes(before, object_kind)),
-                Some(use_purposes(after, object_kind)),
+                Some(use_purposes(before, object_kind, labels.language())),
+                Some(use_purposes(after, object_kind, labels.language())),
             )
         } else if localized {
             (
@@ -1502,6 +1547,21 @@ pub fn attach_body_property(
     }
 }
 
+/// The configuration's own name from its root XML (`Configuration/Properties/Name`).
+fn configuration_name(diff: &TreeDiff) -> Option<String> {
+    let object = diff
+        .objects
+        .iter()
+        .find(|object| object.kind == "Configuration")?;
+    let element = object
+        .before_element
+        .as_ref()
+        .or(object.after_element.as_ref())?;
+    let name = element.path(&["Properties", "Name"])?;
+    let name = name.text.trim();
+    (!name.is_empty()).then(|| name.to_owned())
+}
+
 pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
     let mut entries = diff.objects.iter().collect::<Vec<&ObjectDiff>>();
     entries.sort_by_key(|object| pairs(&object.name).len());
@@ -1510,12 +1570,14 @@ pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
     for object in entries {
         let pairs = pairs(&object.name);
         let (kind, name, full) = if let Some((kind, name)) = pairs.last().copied() {
-            (kind, name, object.name.clone())
+            (kind, name.to_owned(), object.name.clone())
         } else if object.kind == "Configuration" {
             // The root descriptor has no `Kind.Name` in its file name; the
-            // platform prints it as `Конфигурация.Конфигурация`.
-            let root = labels.kind("Configuration");
-            ("Configuration", root, format!("Configuration.{root}"))
+            // platform prints `Конфигурация.<configuration name>`.
+            let root =
+                configuration_name(diff).unwrap_or_else(|| labels.kind("Configuration").to_owned());
+            let full = format!("Configuration.{root}");
+            ("Configuration", root, full)
         } else {
             continue;
         };
@@ -1559,10 +1621,11 @@ pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
             .position(|kind| labels.kind(kind) == node.kind)
             .unwrap_or(usize::MAX - 1)
     });
-    let root = labels.kind("Configuration").to_owned();
+    let root_kind = labels.kind("Configuration").to_owned();
+    let root_name = configuration_name(diff).unwrap_or_else(|| root_kind.clone());
     Report {
         objects: roots,
-        root: Some((root.clone(), root)),
+        root: Some((root_kind, root_name)),
         unreadable: diff.unreadable.clone(),
         bodies: Vec::new(),
     }

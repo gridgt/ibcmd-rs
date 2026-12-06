@@ -2,13 +2,89 @@
 //! property of an object or of an attribute (an ordinary attribute, a
 //! standard attribute or a dimension — one class for the platform).
 
+use std::collections::HashMap;
+use std::sync::LazyLock;
+
+use serde::Deserialize;
+
 /// The names the report prints for XML elements.
 pub trait Labels {
     fn kind<'a>(&self, tag: &'a str) -> &'a str;
     fn property<'a>(&self, owner: &str, tag: &'a str) -> &'a str;
+    /// The name of a standard attribute. The platform keeps it in the
+    /// configuration language even in an English report.
+    fn standard_attribute<'a>(&self, object_kind: &str, tag: &'a str) -> &'a str {
+        self.property(object_kind, tag)
+    }
+
+    /// The vocabulary language of the report.
+    fn language(&self) -> crate::values::Language {
+        crate::values::Language::Russian
+    }
 }
 
 pub struct Russian;
+
+/// The platform's English property names. The configuration's own kind names
+/// stay in its language, as the platform keeps them.
+pub struct English;
+
+const PROPERTY_LABELS_EN: &str = include_str!("../data/property-labels-en.json");
+const PROPERTY_NAMES_EN: &str = include_str!("../data/property-names-en.json");
+
+#[derive(Deserialize)]
+struct Vocabulary {
+    entries: HashMap<String, String>,
+}
+
+static PROPERTIES_EN: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
+    serde_json::from_str::<Vocabulary>(PROPERTY_LABELS_EN)
+        .expect("the bundled English property vocabulary is valid JSON")
+        .entries
+});
+
+static NAMES_EN: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
+    serde_json::from_str::<Vocabulary>(PROPERTY_NAMES_EN)
+        .expect("the bundled English name vocabulary is valid JSON")
+        .entries
+});
+
+impl Labels for English {
+    fn kind<'a>(&self, tag: &'a str) -> &'a str {
+        Russian.kind(tag)
+    }
+
+    fn property<'a>(&self, owner: &str, tag: &'a str) -> &'a str {
+        // Standard attributes and their own properties keep the configuration
+        // language: the platform's English report prints them as measured in
+        // the Russian report.
+        if owner == "StandardAttribute" {
+            return Russian.property("Attribute", tag);
+        }
+        if tag == "StandardAttributes" {
+            return "Standard attributes";
+        }
+        if tag == "StandardTabularSections" {
+            return "Standard tabular sections";
+        }
+        let key = format!("{owner}|{tag}");
+        if let Some(name) = PROPERTIES_EN.get(&key) {
+            return name.as_str();
+        }
+        if let Some(name) = NAMES_EN.get(tag) {
+            return name.as_str();
+        }
+        Russian.property(owner, tag)
+    }
+
+    fn standard_attribute<'a>(&self, object_kind: &str, tag: &'a str) -> &'a str {
+        Russian.property(object_kind, tag)
+    }
+
+    fn language(&self) -> crate::values::Language {
+        crate::values::Language::English
+    }
+}
 
 /// The owner class, the XML property name and the printed name. Measured on
 /// every proven kind (`openspec/changes/add-config-compare-report/evidence/`).
@@ -1292,6 +1368,11 @@ impl Labels for Russian {
     }
 
     fn property<'a>(&self, owner: &str, tag: &'a str) -> &'a str {
+        let owner = if owner == "StandardAttribute" {
+            "Attribute"
+        } else {
+            owner
+        };
         PROPERTIES
             .iter()
             .find_map(|(class, name, label)| (*class == owner && *name == tag).then_some(*label))

@@ -54,10 +54,18 @@ pub(crate) struct Header {
 
 pub(crate) fn header(node: &Brace) -> Result<Header> {
     let items = list(node)?;
-    if atom(item(items, 0)?)? != "3" || items.len() != 9 {
+    // The header's first five items are stable across the platform's
+    // versions and object kinds: version, identity, name, synonym, comment.
+    // The tail after the comment varies (older supplies write shorter rows
+    // with extra UUIDs), so it is not part of the header's identity.
+    let version = atom(item(items, 0)?)?;
+    if !matches!(version, "2" | "3") || items.len() < 5 {
         bail!("not an md header: {}", short(node));
     }
     let identity = list(item(items, 1)?)?;
+    if identity.len() < 3 {
+        bail!("not an md header: {}", short(node));
+    }
     Ok(Header {
         uuid: atom(item(identity, 2)?)?.to_string(),
         name: string(item(items, 2)?)?.to_string(),

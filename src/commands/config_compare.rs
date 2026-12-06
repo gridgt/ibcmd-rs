@@ -22,9 +22,9 @@ use ibcmd_cf::archive::decode_packed_archive;
 use ibcmd_config_compare::body_text;
 use ibcmd_config_compare::text::{ReportType, Texts};
 use ibcmd_config_compare::{
-    BodyNode, BodyTextInfo, ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, Inline, MAIN_VS_FILE_TEXTS,
-    Property, PropertyNode, RUSSIAN_TEXTS, Report, Russian, Status, attach_body_property,
-    build_report, diff_bodies, render_text,
+    BodyNode, BodyTextInfo, ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, English, Inline, Language,
+    MAIN_VS_FILE_TEXTS, Property, PropertyNode, RUSSIAN_TEXTS, Report, Russian, Status,
+    attach_body_property, build_report, diff_bodies, render_text,
 };
 use ibcmd_core::artifact::StorageProfileId;
 use ibcmd_core::limits::ResourceLimits;
@@ -69,6 +69,17 @@ pub enum ReportTypeArg {
     Brief,
     #[value(name = "Full")]
     Full,
+}
+
+/// Which side names the text report prints. `MainFile` is the platform's
+/// main-configuration-versus-file pairing; `FirstSecond` is its File-versus-File
+/// pairing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+pub enum SidesArg {
+    #[value(name = "main-file")]
+    MainFile,
+    #[value(name = "first-second")]
+    FirstSecond,
 }
 
 /// The platform's `/ReportFormat`, plus this program's JSON extension.
@@ -140,6 +151,9 @@ pub struct ConfigCompareArgs {
     /// Report file. With no file the report goes to stdout.
     #[arg(long = "ReportFile", value_name = "FILE")]
     pub report_file: Option<PathBuf>,
+    /// Side names: `main-file` (default) or `first-second` for two files.
+    #[arg(long = "Sides", value_name = "SIDES")]
+    pub sides: Option<SidesArg>,
     /// Report language: `ru` (default) or `en`.
     #[arg(long = "Language", value_name = "CODE")]
     pub language: Option<String>,
@@ -223,8 +237,44 @@ impl Drop for ScratchDir {
     }
 }
 
-/// The `Ext` files of a `.cf`, by object uuid and path relative to `Ext`.
-fn cf_ext_files(path: &Path) -> Result<BTreeMap<String, BTreeMap<String, Vec<u8>>>> {
+/// The files under the exported tree's root `Ext`, by `Ext`-relative path.
+///
+/// The configuration's own assets (`Ext/ManagedApplicationModule.bsl`, ...)
+/// live there. They are read directly because an older CF may fail to export
+/// `Configuration.xml`: the tree then has no `Configuration` object to hang
+/// those files on, and they would be dropped.
+fn root_ext_files(dir: &Path) -> BTreeMap<String, Vec<u8>> {
+    fn walk(base: &Path, dir: &Path, out: &mut BTreeMap<String, Vec<u8>>) {
+        let Ok(entries) = std::fs::read_dir(dir) else {
+            return;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                walk(base, &path, out);
+            } else if let Ok(relative) = path.strip_prefix(base) {
+                if let Ok(bytes) = std::fs::read(&path) {
+                    out.insert(relative.to_string_lossy().replace('\\', "/"), bytes);
+                }
+            }
+        }
+    }
+    let ext = dir.join("Ext");
+    let mut out = BTreeMap::new();
+    if ext.is_dir() {
+        walk(&ext, &ext, &mut out);
+    }
+    out
+}
+
+/// The `Ext` files of a `.cf`, by object uuid and path relative to `Ext`, plus
+/// the exported tree's root `Ext` files.
+fn cf_ext_files(
+    path: &Path,
+) -> Result<(
+    BTreeMap<String, BTreeMap<String, Vec<u8>>>,
+    BTreeMap<String, Vec<u8>>,
+)> {
     let input = std::fs::metadata(path)
         .with_context(|| format!("failed to read the size of `{}`", path.display()))?;
     let limits = ResourceLimits::for_input_bytes(input.len());
@@ -255,7 +305,7 @@ fn cf_ext_files(path: &Path) -> Result<BTreeMap<String, BTreeMap<String, Vec<u8>
             out.insert(object.uuid.clone(), object.ext.clone());
         }
     }
-    Ok(out)
+    Ok((out, root_ext_files(&dir)))
 }
 
 /// Loads a source; with `bodies` an XML tree reads its `Ext` folders and a
@@ -273,10 +323,25 @@ fn load_with_bodies(
         Source::Tree(root) => read_tree_objects_with(root, true),
         Source::Cf(path) => {
             let mut objects = read_cf_objects(path, options.xml_version)?;
-            let ext = cf_ext_files(path)?;
+            let (ext, root_ext) = cf_ext_files(path)?;
             for object in objects.objects.values_mut() {
                 if let Some(files) = ext.get(&object.uuid) {
                     object.ext = files.clone();
+                }
+            }
+            // The root `Ext` belongs to the configuration. A tree that could
+            // not write `Configuration.xml` has no object carrying those
+            // files, so attach them to the Configuration descriptor here.
+            if !root_ext.is_empty() {
+                for object in objects.objects.values_mut() {
+                    if object.kind == "Configuration" {
+                        for (path, bytes) in &root_ext {
+                            object
+                                .ext
+                                .entry(path.clone())
+                                .or_insert_with(|| bytes.clone());
+                        }
+                    }
                 }
             }
             Ok(objects)
@@ -854,13 +919,23 @@ fn render_flowchart(
 
 /// Adds the rendered body properties to the report.
 fn attach_body_text(report: &mut Report, bodies: &[(BodyNode, PropertyNode)]) {
+    // The configuration's own assets are printed under the root header
+    // `Конфигурация.<name>`, but the body diff keys them by the descriptor's
+    // canonical kind `Configuration`. Resolve that one key to the root node.
+    let configuration_full = report
+        .objects
+        .iter()
+        .map(|node| node.full.clone())
+        .find(|full| full.starts_with("Configuration."));
     for (body, property) in bodies {
-        attach_body_property(
-            report,
-            &body.object,
-            property.clone(),
-            body.role == "Module",
-        );
+        let full = if body.object == "Configuration" {
+            configuration_full
+                .clone()
+                .unwrap_or_else(|| body.object.clone())
+        } else {
+            body.object.clone()
+        };
+        attach_body_property(report, &full, property.clone(), body.role == "Module");
     }
 }
 
@@ -914,7 +989,9 @@ pub fn run(args: &ConfigCompareArgs) -> Result<()> {
     // and a file on the right, whatever the left source is (a tree,
     // a `.cf` or a database). The report labels are the same for
     // all three, so every source pairing renders byte-identically.
-    let (russian, english) = if args.second_configuration_type == ConfigurationType::File {
+    let (russian, english) = if args.sides == Some(SidesArg::FirstSecond) {
+        (&RUSSIAN_TEXTS, &ENGLISH_TEXTS)
+    } else if args.second_configuration_type == ConfigurationType::File {
         (&MAIN_VS_FILE_TEXTS, &ENGLISH_MAIN_VS_FILE_TEXTS)
     } else {
         (&RUSSIAN_TEXTS, &ENGLISH_TEXTS)
@@ -976,7 +1053,12 @@ fn build_for_texts(
     if args.bodies {
         add_body_only_objects(&mut diff, old, new, &body_nodes);
     }
-    let mut report = build_report(&diff, &Russian);
+    let labels: &dyn ibcmd_config_compare::Labels = if texts.language == Language::English {
+        &English
+    } else {
+        &Russian
+    };
+    let mut report = build_report(&diff, labels);
     if args.bodies {
         report.bodies = body_nodes;
         attach_body_text(&mut report, &bodies);

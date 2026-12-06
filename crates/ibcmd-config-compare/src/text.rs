@@ -4,7 +4,7 @@
 use std::fmt::Write;
 
 use crate::report::{Inline, ObjectNode, PropertyNode, Report, Status};
-use crate::values::{self, Form};
+use crate::values::{self, Form, Language};
 
 #[derive(Debug, Clone, Copy)]
 pub enum ReportType {
@@ -15,6 +15,8 @@ pub enum ReportType {
 /// The report's sentences and side names. Another language — or another pair
 /// of configuration types — is another value.
 pub struct Texts {
+    /// The vocabulary language of property names and enum presentations.
+    pub language: Language,
     pub configuration: &'static str,
     pub object_changed: &'static str,
     pub order_changed: &'static str,
@@ -40,6 +42,10 @@ pub struct Texts {
     pub record_set_module: &'static str,
     pub value_manager_module: &'static str,
     pub command_module: &'static str,
+    pub ordinary_application_module: &'static str,
+    pub managed_application_module: &'static str,
+    pub external_connection_module: &'static str,
+    pub session_module: &'static str,
     pub module: &'static str,
     pub additional_indexes: &'static str,
     pub picture: &'static str,
@@ -65,6 +71,10 @@ impl Texts {
             "RecordSetModule" => self.record_set_module,
             "ValueManagerModule" => self.value_manager_module,
             "CommandModule" => self.command_module,
+            "OrdinaryApplicationModule" => self.ordinary_application_module,
+            "ManagedApplicationModule" => self.managed_application_module,
+            "ExternalConnectionModule" => self.external_connection_module,
+            "SessionModule" => self.session_module,
             "Module" => self.module,
             "AdditionalIndexes" => self.additional_indexes,
             "Picture" => self.picture,
@@ -76,6 +86,7 @@ impl Texts {
 
 pub static RUSSIAN_TEXTS: Texts = Texts {
     configuration: "Конфигурация",
+    language: Language::Russian,
     object_changed: "Объект изменен",
     order_changed: "Порядок объекта изменен",
     values_differ: "Различаются значения",
@@ -96,6 +107,10 @@ pub static RUSSIAN_TEXTS: Texts = Texts {
     record_set_module: "Модуль набора записей",
     value_manager_module: "Модуль менеджера значения",
     command_module: "Модуль команды",
+    ordinary_application_module: "Модуль обычного приложения",
+    managed_application_module: "Модуль приложения",
+    external_connection_module: "Модуль внешнего соединения",
+    session_module: "Модуль сеанса",
     module: "Модуль",
     additional_indexes: "Дополнительные индексы",
     picture: "Картинка",
@@ -114,6 +129,7 @@ pub static RUSSIAN_TEXTS: Texts = Texts {
 /// The platform's names when the main configuration is compared with a file.
 pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
     configuration: "Конфигурация",
+    language: Language::Russian,
     object_changed: "Объект изменен",
     order_changed: "Порядок объекта изменен",
     values_differ: "Различаются значения",
@@ -134,6 +150,10 @@ pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
     record_set_module: "Модуль набора записей",
     value_manager_module: "Модуль менеджера значения",
     command_module: "Модуль команды",
+    ordinary_application_module: "Модуль обычного приложения",
+    managed_application_module: "Модуль приложения",
+    external_connection_module: "Модуль внешнего соединения",
+    session_module: "Модуль сеанса",
     module: "Модуль",
     additional_indexes: "Дополнительные индексы",
     picture: "Картинка",
@@ -152,10 +172,11 @@ pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
 /// The platform's English texts when two configurations are compared.
 pub static ENGLISH_TEXTS: Texts = Texts {
     configuration: "Configuration",
+    language: Language::English,
     object_changed: "Object changed",
     order_changed: "Object order changed",
     values_differ: "Values differ",
-    set_values_differ: "Value set differs",
+    set_values_differ: "Values set differs",
     values_prefix: "Values",
     changed: "Changed",
     value: "Value",
@@ -172,6 +193,10 @@ pub static ENGLISH_TEXTS: Texts = Texts {
     record_set_module: "Record set module",
     value_manager_module: "Value manager module",
     command_module: "Command module",
+    ordinary_application_module: "Ordinary application module",
+    managed_application_module: "Application module",
+    external_connection_module: "External connection module",
+    session_module: "Session module",
     module: "Module",
     additional_indexes: "Additional indexes",
     picture: "Picture",
@@ -191,10 +216,11 @@ pub static ENGLISH_TEXTS: Texts = Texts {
 /// a file.
 pub static ENGLISH_MAIN_VS_FILE_TEXTS: Texts = Texts {
     configuration: "Configuration",
+    language: Language::English,
     object_changed: "Object changed",
     order_changed: "Object order changed",
     values_differ: "Values differ",
-    set_values_differ: "Value set differs",
+    set_values_differ: "Values set differs",
     values_prefix: "Values",
     changed: "Changed",
     value: "Value",
@@ -211,6 +237,10 @@ pub static ENGLISH_MAIN_VS_FILE_TEXTS: Texts = Texts {
     record_set_module: "Record set module",
     value_manager_module: "Value manager module",
     command_module: "Command module",
+    ordinary_application_module: "Ordinary application module",
+    managed_application_module: "Application module",
+    external_connection_module: "External connection module",
+    session_module: "Session module",
     module: "Module",
     additional_indexes: "Additional indexes",
     picture: "Picture",
@@ -249,6 +279,12 @@ fn value_line(
     localized: bool,
     texts: &Texts,
 ) -> String {
+    // A standard attribute's own properties use the attribute value forms.
+    let owner = if owner == "StandardAttribute" {
+        "Attribute"
+    } else {
+        owner
+    };
     // A property that exists on one side only is rendered by the same form
     // rule as an empty value: a string is `""`, a reference is
     // `Пустое значение`, a list is blank.
@@ -261,7 +297,7 @@ fn value_line(
             format!("{}: ", texts.value)
         };
     }
-    let found = values::render(value.unwrap_or(""), owner, property);
+    let found = values::render(value.unwrap_or(""), owner, property, texts.language);
     match found.form {
         Form::Bare | Form::Localized => found.text,
         Form::LocalizedPrefixed => format!("{}: {}", texts.value, found.text),
@@ -467,7 +503,7 @@ pub fn render_text(report: &Report, report_type: ReportType, texts: &Texts) -> S
             }
             continue;
         }
-        render_object(&mut out, object, 2, "", texts, report_type);
+        render_object(&mut out, object, 1, "", texts, report_type);
     }
     out
 }
@@ -519,12 +555,12 @@ mod tests {
 \t^- Порядок объекта изменен\n\
 \n\
 \t- ***Конфигурация.Конфигурация\n\
-\t\t- ***ОбщийМакет.Pictures\n\
-\t\t\t- Комментарий - Различаются значения\n\
-\t\t\t\tПервая конфигурация\n\
-\t\t\t\t\tЗначение: \"\"\n\
-\t\t\t\tВторая конфигурация\n\
-\t\t\t\t\tЗначение: \"changed\"\n";
+\t- ***ОбщийМакет.Pictures\n\
+\t\t- Комментарий - Различаются значения\n\
+\t\t\tПервая конфигурация\n\
+\t\t\t\tЗначение: \"\"\n\
+\t\t\tВторая конфигурация\n\
+\t\t\t\tЗначение: \"changed\"\n";
         assert_eq!(
             render_text(&comment(Status::Changed), ReportType::Full, &RUSSIAN_TEXTS),
             expected
@@ -540,8 +576,8 @@ mod tests {
 \t^- Порядок объекта изменен\n\
 \n\
 \t- ***Конфигурация.Конфигурация\n\
-\t\t- ***ОбщийМакет.Pictures\n\
-\t\t\t- Комментарий - Изменено\n";
+\t- ***ОбщийМакет.Pictures\n\
+\t\t- Комментарий - Изменено\n";
         assert_eq!(
             render_text(&comment(Status::Changed), ReportType::Brief, &RUSSIAN_TEXTS),
             expected
