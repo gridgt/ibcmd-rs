@@ -340,8 +340,15 @@ fn collect_root_kinds(
 /// members, in document order (the object's header precedes its children's).
 pub fn own_header(row: &Brace) -> Option<(String, String)> {
     let members = row.as_list()?;
-    if members.len() == 9
-        && members.first().and_then(Brace::as_atom) == Some("3")
+    // The platform writes the same first five fields in every shape: version,
+    // identity, name, synonym, comment. The platform writes version `3` with
+    // four more fields; older supplies write `2` with a tail that varies
+    // (`{2,{1,0,uuid},name,synonym,"",0,<flag>,uuid}` for a template,
+    // `...uuid,3,uuid` when the type ids are filled). The identity and the name
+    // decide, not the tail.
+    let header_shape =
+        matches!(members.first().and_then(Brace::as_atom), Some("2" | "3")) && members.len() >= 5;
+    if header_shape
         && let Some(identity) = members.get(1).and_then(Brace::as_list)
         && identity.len() == 3
         && identity.get(1).and_then(Brace::as_atom) == Some("0")
@@ -884,6 +891,23 @@ mod tests {
             Some((
                 "aaaaaaaa-0000-0000-0000-000000000001".to_string(),
                 "Форма".to_string()
+            ))
+        );
+    }
+
+    #[test]
+    fn an_owned_row_names_itself_from_an_older_two_version_header() {
+        let text = concat!(
+            "{1,{2,6,{2,{1,0,cccccccc-0000-0000-0000-000000000001},\"Макет\",",
+            "{3,\"ru\",\"Макет\"},\"\",0,0,00000000-0000-0000-0000-000000000000,3,",
+            "00000000-0000-0000-0000-000000000000}},0}"
+        );
+        let row = parse_row(text.as_bytes()).unwrap();
+        assert_eq!(
+            own_header(&row),
+            Some((
+                "cccccccc-0000-0000-0000-000000000001".to_string(),
+                "Макет".to_string()
             ))
         );
     }
