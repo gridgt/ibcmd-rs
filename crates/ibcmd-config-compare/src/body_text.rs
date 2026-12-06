@@ -848,6 +848,7 @@ mod tests {
             help_topic: "",
             template: "",
             style: "",
+            interface: "",
             table: "",
             row_formats: "",
             row_format_default: "",

@@ -55,6 +55,7 @@ pub struct Texts {
     pub help_topic: &'static str,
     pub template: &'static str,
     pub style: &'static str,
+    pub interface: &'static str,
     /// The structured spreadsheet and graphical-schema property names.
     pub table: &'static str,
     pub row_formats: &'static str,
@@ -86,6 +87,7 @@ impl Texts {
             "Help" => self.help_topic,
             "Template" => self.template,
             "Style" => self.style,
+            "Interface" => self.interface,
             _ => return None,
         })
     }
@@ -125,6 +127,7 @@ pub static RUSSIAN_TEXTS: Texts = Texts {
     help_topic: "Справочная информация",
     template: "Макет",
     style: "Стиль",
+    interface: "Интерфейс",
     table: "Таблица",
     row_formats: "Форматы строк",
     row_format_default: "Формат строк (Основной)",
@@ -171,6 +174,7 @@ pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
     help_topic: "Справочная информация",
     template: "Макет",
     style: "Стиль",
+    interface: "Интерфейс",
     table: "Таблица",
     row_formats: "Форматы строк",
     row_format_default: "Формат строк (Основной)",
@@ -217,6 +221,7 @@ pub static ENGLISH_TEXTS: Texts = Texts {
     help_topic: "Help topic",
     template: "Template",
     style: "Style",
+    interface: "Interface",
     table: "Table",
     row_formats: "Row formats",
     row_format_default: "Row format (Default)",
@@ -264,6 +269,7 @@ pub static ENGLISH_MAIN_VS_FILE_TEXTS: Texts = Texts {
     help_topic: "Help topic",
     template: "Template",
     style: "Style",
+    interface: "Interface",
     table: "Table",
     row_formats: "Row formats",
     row_format_default: "Row format (Default)",

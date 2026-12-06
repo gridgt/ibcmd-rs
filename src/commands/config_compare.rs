@@ -292,6 +292,14 @@ fn cf_ext_files(
     let dir = std::env::temp_dir().join(format!("ibcmd-rs-bodies-{}-{nanos}", std::process::id()));
     std::fs::create_dir_all(&dir).with_context(|| format!("failed to create {}", dir.display()))?;
     let _scratch = ScratchDir(dir.clone());
+    // The Interface body is a `.0` record the source exporter does not decode;
+    // keep its packed bytes keyed by object, for the Interface object below.
+    let mut interface_bodies = BTreeMap::new();
+    for entry in archive.entries() {
+        if let Some(base) = entry.name().strip_suffix(".0") {
+            interface_bodies.insert(base.to_string(), entry.payload().to_vec());
+        }
+    }
     crate::extension::export_packed_cf_archive_to_source(
         archive,
         &dir,
@@ -302,9 +310,6 @@ fn cf_ext_files(
     let exported = read_tree_objects_with(&dir, true)?;
     let mut out = BTreeMap::new();
     for object in exported.objects.values() {
-        if object.ext.is_empty() {
-            continue;
-        }
         let mut files = object.ext.clone();
         // A form stores its module inside the binary `Form.bin` container; the
         // platform compares the module source, not the container.
@@ -312,6 +317,17 @@ fn cf_ext_files(
             && let Some(module) = form_module_text(&files)
         {
             files.insert("Module.bsl".to_owned(), module);
+        }
+        // An Interface's body is a `.0` row the source exporter leaves
+        // undecoded; compare the native bytes as the platform does.
+        if object.kind == "Interface"
+            && let Some(packed) = interface_bodies.get(&object.uuid)
+        {
+            let bytes = ibcmd_module_blob::inflate_raw(packed).unwrap_or_else(|_| packed.clone());
+            files.insert("Interface.bin".to_owned(), bytes);
+        }
+        if files.is_empty() {
+            continue;
         }
         out.insert(object.uuid.clone(), files);
     }
@@ -725,7 +741,7 @@ fn render_body(
 ) -> Option<PropertyNode> {
     if matches!(
         body.role.as_str(),
-        "AdditionalIndexes" | "Picture" | "Style"
+        "AdditionalIndexes" | "Picture" | "Style" | "Interface"
     ) {
         return body_node(
             body,

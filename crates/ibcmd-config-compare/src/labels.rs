@@ -1307,6 +1307,7 @@ impl Labels for Russian {
             "Subsystem" => "Подсистема",
             "StyleItem" => "ЭлементСтиля",
             "Style" => "Стиль",
+            "Interface" => "Интерфейс",
             "CommonPicture" => "ОбщаяКартинка",
             "SessionParameter" => "ПараметрСеанса",
             "Role" => "Роль",
