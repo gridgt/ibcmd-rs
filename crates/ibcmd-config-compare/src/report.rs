@@ -160,6 +160,19 @@ pub struct Variant {
     pub name: String,
 }
 
+/// A line of a structured property that is not a value pair: the platform
+/// prints the change next to the name, without the property's value block.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Inline {
+    /// `Имя Различаются значения`.
+    Values,
+    /// `- Имя` and `Различаются значения` one level below.
+    ValuesNested,
+    /// `- Имя Объект присутствует только ...`.
+    Presence(Status),
+}
+
 /// A group or a property: groups carry children, the leaf carries the change.
 #[derive(Debug, Clone, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -172,6 +185,9 @@ pub struct PropertyNode {
     pub variants: Vec<Variant>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub children: Vec<PropertyNode>,
+    /// A structured change printed inline with the name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inline: Option<Inline>,
     /// Rendered body lines, present only for a body property.
     #[serde(skip)]
     pub body_text: Option<crate::body_text::BodyTextInfo>,
@@ -196,6 +212,10 @@ pub struct ObjectNode {
 #[derive(Debug, Clone, Default, Serialize)]
 pub struct Report {
     pub objects: Vec<ObjectNode>,
+    /// The configuration root's `(kind, name)`; its language is the
+    /// configuration's, not the report's.
+    #[serde(skip)]
+    pub root: Option<(String, String)>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub unreadable: Vec<(String, String)>,
     /// Body differences, present only when the source was loaded with
@@ -243,6 +263,7 @@ fn group(nodes: &mut Vec<PropertyNode>, name: &str) -> usize {
                 change: None,
                 variants: Vec::new(),
                 children: Vec::new(),
+                inline: None,
                 body_text: None,
             });
             nodes.len() - 1
@@ -257,6 +278,7 @@ fn insert_property(nodes: &mut Vec<PropertyNode>, groups: &[String], leaf: Prope
             change: Some(leaf),
             variants: Vec::new(),
             children: Vec::new(),
+            inline: None,
             body_text: None,
         });
         return;
@@ -438,6 +460,7 @@ fn type_node(
         }),
         variants,
         children: Vec::new(),
+        inline: None,
         body_text: None,
     })
 }
@@ -650,6 +673,7 @@ fn list_leaf(object_kind: &str, name: String, status: Status) -> PropertyNode {
         change: Some(group_property(object_kind, &name, status)),
         variants: Vec::new(),
         children: Vec::new(),
+        inline: None,
         body_text: None,
     }
 }
@@ -748,6 +772,7 @@ fn content_node(
                 change: Some(group_property(object_kind, group, Status::Changed)),
                 variants: Vec::new(),
                 children: leaves,
+                inline: None,
                 body_text: None,
             });
         }
@@ -758,6 +783,7 @@ fn content_node(
         change: Some(group_property(object_kind, &name, Status::Changed)),
         variants: Vec::new(),
         children,
+        inline: None,
         body_text: None,
     }
 }
@@ -836,6 +862,7 @@ fn reference_node(
                 change: Some(group_property(object_kind, group, Status::Changed)),
                 variants: Vec::new(),
                 children: leaves,
+                inline: None,
                 body_text: None,
             });
         }
@@ -846,6 +873,7 @@ fn reference_node(
         change: Some(group_property(object_kind, &name, Status::Changed)),
         variants: Vec::new(),
         children,
+        inline: None,
         body_text: None,
     }
 }
@@ -976,6 +1004,7 @@ fn config_text_node(
         }),
         variants: Vec::new(),
         children: Vec::new(),
+        inline: None,
         body_text: None,
     })
 }
@@ -1023,6 +1052,7 @@ fn packages_node(
         change: Some(group_property(object_kind, &name, Status::Changed)),
         variants: Vec::new(),
         children,
+        inline: None,
         body_text: None,
     }
 }
@@ -1080,6 +1110,7 @@ fn properties_of(
                 }),
                 variants: Vec::new(),
                 children: Vec::new(),
+                inline: None,
                 body_text: None,
             });
         }
@@ -1198,11 +1229,10 @@ fn properties_of(
         // that same length change), not the attribute itself.
         if object_kind == "AccountingRegister"
             && matches!(change.op, ChangeOp::Added | ChangeOp::Removed)
-            && change
-                .path
-                .last()
-                .is_some_and(|segment| segment.name == "StandardAttribute"
-                    && segment.label.as_deref() == Some("PeriodAdjustment"))
+            && change.path.last().is_some_and(|segment| {
+                segment.name == "StandardAttribute"
+                    && segment.label.as_deref() == Some("PeriodAdjustment")
+            })
         {
             continue;
         }
@@ -1363,6 +1393,7 @@ fn properties_of(
             change: None,
             variants: Vec::new(),
             children: Vec::new(),
+            inline: None,
             body_text: None,
         });
     }
@@ -1528,8 +1559,10 @@ pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
             .position(|kind| labels.kind(kind) == node.kind)
             .unwrap_or(usize::MAX - 1)
     });
+    let root = labels.kind("Configuration").to_owned();
     Report {
         objects: roots,
+        root: Some((root.clone(), root)),
         unreadable: diff.unreadable.clone(),
         bodies: Vec::new(),
     }

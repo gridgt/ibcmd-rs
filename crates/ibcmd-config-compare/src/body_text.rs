@@ -44,22 +44,6 @@ pub struct BodyTextInfo {
     pub marker: Option<crate::report::Status>,
 }
 
-/// The Russian name of a body role the report prints.
-pub fn role_label(role: &str) -> Option<&'static str> {
-    Some(match role {
-        "ObjectModule" => "Модуль объекта",
-        "ManagerModule" => "Модуль менеджера",
-        "RecordSetModule" => "Модуль набора записей",
-        "ValueManagerModule" => "Модуль менеджера значения",
-        "CommandModule" => "Модуль команды",
-        "Module" => "Модуль",
-        "AdditionalIndexes" => "Дополнительные индексы",
-        "Picture" => "Картинка",
-        "Help" => "Справочная информация",
-        _ => return None,
-    })
-}
-
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Row {
     left: Option<String>,
@@ -834,6 +818,24 @@ mod tests {
             second_side: "",
             first_side_legend: "",
             second_side_legend: "",
+            object_module: "",
+            manager_module: "",
+            record_set_module: "",
+            value_manager_module: "",
+            command_module: "",
+            module: "",
+            additional_indexes: "",
+            picture: "",
+            help_topic: "",
+            table: "",
+            row_formats: "",
+            row_format_default: "",
+            column: "",
+            width: "",
+            graphical_schema_field: "",
+            properties: "",
+            use_grid: "",
+            business_process_flowchart_points: "",
         };
         let diff = diff(Some(&text(&["A"])), Some(&text(&["B"])));
         assert_eq!(

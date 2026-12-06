@@ -15,18 +15,20 @@ use ibcmd_apply_check::apply_check::source::{
     DatabaseOptions, Source, load_source, read_cf_objects, source_from_path,
 };
 use ibcmd_apply_check::apply_check::{
-    ConfigurationObjects, MappingRule, ObjectDiff, ObjectOp, TreeDiff, TreeObject,
-    diff_objects_by, read_tree_objects_with,
+    ConfigurationObjects, MappingRule, ObjectDiff, ObjectOp, TreeDiff, TreeObject, diff_objects_by,
+    read_tree_objects_with,
 };
 use ibcmd_cf::archive::decode_packed_archive;
 use ibcmd_config_compare::body_text;
 use ibcmd_config_compare::text::{ReportType, Texts};
 use ibcmd_config_compare::{
-    BodyNode, BodyTextInfo, MAIN_VS_FILE_TEXTS, Property, PropertyNode, RUSSIAN_TEXTS, Report,
-    Russian, Status, attach_body_property, build_report, diff_bodies, render_text, role_label,
+    BodyNode, BodyTextInfo, ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, Inline, MAIN_VS_FILE_TEXTS,
+    Property, PropertyNode, RUSSIAN_TEXTS, Report, Russian, Status, attach_body_property,
+    build_report, diff_bodies, render_text,
 };
 use ibcmd_core::artifact::StorageProfileId;
 use ibcmd_core::limits::ResourceLimits;
+use ibcmd_xml::{XmlElement, XmlNode};
 
 use crate::legacy_version::InfobaseConfigSourceVersion;
 
@@ -138,6 +140,15 @@ pub struct ConfigCompareArgs {
     /// Report file. With no file the report goes to stdout.
     #[arg(long = "ReportFile", value_name = "FILE")]
     pub report_file: Option<PathBuf>,
+    /// Report language: `ru` (default) or `en`.
+    #[arg(long = "Language", value_name = "CODE")]
+    pub language: Option<String>,
+    /// The platform's `/Len`: shorthand for `--Language en`.
+    #[arg(long = "Len")]
+    pub len: bool,
+    /// Write the Russian and English reports next to each other.
+    #[arg(long = "BothLanguages")]
+    pub both_languages: bool,
 
     /// SQL Server name for a DBConfiguration source.
     #[arg(long, default_value = "localhost")]
@@ -227,12 +238,8 @@ fn cf_ext_files(path: &Path) -> Result<BTreeMap<String, BTreeMap<String, Vec<u8>
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_nanos())
         .unwrap_or_default();
-    let dir = std::env::temp_dir().join(format!(
-        "ibcmd-rs-bodies-{}-{nanos}",
-        std::process::id()
-    ));
-    std::fs::create_dir_all(&dir)
-        .with_context(|| format!("failed to create {}", dir.display()))?;
+    let dir = std::env::temp_dir().join(format!("ibcmd-rs-bodies-{}-{nanos}", std::process::id()));
+    std::fs::create_dir_all(&dir).with_context(|| format!("failed to create {}", dir.display()))?;
     let _scratch = ScratchDir(dir.clone());
     crate::extension::export_packed_cf_archive_to_source(
         archive,
@@ -343,13 +350,14 @@ fn is_module_role(role: &str) -> bool {
 }
 
 /// A property node for a simple body (a module or additional indexes).
-fn body_node(body: &BodyNode, info: BodyTextInfo) -> Option<PropertyNode> {
-    let label = role_label(&body.role)?;
+fn body_node(body: &BodyNode, info: BodyTextInfo, texts: &Texts) -> Option<PropertyNode> {
+    let label = texts.role_label(&body.role)?;
     Some(PropertyNode {
         name: label.to_owned(),
         change: Some(body_property(body, label)),
         variants: Vec::new(),
         children: Vec::new(),
+        inline: None,
         body_text: Some(info),
     })
 }
@@ -375,6 +383,7 @@ fn help_marker(body: &BodyNode, language: &str, status: Status) -> PropertyNode 
         change: Some(body_child(body, language, status)),
         variants: Vec::new(),
         children: Vec::new(),
+        inline: None,
         body_text: Some(BodyTextInfo {
             lines: Vec::new(),
             always_brief: false,
@@ -428,6 +437,7 @@ fn render_help(
                     change: Some(body_child(body, &language, Status::Changed)),
                     variants: Vec::new(),
                     children: Vec::new(),
+                    inline: None,
                     body_text: Some(BodyTextInfo {
                         lines: body_text::render(&diff, texts),
                         always_brief: false,
@@ -444,7 +454,7 @@ fn render_help(
     if children.is_empty() {
         return None;
     }
-    let label = role_label("Help")?;
+    let label = texts.help_topic;
     Some(PropertyNode {
         name: label.to_owned(),
         change: Some(Property {
@@ -459,6 +469,7 @@ fn render_help(
         }),
         variants: Vec::new(),
         children,
+        inline: None,
         body_text: None,
     })
 }
@@ -480,10 +491,17 @@ fn render_body(
                 always_brief: true,
                 marker: None,
             },
+            texts,
         );
     }
     if body.role == "Help" {
         return render_help(body, old, new, texts);
+    }
+    if body.role == "Template" {
+        return render_template(body, old, new, texts);
+    }
+    if body.role == "Flowchart" {
+        return render_flowchart(body, old, new, texts);
     }
     if !is_module_role(&body.role) {
         return None;
@@ -510,7 +528,328 @@ fn render_body(
             always_brief: false,
             marker: None,
         },
+        texts,
     )
+}
+
+/// The first element child with the local name `local`.
+fn xml_child<'a>(element: &'a XmlElement, local: &str) -> Option<&'a XmlElement> {
+    element.children().iter().find_map(|node| match node {
+        XmlNode::Element(child) if child.name().local() == local => Some(child),
+        _ => None,
+    })
+}
+
+/// The element children with the local name `local`.
+fn xml_children<'a>(element: &'a XmlElement, local: &str) -> Vec<&'a XmlElement> {
+    element
+        .children()
+        .iter()
+        .filter_map(|node| match node {
+            XmlNode::Element(child) if child.name().local() == local => Some(child),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The direct text of an element.
+fn xml_text(element: &XmlElement) -> String {
+    let mut out = String::new();
+    for node in element.children() {
+        match node {
+            XmlNode::Text(text) => out.push_str(text.value()),
+            XmlNode::CData(text) => out.push_str(text.value()),
+            _ => {}
+        }
+    }
+    out
+}
+
+fn body_file_path(body: &BodyNode, preferred: &str) -> String {
+    body.files
+        .iter()
+        .map(|file| file.path.as_str())
+        .find(|path| *path == preferred)
+        .or_else(|| body.files.first().map(|file| file.path.as_str()))
+        .unwrap_or(preferred)
+        .to_owned()
+}
+
+/// The widths of a spreadsheet template's columns, by column index. A column
+/// takes the width of the format its `formatIndex` names.
+fn template_widths(bytes: Option<&[u8]>) -> Vec<i64> {
+    let Some(bytes) = bytes else {
+        return Vec::new();
+    };
+    let Ok(document) = ibcmd_xml::XmlReader::from_slice(bytes) else {
+        return Vec::new();
+    };
+    let root = document.root();
+    let formats = xml_children(root, "format")
+        .into_iter()
+        .map(|format| {
+            xml_child(format, "width")
+                .map(xml_text)
+                .and_then(|width| width.trim().parse::<i64>().ok())
+                .unwrap_or(0)
+        })
+        .collect::<Vec<_>>();
+    let Some(columns) = xml_child(root, "columns") else {
+        return Vec::new();
+    };
+    let size = xml_child(columns, "size")
+        .map(xml_text)
+        .and_then(|size| size.trim().parse::<usize>().ok())
+        .unwrap_or(0);
+    let mut widths = vec![0i64; size];
+    for item in xml_children(columns, "columnsItem") {
+        let index = xml_child(item, "index")
+            .map(xml_text)
+            .and_then(|index| index.trim().parse::<usize>().ok());
+        let format_index = xml_child(item, "column")
+            .and_then(|column| xml_child(column, "formatIndex"))
+            .map(xml_text)
+            .and_then(|index| index.trim().parse::<usize>().ok());
+        let (Some(index), Some(format_index)) = (index, format_index) else {
+            continue;
+        };
+        if index >= widths.len() {
+            widths.resize(index + 1, 0);
+        }
+        widths[index] = formats
+            .get(format_index.saturating_sub(1))
+            .copied()
+            .unwrap_or(0);
+    }
+    widths
+}
+
+/// `- Таблица -> Форматы строк -> Формат строк (Основной) -> Колонка <n> ->
+/// Ширина`, one column per width difference.
+fn render_template(
+    body: &BodyNode,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    texts: &Texts,
+) -> Option<PropertyNode> {
+    let path = body_file_path(body, "Template.xml");
+    let old_by_uuid = by_uuid(old);
+    let new_by_uuid = by_uuid(new);
+    let old_bytes = old_by_uuid
+        .get(body.uuid.as_str())
+        .and_then(|object| object.ext.get(path.as_str()))
+        .map(Vec::as_slice);
+    let new_bytes = new_by_uuid
+        .get(body.uuid.as_str())
+        .and_then(|object| object.ext.get(path.as_str()))
+        .map(Vec::as_slice);
+    let left = template_widths(old_bytes);
+    let right = template_widths(new_bytes);
+    let count = left.len().max(right.len());
+    let mut columns = Vec::new();
+    for index in 0..count {
+        let left_width = left.get(index).copied().unwrap_or(0);
+        let right_width = right.get(index).copied().unwrap_or(0);
+        if left_width == right_width {
+            continue;
+        }
+        let name = format!("{} <{}> - <{}>", texts.column, index + 1, index + 1);
+        columns.push(PropertyNode {
+            name: name.clone(),
+            change: Some(Property {
+                name,
+                owner: "Template".to_owned(),
+                xml_name: "Column".to_owned(),
+                status: Status::Changed,
+                group_only: true,
+                localized: false,
+                first: None,
+                second: None,
+            }),
+            variants: Vec::new(),
+            children: vec![PropertyNode {
+                name: texts.width.to_owned(),
+                change: None,
+                variants: Vec::new(),
+                children: Vec::new(),
+                inline: Some(Inline::ValuesNested),
+                body_text: None,
+            }],
+            inline: None,
+            body_text: None,
+        });
+    }
+    if columns.is_empty() {
+        return None;
+    }
+    Some(PropertyNode {
+        name: texts.table.to_owned(),
+        change: None,
+        variants: Vec::new(),
+        children: vec![PropertyNode {
+            name: texts.row_formats.to_owned(),
+            change: None,
+            variants: Vec::new(),
+            children: vec![PropertyNode {
+                name: texts.row_format_default.to_owned(),
+                change: Some(Property {
+                    name: texts.row_format_default.to_owned(),
+                    owner: "Template".to_owned(),
+                    xml_name: "RowFormat".to_owned(),
+                    status: Status::Changed,
+                    group_only: true,
+                    localized: false,
+                    first: None,
+                    second: None,
+                }),
+                variants: Vec::new(),
+                children: columns,
+                inline: None,
+                body_text: None,
+            }],
+            inline: None,
+            body_text: None,
+        }],
+        inline: None,
+        body_text: None,
+    })
+}
+
+struct Flowchart {
+    grid_enabled: bool,
+    points: Vec<String>,
+}
+
+fn parse_flowchart(bytes: Option<&[u8]>) -> Flowchart {
+    let default = Flowchart {
+        grid_enabled: true,
+        points: Vec::new(),
+    };
+    let Some(bytes) = bytes else {
+        return default;
+    };
+    let Ok(document) = ibcmd_xml::XmlReader::from_slice(bytes) else {
+        return default;
+    };
+    let root = document.root();
+    let grid_enabled = xml_child(root, "GridEnabled")
+        .map(|element| xml_text(element).trim() != "false")
+        .unwrap_or(true);
+    let mut points = Vec::new();
+    if let Some(items) = xml_child(root, "Items") {
+        for item in items.children().iter().filter_map(|node| match node {
+            XmlNode::Element(element) => Some(element),
+            _ => None,
+        }) {
+            let Some(properties) = xml_child(item, "Properties") else {
+                continue;
+            };
+            let Some(name) = xml_child(properties, "Name") else {
+                continue;
+            };
+            let name = xml_text(name).trim().to_owned();
+            if !name.is_empty() {
+                points.push(name);
+            }
+        }
+    }
+    Flowchart {
+        grid_enabled,
+        points,
+    }
+}
+
+fn point_node(name: &str, status: Status) -> PropertyNode {
+    PropertyNode {
+        name: name.to_owned(),
+        change: None,
+        variants: Vec::new(),
+        children: Vec::new(),
+        inline: Some(Inline::Presence(status)),
+        body_text: None,
+    }
+}
+
+/// `- Поле графической схемы`: grid properties and route-map points.
+fn render_flowchart(
+    body: &BodyNode,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    texts: &Texts,
+) -> Option<PropertyNode> {
+    let path = body_file_path(body, "Flowchart.xml");
+    let old_by_uuid = by_uuid(old);
+    let new_by_uuid = by_uuid(new);
+    let old_bytes = old_by_uuid
+        .get(body.uuid.as_str())
+        .and_then(|object| object.ext.get(path.as_str()))
+        .map(Vec::as_slice);
+    let new_bytes = new_by_uuid
+        .get(body.uuid.as_str())
+        .and_then(|object| object.ext.get(path.as_str()))
+        .map(Vec::as_slice);
+    let left = parse_flowchart(old_bytes);
+    let right = parse_flowchart(new_bytes);
+    let mut children = Vec::new();
+    if left.grid_enabled != right.grid_enabled {
+        children.push(PropertyNode {
+            name: texts.properties.to_owned(),
+            change: None,
+            variants: Vec::new(),
+            children: vec![PropertyNode {
+                name: texts.use_grid.to_owned(),
+                change: None,
+                variants: Vec::new(),
+                children: Vec::new(),
+                inline: Some(Inline::Values),
+                body_text: None,
+            }],
+            inline: None,
+            body_text: None,
+        });
+    }
+    let left_names = left
+        .points
+        .iter()
+        .map(String::as_str)
+        .collect::<BTreeSet<_>>();
+    let right_names = right
+        .points
+        .iter()
+        .map(String::as_str)
+        .collect::<BTreeSet<_>>();
+    let mut points = Vec::new();
+    for point in &right.points {
+        if !left_names.contains(point.as_str()) {
+            points.push(point_node(point, Status::SecondOnly));
+        }
+    }
+    for point in &left.points {
+        if !right_names.contains(point.as_str()) {
+            points.push(point_node(point, Status::FirstOnly));
+        }
+    }
+    if !points.is_empty() {
+        children.push(PropertyNode {
+            name: texts.business_process_flowchart_points.to_owned(),
+            change: None,
+            variants: Vec::new(),
+            children: points,
+            inline: None,
+            body_text: None,
+        });
+    }
+    if children.is_empty() {
+        return None;
+    }
+    Some(PropertyNode {
+        name: texts.graphical_schema_field.to_owned(),
+        change: None,
+        variants: Vec::new(),
+        children,
+        inline: None,
+        body_text: None,
+    })
 }
 
 /// Adds the rendered body properties to the report.
@@ -560,21 +899,71 @@ pub fn run(args: &ConfigCompareArgs) -> Result<()> {
         MappingRuleArg::ByObjectName => MappingRule::ByObjectName,
         MappingRuleArg::ByObjectIds => MappingRule::ByObjectIds,
     };
+    let language = if args.len {
+        "en".to_owned()
+    } else {
+        args.language.clone().unwrap_or_else(|| "ru".to_owned())
+    };
+    if !matches!(language.as_str(), "ru" | "en") {
+        bail!("`--Language` supports `ru` and `en`");
+    }
+    if args.both_languages && args.report_format == ReportFormatArg::Json {
+        bail!("`--BothLanguages` writes two text reports; use `--ReportFormat txt`");
+    }
     // The pair report always has the main configuration on the left
     // and a file on the right, whatever the left source is (a tree,
     // a `.cf` or a database). The report labels are the same for
     // all three, so every source pairing renders byte-identically.
-    let texts = if args.second_configuration_type == ConfigurationType::File {
-        &MAIN_VS_FILE_TEXTS
+    let (russian, english) = if args.second_configuration_type == ConfigurationType::File {
+        (&MAIN_VS_FILE_TEXTS, &ENGLISH_MAIN_VS_FILE_TEXTS)
     } else {
-        &RUSSIAN_TEXTS
+        (&RUSSIAN_TEXTS, &ENGLISH_TEXTS)
     };
+    match args.report_format {
+        ReportFormatArg::Txt => {
+            let report_type = match args.report_type {
+                ReportTypeArg::Brief => ReportType::Brief,
+                ReportTypeArg::Full => ReportType::Full,
+            };
+            if args.both_languages {
+                let Some(path) = args.report_file.as_deref() else {
+                    bail!("`--BothLanguages` needs `--ReportFile`");
+                };
+                for (code, texts) in [("ru", russian), ("en", english)] {
+                    let report = build_for_texts(args, &old, &new, rule, texts)?;
+                    let text = render_text(&report, report_type, texts).replace('\n', "\r\n");
+                    write_report_file(Some(&language_report_path(path, code)), &utf16le(&text))?;
+                }
+            } else {
+                let texts = if language == "en" { english } else { russian };
+                let report = build_for_texts(args, &old, &new, rule, texts)?;
+                let text = render_text(&report, report_type, texts).replace('\n', "\r\n");
+                write_report_file(args.report_file.as_deref(), &utf16le(&text))?;
+            }
+        }
+        ReportFormatArg::Json => {
+            let report = build_for_texts(args, &old, &new, rule, russian)?;
+            let text = serde_json::to_string_pretty(&report)?;
+            write_report_file(args.report_file.as_deref(), text.as_bytes())?;
+        }
+        ReportFormatArg::Mxl => unreachable!("refused above"),
+    }
+    Ok(())
+}
+
+/// The report with one language's body lines: the descriptor tree is the same
+/// for every language, while modules and help pages render their own words.
+fn build_for_texts(
+    args: &ConfigCompareArgs,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    rule: MappingRule,
+    texts: &Texts,
+) -> Result<Report> {
     let bodies = if args.bodies {
-        diff_bodies(&old, &new)
+        diff_bodies(old, new)
             .into_iter()
-            .filter_map(|body| {
-                render_body(&body, &old, &new, texts).map(|text| (body, text))
-            })
+            .filter_map(|body| render_body(&body, old, new, texts).map(|text| (body, text)))
             .collect::<Vec<_>>()
     } else {
         Vec::new()
@@ -583,31 +972,28 @@ pub fn run(args: &ConfigCompareArgs) -> Result<()> {
         .iter()
         .map(|(body, _)| body.clone())
         .collect::<Vec<_>>();
-    let mut diff = diff_objects_by(&old, &new, rule);
+    let mut diff = diff_objects_by(old, new, rule);
     if args.bodies {
-        add_body_only_objects(&mut diff, &old, &new, &body_nodes);
+        add_body_only_objects(&mut diff, old, new, &body_nodes);
     }
     let mut report = build_report(&diff, &Russian);
     if args.bodies {
         report.bodies = body_nodes;
         attach_body_text(&mut report, &bodies);
     }
-    match args.report_format {
-        ReportFormatArg::Txt => {
-            let report_type = match args.report_type {
-                ReportTypeArg::Brief => ReportType::Brief,
-                ReportTypeArg::Full => ReportType::Full,
-            };
-            let text = render_text(&report, report_type, texts).replace('\n', "\r\n");
-            write_report_file(args.report_file.as_deref(), &utf16le(&text))?;
-        }
-        ReportFormatArg::Json => {
-            let text = serde_json::to_string_pretty(&report)?;
-            write_report_file(args.report_file.as_deref(), text.as_bytes())?;
-        }
-        ReportFormatArg::Mxl => unreachable!("refused above"),
+    Ok(report)
+}
+
+/// `report.txt` becomes `report.ru.txt` and `report.en.txt`.
+fn language_report_path(path: &Path, language: &str) -> PathBuf {
+    let stem = path
+        .file_stem()
+        .and_then(|stem| stem.to_str())
+        .unwrap_or("report");
+    match path.extension().and_then(|extension| extension.to_str()) {
+        Some(extension) => path.with_file_name(format!("{stem}.{language}.{extension}")),
+        None => path.with_file_name(format!("{stem}.{language}")),
     }
-    Ok(())
 }
 
 fn write_report_file(path: Option<&Path>, bytes: &[u8]) -> Result<()> {

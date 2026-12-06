@@ -3,7 +3,7 @@
 
 use std::fmt::Write;
 
-use crate::report::{ObjectNode, PropertyNode, Report, Status};
+use crate::report::{Inline, ObjectNode, PropertyNode, Report, Status};
 use crate::values::{self, Form};
 
 #[derive(Debug, Clone, Copy)]
@@ -34,6 +34,44 @@ pub struct Texts {
     /// The side's name in the legend (`в первой конфигурации`).
     pub first_side_legend: &'static str,
     pub second_side_legend: &'static str,
+    /// The body role names (`ObjectModule`, `Help`, ...).
+    pub object_module: &'static str,
+    pub manager_module: &'static str,
+    pub record_set_module: &'static str,
+    pub value_manager_module: &'static str,
+    pub command_module: &'static str,
+    pub module: &'static str,
+    pub additional_indexes: &'static str,
+    pub picture: &'static str,
+    pub help_topic: &'static str,
+    /// The structured spreadsheet and graphical-schema property names.
+    pub table: &'static str,
+    pub row_formats: &'static str,
+    pub row_format_default: &'static str,
+    pub column: &'static str,
+    pub width: &'static str,
+    pub graphical_schema_field: &'static str,
+    pub properties: &'static str,
+    pub use_grid: &'static str,
+    pub business_process_flowchart_points: &'static str,
+}
+
+impl Texts {
+    /// The name of a body role the report prints.
+    pub fn role_label(&self, role: &str) -> Option<&'static str> {
+        Some(match role {
+            "ObjectModule" => self.object_module,
+            "ManagerModule" => self.manager_module,
+            "RecordSetModule" => self.record_set_module,
+            "ValueManagerModule" => self.value_manager_module,
+            "CommandModule" => self.command_module,
+            "Module" => self.module,
+            "AdditionalIndexes" => self.additional_indexes,
+            "Picture" => self.picture,
+            "Help" => self.help_topic,
+            _ => return None,
+        })
+    }
 }
 
 pub static RUSSIAN_TEXTS: Texts = Texts {
@@ -53,6 +91,24 @@ pub static RUSSIAN_TEXTS: Texts = Texts {
     second_side: "Вторая конфигурация",
     first_side_legend: "в первой конфигурации",
     second_side_legend: "во второй конфигурации",
+    object_module: "Модуль объекта",
+    manager_module: "Модуль менеджера",
+    record_set_module: "Модуль набора записей",
+    value_manager_module: "Модуль менеджера значения",
+    command_module: "Модуль команды",
+    module: "Модуль",
+    additional_indexes: "Дополнительные индексы",
+    picture: "Картинка",
+    help_topic: "Справочная информация",
+    table: "Таблица",
+    row_formats: "Форматы строк",
+    row_format_default: "Формат строк (Основной)",
+    column: "Колонка",
+    width: "Ширина",
+    graphical_schema_field: "Поле графической схемы",
+    properties: "Свойства",
+    use_grid: "Использовать сетку",
+    business_process_flowchart_points: "Точки карты маршрута бизнес-процесса",
 };
 
 /// The platform's names when the main configuration is compared with a file.
@@ -73,6 +129,101 @@ pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
     second_side: "Файл",
     first_side_legend: "в основной конфигурации",
     second_side_legend: "в файле",
+    object_module: "Модуль объекта",
+    manager_module: "Модуль менеджера",
+    record_set_module: "Модуль набора записей",
+    value_manager_module: "Модуль менеджера значения",
+    command_module: "Модуль команды",
+    module: "Модуль",
+    additional_indexes: "Дополнительные индексы",
+    picture: "Картинка",
+    help_topic: "Справочная информация",
+    table: "Таблица",
+    row_formats: "Форматы строк",
+    row_format_default: "Формат строк (Основной)",
+    column: "Колонка",
+    width: "Ширина",
+    graphical_schema_field: "Поле графической схемы",
+    properties: "Свойства",
+    use_grid: "Использовать сетку",
+    business_process_flowchart_points: "Точки карты маршрута бизнес-процесса",
+};
+
+/// The platform's English texts when two configurations are compared.
+pub static ENGLISH_TEXTS: Texts = Texts {
+    configuration: "Configuration",
+    object_changed: "Object changed",
+    order_changed: "Object order changed",
+    values_differ: "Values differ",
+    set_values_differ: "Value set differs",
+    values_prefix: "Values",
+    changed: "Changed",
+    value: "Value",
+    yes: "True",
+    no: "False",
+    only_first_prefix: "Object available only ",
+    only_second_prefix: "Object available only ",
+    first_side: "First configuration",
+    second_side: "Second configuration",
+    first_side_legend: "in the first configuration",
+    second_side_legend: "in the second configuration",
+    object_module: "Object module",
+    manager_module: "Manager module",
+    record_set_module: "Record set module",
+    value_manager_module: "Value manager module",
+    command_module: "Command module",
+    module: "Module",
+    additional_indexes: "Additional indexes",
+    picture: "Picture",
+    help_topic: "Help topic",
+    table: "Table",
+    row_formats: "Row formats",
+    row_format_default: "Row format (Default)",
+    column: "Column",
+    width: "Width",
+    graphical_schema_field: "Graphical schema field",
+    properties: "Properties",
+    use_grid: "Use grid",
+    business_process_flowchart_points: "Business process flowchart points",
+};
+
+/// The platform's English names when the main configuration is compared with
+/// a file.
+pub static ENGLISH_MAIN_VS_FILE_TEXTS: Texts = Texts {
+    configuration: "Configuration",
+    object_changed: "Object changed",
+    order_changed: "Object order changed",
+    values_differ: "Values differ",
+    set_values_differ: "Value set differs",
+    values_prefix: "Values",
+    changed: "Changed",
+    value: "Value",
+    yes: "True",
+    no: "False",
+    only_first_prefix: "Object available only ",
+    only_second_prefix: "Object available only ",
+    first_side: "Main configuration",
+    second_side: "File",
+    first_side_legend: "in the main configuration",
+    second_side_legend: "in the file",
+    object_module: "Object module",
+    manager_module: "Manager module",
+    record_set_module: "Record set module",
+    value_manager_module: "Value manager module",
+    command_module: "Command module",
+    module: "Module",
+    additional_indexes: "Additional indexes",
+    picture: "Picture",
+    help_topic: "Help topic",
+    table: "Table",
+    row_formats: "Row formats",
+    row_format_default: "Row format (Default)",
+    column: "Column",
+    width: "Width",
+    graphical_schema_field: "Graphical schema field",
+    properties: "Properties",
+    use_grid: "Use grid",
+    business_process_flowchart_points: "Business process flowchart points",
 };
 
 fn legend(texts: &Texts) -> String {
@@ -145,6 +296,26 @@ fn render_property(
     report_type: ReportType,
 ) {
     let tabs = "\t".repeat(depth);
+    if let Some(inline) = node.inline {
+        match inline {
+            Inline::Values => {
+                let _ = writeln!(out, "{tabs}{} {}", node.name, texts.values_differ);
+            }
+            Inline::ValuesNested => {
+                let _ = writeln!(out, "{tabs}- {}", node.name);
+                let _ = writeln!(out, "{tabs}\t{}", texts.values_differ);
+            }
+            Inline::Presence(status) => {
+                let (prefix, legend) = match status {
+                    Status::FirstOnly => (texts.only_first_prefix, texts.first_side_legend),
+                    Status::SecondOnly => (texts.only_second_prefix, texts.second_side_legend),
+                    _ => (texts.only_first_prefix, texts.first_side_legend),
+                };
+                let _ = writeln!(out, "{tabs}- {} {prefix}{legend}", node.name);
+            }
+        }
+        return;
+    }
     if let Some(body) = &node.body_text {
         if let Some(marker) = body.marker {
             let _ = writeln!(out, "{tabs}- {}{}", marker.marker(), node.name);
@@ -270,17 +441,24 @@ pub fn render_text(report: &Report, report_type: ReportType, texts: &Texts) -> S
         return out;
     }
     out.push('\n');
+    // The root's kind and name are configuration data, not report text: an
+    // English report still names a Russian configuration `Конфигурация`.
+    let (root_kind, root_name) = report
+        .root
+        .as_ref()
+        .map(|(kind, name)| (kind.as_str(), name.as_str()))
+        .unwrap_or((texts.configuration, texts.configuration));
     let _ = writeln!(
         out,
         "\t- {}{}.{}",
         Status::Changed.marker(),
-        texts.configuration,
-        texts.configuration
+        root_kind,
+        root_name
     );
     for object in &report.objects {
         // The configuration root is the header above: its own properties are
         // printed right under it, never as a second `Конфигурация.Конфигурация`.
-        if object.kind == texts.configuration && object.name == texts.configuration {
+        if object.kind == root_kind && object.name == root_name {
             for property in &object.properties {
                 render_property(&mut out, property, 2, texts, report_type);
             }
@@ -321,10 +499,12 @@ mod tests {
                     }),
                     variants: Vec::new(),
                     children: Vec::new(),
+                    inline: None,
                     body_text: None,
                 }],
                 children: Vec::new(),
             }],
+            root: None,
             unreadable: Vec::new(),
             bodies: Vec::new(),
         }

@@ -12,9 +12,12 @@ pub mod text;
 pub mod values;
 
 pub use bodies::{BodyFileNode, BodyNode, diff_bodies};
-pub use body_text::{BodyTextInfo, Hunk, HunkKind, TextDiff, role_label};
+pub use body_text::{BodyTextInfo, Hunk, HunkKind, TextDiff};
 pub use labels::{Labels, Russian};
 pub use report::{
-    ObjectNode, Property, PropertyNode, Report, Status, attach_body_property, build_report,
+    Inline, ObjectNode, Property, PropertyNode, Report, Status, attach_body_property, build_report,
 };
-pub use text::{MAIN_VS_FILE_TEXTS, RUSSIAN_TEXTS, Texts, render_text};
+pub use text::{
+    ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, MAIN_VS_FILE_TEXTS, RUSSIAN_TEXTS, Texts,
+    render_text,
+};
