@@ -566,8 +566,20 @@ fn is_module_role(role: &str) -> bool {
 }
 
 /// A property node for a simple body (a module or additional indexes).
-fn body_node(body: &BodyNode, info: BodyTextInfo, texts: &Texts) -> Option<PropertyNode> {
+fn body_node(
+    body: &BodyNode,
+    info: BodyTextInfo,
+    texts: &Texts,
+    brief: bool,
+) -> Option<PropertyNode> {
     let label = texts.role_label(&body.role)?;
+    // `Brief` names a form's body after the form and a template's after the
+    // template; `Full` names the module role itself.
+    let label = if brief {
+        brief_body_label(body, texts).unwrap_or(label)
+    } else {
+        label
+    };
     Some(PropertyNode {
         name: label.to_owned(),
         change: Some(body_property(body, label)),
@@ -576,6 +588,17 @@ fn body_node(body: &BodyNode, info: BodyTextInfo, texts: &Texts) -> Option<Prope
         inline: None,
         body_text: Some(info),
     })
+}
+
+/// The `Brief` name of a body: the form/template object's own kind, not the
+/// role the file lives in.
+fn brief_body_label(body: &BodyNode, texts: &Texts) -> Option<&'static str> {
+    let kind = body.object.rsplit('.').nth(1)?;
+    match kind {
+        "Form" | "CommonForm" => Some(texts.form),
+        "Template" => Some(texts.template),
+        _ => None,
+    }
 }
 
 fn body_child(body: &BodyNode, name: &str, status: Status) -> Property {
@@ -698,6 +721,7 @@ fn render_body(
     old: &ConfigurationObjects,
     new: &ConfigurationObjects,
     texts: &Texts,
+    brief: bool,
 ) -> Option<PropertyNode> {
     if matches!(
         body.role.as_str(),
@@ -711,6 +735,7 @@ fn render_body(
                 marker: None,
             },
             texts,
+            brief,
         );
     }
     if body.role == "Help" {
@@ -728,6 +753,7 @@ fn render_body(
                     marker: None,
                 },
                 texts,
+                brief,
             )
         });
     }
@@ -760,6 +786,7 @@ fn render_body(
             marker: None,
         },
         texts,
+        brief,
     )
 }
 
@@ -1209,11 +1236,12 @@ fn build_for_texts(
             .as_ref()
             .is_none_or(|selection| selection.contains(&localized_name(name, &Russian)))
     };
+    let brief = args.report_type == ReportTypeArg::Brief;
     let bodies = if args.bodies {
         diff_bodies(old, new)
             .into_iter()
             .filter(|body| keep(&body.object))
-            .filter_map(|body| render_body(&body, old, new, texts).map(|text| (body, text)))
+            .filter_map(|body| render_body(&body, old, new, texts, brief).map(|text| (body, text)))
             .collect::<Vec<_>>()
     } else {
         Vec::new()

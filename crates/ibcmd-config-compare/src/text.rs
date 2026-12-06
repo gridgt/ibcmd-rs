@@ -47,6 +47,9 @@ pub struct Texts {
     pub external_connection_module: &'static str,
     pub session_module: &'static str,
     pub module: &'static str,
+    /// The `Form` kind, used by `Brief` where a form's body is named after
+    /// the form rather than its module role.
+    pub form: &'static str,
     pub additional_indexes: &'static str,
     pub picture: &'static str,
     pub help_topic: &'static str,
@@ -116,6 +119,7 @@ pub static RUSSIAN_TEXTS: Texts = Texts {
     external_connection_module: "Модуль внешнего соединения",
     session_module: "Модуль сеанса",
     module: "Модуль",
+    form: "Форма",
     additional_indexes: "Дополнительные индексы",
     picture: "Картинка",
     help_topic: "Справочная информация",
@@ -161,6 +165,7 @@ pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
     external_connection_module: "Модуль внешнего соединения",
     session_module: "Модуль сеанса",
     module: "Модуль",
+    form: "Форма",
     additional_indexes: "Дополнительные индексы",
     picture: "Картинка",
     help_topic: "Справочная информация",
@@ -206,6 +211,7 @@ pub static ENGLISH_TEXTS: Texts = Texts {
     external_connection_module: "External connection module",
     session_module: "Session module",
     module: "Module",
+    form: "Form",
     additional_indexes: "Additional indexes",
     picture: "Picture",
     help_topic: "Help topic",
@@ -252,6 +258,7 @@ pub static ENGLISH_MAIN_VS_FILE_TEXTS: Texts = Texts {
     external_connection_module: "External connection module",
     session_module: "Session module",
     module: "Module",
+    form: "Form",
     additional_indexes: "Additional indexes",
     picture: "Picture",
     help_topic: "Help topic",
@@ -503,6 +510,13 @@ pub fn render_text(report: &Report, report_type: ReportType, texts: &Texts) -> S
         root_kind,
         root_name
     );
+    // The platform's `Brief` prints every object under the configuration
+    // header; `Full` keeps them at the top level.
+    let object_depth = if matches!(report_type, ReportType::Brief) {
+        2
+    } else {
+        1
+    };
     for object in &report.objects {
         // The configuration root is the header above: its own properties are
         // printed right under it, never as a second `Конфигурация.Конфигурация`.
@@ -515,7 +529,7 @@ pub fn render_text(report: &Report, report_type: ReportType, texts: &Texts) -> S
             }
             continue;
         }
-        render_object(&mut out, object, 1, "", texts, report_type);
+        render_object(&mut out, object, object_depth, "", texts, report_type);
     }
     out
 }
@@ -588,8 +602,8 @@ mod tests {
 \t^- Порядок объекта изменен\n\
 \n\
 \t- ***Конфигурация.Конфигурация\n\
-\t- ***ОбщийМакет.Pictures\n\
-\t\t- Комментарий - Изменено\n";
+\t\t- ***ОбщийМакет.Pictures\n\
+\t\t\t- Комментарий - Изменено\n";
         assert_eq!(
             render_text(&comment(Status::Changed), ReportType::Brief, &RUSSIAN_TEXTS),
             expected

@@ -842,6 +842,7 @@ mod tests {
             external_connection_module: "",
             session_module: "",
             module: "",
+            form: "",
             additional_indexes: "",
             picture: "",
             help_topic: "",
