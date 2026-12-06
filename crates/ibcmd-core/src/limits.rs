@@ -79,12 +79,14 @@ pub const DEFAULT_MAX_COMPRESSION_RATIO: u64 = 200;
 ///
 /// A real configuration expands modestly in aggregate even though individual
 /// payloads compress well: the 953 MiB `1cv8.cf` reference decodes to
-/// 2 234 465 727 bytes, about 2.35 times its own on-disk size. Allowing 4:1
-/// keeps a genuine, *input-proportional* aggregate ceiling — a 1 MiB hostile
-/// file still cannot decode past the floor, and a large one cannot decode past
-/// four times its own size — while remaining far below the 200:1 a per-payload
-/// bomb must clear.
-pub const MAX_AGGREGATE_EXPANSION: u64 = 4;
+/// 2 234 465 727 bytes, about 2.35 times its own on-disk size. A 248 MiB
+/// accounting configuration reached 4.00005:1, just over a 4:1 ceiling, so
+/// five times the input is allowed. That keeps a genuine,
+/// *input-proportional* aggregate ceiling — a 1 MiB hostile file still cannot
+/// decode past the floor, and a large one cannot decode past five times its
+/// own size — while remaining far below the 200:1 a per-payload bomb must
+/// clear.
+pub const MAX_AGGREGATE_EXPANSION: u64 = 5;
 
 /// Immutable limits shared by container traversal and payload decoding.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

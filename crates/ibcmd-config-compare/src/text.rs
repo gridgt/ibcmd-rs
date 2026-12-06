@@ -55,6 +55,7 @@ pub struct Texts {
     pub help_topic: &'static str,
     pub template: &'static str,
     pub style: &'static str,
+    pub rights: &'static str,
     pub interface: &'static str,
     /// The structured spreadsheet and graphical-schema property names.
     pub table: &'static str,
@@ -87,7 +88,9 @@ impl Texts {
             "Help" => self.help_topic,
             "Template" => self.template,
             "Style" => self.style,
+            "Rights" => self.rights,
             "Interface" => self.interface,
+            "FormLayout" => self.form,
             _ => return None,
         })
     }
@@ -127,6 +130,7 @@ pub static RUSSIAN_TEXTS: Texts = Texts {
     help_topic: "Справочная информация",
     template: "Макет",
     style: "Стиль",
+    rights: "Права",
     interface: "Интерфейс",
     table: "Таблица",
     row_formats: "Форматы строк",
@@ -174,6 +178,7 @@ pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
     help_topic: "Справочная информация",
     template: "Макет",
     style: "Стиль",
+    rights: "Права",
     interface: "Интерфейс",
     table: "Таблица",
     row_formats: "Форматы строк",
@@ -221,6 +226,7 @@ pub static ENGLISH_TEXTS: Texts = Texts {
     help_topic: "Help topic",
     template: "Template",
     style: "Style",
+    rights: "Rights",
     interface: "Interface",
     table: "Table",
     row_formats: "Row formats",
@@ -269,6 +275,7 @@ pub static ENGLISH_MAIN_VS_FILE_TEXTS: Texts = Texts {
     help_topic: "Help topic",
     template: "Template",
     style: "Style",
+    rights: "Rights",
     interface: "Interface",
     table: "Table",
     row_formats: "Row formats",
@@ -509,20 +516,24 @@ pub fn render_text(report: &Report, report_type: ReportType, texts: &Texts) -> S
         .as_ref()
         .map(|(kind, name)| (kind.as_str(), name.as_str()))
         .unwrap_or((texts.configuration, texts.configuration));
-    let _ = writeln!(
-        out,
-        "\t- {}{}.{}",
-        Status::Changed.marker(),
-        root_kind,
-        root_name
-    );
-    // The platform's `Brief` prints every object under the configuration
-    // header; `Full` keeps them at the top level.
-    let object_depth = if matches!(report_type, ReportType::Brief) {
-        2
+    // The configuration header is marked changed only when something in the
+    // configuration changed; a reorder alone leaves it unmarked.
+    let root_changed = report.objects.iter().any(|object| {
+        matches!(
+            object.status,
+            Status::Changed | Status::FirstOnly | Status::SecondOnly
+        )
+    });
+    let root_marker = if root_changed {
+        Status::Changed.marker()
     } else {
-        1
+        ""
     };
+    let _ = writeln!(out, "\t- {}{}.{}", root_marker, root_kind, root_name);
+    // The platform nests every object under the configuration header, except
+    // when the run names an object list: then the listed objects are top
+    // level. The report type does not change this.
+    let object_depth = if report.nested { 2 } else { 1 };
     for object in &report.objects {
         // The configuration root is the header above: its own properties are
         // printed right under it, never as a second `Конфигурация.Конфигурация`.
@@ -575,6 +586,7 @@ mod tests {
             root: None,
             unreadable: Vec::new(),
             bodies: Vec::new(),
+            nested: true,
         }
     }
 
@@ -587,12 +599,12 @@ mod tests {
 \t^- Порядок объекта изменен\n\
 \n\
 \t- ***Конфигурация.Конфигурация\n\
-\t- ***ОбщийМакет.Pictures\n\
-\t\t- Комментарий - Различаются значения\n\
-\t\t\tПервая конфигурация\n\
-\t\t\t\tЗначение: \"\"\n\
-\t\t\tВторая конфигурация\n\
-\t\t\t\tЗначение: \"changed\"\n";
+\t\t- ***ОбщийМакет.Pictures\n\
+\t\t\t- Комментарий - Различаются значения\n\
+\t\t\t\tПервая конфигурация\n\
+\t\t\t\t\tЗначение: \"\"\n\
+\t\t\t\tВторая конфигурация\n\
+\t\t\t\t\tЗначение: \"changed\"\n";
         assert_eq!(
             render_text(&comment(Status::Changed), ReportType::Full, &RUSSIAN_TEXTS),
             expected

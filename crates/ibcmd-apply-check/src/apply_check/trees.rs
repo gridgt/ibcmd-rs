@@ -154,6 +154,22 @@ pub struct ConfigurationObjects {
     pub objects: BTreeMap<String, TreeObject>,
     /// Objects the source could not read, with the reason.
     pub unreadable: Vec<(String, String)>,
+    /// The top-level objects in the configuration's own order: the order the
+    /// platform compares and reports them in. Empty when the source does not
+    /// state it.
+    pub order: Vec<String>,
+    /// The modules of the commands stored inline in their owners' rows, by
+    /// command uuid. A command has no descriptor row of its own.
+    pub commands: BTreeMap<String, CommandModule>,
+}
+
+/// A command's module: the full command name, its descriptor element (from
+/// the owner's `ChildObjects`) and the module bytes.
+#[derive(Debug, Clone, Default)]
+pub struct CommandModule {
+    pub object: String,
+    pub element: Element,
+    pub module: Vec<u8>,
 }
 
 /// The platform's `/CompareCfg -MappingRule`.
@@ -533,6 +549,10 @@ pub struct ObjectDiff {
     /// property (`Тип`, `Состав`) that leaves alone cannot describe.
     pub before_element: Option<Element>,
     pub after_element: Option<Element>,
+    /// The object's position among its siblings changed, even when its own
+    /// model did not. The platform prints its header and `^Порядок объекта
+    /// изменен` under it.
+    pub order_changed: bool,
 }
 
 /// What `diff_trees` found.
@@ -708,6 +728,7 @@ pub fn diff_objects_by(
             },
             before_element: Some(before.element),
             after_element: Some(after.element),
+            order_changed: false,
         });
     }
     for object in old_only.into_values() {
@@ -720,6 +741,7 @@ pub fn diff_objects_by(
             changes: Vec::new(),
             before_element: Some(object.element),
             after_element: None,
+            order_changed: false,
         });
     }
     for object in new_only.into_values() {
@@ -732,6 +754,7 @@ pub fn diff_objects_by(
             changes: Vec::new(),
             before_element: None,
             after_element: Some(object.element),
+            order_changed: false,
         });
     }
     out.objects

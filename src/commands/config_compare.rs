@@ -5,7 +5,7 @@
 //! only extensions are an XML tree as a `File` path and JSON as a report
 //! format; everything else keeps the platform's names and values.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -15,16 +15,17 @@ use ibcmd_apply_check::apply_check::source::{
     DatabaseOptions, Source, load_source, read_cf_objects, source_from_path,
 };
 use ibcmd_apply_check::apply_check::{
-    ConfigurationObjects, MappingRule, ObjectDiff, ObjectOp, TreeDiff, TreeObject, diff_objects_by,
-    read_tree_objects_with,
+    CommandModule, ConfigurationObjects, MappingRule, ObjectDiff, ObjectOp, TreeDiff, TreeObject,
+    diff_objects_by, read_tree_objects_with,
 };
 use ibcmd_cf::archive::decode_packed_archive;
 use ibcmd_config_compare::body_text;
 use ibcmd_config_compare::text::{ReportType, Texts};
 use ibcmd_config_compare::{
-    BodyNode, BodyTextInfo, ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, English, Inline, Labels,
-    Language, MAIN_VS_FILE_TEXTS, Property, PropertyNode, RUSSIAN_TEXTS, Report, Russian, Status,
-    attach_body_property, build_report, diff_bodies, expand_inline_children, render_text,
+    BodyFileNode, BodyNode, BodyTextInfo, ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, English,
+    Inline, Labels, Language, MAIN_VS_FILE_TEXTS, Property, PropertyNode, RUSSIAN_TEXTS, Report,
+    Russian, Status, attach_body_property, build_report, diff_bodies, expand_inline_children,
+    render_text,
 };
 use ibcmd_core::artifact::StorageProfileId;
 use ibcmd_core::limits::ResourceLimits;
@@ -275,6 +276,7 @@ fn cf_ext_files(
 ) -> Result<(
     BTreeMap<String, BTreeMap<String, Vec<u8>>>,
     BTreeMap<String, Vec<u8>>,
+    BTreeMap<String, CommandModule>,
 )> {
     let input = std::fs::metadata(path)
         .with_context(|| format!("failed to read the size of `{}`", path.display()))?;
@@ -313,10 +315,17 @@ fn cf_ext_files(
         let mut files = object.ext.clone();
         // A form stores its module inside the binary `Form.bin` container; the
         // platform compares the module source, not the container.
-        if matches!(object.kind.as_str(), "Form" | "CommonForm")
-            && let Some(module) = form_module_text(&files)
-        {
-            files.insert("Module.bsl".to_owned(), module);
+        if matches!(object.kind.as_str(), "Form" | "CommonForm") {
+            if let Some(module) = form_module_text(&files) {
+                files.insert("Module.bsl".to_owned(), module);
+            }
+            // The form layout is the other half of a stored form; the module
+            // is compared separately. TODO: an ordinary form's `{27,...}`
+            // layout can differ only in its record version while the form is
+            // the same; the platform decodes it, this comparison does not.
+            if let Some(layout) = form_layout_text(&files) {
+                files.insert("FormLayout.bin".to_owned(), layout);
+            }
         }
         // An Interface's body is a `.0` row the source exporter leaves
         // undecoded; compare the native bytes as the platform does.
@@ -331,7 +340,60 @@ fn cf_ext_files(
         }
         out.insert(object.uuid.clone(), files);
     }
-    Ok((out, root_ext_files(&dir)))
+    // A command has no descriptor row of its own: its module lives under the
+    // owner's `Commands/<name>/Ext` folder. The owner's descriptor XML names
+    // the command and holds its uuid.
+    let mut commands = BTreeMap::new();
+    for object in exported.objects.values() {
+        let Some(owner_dir) = object.rel.strip_suffix(".xml") else {
+            continue;
+        };
+        let commands_dir = dir.join(owner_dir).join("Commands");
+        let Ok(entries) = std::fs::read_dir(&commands_dir) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            if !entry.file_type().map(|kind| kind.is_dir()).unwrap_or(false) {
+                continue;
+            }
+            let Some(name) = entry.file_name().to_str().map(str::to_owned) else {
+                continue;
+            };
+            let module_path = entry.path().join("Ext").join("CommandModule.bsl");
+            let Ok(module) = std::fs::read(&module_path) else {
+                continue;
+            };
+            let element = object
+                .element
+                .child("ChildObjects")
+                .and_then(|children| {
+                    children.children.iter().find(|child| {
+                        child.name == "Command"
+                            && child
+                                .path(&["Properties", "Name"])
+                                .map(|node| node.text.trim() == name)
+                                .unwrap_or(false)
+                    })
+                })
+                .cloned();
+            let Some(element) = element else {
+                continue;
+            };
+            let uuid = element
+                .attr("uuid")
+                .unwrap_or_default()
+                .to_ascii_lowercase();
+            commands.insert(
+                uuid,
+                CommandModule {
+                    object: format!("{}.Command.{name}", object.name),
+                    element,
+                    module,
+                },
+            );
+        }
+    }
+    Ok((out, root_ext_files(&dir), commands))
 }
 
 /// The module source of a form: its `Form/Module.bsl` when the tree already
@@ -346,6 +408,26 @@ fn form_module_text(files: &BTreeMap<String, Vec<u8>>) -> Option<Vec<u8>> {
         .into_iter()
         .find(|element| element.name == "module")
         .map(|element| element.data)
+}
+
+/// The layout half of a form: the `form` element of a binary `Form.bin`
+/// container, or a managed `Form.xml`; the module is compared separately.
+fn form_layout_text(files: &BTreeMap<String, Vec<u8>>) -> Option<Vec<u8>> {
+    if let Some(xml) = files.get("Form.xml") {
+        return Some(xml.clone());
+    }
+    let blob = files.get("Form.bin")?;
+    // The `form` member is the layout itself (`{27,...}`); the module is a
+    // sibling member, compared separately.
+    let mut data = ibcmd_module_blob::v8_container::parse_v8_container(blob)
+        .ok()?
+        .into_iter()
+        .find(|element| element.name == "form")?
+        .data;
+    if data.starts_with(&[0xEF, 0xBB, 0xBF]) {
+        data.drain(..3);
+    }
+    Some(data)
 }
 
 /// Loads a source; with `bodies` an XML tree reads its `Ext` folders and a
@@ -363,7 +445,8 @@ fn load_with_bodies(
         Source::Tree(root) => read_tree_objects_with(root, true),
         Source::Cf(path) => {
             let mut objects = read_cf_objects(path, options.xml_version)?;
-            let (ext, root_ext) = cf_ext_files(path)?;
+            let (ext, root_ext, commands) = cf_ext_files(path)?;
+            objects.commands = commands;
             for object in objects.objects.values_mut() {
                 if let Some(files) = ext.get(&object.uuid) {
                     object.ext = files.clone();
@@ -431,6 +514,7 @@ fn add_body_only_objects(
             changes: Vec::new(),
             before_element: before.map(|object| object.element.clone()),
             after_element: after.map(|object| object.element.clone()),
+            order_changed: false,
         });
         present.insert(object.name.clone());
     }
@@ -485,13 +569,16 @@ fn add_missing_ancestors(
                 changes: Vec::new(),
                 before_element: Some(container.element.clone()),
                 after_element: Some(container.element.clone()),
+                order_changed: false,
             });
             present.insert(ancestor);
         }
     }
     diff.objects.extend(additions);
+    // Ancestors are shallower than the objects that need them; a stable
+    // depth sort keeps every sibling in the order the configuration has.
     diff.objects
-        .sort_by(|left, right| left.name.cmp(&right.name));
+        .sort_by_key(|object| object.name.matches('.').count());
 }
 
 /// The platform's `-Objects` list: the full names it compares, each with the
@@ -741,7 +828,7 @@ fn render_body(
 ) -> Option<PropertyNode> {
     if matches!(
         body.role.as_str(),
-        "AdditionalIndexes" | "Picture" | "Style" | "Interface"
+        "AdditionalIndexes" | "Picture" | "Style" | "Rights" | "Interface" | "FormLayout"
     ) {
         return body_node(
             body,
@@ -1197,7 +1284,9 @@ pub fn run(args: &ConfigCompareArgs) -> Result<()> {
     // all three, so every source pairing renders byte-identically.
     let (russian, english) = if args.sides == Some(SidesArg::FirstSecond) {
         (&RUSSIAN_TEXTS, &ENGLISH_TEXTS)
-    } else if args.second_configuration_type == ConfigurationType::File {
+    } else if args.first_configuration_type == ConfigurationType::MainConfiguration
+        && args.second_configuration_type == ConfigurationType::File
+    {
         (&MAIN_VS_FILE_TEXTS, &ENGLISH_MAIN_VS_FILE_TEXTS)
     } else {
         (&RUSSIAN_TEXTS, &ENGLISH_TEXTS)
@@ -1262,28 +1351,288 @@ fn build_for_texts(
     } else {
         Vec::new()
     };
+    // In `Brief` the platform names a form's change once: `Форма` stands for
+    // the module, the layout, or both. Keep the layout body (a single line)
+    // and drop the module one when the same form has both.
+    let bodies = if brief {
+        merge_brief_form_bodies(bodies)
+    } else {
+        bodies
+    };
+    let mut bodies = bodies;
+    // A command has no descriptor row of its own: its module lives under the
+    // owner's `Commands/<name>/Ext` folder and is compared by bytes.
+    let mut command_diffs = Vec::new();
+    for (uuid, before) in &old.commands {
+        let Some(after) = new.commands.get(uuid) else {
+            continue;
+        };
+        if before.module == after.module {
+            continue;
+        }
+        let body = BodyNode {
+            object: before.object.clone(),
+            uuid: uuid.clone(),
+            role: "CommandModule".to_owned(),
+            status: Status::Changed,
+            files: vec![BodyFileNode {
+                path: "CommandModule.bsl".to_owned(),
+                status: Status::Changed,
+                first_len: Some(before.module.len()),
+                second_len: Some(after.module.len()),
+            }],
+        };
+        let text_diff = body_text::diff(Some(&before.module), Some(&after.module));
+        let info = BodyTextInfo {
+            lines: body_text::render(&text_diff, texts),
+            always_brief: false,
+            marker: None,
+        };
+        if let Some(text) = body_node(&body, info, texts, brief) {
+            bodies.push((body, text));
+        }
+        command_diffs.push(ObjectDiff {
+            kind: "Command".to_owned(),
+            name: before.object.clone(),
+            id: uuid.clone(),
+            file_name: String::new(),
+            op: ObjectOp::Changed,
+            changes: Vec::new(),
+            before_element: Some(before.element.clone()),
+            after_element: Some(after.element.clone()),
+            order_changed: false,
+        });
+    }
     let body_nodes = bodies
         .iter()
         .map(|(body, _)| body.clone())
         .collect::<Vec<_>>();
     let mut diff = diff_objects_by(old, new, rule);
     expand_inline_children(&mut diff);
+    // A command's descriptor is inline in its owner and already expanded; the
+    // module body alone needs an object node of its own.
+    let present = diff
+        .objects
+        .iter()
+        .map(|object| object.name.clone())
+        .collect::<BTreeSet<_>>();
+    for object in command_diffs {
+        if !present.contains(&object.name) {
+            diff.objects.push(object);
+        }
+    }
     diff.objects.retain(|object| keep(&object.name));
     if args.bodies {
         add_body_only_objects(&mut diff, old, new, &body_nodes);
     }
     add_missing_ancestors(&mut diff, old, new);
+    add_order_changes(&mut diff, old, new, &body_nodes);
+    // The platform prints objects of one kind in the configuration's own
+    // order, not alphabetically. Sort last: a parent added for a changed
+    // child takes its ranked place too.
+    sort_by_configuration_order(&mut diff, old, new);
     let labels: &dyn ibcmd_config_compare::Labels = if texts.language == Language::English {
         &English
     } else {
         &Russian
     };
     let mut report = build_report(&diff, labels);
+    report.nested = selection.is_none();
     if args.bodies {
         report.bodies = body_nodes;
         attach_body_text(&mut report, &bodies);
     }
     Ok(report)
+}
+
+/// Drops a form's module body in `Brief` when the same form also has a
+/// layout body: the platform prints both as one `Форма` line.
+fn merge_brief_form_bodies(bodies: Vec<(BodyNode, PropertyNode)>) -> Vec<(BodyNode, PropertyNode)> {
+    let layouts = bodies
+        .iter()
+        .filter(|(body, _)| body.role == "FormLayout")
+        .map(|(body, _)| (body.object.clone(), body.uuid.clone()))
+        .collect::<HashSet<_>>();
+    bodies
+        .into_iter()
+        .filter(|(body, _)| {
+            body.role != "Module" || !layouts.contains(&(body.object.clone(), body.uuid.clone()))
+        })
+        .collect()
+}
+
+/// Orders the diff by the configuration's own order: the platform reports
+/// the objects of one kind in the order the configuration lists them, not
+/// alphabetically. Objects the first configuration lacks take their place
+/// from the second one, after the first one's objects.
+fn sort_by_configuration_order(
+    diff: &mut TreeDiff,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+) {
+    if old.order.is_empty() && new.order.is_empty() {
+        return;
+    }
+    // Rank by full name (a renamed object keeps the first side's name) and by
+    // uuid (an inline child has no row of its own to name it).
+    let old_by_uuid = by_uuid(old);
+    let new_by_uuid = by_uuid(new);
+    let mut by_name = HashMap::<&str, usize>::new();
+    let mut by_uuid_rank = HashMap::<&str, usize>::new();
+    for (index, uuid) in old.order.iter().enumerate() {
+        by_uuid_rank.insert(uuid.as_str(), index);
+        if let Some(object) = old_by_uuid.get(uuid.as_str()) {
+            by_name.insert(object.name.as_str(), index);
+        }
+    }
+    let first_missing = old.order.len();
+    for (index, uuid) in new.order.iter().enumerate() {
+        let rank = first_missing + index;
+        by_uuid_rank.entry(uuid.as_str()).or_insert(rank);
+        if let Some(object) = new_by_uuid.get(uuid.as_str()) {
+            by_name.entry(object.name.as_str()).or_insert(rank);
+        }
+    }
+    let rank_of = |object: &ObjectDiff| {
+        by_name
+            .get(object.name.as_str())
+            .or_else(|| by_uuid_rank.get(object.id.as_str()))
+            .copied()
+            .unwrap_or(usize::MAX)
+    };
+    diff.objects.sort_by(|left, right| {
+        // A stable sort only: unranked inline children keep their document
+        // order instead of falling back to the alphabet.
+        rank_of(left).cmp(&rank_of(right))
+    });
+}
+
+/// Adds the objects whose position among their siblings changed: the
+/// platform prints their header and `^Порядок объекта изменен` even when the
+/// object itself is unchanged.
+fn add_order_changes(
+    diff: &mut TreeDiff,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    body_only: &[BodyNode],
+) {
+    let (old_positions, new_positions) = sibling_positions(old, new);
+    if old_positions.is_empty() || new_positions.is_empty() {
+        return;
+    }
+    // A body-only object's model is unchanged; its position is not the
+    // platform's `^Порядок объекта изменен` report.
+    let body_names = body_only
+        .iter()
+        .map(|body| body.object.as_str())
+        .collect::<HashSet<_>>();
+    for object in &mut diff.objects {
+        if body_names.contains(object.name.as_str()) {
+            continue;
+        }
+        if let (Some(before), Some(after)) =
+            (old_positions.get(&object.id), new_positions.get(&object.id))
+            && before != after
+        {
+            object.order_changed = true;
+        }
+    }
+    let present = diff
+        .objects
+        .iter()
+        .map(|object| object.id.clone())
+        .collect::<HashSet<_>>();
+    let old_by_uuid = by_uuid(old);
+    let new_by_uuid = by_uuid(new);
+    let mut additions = Vec::new();
+    for (uuid, before) in &old_positions {
+        let Some(after) = new_positions.get(uuid) else {
+            continue;
+        };
+        if before == after || present.contains(uuid) {
+            continue;
+        }
+        let Some(object) = old_by_uuid
+            .get(uuid.as_str())
+            .or_else(|| new_by_uuid.get(uuid.as_str()))
+        else {
+            continue;
+        };
+        if body_names.contains(object.name.as_str()) {
+            continue;
+        }
+        additions.push(ObjectDiff {
+            kind: object.kind.clone(),
+            name: object.name.clone(),
+            id: uuid.clone(),
+            file_name: object.rel.clone(),
+            op: ObjectOp::Changed,
+            changes: Vec::new(),
+            before_element: Some(object.element.clone()),
+            after_element: Some(object.element.clone()),
+            order_changed: true,
+        });
+    }
+    diff.objects.extend(additions);
+}
+
+/// Each object's position among the siblings both configurations share. An
+/// added or removed object shifts the others but changes no order; only the
+/// common objects' sequence is compared.
+fn sibling_positions(
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+) -> (HashMap<String, usize>, HashMap<String, usize>) {
+    let old_children = group_by_parent(old);
+    let new_children = group_by_parent(new);
+    let mut old_positions = HashMap::new();
+    let mut new_positions = HashMap::new();
+    for (parent, old_list) in &old_children {
+        let Some(new_list) = new_children.get(parent) else {
+            continue;
+        };
+        let old_set = old_list.iter().map(String::as_str).collect::<HashSet<_>>();
+        let new_set = new_list.iter().map(String::as_str).collect::<HashSet<_>>();
+        for (index, uuid) in old_list
+            .iter()
+            .filter(|uuid| new_set.contains(uuid.as_str()))
+            .enumerate()
+        {
+            old_positions.insert(uuid.clone(), index);
+        }
+        for (index, uuid) in new_list
+            .iter()
+            .filter(|uuid| old_set.contains(uuid.as_str()))
+            .enumerate()
+        {
+            new_positions.insert(uuid.clone(), index);
+        }
+    }
+    (old_positions, new_positions)
+}
+
+/// The objects of every parent, in the configuration's order.
+fn group_by_parent(objects: &ConfigurationObjects) -> HashMap<String, Vec<String>> {
+    let by_uuid = by_uuid(objects);
+    let mut out = HashMap::<String, Vec<String>>::new();
+    for uuid in &objects.order {
+        let Some(object) = by_uuid.get(uuid.as_str()) else {
+            continue;
+        };
+        out.entry(parent_name(&object.name))
+            .or_default()
+            .push(uuid.clone());
+    }
+    out
+}
+
+/// `Catalog.X.Attribute.Y` -> `Catalog.X`; a top-level object has no parent.
+fn parent_name(name: &str) -> String {
+    let segments = name.split('.').collect::<Vec<_>>();
+    if segments.len() <= 2 {
+        return String::new();
+    }
+    segments[..segments.len() - 2].join(".")
 }
 
 /// `report.txt` becomes `report.ru.txt` and `report.en.txt`.

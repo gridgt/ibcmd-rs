@@ -67,17 +67,60 @@ const CONFIGURATION_ORDER: &[&str] = &[
     "DefaultConstantsForm",
 ];
 
-/// The platform's order of top-level object kinds, measured on a
-/// configuration with one added object of each referenceable kind. Unknown
-/// kinds keep the diff order after the measured ones.
+/// The platform's order of top-level object kinds: the order the kinds are
+/// written in `Configuration.xml` under `<ChildObjects>`, which is also the
+/// order the comparison report follows. Unknown kinds keep the diff order
+/// after the listed ones.
 #[rustfmt::skip]
 const ROOT_KIND_ORDER: &[&str] = &[
+    "Language",
+    "Subsystem",
+    "StyleItem",
     "Style",
+    "CommonPicture",
+    "Interface",
+    "SessionParameter",
     "Role",
+    "CommonTemplate",
+    "FilterCriterion",
+    "CommonModule",
+    "CommonAttribute",
+    "ExchangePlan",
+    "XDTOPackage",
+    "WebService",
+    "HTTPService",
+    "WSReference",
+    "WebSocketClient",
+    "EventSubscription",
+    "ScheduledJob",
     "SettingsStorage",
+    "FunctionalOption",
+    "FunctionalOptionsParameter",
+    "DefinedType",
+    "Bot",
+    "CommonCommand",
+    "CommandGroup",
+    "Constant",
     "CommonForm",
     "Catalog",
     "Document",
+    "DocumentNumerator",
+    "Sequence",
+    "DocumentJournal",
+    "Enum",
+    "Report",
+    "DataProcessor",
+    "InformationRegister",
+    "AccumulationRegister",
+    "ChartOfCharacteristicTypes",
+    "ChartOfAccounts",
+    "AccountingRegister",
+    "ChartOfCalculationTypes",
+    "CalculationRegister",
+    "BusinessProcess",
+    "Task",
+    "ExternalDataSource",
+    "IntegrationService",
 ];
 
 /// The configuration properties that hold a list of metadata references:
@@ -224,6 +267,10 @@ pub struct Report {
     /// rendering is implemented; JSON exposes the list.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub bodies: Vec<crate::bodies::BodyNode>,
+    /// Whether the objects are nested under the configuration header. The
+    /// platform nests them unless the run names an object list.
+    #[serde(skip)]
+    pub nested: bool,
 }
 
 /// The object's name split into `(kind tag, name)` pairs.
@@ -1581,13 +1628,33 @@ pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
         } else {
             continue;
         };
-        let properties = properties_of(
+        let mut properties = properties_of(
             &object.changes,
             &object.kind,
             object.before_element.as_ref(),
             object.after_element.as_ref(),
             labels,
         );
+        let order_only = object.order_changed && object.changes.is_empty();
+        if object.order_changed {
+            properties.push(PropertyNode {
+                name: String::new(),
+                change: Some(Property {
+                    name: String::new(),
+                    owner: object.kind.clone(),
+                    xml_name: String::new(),
+                    status: Status::OrderChanged,
+                    group_only: false,
+                    localized: false,
+                    first: None,
+                    second: None,
+                }),
+                variants: Vec::new(),
+                children: Vec::new(),
+                inline: None,
+                body_text: None,
+            });
+        }
         // A configuration root with no printed property is absent from the
         // platform's report: the root header appears only with a body.
         if object.kind == "Configuration" && properties.is_empty() {
@@ -1596,7 +1663,11 @@ pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
         let node = ObjectNode {
             kind: labels.kind(kind).to_owned(),
             name: name.to_owned(),
-            status: status_of(object.op),
+            status: if order_only {
+                Status::Equal
+            } else {
+                status_of(object.op)
+            },
             full: full.clone(),
             properties,
             children: Vec::new(),
@@ -1628,6 +1699,7 @@ pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
         root: Some((root_kind, root_name)),
         unreadable: diff.unreadable.clone(),
         bodies: Vec::new(),
+        nested: true,
     }
 }
 
@@ -1653,6 +1725,7 @@ mod tests {
             changes,
             before_element: None,
             after_element: None,
+            order_changed: false,
         }
     }
 

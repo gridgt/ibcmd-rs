@@ -324,6 +324,7 @@ pub fn line_number_marker(kind: &str) -> i64 {
     match kind {
         "Report" | "DataProcessor" => -3,
         "ChartOfCalculationTypes" => -100,
+        "ChartOfAccounts" => -16,
         _ => -10,
     }
 }
@@ -705,7 +706,10 @@ static CHART_OF_ACCOUNTS: Layout = Layout {
             Coll::Commands(CommandWrapper::Owner),
         ),
         (TEMPLATES, Coll::Templates),
-        ("4c7fec95-d1bd-4508-8a01-f1db090d9af8", Coll::Empty),
+        (
+            "4c7fec95-d1bd-4508-8a01-f1db090d9af8",
+            sections(TsWrapper::Bare(0), TsWrapper::Length(1)),
+        ),
         ("5372e285-03db-4f8c-8565-fe56f1aea40e", Coll::Forms),
         (
             "6e65cbf5-daa8-4d8d-bef8-59723f4e5777",

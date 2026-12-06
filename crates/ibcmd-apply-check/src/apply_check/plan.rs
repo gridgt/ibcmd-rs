@@ -182,7 +182,7 @@ pub fn build(
             }
             plan.kinds.insert(uuid.clone(), kind);
             owned.push((owner.clone(), kind, uuid.clone()));
-            if kind == "Subsystem"
+            if (kind == "Subsystem" || kind == "Cube")
                 && let Some(bytes) = descriptors.get(&uuid)
                 && may_own_objects(text_of(bytes))
                 && let Ok(row) = parse_row(bytes)
@@ -245,6 +245,9 @@ pub fn build(
             plan.names.insert_name(&uuid, &format!("{kind}.{name}"));
         }
     }
+    // First pass: every owned row under its owner's simple name, so a row
+    // that references a sibling (a cube and its dimension tables) can resolve
+    // it while its own names are built.
     for (owner, kind, uuid) in &owned {
         let Some(owner_name) = plan.names.name(owner).map(str::to_string) else {
             continue;
@@ -252,25 +255,34 @@ pub fn build(
         let row = descriptors
             .get(uuid)
             .and_then(|bytes| parse_row(bytes).ok());
-        let mut named_here = false;
-        if has_owned_names(kind)
-            && let Some(row) = &row
-        {
-            match owned_object_names(kind, row, &owner_name) {
-                Ok(names) => {
-                    plan.names.set_name(&names.uuid, &names.full_name);
-                    for (full_name, child) in &names.children {
-                        plan.children.insert(child.clone(), full_name.clone());
-                    }
-                    plan.names.add(&names);
-                    named_here = true;
-                }
-                Err(error) => errors.push(format!("the names of {kind} {uuid}: {error:#}")),
-            }
-        }
-        if !named_here && let Some((_, name)) = row.as_ref().and_then(own_header) {
+        if let Some((_, name)) = row.as_ref().and_then(own_header) {
             plan.names
                 .set_name(uuid, &format!("{owner_name}.{kind}.{name}"));
+        }
+    }
+    // Second pass: the kinds whose names carry generated types and children.
+    for (owner, kind, uuid) in &owned {
+        if !has_owned_names(kind) {
+            continue;
+        }
+        let Some(owner_name) = plan.names.name(owner).map(str::to_string) else {
+            continue;
+        };
+        let Some(row) = descriptors
+            .get(uuid)
+            .and_then(|bytes| parse_row(bytes).ok())
+        else {
+            continue;
+        };
+        match owned_object_names(kind, &row, &owner_name) {
+            Ok(names) => {
+                plan.names.set_name(&names.uuid, &names.full_name);
+                for (full_name, child) in &names.children {
+                    plan.children.insert(child.clone(), full_name.clone());
+                }
+                plan.names.add(&names);
+            }
+            Err(error) => errors.push(format!("the names of {kind} {uuid}: {error:#}")),
         }
     }
 

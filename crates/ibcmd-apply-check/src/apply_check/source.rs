@@ -6,7 +6,8 @@
 //! only read. The comparison and the report never see which of the three
 //! produced the objects.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
+
 use std::fs::{self, File};
 use std::path::{Path, PathBuf};
 
@@ -17,11 +18,12 @@ use ibcmd_core::limits::ResourceLimits;
 use ibcmd_module_blob::inflate_raw;
 
 use crate::metadata_model::brace::parse_row;
+use crate::metadata_model::export::names::{owned_objects, root_members};
 use crate::sql::{SqlExec, SqlOptions};
 
 use super::plan::{self, Decoder};
 use super::roles::{RowName, parse_row_name};
-use super::trees::{ConfigurationObjects, read_tree_objects};
+use super::trees::{ConfigurationObjects, TreeObject, read_tree_objects};
 
 /// A source named the way the platform's `/CompareCfg` names it: a file
 /// (`File`, `.cf` or an XML tree) or the active configuration of a database.
@@ -174,7 +176,15 @@ fn objects_from_rows(
     source: &str,
 ) -> ConfigurationObjects {
     let plan = plan::build(descriptors, root, xml_version, &|_| BTreeMap::new());
-    let decoder = Decoder::for_comparison(plan.names.clone(), &plan.version, plan.compat, &[]);
+    let decoder = Decoder::for_comparison(
+        plan.names.clone(),
+        &plan.version,
+        plan.compat,
+        &[
+            crate::metadata_model::objects::parts::Compat(8, 5, 1),
+            crate::metadata_model::objects::parts::Compat(8, 3, 27),
+        ],
+    );
     let mut objects = ConfigurationObjects::default();
     for error in &plan.errors {
         objects.unreadable.push((source.to_string(), error.clone()));
@@ -210,7 +220,108 @@ fn objects_from_rows(
         }
     }
     objects.unreadable.sort();
+    // The Configuration row lists every top-level object by kind, and each
+    // object's own element lists its children, all in the configuration's own
+    // order; the platform's report follows that order at every level.
+    let mut order = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    let by_uuid = objects
+        .objects
+        .values()
+        .map(|object| (object.uuid.as_str(), object))
+        .collect::<HashMap<_, _>>();
+    let configuration_row = plan
+        .configuration
+        .as_ref()
+        .and_then(|uuid| descriptors.get(uuid))
+        .and_then(|bytes| parse_row(bytes).ok());
+    if let Some(row) = configuration_row {
+        for (_, uuid) in root_members(&row) {
+            if seen.insert(uuid.clone()) {
+                order.push(uuid.clone());
+                push_child_order(&uuid, &by_uuid, descriptors, &mut seen, &mut order);
+            }
+        }
+    }
+    objects.order = order;
     objects
+}
+
+/// Appends an object's children in the order its element lists them, deepest
+/// last, so a parent always precedes what it owns.
+fn push_child_order(
+    uuid: &str,
+    by_uuid: &HashMap<&str, &TreeObject>,
+    descriptors: &BTreeMap<String, Vec<u8>>,
+    seen: &mut std::collections::HashSet<String>,
+    out: &mut Vec<String>,
+) {
+    let object = by_uuid.get(uuid).copied();
+    let row = descriptors
+        .get(uuid)
+        .and_then(|bytes| parse_row(bytes).ok());
+    // An external data source stores its tables, cubes and functions in one
+    // row list, and its decoded element does not keep that order: take the
+    // row's order first, then the inline children it does not list. A cube
+    // stores its dimension tables the same way, ahead of its own dimensions
+    // and resources.
+    if object.is_some_and(|object| matches!(object.kind.as_str(), "ExternalDataSource" | "Cube")) {
+        if let Some(row) = &row {
+            let mut children = owned_objects(row);
+            // The platform lists a source's tables, then its cubes, then the
+            // functions it stores inline; the row keeps another order.
+            let rank = |kind: &str| match kind {
+                "Table" => 0,
+                "Cube" => 1,
+                "DimensionTable" => 2,
+                _ => 3,
+            };
+            children.sort_by_key(|(kind, _)| rank(kind));
+            for (_, child) in children {
+                if seen.insert(child.clone()) {
+                    out.push(child.clone());
+                    push_child_order(&child, by_uuid, descriptors, seen, out);
+                }
+            }
+        }
+        if let Some(object) = object
+            && let Some(children) = object.element.child("ChildObjects")
+        {
+            for child in &children.children {
+                let Some(child_uuid) = child.attr("uuid").map(str::to_ascii_lowercase) else {
+                    continue;
+                };
+                if seen.insert(child_uuid.clone()) {
+                    out.push(child_uuid.clone());
+                    push_child_order(&child_uuid, by_uuid, descriptors, seen, out);
+                }
+            }
+        }
+        return;
+    }
+    if let Some(object) = object
+        && let Some(children) = object.element.child("ChildObjects")
+    {
+        for child in &children.children {
+            let Some(child_uuid) = child.attr("uuid").map(str::to_ascii_lowercase) else {
+                continue;
+            };
+            if seen.insert(child_uuid.clone()) {
+                out.push(child_uuid.clone());
+                push_child_order(&child_uuid, by_uuid, descriptors, seen, out);
+            }
+        }
+    }
+    // A child with its own row but no `ChildObjects` element (a calculation
+    // register's recalculations) still has a place after its siblings.
+    if let Some(row) = &row {
+        for (_, child) in owned_objects(row) {
+            if seen.insert(child.clone()) {
+                out.push(child.clone());
+                push_child_order(&child, by_uuid, descriptors, seen, out);
+            }
+        }
+    }
 }
 
 /// Inflated rows of a CF archive, for callers that already have the archive.

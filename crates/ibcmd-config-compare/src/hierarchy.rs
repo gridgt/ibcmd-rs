@@ -10,7 +10,7 @@
 //! child's element); a one-sided object carries no changes, so its whole
 //! subtree is re-added as `Added`/`Removed` children from its element.
 
-use std::collections::BTreeMap;
+use std::collections::HashMap;
 
 use ibcmd_apply_check::apply_check::{
     Change, ChangeOp, Element, ObjectDiff, ObjectOp, Seg, TreeDiff,
@@ -30,6 +30,7 @@ const INLINE_KINDS: &[&str] = &[
     "Resource",
     "Column",
     "EnumValue",
+    "Function",
     "Field",
     "URLTemplate",
     "Method",
@@ -45,8 +46,10 @@ pub fn expand_inline_children(diff: &mut TreeDiff) {
         expand(object, &mut additions);
     }
     diff.objects.extend(additions);
+    // Children keep the owner's document order; only a parent has to precede
+    // what it owns, so the stable depth sort leaves siblings in place.
     diff.objects
-        .sort_by(|left, right| left.name.cmp(&right.name));
+        .sort_by_key(|object| object.name.matches('.').count());
 }
 
 fn expand(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
@@ -78,21 +81,27 @@ fn expand(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
 }
 
 fn split_changes(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
-    let mut groups = BTreeMap::<(String, String), Vec<Change>>::new();
+    // The owner's change list is in document order; keep the children in that
+    // order instead of the alphabetic order a map would give.
+    let mut order = Vec::<(String, String)>::new();
+    let mut groups = HashMap::<(String, String), Vec<Change>>::new();
     for change in &object.changes {
         let Some((kind, name)) = child_of(change) else {
             continue;
         };
-        groups
-            .entry((kind.to_owned(), name.to_owned()))
-            .or_default()
-            .push(change.clone());
+        let key = (kind.to_owned(), name.to_owned());
+        if !groups.contains_key(&key) {
+            order.push(key.clone());
+        }
+        groups.entry(key).or_default().push(change.clone());
     }
     if groups.is_empty() {
         return;
     }
     object.changes.retain(|change| child_of(change).is_none());
-    for ((kind, name), changes) in groups {
+    for key in order {
+        let changes = groups.remove(&key).expect("the key was just collected");
+        let (kind, name) = key;
         let added = changes
             .iter()
             .any(|change| change.path.len() == 2 && change.op == ChangeOp::Added);
@@ -133,6 +142,7 @@ fn split_changes(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
             changes: relative,
             before_element: before.cloned(),
             after_element: after.cloned(),
+            order_changed: false,
         };
         expand(&mut child, out);
         out.push(child);
@@ -216,6 +226,7 @@ mod tests {
             changes: Vec::new(),
             before_element: None,
             after_element: None,
+            order_changed: false,
         }
     }
 
@@ -352,6 +363,7 @@ fn add_children(
             changes: Vec::new(),
             before_element: (op == ObjectOp::Removed).then(|| child.clone()),
             after_element: (op == ObjectOp::Added).then(|| child.clone()),
+            order_changed: false,
         });
     }
 }
