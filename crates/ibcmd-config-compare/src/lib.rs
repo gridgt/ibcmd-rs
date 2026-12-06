@@ -6,6 +6,7 @@
 
 pub mod bodies;
 pub mod body_text;
+pub mod hierarchy;
 pub mod labels;
 pub mod report;
 pub mod text;
@@ -13,6 +14,7 @@ pub mod values;
 
 pub use bodies::{BodyFileNode, BodyNode, diff_bodies};
 pub use body_text::{BodyTextInfo, Hunk, HunkKind, TextDiff};
+pub use hierarchy::expand_inline_children;
 pub use labels::{English, Labels, Russian};
 pub use report::{
     Inline, ObjectNode, Property, PropertyNode, Report, Status, attach_body_property, build_report,

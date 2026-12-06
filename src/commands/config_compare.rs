@@ -24,7 +24,7 @@ use ibcmd_config_compare::text::{ReportType, Texts};
 use ibcmd_config_compare::{
     BodyNode, BodyTextInfo, ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, English, Inline, Labels,
     Language, MAIN_VS_FILE_TEXTS, Property, PropertyNode, RUSSIAN_TEXTS, Report, Russian, Status,
-    attach_body_property, build_report, diff_bodies, render_text,
+    attach_body_property, build_report, diff_bodies, expand_inline_children, render_text,
 };
 use ibcmd_core::artifact::StorageProfileId;
 use ibcmd_core::limits::ResourceLimits;
@@ -1223,6 +1223,7 @@ fn build_for_texts(
         .map(|(body, _)| body.clone())
         .collect::<Vec<_>>();
     let mut diff = diff_objects_by(old, new, rule);
+    expand_inline_children(&mut diff);
     diff.objects.retain(|object| keep(&object.name));
     if args.bodies {
         add_body_only_objects(&mut diff, old, new, &body_nodes);
