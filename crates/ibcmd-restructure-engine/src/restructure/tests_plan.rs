@@ -181,6 +181,100 @@ fn the_phase_text_is_the_statements_with_assertions() {
 }
 
 #[test]
+fn populated_predefined_state_retains_the_mssql_physical_flag_type() {
+    // The recorded case-a2 names already contain RefSInf4877. Supply a
+    // synthetic populated companion with each source type that previously
+    // lowered to binary(1). Its stored bytes are copied, not reinterpreted.
+    for kind in [r#"{"L",0,0,"",0}"#, r#"{"B",1,0,"",0}"#] {
+        let mut inputs = inputs(OLD_ROW, NEW_ROW);
+        let mut schema = DbSchema::parse(&inputs.schema).unwrap();
+        let text = format!(
+            r#"{{"RefSInf4877","N",4877,"",{{1,{{"PDInitialized",0,{{1,{kind}}},"",0}}}},{{0}},{{0}},0,"S",{{0}},{{0}},"",0,0}}"#
+        );
+        schema.insert_before("DbCopiesUpdates", parse_row(text.as_bytes()).unwrap());
+        inputs.schema = schema.to_text();
+        inputs.predefined_tables.insert("RefSInf4877".to_owned());
+        let plan = plan(&inputs, &options()).unwrap();
+        let companions: Vec<_> = plan
+            .tables()
+            .filter(|table| table.copies_predefined_state())
+            .collect();
+        let [companion] = companions.as_slice() else {
+            panic!("expected one populated predefined companion");
+        };
+        assert_eq!(companion.table.name, "_RefSInf4877");
+        assert_eq!(companion.insert_columns, ["_PDInitialized"]);
+        assert_eq!(companion.insert_values, ["T4._PDInitialized"]);
+    }
+}
+
+#[test]
+fn a_populated_predefined_heap_guards_its_storage_before_any_ddl() {
+    use crate::restructure::plan::TablePlan;
+    use crate::restructure::schema::{Column, PhysicalTable};
+
+    let mut plan = plan(&inputs(OLD_ROW, NEW_ROW), &options()).unwrap();
+    let columns = vec![Column {
+        name: "_PDInitialized".to_owned(),
+        sql_type: SqlType::Binary(1),
+        nullable: false,
+        identity: false,
+    }];
+    plan.objects[0].tables.push(TablePlan {
+        old_columns: columns.clone(),
+        table: PhysicalTable {
+            name: "_RefSInf100".to_owned(),
+            columns,
+            inline_pk: None,
+            indexes: Vec::new(),
+            implicit_prefix: 0,
+        },
+        insert_columns: vec!["_PDInitialized".to_owned()],
+        insert_values: vec!["T4._PDInitialized".to_owned()],
+        create: false,
+    });
+
+    let statements = plan.statements();
+    let guard_position = statements
+        .iter()
+        .position(|statement| {
+            statement.phase == Phase::Guard && statement.sql.contains("dbo._RefSInf100")
+        })
+        .expect("the standalone executor and dumped statements must guard the heap");
+    let guard = &statements[guard_position];
+    let first_ddl = statements
+        .iter()
+        .position(|statement| statement.phase == Phase::Create)
+        .unwrap();
+    assert!(guard_position < first_ddl);
+    for predicate in [
+        "is_tracked_by_cdc = 1",
+        "is_sparse = 1",
+        "collation_name <> CONVERT(sysname, DATABASEPROPERTYEX",
+        "sys.partitions",
+        "data_compression <> 0",
+        "partition_number <> 1",
+        "sys.filegroups",
+        "is_default = 1",
+        "lock_escalation <> 1",
+        "large_value_types_out_of_row = 1",
+        "lob_data_space_id <> 0",
+    ] {
+        assert!(guard.sql.contains(predicate), "missing guard {predicate}");
+    }
+    assert!(guard.sql.contains("THROW 57404,"));
+
+    let phase_sql = plan.phase_sql("@now").unwrap();
+    let guard_position = phase_sql.find(&guard.sql).unwrap();
+    assert!(
+        guard_position
+            < phase_sql
+                .find("-- restructure: the new generation")
+                .unwrap()
+    );
+}
+
+#[test]
 fn the_phase_text_asserts_that_what_the_extensions_keep_is_untouched() {
     let plan = plan(&inputs(OLD_ROW, NEW_ROW), &options()).unwrap();
     let text = plan.phase_sql("@now").unwrap();

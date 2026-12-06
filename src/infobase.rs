@@ -16,6 +16,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, anyhow, bail};
+use clap::ValueEnum;
 use ibcmd_core::version::{PlatformBuild, XmlDialect};
 use serde::Serialize;
 use serde_json::Value;
@@ -195,6 +196,21 @@ impl ConnectionConfig {
         .map(Some)
     }
 
+    /// Move a query's implicit platform-probe generation into its own dump.
+    /// A present but consumed carrier must not silently permit a second read.
+    fn take_postgres_query_snapshot(
+        &self,
+    ) -> Result<Option<crate::mssql_dump::PostgresExportSnapshot>> {
+        self.postgres_snapshot
+            .as_ref()
+            .map(|snapshot| {
+                snapshot
+                    .transfer()?
+                    .context("PostgreSQL query snapshot already consumed")
+            })
+            .transpose()
+    }
+
     pub(crate) fn legacy_source_version(&self) -> Result<InfobaseConfigSourceVersion> {
         self.legacy_adapter.legacy_selector().ok_or_else(|| {
             anyhow!(
@@ -291,10 +307,14 @@ impl InfobaseConfigSaveArgs {
 /// `infobase config save`: the configuration of the connection's database
 /// written as a `.cf` from its rows (`mssql_dump::config_save`).
 pub fn save_config(args: &InfobaseConfigSaveArgs) -> Result<InfobaseConfigSaveReport> {
-    use crate::mssql_dump::config_save::{ConfigSaveRequest, SavedConfiguration, save_config};
+    use crate::mssql_dump::config_save::{
+        ConfigSaveRequest, SavedConfiguration, save_config_with_policy,
+    };
+    use ibcmd_core::{source_policy::SourceOperationPolicy, storage::StorageBuildError};
 
     let config = resolve_connection(args.connection())?;
-    if config.file_infobase.is_none() {
+    let postgres = config.postgres()?;
+    if config.file_infobase.is_none() && postgres.is_none() {
         ensure_mssql(&config.dbms)?;
     }
     let output = if args.output.is_absolute() {
@@ -303,8 +323,8 @@ pub fn save_config(args: &InfobaseConfigSaveArgs) -> Result<InfobaseConfigSaveRe
         env::current_dir()?.join(&args.output)
     };
     // A file infobase answers every read from its 1Cv8.1CD; no login.
-    let sql = if config.file_infobase.is_some() {
-        crate::sql::SqlExec::detached("the rows come from a file infobase")
+    let sql = if config.file_infobase.is_some() || postgres.is_some() {
+        crate::sql::SqlExec::detached("the existing offline row provider owns this save")
     } else {
         crate::sql::SqlExec::from_options(crate::sql::SqlOptions {
             sqlcmd: args.sqlcmd.as_deref(),
@@ -316,22 +336,32 @@ pub fn save_config(args: &InfobaseConfigSaveArgs) -> Result<InfobaseConfigSaveRe
             trust_server_certificate: args.trust_server_certificate,
         })?
     };
-    let save = save_config(&ConfigSaveRequest {
-        sql: &sql,
-        database: &config.db_name,
-        rows_dir: None,
-        file_infobase: config.file_infobase.as_deref(),
-        configuration: if args.database_configuration {
-            SavedConfiguration::Database
-        } else {
-            SavedConfiguration::Main
+    let save = save_config_with_policy(
+        &ConfigSaveRequest {
+            sql: &sql,
+            database: &config.db_name,
+            rows_dir: None,
+            file_infobase: config.file_infobase.as_deref(),
+            postgres: postgres.as_ref(),
+            configuration: if args.database_configuration {
+                SavedConfiguration::Database
+            } else {
+                SavedConfiguration::Main
+            },
+            output: &output,
+            overwrite: args.overwrite,
         },
-        output: &output,
-        overwrite: args.overwrite,
-    })?;
+        SourceOperationPolicy::Source,
+        &mut || {
+            crate::cancel::check()
+                .map_err(|error| StorageBuildError::Interrupted(error.to_string()))
+        },
+    )?;
     Ok(InfobaseConfigSaveReport {
         operation: "infobase config save",
-        backend: if config.file_infobase.is_some() {
+        backend: if postgres.is_some() {
+            "postgres-config-rows"
+        } else if config.file_infobase.is_some() {
             "file-infobase-config-rows"
         } else {
             "mssql-config-rows"
@@ -1062,8 +1092,12 @@ pub(crate) fn resolve_export_query_connection(
     command: &str,
 ) -> Result<ConnectionConfig> {
     resolve_connection_with_guard(request, &Settings::load, |config| {
-        if is_postgres(&config.dbms) {
-            return Err(UnsupportedExportQuery(crate::dropin::postgres_refusal(command)).into());
+        if !is_postgres(&config.dbms) && ensure_mssql(&config.dbms).is_err() {
+            return Err(UnsupportedExportQuery(format!(
+                "Команда `{command}` для {} не поддерживается в этой версии ibcmd-rs",
+                config.dbms
+            ))
+            .into());
         }
         Ok(())
     })
@@ -1411,15 +1445,24 @@ fn settings_xml_dialect(settings: &Option<Value>) -> Result<Option<XmlDialect>> 
     let Some(value) = value else {
         return Ok(None);
     };
-    if let Some(selector) = parse_legacy_source_selector(&value) {
+    let value = value.trim();
+    if let Ok(selector) = InfobaseConfigSourceVersion::from_str(value, true) {
         return Ok(Some(selector.version_axes().xml_dialect().clone()));
     }
-    XmlDialect::parse(value.trim())
+    // Older settings also used exact build names as XML selectors.
+    if value.starts_with("8.") && value.split('.').count() == 4 {
+        let platform = crate::platform::parse(value)
+            .with_context(|| format!("platform-shaped XML selector `{value}` in settings"))?;
+        return Ok(Some(
+            platform.xml_version().version_axes().xml_dialect().clone(),
+        ));
+    }
+    XmlDialect::parse(value)
         .map(Some)
         .map_err(|error| anyhow!("invalid XML dialect `{value}` in settings: {error}"))
 }
 
-fn settings_platform_build(settings: &Option<Value>) -> Result<Option<PlatformBuild>> {
+pub(crate) fn settings_platform_build(settings: &Option<Value>) -> Result<Option<PlatformBuild>> {
     let value = settings_string_at(settings, &["ibcmd-rs", "platform-version"])
         .or_else(|| settings_string_at(settings, &["platform-version"]))
         .or_else(|| settings_value(settings, "platform-version"));
@@ -1445,17 +1488,6 @@ pub(crate) fn settings_string_at(settings: &Option<Value>, path: &[&str]) -> Opt
 fn parse_format(value: &str) -> Option<InfobaseConfigFormat> {
     match value.trim().to_ascii_lowercase().as_str() {
         "xml" | "ibcmd-xml" | "source-tree" => Some(InfobaseConfigFormat::Xml),
-        _ => None,
-    }
-}
-
-fn parse_legacy_source_selector(value: &str) -> Option<InfobaseConfigSourceVersion> {
-    let normalized = value.trim().to_ascii_lowercase();
-    match normalized.as_str() {
-        "2.20" | "20" | "8.3" | "8.3.27" => Some(InfobaseConfigSourceVersion::V2_20),
-        "2.21" | "21" | "8.5" | "8.5.1" => Some(InfobaseConfigSourceVersion::V2_21),
-        _ if normalized.starts_with("8.3.27.") => Some(InfobaseConfigSourceVersion::V2_20),
-        _ if normalized.starts_with("8.5.1.") => Some(InfobaseConfigSourceVersion::V2_21),
         _ => None,
     }
 }
@@ -1645,6 +1677,20 @@ mod tests {
             settings_value(&settings, "dbms-base"),
             Some("servicedesk".to_string())
         );
+    }
+
+    #[test]
+    fn exact_build_xml_selectors_require_a_known_dialect() {
+        for (build, xml) in [("8.3.27.2342", "2.20"), ("8.5.1.1150", "2.21")] {
+            let settings = Some(serde_json::json!({ "source-version": build }));
+            let adapter = resolve_legacy_adapter(&settings, None).unwrap();
+            assert_eq!(adapter.xml_dialect().to_string(), xml);
+            assert_eq!(adapter.version_axes().platform_build(), None);
+        }
+        for build in ["8.3.27.9999", "8.5.1.unknown", "8.3.24.1819"] {
+            let settings = Some(serde_json::json!({ "source-version": build }));
+            assert!(resolve_legacy_adapter(&settings, None).is_err(), "{build}");
+        }
     }
 
     #[test]

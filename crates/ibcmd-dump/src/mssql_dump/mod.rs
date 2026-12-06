@@ -2221,6 +2221,17 @@ impl<'a> ConfigTable<'a> {
         ))
     }
 
+    /// Native selection can distinguish genuine empty PostgreSQL storage
+    /// from an empty overlay of a pending/incomplete configuration. Other
+    /// backends keep their existing selection protocol.
+    pub fn names_for_postgres_selection(&self) -> Result<(BTreeSet<String>, bool)> {
+        let names = self.names()?;
+        let genuinely_empty = self.main_configuration
+            && names.is_empty()
+            && offline_rows::active().is_some_and(|rows| rows.empty_postgres_main());
+        Ok((names, genuinely_empty))
+    }
+
     /// The named rows as stored (raw deflate for most), each assembled from
     /// its parts; a name the table lacks is left out.
     pub fn rows(&self, names: &BTreeSet<String>) -> Result<BTreeMap<String, Vec<u8>>> {
@@ -3083,6 +3094,8 @@ pub struct StateExportReport {
 /// of the stored rows; `output_root` only names the files (the sink receives
 /// `output_root` joined with each relative path). `ConfigDumpInfo.xml` is not
 /// produced: it holds generation ids no stage keeps.
+/// The caller must own the engine lock throughout this operation, as it uses
+/// the same process-wide offline rows and storage views as editor exports.
 #[doc(hidden)]
 pub fn export_staged_state(
     base: StateBase<'_>,
@@ -4594,7 +4607,7 @@ fn dump_table_rows_with_options_mode(
         &object_refs,
     ));
     if let Some(extension) = extension::active() {
-        extension.inherit_form_catalog_children(&mut form_object_refs)?;
+        extension.inherit_form_metadata_children(&mut form_object_refs)?;
     }
     let form_object_ref_index = FormObjectRefIndex::new(&form_object_refs);
     let mut metadata_object_refs = object_refs.clone();
@@ -6351,7 +6364,7 @@ fn dump_table_rows_streamed(
         &object_refs,
     ));
     if let Some(extension) = extension::active() {
-        extension.inherit_form_catalog_children(&mut form_object_refs)?;
+        extension.inherit_form_metadata_children(&mut form_object_refs)?;
     }
     let form_object_ref_index = FormObjectRefIndex::new(&form_object_refs);
     let mut metadata_object_refs = object_refs.clone();

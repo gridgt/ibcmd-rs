@@ -25,7 +25,7 @@
 
 use anyhow::{Context, Result, anyhow, bail};
 
-use crate::brace::{Brace, parse_row, serialize_row};
+use crate::brace::{Brace, parse_row, parse_row_strict, serialize_row};
 use crate::brace_list;
 
 // ---------------------------------------------------------------------------
@@ -49,6 +49,17 @@ impl DbSchema {
     /// Parses the text (BOM optional): `{0,{<count>,<table>...}}`.
     pub fn parse(text: &[u8]) -> Result<Self> {
         let root = parse_row(text).context("DBSchema is not brace text")?;
+        Self::from_parsed_row(&root)
+    }
+
+    /// Require the complete serialized grammar before using the shared
+    /// semantic model for a configuration publication plan.
+    pub fn parse_strict(text: &[u8]) -> Result<Self> {
+        let root = parse_row_strict(text).context("DBSchema has invalid framing")?;
+        Self::from_parsed_row(&root)
+    }
+
+    fn from_parsed_row(root: &Brace) -> Result<Self> {
         let outer = root.as_list().context("DBSchema is not a list")?;
         let [zero, body] = outer else {
             bail!("DBSchema has {} elements, expected 2", outer.len());
@@ -143,6 +154,21 @@ impl DbSchema {
                 self.tables.insert(last, entry)
             }
             _ => self.tables.push(entry),
+        }
+    }
+}
+
+#[cfg(test)]
+mod parsing_tests {
+    use super::*;
+
+    #[test]
+    fn strict_schema_framing_shares_the_legacy_semantic_model() {
+        let schema = DbSchema::empty();
+        assert_eq!(DbSchema::parse_strict(&schema.to_text()).unwrap(), schema);
+        for text in [b"{0,,{0}}".as_slice(), b"{0,{0},}"] {
+            assert_eq!(DbSchema::parse(text).unwrap(), schema);
+            assert!(DbSchema::parse_strict(text).is_err());
         }
     }
 }
@@ -585,6 +611,7 @@ fn index_brace(name: &str, unique: bool, fields: &[&str]) -> Brace {
 ///
 /// * a catalog: `ByFieldFld<n> {2,"Fld<n>","ID"}`; a hierarchical one first gets `ByParentFieldFld<n>
 ///   {4,"ParentID","Folder","Fld<n>","ID"}` (the prefix is the one of its own `ParentDescr`);
+///   a non-hierarchical subordinate catalog also gets `ByOwnerFieldFld<n> {3,"OwnerID","Fld<n>","ID"}`;
 /// * a document: `ByFieldFld<n> {2,"Fld<n>","ID"}`;
 /// * with the additional order the key goes on with the order of the object: `Description,ID,Marked` for a
 ///   catalog (`{6,"ParentID","Folder","Fld<n>","Description","ID","Marked"}` in the parent index), `Date_Time,ID,Marked`
@@ -592,12 +619,36 @@ fn index_brace(name: &str, unique: bool, fields: &[&str]) -> Brace {
 ///
 /// The entries sit among the attribute indexes in the order of their attributes' fields in the table (not by
 /// number, not by name); the first attribute index of a table goes after the standard ones. A table that
-/// shows anything else is refused: a subordinate catalog, several additional-order attributes in a document,
-/// a hierarchical catalog with no `ParentDescr`.
+/// shows anything else is refused: additional order or hierarchy on a subordinate catalog,
+/// several additional-order attributes in a document, a hierarchical catalog with no `ParentDescr`.
 pub fn add_field_indexes(
     table: &mut Brace,
     field: &str,
     additional_order: bool,
+) -> Result<Vec<String>> {
+    add_field_indexes_in_layout(table, field, additional_order, false)
+}
+
+/// Measured index pair for a non-nullable date of a subordinate adopted catalogue.
+pub fn add_adopted_catalogue_date_indexes(table: &mut Brace, field: &str) -> Result<Vec<String>> {
+    let fields = TableView::new(table)?.fields()?;
+    anyhow::ensure!(
+        fields.iter().any(|entry| entry.name == "OwnerID")
+            && fields.iter().any(|entry| {
+                entry.name == field
+                    && !entry.nullable
+                    && entry.types == [TypeEntry::new("T", 0, 0, "", 0)]
+            }),
+        "expected a non-nullable date on a subordinate adopted catalogue"
+    );
+    add_field_indexes_in_layout(table, field, false, true)
+}
+
+fn add_field_indexes_in_layout(
+    table: &mut Brace,
+    field: &str,
+    additional_order: bool,
+    subordinate_date: bool,
 ) -> Result<Vec<String>> {
     let view = TableView::new(table)?;
     let fields: Vec<String> = view.fields()?.into_iter().map(|entry| entry.name).collect();
@@ -611,11 +662,21 @@ pub fn add_field_indexes(
     {
         bail!("index {} already names the field {field}", index.name);
     }
-    if has("OwnerID") {
-        bail!("an index of an attribute of a subordinate catalog is not traced");
-    }
     let document = has("Date_Time");
     let hierarchical = has("ParentID");
+    let subordinate = has("OwnerID");
+    if subordinate
+        && (!subordinate_date
+            || document
+            || hierarchical
+            || additional_order
+            || !existing.iter().any(|index| {
+                index.name == "OwnerDescr"
+                    && index.fields.first().is_some_and(|key| key == "OwnerID")
+            }))
+    {
+        bail!("the subordinate catalogue indexes are outside the measured layout");
+    }
     if document && hierarchical {
         bail!("a table with a date and a parent is neither a catalog nor a document");
     }
@@ -629,6 +690,9 @@ pub fn add_field_indexes(
     };
     let plain = format!("ByField{field}");
     let mut fresh: Vec<(String, Vec<&str>)> = Vec::new();
+    if subordinate {
+        fresh.push((format!("ByOwnerField{field}"), vec!["OwnerID", field, "ID"]));
+    }
     if hierarchical {
         let parent = existing
             .iter()
@@ -755,6 +819,61 @@ pub fn subtable_entry(
     ])
 }
 
+/// Physical entry for a new owned enumeration on the measured 8.3.27 profile.
+pub fn enumeration_entry(number: u64) -> Brace {
+    let name = format!("Enum{number}");
+    let id = FieldEntry::new("ID", false, vec![TypeEntry::new("R", 0, 0, &name, 2)]);
+    let order = FieldEntry::new("EnumOrder", false, vec![TypeEntry::new("N", 10, 0, "", 0)]);
+    brace_list![
+        Brace::str(&name),
+        Brace::str("N"),
+        Brace::atom(number),
+        Brace::str(""),
+        brace_list![Brace::num(2), id.to_brace(), order.to_brace()],
+        brace_list![Brace::num(0)],
+        brace_list![
+            Brace::num(1),
+            index_brace("ByOrder", true, &["EnumOrder", "ID"])
+        ],
+        Brace::num(1),
+        Brace::str("R"),
+        brace_list![Brace::num(0)],
+        brace_list![Brace::num(0)],
+        Brace::str(""),
+        Brace::num(0),
+        Brace::num(0)
+    ]
+}
+
+/// Storage of a single, non-separated owned constant.
+pub fn constant_entry(number: u64, field_number: u64, value: TypeEntry) -> Brace {
+    let name = format!("Const{number}");
+    let value = FieldEntry::new(&format!("Fld{field_number}"), false, vec![value]);
+    let key = FieldEntry::new("RecordKey", false, vec![TypeEntry::new("B", 1, 0, "", 0)]);
+    let index = IndexEntry {
+        name: "ByKey".into(),
+        unique: true,
+        fields: vec![key.name.clone()],
+        clustered: true,
+    };
+    brace_list![
+        Brace::str(name),
+        Brace::str("N"),
+        Brace::atom(number),
+        Brace::str(""),
+        brace_list![Brace::num(2), value.to_brace(), key.to_brace()],
+        brace_list![Brace::num(0)],
+        brace_list![Brace::num(1), index.to_brace()],
+        Brace::num(1),
+        Brace::str("S"),
+        brace_list![Brace::num(0)],
+        brace_list![Brace::num(0)],
+        Brace::str(""),
+        Brace::num(0),
+        Brace::num(0)
+    ]
+}
+
 /// The entry of the sub-table `name` in the sub-table list of an object's table entry, to edit in place
 /// (`insert_field` and `add_subtable_field_index` work on it as on a table entry).
 pub fn subtable_mut<'a>(table: &'a mut Brace, name: &str) -> Result<&'a mut Brace> {
@@ -835,9 +954,15 @@ pub fn push_subtable(table: &mut Brace, subtable: Brace) -> Result<()> {
 // ---------------------------------------------------------------------------
 // The SQL a table stands for.
 
-/// A SQL Server column type of the model.
+/// A storage type before backend-specific SQL rendering.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum SqlType {
+    /// Logical `L`, lowered to binary(1) on SQL Server and boolean on PostgreSQL.
+    Boolean,
+    /// A typed reference or a tabular section's owner reference.
+    Reference,
+    /// The tabular section's implicit `_KeyField`.
+    TableKey,
     Binary(u32),
     VarBinary(u32),
     VarBinaryMax,
@@ -851,10 +976,42 @@ pub enum SqlType {
     Timestamp,
 }
 
+#[cfg(test)]
+mod backend_type_tests {
+    use super::*;
+
+    #[test]
+    fn a_boolean_keeps_its_identity_before_backend_lowering() {
+        let logical = sql_type(&TypeEntry::new("L", 0, 0, "", 0)).unwrap();
+        let binary = sql_type(&TypeEntry::new("B", 1, 0, "", 0)).unwrap();
+        assert_ne!(
+            logical, binary,
+            "PostgreSQL stores L as boolean and B as bytea"
+        );
+        assert_eq!(logical.ddl(), "binary(1)");
+        assert_eq!(binary.ddl(), "binary(1)");
+    }
+}
+
 impl SqlType {
+    /// Lower logical storage roles to the SQL Server physical type. Keeping
+    /// this conversion explicit lets physical-schema checks reuse one rule
+    /// for binary columns without losing the source role in the plan.
+    pub fn mssql_storage_type(&self) -> Self {
+        match self {
+            Self::Boolean => Self::Binary(1),
+            Self::Reference => Self::Binary(16),
+            Self::TableKey => Self::Binary(4),
+            other => other.clone(),
+        }
+    }
+
     /// As the platform's DDL spells it (`numeric(7, 0)`).
     pub fn ddl(&self) -> String {
         match self {
+            Self::Boolean => "binary(1)".to_owned(),
+            Self::Reference => "binary(16)".to_owned(),
+            Self::TableKey => "binary(4)".to_owned(),
             Self::Binary(n) => format!("binary({n})"),
             Self::VarBinary(n) => format!("varbinary({n})"),
             Self::VarBinaryMax => "varbinary(max)".to_owned(),
@@ -939,7 +1096,7 @@ pub fn sql_type(entry: &TypeEntry) -> Result<SqlType> {
                 SqlType::Binary(a as u32)
             }
         }
-        "L" => SqlType::Binary(1),
+        "L" => SqlType::Boolean,
         "N" => match entry.six {
             Some(1 | 2) if entry.b == 0 => {
                 if a <= 10 {
@@ -1013,7 +1170,11 @@ pub fn field_columns(field: &FieldEntry) -> Result<Vec<Column>> {
                 }
                 columns.push(column(
                     format!("{base}{}", if multi { "_RRRef" } else { "RRef" }),
-                    SqlType::Binary(16),
+                    if entry.reference.is_empty() {
+                        SqlType::Binary(16)
+                    } else {
+                        SqlType::Reference
+                    },
                     false,
                 ));
             }
@@ -1031,13 +1192,13 @@ pub fn table_columns(table: &TableView<'_>, owner: Option<&TableView<'_>>) -> Re
     if let Some(owner) = owner {
         columns.push(Column::plain(
             format!("_{}_IDRRef", owner.name()),
-            SqlType::Binary(16),
+            SqlType::Reference,
             false,
         ));
         columns.extend(separator_columns(owner, &owner.separators_b()?)?);
         columns.push(Column::plain(
             "_KeyField".to_owned(),
-            SqlType::Binary(4),
+            SqlType::TableKey,
             false,
         ));
     }
@@ -1095,6 +1256,18 @@ pub fn declared_indexes(
     table: &TableView<'_>,
     owner: Option<&TableView<'_>>,
 ) -> Result<Vec<IndexDef>> {
+    Ok(declared_indexes_lossless(table, owner)?
+        .into_iter()
+        .map(|index| cut_index(index.name, index.unique, index.clustered, index.columns))
+        .collect())
+}
+
+/// Declared key columns before any server-specific count or uniqueness lowering.
+/// Backends must apply only their own evidenced physical limits.
+pub fn declared_indexes_lossless(
+    table: &TableView<'_>,
+    owner: Option<&TableView<'_>>,
+) -> Result<Vec<IndexDef>> {
     let fields = table.fields()?;
     let mut out = Vec::new();
     match owner {
@@ -1109,12 +1282,12 @@ pub fn declared_indexes(
                 for name in &index.fields {
                     columns.extend(field_column_names(&fields, name)?);
                 }
-                out.push(cut_index(
-                    format!("{sql_name}_{}", position + 1),
-                    index.unique,
-                    index.clustered,
+                out.push(IndexDef {
+                    name: format!("{sql_name}_{}", position + 1),
+                    unique: index.unique,
+                    clustered: index.clustered,
                     columns,
-                ));
+                });
             }
         }
         Some(owner) => {
@@ -1134,12 +1307,12 @@ pub fn declared_indexes(
                         columns.extend(field_column_names(&fields, name)?);
                     }
                 }
-                out.push(cut_index(
-                    format!("{sql_name}_{}", position + 1),
-                    index.unique,
-                    index.clustered,
+                out.push(IndexDef {
+                    name: format!("{sql_name}_{}", position + 1),
+                    unique: index.unique,
+                    clustered: index.clustered,
                     columns,
-                ));
+                });
             }
         }
     }

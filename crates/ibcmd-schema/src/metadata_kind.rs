@@ -6,9 +6,60 @@
 
 /// The configuration's own common-template family (`CommonTemplates/`).
 pub const COMMON_TEMPLATE_KIND: &str = "CommonTemplate";
+pub const CATALOG_KIND: &str = "Catalog";
+pub const DOCUMENT_KIND: &str = "Document";
+pub const LANGUAGE_KIND: &str = "Language";
+pub const COMMON_MODULE_KIND: &str = "CommonModule";
 
 /// Whether a row's kind is the configuration's own common-template family.
 #[must_use]
 pub const fn is_common_template_kind(kind: &str) -> bool {
     matches!(kind.as_bytes(), b"CommonTemplate")
+}
+/// The tabular-section declaration used by metadata data paths.
+pub const TABULAR_SECTION_KIND: &str = "TabularSection";
+
+/// An extension-binding property of a metadata descriptor.
+#[derive(Clone, Copy)]
+pub enum MetadataAdoptionProperty {
+    Belonging,
+    ExtendedObject,
+}
+
+impl MetadataAdoptionProperty {
+    pub fn from_xml_path(path: &[String]) -> Option<Self> {
+        let [root, _, properties, field] = path else {
+            return None;
+        };
+        if root != "MetaDataObject" || properties != "Properties" {
+            return None;
+        }
+        Self::from_xml_field(field)
+    }
+
+    pub fn from_section_xml_path(path: &[String]) -> Option<Self> {
+        let [root, _, children, section, properties, field] = path else {
+            return None;
+        };
+        if root != "MetaDataObject"
+            || children != "ChildObjects"
+            || section != TABULAR_SECTION_KIND
+            || properties != "Properties"
+        {
+            return None;
+        }
+        Self::from_xml_field(field)
+    }
+
+    fn from_xml_field(field: &str) -> Option<Self> {
+        match field {
+            "ObjectBelonging" => Some(Self::Belonging),
+            "ExtendedConfigurationObject" => Some(Self::ExtendedObject),
+            _ => None,
+        }
+    }
+
+    pub fn is_adopted(value: &str) -> bool {
+        value == "Adopted"
+    }
 }

@@ -1,0 +1,84 @@
+# Tasks — #817
+
+- [x] 1. Audit all declared command/backend routes and process call sites;
+  link existing open work without taking over another assignee.
+- [x] 2. Implement atomic multi-table File publication with failing-first,
+  invalid-later-target, late-refusal, growth and single-table compatibility tests.
+  Evidence: [verification](evidence/file-publication-verification.md), source
+  `3211a468`, 56 FileDB tests, full CI 37/37 and independent APPROVE.
+- [ ] 3. Define and extract the backend-independent apply snapshot and plan
+  from the measured MSSQL semantics without weakening admission or recovery.
+- [ ] 4. Implement own File apply, including service state and restructuring;
+  cover first load, subsequent changes and repeat.
+- [ ] 5. Implement own PostgreSQL apply and remaining configuration routes,
+  including transaction, DDL, migration and service state.
+- [ ] 6. Complete the MSSQL classes still requiring native apply/repair and
+  replace platform-tool dependencies of extension/managed routes.
+- [ ] 7. Inventory and implement remaining native command families and options;
+  a recorded unsupported command remains open acceptance work.
+- [ ] 8. Prove the complete candidate cycle without native executables on
+  both platform profiles and all three backends, including application data,
+  failures, repeat and recovery. Preserve immutable manifests.
+- [ ] 9. Run the required verification and independent review for each
+  increment; close #817 only when its complete acceptance holds.
+
+## Execution breakdown for the complete apply cycle
+
+The items below refine tasks 3–6 and 8; completing a storage primitive does
+not complete its parent task. The full File/PostgreSQL/MSSQL cycle remains
+the acceptance target. Apply `subagent-dev` to independent implementations
+and `verify-change` / `review-change` to each integrated increment.
+
+- [ ] 3a. In `crates/ibcmd-config-apply/src/`, model an uninitialized active
+  configuration explicitly, retaining complete row preconditions. Test an
+  empty Config, missing versions in a nonempty Config, stale stage and
+  interrupted schema state. Do not synthesize an active generation.
+- [ ] 3b. Extract the configuration/service/schema snapshot and typed
+  mutations from `mssql_config_apply` and `ibcmd-restructure-engine`.
+  Existing MSSQL admission, row headers and recovery tests must still pass.
+  Depends on 3a.
+  - [x] 3b-first (#866). Implement the bounded shared first-publication plan
+    for Languages, CommonModules and simple Catalog/Document roots, with
+    typed cache and schema output, complete snapshot checks and explicit
+    preservation/refusals. [Pure verification](evidence/portable-first-plan-866-20261206.md).
+    This does not complete the parent executor, migration or recovery tasks.
+- [ ] 4a. Extend `crates/ibcmd-filedb/src/` with general table records and
+  schema mutations needed by service and application tables, joining
+  CONFIG-family changes in the same locked, verified private generation.
+  Tests must cover mixed table writes, indexes, growth, table creation and
+  rollback after a later failure, preserving unrelated data and backup.
+- [ ] 4b. Connect the typed apply plan to File in `src/dropin/apply.rs` and
+  `src/dropin/mod.rs`. Check source snapshots under the writer lock, publish
+  all changes once and verify service/schema state. Depends on 3b and 4a.
+- [ ] 5a. In `crates/ibcmd-restructure/src/`, render PostgreSQL DDL from the
+  existing typed physical table model, without translating T-SQL. Test
+  every represented column/index type, quoting, defaults and unsupported
+  cases. No platform process and no new external dependency.
+- [ ] 5b. Add a PostgreSQL snapshot and transaction executor in
+  `crates/ibcmd-config-apply/src/` and connect `src/postgres_infobase.rs`
+  / `src/dropin/apply.rs`. Read and write on one connection, lock/check
+  preimages before mutations, run typed DDL/data/service changes and
+  postconditions before commit. Depends on 3b and 5a.
+- [ ] 6a. Bootstrap real MSSQL first apply from an empty own-created base
+  in `crates/ibcmd-config-apply/src/`, including schema, names, service
+  caches and initial registrations. Reproduce the saved seven-row failing
+  case first, then prove first apply and repeat without native tools.
+  Depends on 3a; share semantics with 3b rather than inventing SQL-only rules.
+- [ ] 6b. Replace the remaining measured-class admission gaps required by
+  the complete cycle. Add coverage variants before fixes for mismatches
+  originating in typical configurations. Preserve fail-closed validation
+  for corrupt input; a supported valid input must be implemented.
+- [ ] 7a (#874). Expose native main `config export info/status/objects`
+  on PostgreSQL with one protected read-only generation and exact physical
+  read receipts, reusing the existing native output and selection contract.
+  Verify synthetic both-profile routes without native tools; actual
+  disposable PostgreSQL acceptance remains required.
+- [ ] 8a. Run create → import/load → apply → export → modify → apply →
+  export → repeat on disposable File/PostgreSQL/MSSQL bases for 8.3.27
+  and 8.5.1, with candidate PATH excluding native tools. Check schema,
+  service data, preserved application records and failed/stale plans.
+  Keep immutable manifests and exact binary/source provenance on F:.
+  Depends on 4b, 5b, 6a and 6b.
+- [ ] 9a. Run affected tests, staged corpus/policy guards and required CI;
+  obtain independent review and audit the full objective against the
+  manifests from 8a before closing any parent task or #817.

@@ -10,6 +10,7 @@ use anyhow::{Context, Result, bail};
 
 use crate::metadata_model::brace::Brace;
 use crate::restructure::caches::facts::{ObjectFacts, SectionFacts, tabular_class};
+use crate::restructure::caches::help_order;
 use crate::restructure::caches::help_props::HelpProps;
 use crate::restructure::caches::members::{Members, SectionMember, catalog_attribute_nullable};
 use crate::restructure::caches::names_tables::{NamesTables, NewTable};
@@ -28,14 +29,7 @@ use crate::restructure::caches::xdto_types::{
 
 /// The names of the cache rows (`Params` `FileName`).
 pub mod rows {
-    pub const TYPE_INDEX: &str = "2203278d-ef4f-4f68-98f1-feb257d53ecc.si";
-    pub const NAMES_TABLES: &str = "a07b62f0-1f01-484a-93d9-d42764cedac0.si";
-    pub const OWNER_MAP: &str = "42ed49cc-765d-4314-bc2d-af425af7bf13.si";
-    pub const SYNONYMS: &str = "facbfffe-feb2-4d30-8930-a557b185e5c4.si";
-    pub const TYPE_SETS: &str = "fe8acd6a-22c9-4b5a-aeae-232a1c8324cb.si";
-    pub const HELP_PROPS: &str = "c4629235-4823-4320-b8b5-1d08f4c6d612.si";
-    pub const XDTO: &str = "ea13a2c9-0c2f-40fa-b855-710387e3271d.si";
-    pub const REGISTRY: &str = crate::restructure::caches::registry::REGISTRY_ROW;
+    pub use ibcmd_restructure::service_cache::rows::*;
 }
 
 /// One rewritten cache row.
@@ -44,9 +38,8 @@ pub struct CacheRow {
     pub name: &'static str,
     /// The inflated text (with the BOM the platform writes).
     pub text: Vec<u8>,
-    /// Whether the text is what the platform writes byte for byte. `false` only for
-    /// `c4629235` (see [`crate::restructure::caches::help_props`]): the entry is exact, the position
-    /// of a few other entries is not.
+    /// Whether the text is what the platform writes byte for byte. The property cache can
+    /// fall back to approximate placement if the stored row cannot be reproduced.
     pub exact: bool,
 }
 
@@ -143,16 +136,32 @@ pub fn new_object(input: &NewObject<'_>) -> Result<Vec<CacheRow>> {
     let mut out = Vec::new();
 
     // 1a621f0f: the object registry
+    let registry_before = cached(input.cache, rows::REGISTRY)?;
+    let registry_after = registry::add_object(
+        &registry_before,
+        kind,
+        &facts,
+        &listed,
+        predecessor,
+        successor,
+    )?;
+    let mut help = HelpProps::parse(&cached(input.cache, rows::HELP_PROPS)?)?;
+    let help_entry = if class == super::root::CATALOG_CLASS {
+        HelpProps::catalog_entry(&facts, input.has_help)?
+    } else {
+        HelpProps::document_entry(&facts, input.has_help)?
+    };
+    let help_exact =
+        if let Some(rebuilt) = help_order::reconstruct(&registry_after, &help, &help_entry) {
+            help = rebuilt;
+            true
+        } else {
+            help.add_entry_approximately(help_entry)?;
+            false
+        };
     out.push(CacheRow {
         name: rows::REGISTRY,
-        text: registry::add_object(
-            &cached(input.cache, rows::REGISTRY)?,
-            kind,
-            &facts,
-            &listed,
-            predecessor,
-            successor,
-        )?,
+        text: registry_after,
         exact: true,
     });
 
@@ -244,18 +253,11 @@ pub fn new_object(input: &NewObject<'_>) -> Result<Vec<CacheRow>> {
         exact: true,
     });
 
-    // c4629235: properties (entry exact, position approximate)
-    let mut help = HelpProps::parse(&cached(input.cache, rows::HELP_PROPS)?)?;
-    let entry = if kind == "Catalog" {
-        HelpProps::catalog_entry(&facts, input.has_help)?
-    } else {
-        HelpProps::document_entry(&facts, input.has_help)?
-    };
-    help.add_entry_approximately(entry)?;
+    // c4629235: properties in the native cache order when the baseline agrees.
     out.push(CacheRow {
         name: rows::HELP_PROPS,
         text: help.render(),
-        exact: false,
+        exact: help_exact,
     });
 
     // ea13a2c9: the XDTO model
