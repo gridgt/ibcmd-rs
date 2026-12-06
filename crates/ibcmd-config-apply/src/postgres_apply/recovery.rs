@@ -70,7 +70,7 @@ struct Schema {
 
 #[derive(Serialize)]
 #[serde(deny_unknown_fields)]
-struct Manifest {
+struct Manifest<'a> {
     format: String,
     source_fingerprint: [u8; 32],
     output_fingerprint: [u8; 32],
@@ -83,7 +83,11 @@ struct Manifest {
     output_schema: Blob,
     schema_storage: Vec<Schema>,
     created: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    initial_rows: Option<&'a [ibcmd_restructure::initial::InitialTableRows]>,
     preserved: Vec<TableState>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    physical_binding: Option<String>,
 }
 
 fn timestamp(value: &StoredTimestamp) -> Result<String> {
@@ -164,7 +168,13 @@ pub(super) fn save(
     preserved: &[TableState],
 ) -> Result<Artifact> {
     fs::create_dir_all(root).context("create PostgreSQL recovery parent")?;
-    let dir = root.join(format!("postgres-first-{}", Uuid::new_v4().simple()));
+    let existing = plan.context_binding().is_some();
+    let prefix = if existing {
+        "postgres-module"
+    } else {
+        "postgres-first"
+    };
+    let dir = root.join(format!("{prefix}-{}", Uuid::new_v4().simple()));
     fs::create_dir(&dir)?;
     let artifact = Artifact {
         dir,
@@ -212,7 +222,14 @@ pub(super) fn save(
         .collect::<Result<_>>()?;
     pack.file.sync_all()?;
     let manifest = Manifest {
-        format: "ibcmd-postgres-first-preimages-v1".into(),
+        format: if existing {
+            "ibcmd-postgres-existing-module-preimages-v1"
+        } else if !plan.initial_rows().is_empty() {
+            "ibcmd-postgres-seeded-first-preimages-v1"
+        } else {
+            "ibcmd-postgres-first-preimages-v1"
+        }
+        .into(),
         source_fingerprint: source.fingerprint()?,
         output_fingerprint: plan.output().fingerprint()?,
         active,
@@ -228,7 +245,9 @@ pub(super) fn save(
             .iter()
             .map(|t| t.name.to_ascii_lowercase())
             .collect(),
+        initial_rows: (!plan.initial_rows().is_empty()).then_some(plan.initial_rows()),
         preserved: preserved.to_vec(),
+        physical_binding: plan.context_binding().map(str::to_owned),
     };
     // A recovery directory is complete only when this file exists and all
     // referenced binary ranges validate. No existing artifact is overwritten.

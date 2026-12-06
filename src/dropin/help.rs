@@ -54,7 +54,7 @@ pub fn infobase_help(program: &str) -> String {
     --dbms=<kind>
         Тип СУБД, в которой размещается информационная база:
         MSSQLServer или PostgreSQL (на PostgreSQL выполняются config
-        export, config import, config load и первое config apply)
+        export, config import, config load, config check и первое config apply)
 
     --database-server=<server> | --db-server=<server>
         Имя сервера СУБД: server, server\\instance, server/instance или
@@ -89,9 +89,9 @@ pub fn infobase_help(program: &str) -> String {
 
     --database-path=<path> | --db-path=<path>
         Каталог файловой информационной базы (с файлом 1Cv8.1CD) вместо
-        --dbms, --db-server и --db-name. Поддерживаются config export и
-        config import; база должна быть закрыта для загрузки, перед записью
-        сохраняется копия 1Cv8.1CD.ibcmd-rs.bak
+        --dbms, --db-server и --db-name. Поддерживаются config export,
+        config import и config check; база должна быть закрыта для загрузки,
+        перед записью сохраняется копия 1Cv8.1CD.ibcmd-rs.bak
 
 Команды:
 
@@ -125,8 +125,9 @@ pub fn infobase_help(program: &str) -> String {
             Для File (--db-path): после создания и загрузки применить первую
             поддерживаемую конфигурацию собственным исполнителем. При отказе
             применения созданная база и её резервная копия сохраняются.
-            Для PostgreSQL (явное --dbms=PostgreSQL): первое применение
-            после --import/--load собственным исполнителем.
+            Для MSSQLServer и PostgreSQL: первое применение после
+            --import/--load собственным исполнителем. При отказе созданная
+            база сохраняется, отчёт отдельно указывает создание и применение.
 
     config
         Управление конфигурацией информационной базы
@@ -146,6 +147,8 @@ pub fn infobase_help(program: &str) -> String {
                     Экспортировать расширение конфигурации с этим именем, а не
                     конфигурацию. Выгружается то состояние расширения, которое
                     выгружает ibcmd: подготовленное к применению, если оно есть
+                    (File/MSSQL). В PostgreSQL пока допущено завершённое
+                    активное локальное состояние; неподтверждённое отклоняется.
 
                 --threads=<n> | -T <n>
                     Количество потоков, используемых при экспорте
@@ -330,6 +333,11 @@ pub fn infobase_help(program: &str) -> String {
                 --db
                     Выгрузить конфигурацию базы данных
 
+                --extension=<name> | -e <name>
+                    Сохранить допущенное активное локальное расширение в CFE.
+                    Подготовленная или незавершённая стадия отклоняется;
+                    существующий CFE не заменяется, база не меняется.
+
                 <path>
                     путь к файлу конфигурации
 
@@ -342,6 +350,45 @@ pub fn infobase_help(program: &str) -> String {
 
                 <path>
                     путь к файлу конфигурации
+
+            reset
+                Сбросить обычную завершённую подготовку основной конфигурации
+                (ConfigSave) в File, PostgreSQL или SQL Server. Не изменяет
+                Config и схему; пустая стадия не записывается. Незавершённые
+                операции, расширения и управляемые/удалённые режимы отклоняются.
+
+            check
+                Проверить корректность метаданных эффективной основной
+                конфигурации File, PostgreSQL или SQL Server без записи
+                и выгрузки. Проверяется целостность графа метаданных;
+                проверка не компилирует BSL и не проверяет прикладную схему БД.
+
+                --force | -F
+                    Принимается для совместимости; не отключает проверки.
+
+            repair [--commit|--rollback] [--fix-metadata]
+                Восстановление измеренного прерванного первого применения File:
+                удаляются только доказанные пустые таблицы NG, сохраняется стадия.
+                В SQL пока только проверенный неизменяющийся settled-режим.
+                Другие прерванные состояния и расширения отклоняются.
+
+            generation-id
+                Идентификатор эффективного поколения основной конфигурации
+                File/PostgreSQL/MSSQL: 40 шестнадцатеричных символов.
+                Полная подготовка ConfigSave имеет приоритет над Config.
+                Операция только читает, не создаёт выгрузку.
+
+            data-separation list
+                Имена объявленных разделителей основной конфигурации.
+                Только обычное активное состояние, без подготовленной стадии.
+                Не читает значения разделителей или данные пользователей.
+
+            extension list
+                Список активного реестра расширений File, PostgreSQL и MSSQLServer.
+                Не изменяет базу; подготовленный ConfigCAS не заменяет активный хеш.
+
+            extension info --name=<name>
+                Информация об одном расширении по точному имени из того же реестра.
 
 Параметры ibcmd-rs (у ibcmd их нет):
 
@@ -410,7 +457,7 @@ pub fn infobase_help(program: &str) -> String {
         параметры export --file, --archive; --base и --sync с --extension
         параметр import --out; --extension у import files и config load
         параметр apply --sqlcmd для основной конфигурации
-        параметр save --extension
+        сохранение подготовленного или незавершённого расширения
         общие параметры --pid, --remote
         режимы {modes}
 
@@ -438,7 +485,7 @@ pub fn overview(program: &str) -> String {
 
 Поддерживаемые режимы:
 
-{infobase:<23}{summary}: config export, config import, config import files, config apply, config save, config load
+{infobase:<23}{summary}: config export, config import, config import files, config apply, config save, config load, config reset, config check, config repair, config generation-id, config data-separation list, config extension list/info
 
 Привязка RAS для import/apply --extension:
 
@@ -473,15 +520,19 @@ mod tests {
         let help = infobase_help("ibcmd");
         for command in [
             "ibcmd infobase dump",
-            "ibcmd infobase config check",
             "ibcmd infobase config import all-extensions",
             "ibcmd infobase config support",
-            "ibcmd infobase config extension",
+            "ibcmd infobase config extension create",
+            "ibcmd infobase config extension update",
+            "ibcmd infobase config extension delete",
         ] {
             assert!(help.contains(command), "{command}");
         }
         // create is served: described with its options, not listed as refused
         assert!(!help.contains("ibcmd infobase create"));
+        assert!(help.contains("extension info --name=<name>"));
+        assert!(!help.contains("ibcmd infobase config extension list"));
+        assert!(!help.contains("ibcmd infobase config extension info"));
         for word in [
             "--locale=<name>",
             "--date-offset=<years>",
@@ -506,6 +557,10 @@ mod tests {
         // so are save and load (#353)
         assert!(!help.contains("ibcmd infobase config save"));
         assert!(!help.contains("ibcmd infobase config load"));
+        assert!(!help.contains("ibcmd infobase config check"));
+        assert!(help.contains("Проверить корректность метаданных эффективной основной"));
+        assert!(help.contains("не компилирует BSL"));
+        assert!(help.contains("Принимается для совместимости; не отключает проверки."));
         assert!(help.contains("путь к файлу конфигурации"));
         for word in [
             "--dynamic=<auto|disable|prompt|force>",
@@ -524,6 +579,7 @@ mod tests {
         assert!(!help.to_ascii_lowercase().contains(".exe"));
         let overview = overview("ibcmd");
         assert!(overview.contains("binary-data-storage"));
+        assert!(overview.contains("config check"));
         assert!(overview.contains("ibcmd help infobase"));
     }
 }

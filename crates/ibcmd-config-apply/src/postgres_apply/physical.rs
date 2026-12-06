@@ -3,6 +3,7 @@ use std::io::Write as _;
 
 use anyhow::{Context, Result, ensure};
 use ibcmd_restructure::{
+    initial::{InitialTableRows, InitialValue},
     postgres::Renderer,
     schema::{PhysicalTable, SqlType},
 };
@@ -470,12 +471,17 @@ pub(super) fn verify_created(
     connection: &mut PgConnection,
     table: &PhysicalTable,
     renderer: &Renderer,
+    group: Option<&InitialTableRows>,
 ) -> Result<()> {
-    ensure!(
-        row_count(connection, &table.name.to_ascii_lowercase())? == 0,
-        "new PostgreSQL table is not empty: {}",
-        table.name
-    );
+    if let Some(group) = group {
+        group.validate(table)?;
+    } else {
+        ensure!(
+            row_count(connection, &table.name.to_ascii_lowercase())? == 0,
+            "new PostgreSQL table is not empty: {}",
+            table.name
+        );
+    }
     let actual = definition(connection, &table.name.to_ascii_lowercase())?;
     ensure!(
         actual.columns.len() == table.columns.len()
@@ -558,6 +564,212 @@ pub(super) fn verify_created(
             );
         }
     }
+    if let Some(group) = group {
+        verify_initial_records(connection, group, renderer)?;
+    }
+    Ok(())
+}
+
+/// Bind typed cells, not rendered metadata expressions, to the newly made
+/// NG relation. The owner checks the actual INSERT completion for each row.
+pub(super) fn insert_initial_records(
+    connection: &mut PgConnection,
+    group: &InitialTableRows,
+    renderer: &Renderer,
+    suffix: &str,
+) -> Result<()> {
+    group.validate(group.definition())?;
+    let relation = format!(
+        "public.{}",
+        renderer.identifier(&format!("{}{suffix}", group.table()))?
+    );
+    let columns = group
+        .columns()
+        .iter()
+        .map(|column| renderer.identifier(&column.name))
+        .collect::<Result<Vec<_>>>()?;
+    let markers = group
+        .columns()
+        .iter()
+        .enumerate()
+        .map(|(index, column)| -> Result<String> {
+            let cast = match column.sql_type {
+                SqlType::Reference | SqlType::Binary(1 | 4 | 16) | SqlType::VarBinaryMax => {
+                    "bytea".to_owned()
+                }
+                SqlType::Numeric(_, _) => "numeric".to_owned(),
+                SqlType::Boolean
+                | SqlType::NChar(_)
+                | SqlType::NVarChar(_)
+                | SqlType::NVarCharMax
+                | SqlType::DateTime2 => renderer.column_type(column)?,
+                _ => anyhow::bail!(
+                    "unmeasured PostgreSQL initial record column {}",
+                    column.name
+                ),
+            };
+            Ok(format!("${}::{cast}", index + 1))
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let statement = format!(
+        "INSERT INTO {relation} ({}) VALUES ({})",
+        columns.join(","),
+        markers.join(",")
+    );
+    for row in group.rows() {
+        crate::cancel::check()?;
+        let mut numbers = Vec::new();
+        numbers.try_reserve_exact(row.len())?;
+        for value in row {
+            numbers.push(match value {
+                InitialValue::UnsignedDecimal(number) => Some(number.to_string()),
+                InitialValue::ZeroDecimal => Some("0".into()),
+                InitialValue::Boolean(value) => Some(value.to_string()),
+                InitialValue::EmptyString | InitialValue::EmptyFixedString => Some(String::new()),
+                InitialValue::EmptyDateTime => {
+                    Some(ibcmd_restructure::initial::EMPTY_POSTGRES_DATETIME_PARAMETER.into())
+                }
+                InitialValue::Reference(_)
+                | InitialValue::Binary16(_)
+                | InitialValue::ZeroReferenceType
+                | InitialValue::UndefinedValueStorage
+                | InitialValue::UndefinedType
+                | InitialValue::ConstantRecordKey => None,
+            });
+        }
+        let mut params = Vec::new();
+        params.try_reserve_exact(row.len())?;
+        for (value, number) in row.iter().zip(&numbers) {
+            params.push(match value {
+                InitialValue::Reference(bytes) | InitialValue::Binary16(bytes) => {
+                    SqlParam::Binary(bytes)
+                }
+                InitialValue::ZeroReferenceType => SqlParam::Binary(&[0; 4]),
+                InitialValue::UndefinedType => SqlParam::Binary(&[1]),
+                InitialValue::ConstantRecordKey => {
+                    SqlParam::Binary(ibcmd_restructure::initial::CONSTANT_RECORD_KEY_BYTES)
+                }
+                InitialValue::UndefinedValueStorage => {
+                    SqlParam::Binary(ibcmd_restructure::initial::UNDEFINED_VALUE_STORAGE_BYTES)
+                }
+                _ => SqlParam::Text(
+                    number
+                        .as_deref()
+                        .context("missing initial numeric parameter")?,
+                ),
+            });
+        }
+        write_command(connection, &statement, &params, "INSERT 0 1")?;
+    }
+    Ok(())
+}
+
+/// Compare the complete held value multiset; the typed bytea and unsigned
+/// decimal sort order agrees with the native plan, including duplicates.
+pub(super) fn verify_initial_records(
+    connection: &mut PgConnection,
+    group: &InitialTableRows,
+    renderer: &Renderer,
+) -> Result<()> {
+    group.validate(group.definition())?;
+    let relation = qualified(&group.table().to_ascii_lowercase())?;
+    let columns = group
+        .columns()
+        .iter()
+        .map(|column| Ok(format!("t.{}", renderer.identifier(&column.name)?)))
+        .collect::<Result<Vec<_>>>()?;
+    let selected = columns
+        .iter()
+        .zip(group.columns())
+        .map(|(name, column)| match column.sql_type {
+            SqlType::Reference | SqlType::Binary(1 | 4 | 16) | SqlType::VarBinaryMax => {
+                Ok(name.clone())
+            }
+            SqlType::Numeric(_, _)
+            | SqlType::Boolean
+            | SqlType::NChar(_)
+            | SqlType::NVarChar(_)
+            | SqlType::NVarCharMax => Ok(format!("{name}::text")),
+            SqlType::DateTime2 => Ok(format!(
+                "to_char({name}, 'YYYY-MM-DD\"T\"HH24:MI:SS.US AD')"
+            )),
+            _ => anyhow::bail!(
+                "unmeasured PostgreSQL initial record column {}",
+                column.name
+            ),
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let statement = format!(
+        "SELECT {} FROM {relation} AS t ORDER BY {}",
+        selected.join(","),
+        columns.join(",")
+    );
+    let mut expected = Vec::new();
+    expected.try_reserve_exact(group.rows().len())?;
+    expected.extend(group.rows());
+    expected.sort_unstable();
+    let mut expected = expected.into_iter();
+    query_on(connection, &statement, &[], &mut |mut row| {
+        crate::cancel::check()?;
+        let target = expected
+            .next()
+            .context("unexpected additional PostgreSQL initial record")?;
+        ensure!(
+            row.values.len() == target.len(),
+            "PostgreSQL initial record width differs"
+        );
+        for (index, value) in target.iter().enumerate() {
+            let matches = match value {
+                InitialValue::Reference(bytes) | InitialValue::Binary16(bytes) => {
+                    row.take_binary(index)?.as_slice() == bytes
+                }
+                InitialValue::UnsignedDecimal(number) => {
+                    row.take_text(index)?.parse::<u64>()? == *number
+                }
+                InitialValue::ZeroDecimal => {
+                    let SqlType::Numeric(_, scale) = group.columns()[index].sql_type else {
+                        anyhow::bail!("zero decimal seed column differs")
+                    };
+                    ibcmd_restructure::initial::postgres_zero_decimal(&row.take_text(index)?, scale)
+                }
+                InitialValue::Boolean(value) => row.take_text(index)? == value.to_string(),
+                InitialValue::EmptyString => row.take_text(index)?.is_empty(),
+                InitialValue::EmptyFixedString => {
+                    let SqlType::NChar(width) = group.columns()[index].sql_type else {
+                        anyhow::bail!("fixed string seed column differs")
+                    };
+                    let text = row.take_text(index)?;
+                    (text.is_empty() || text.len() == width as usize)
+                        && text.bytes().all(|b| b == b' ')
+                }
+                InitialValue::EmptyDateTime => {
+                    row.take_text(index)?
+                        == ibcmd_restructure::initial::EMPTY_POSTGRES_DATETIME_TEXT
+                }
+                InitialValue::ZeroReferenceType => row.take_binary(index)?.as_slice() == [0; 4],
+                InitialValue::UndefinedType => row.take_binary(index)?.as_slice() == [1],
+                InitialValue::ConstantRecordKey => {
+                    row.take_binary(index)?.as_slice()
+                        == ibcmd_restructure::initial::CONSTANT_RECORD_KEY_BYTES
+                }
+                InitialValue::UndefinedValueStorage => {
+                    row.take_binary(index)?.as_slice()
+                        == ibcmd_restructure::initial::UNDEFINED_VALUE_STORAGE_BYTES
+                }
+            };
+            ensure!(
+                matches,
+                "PostgreSQL initial record changed in {}",
+                group.table()
+            );
+        }
+        Ok(())
+    })?;
+    ensure!(
+        expected.next().is_none(),
+        "missing PostgreSQL initial record in {}",
+        group.table()
+    );
     Ok(())
 }
 
@@ -599,6 +811,47 @@ fn row_csv(row: &StoredRow) -> Result<Vec<u8>> {
     }
     writeln!(bytes, ",{}", i32::try_from(row.part)?)?;
     Ok(bytes)
+}
+
+/// Append an already validated set to a caller-owned empty stage. The
+/// physical writer admits no other target or destructive operation here.
+pub(super) fn copy_selected_stage(connection: &mut PgConnection, rows: &[StoredRow]) -> Result<()> {
+    for row in rows {
+        timestamp(&row.creation)?;
+        timestamp(&row.modified)?;
+        i64::try_from(row.data_size)?;
+        i32::try_from(row.part)?;
+    }
+    copy_config_rows(connection, &qualified("configsave")?, rows.iter())
+}
+
+fn copy_config_rows<'a>(
+    connection: &mut PgConnection,
+    relation: &str,
+    rows: impl Iterator<Item = &'a StoredRow>,
+) -> Result<()> {
+    crate::cancel::check()?;
+    let command = format!(
+        "COPY {relation} (filename,creation,modified,attributes,datasize,binarydata,partno) FROM STDIN WITH (FORMAT csv)"
+    );
+    let marker = connection
+        .transaction_marker()
+        .context("missing PostgreSQL transaction")?;
+    ensure!(
+        connection.transaction_status() == Some(TransactionStatus::InTransaction),
+        "inactive PostgreSQL COPY publication"
+    );
+    connection.copy_in(
+        &command,
+        rows.map(|row| row_csv(row).expect("prevalidated physical row can be encoded")),
+    )?;
+    ensure!(
+        connection.transaction_status() == Some(TransactionStatus::InTransaction)
+            && connection.transaction_marker() == Some(marker),
+        "PostgreSQL COPY publication was not confirmed"
+    );
+    crate::cancel::check()?;
+    Ok(())
 }
 
 pub(super) struct RowDelta<'a> {
@@ -707,25 +960,7 @@ pub(super) fn write(
         if changed.inserted.is_empty() {
             continue;
         }
-        let command = format!(
-            "COPY {} (filename,creation,modified,attributes,datasize,binarydata,partno) FROM STDIN WITH (FORMAT csv)",
-            relation
-        );
-        let marker = connection
-            .transaction_marker()
-            .context("missing PostgreSQL transaction")?;
-        connection.copy_in(
-            &command,
-            changed
-                .inserted
-                .iter()
-                .map(|row| row_csv(row).expect("prevalidated physical row can be encoded")),
-        )?;
-        ensure!(
-            connection.transaction_status() == Some(TransactionStatus::InTransaction)
-                && connection.transaction_marker() == Some(marker),
-            "PostgreSQL COPY publication was not confirmed"
-        );
+        copy_config_rows(connection, &relation, changed.inserted.into_iter())?;
     }
     if source.published_schema != snapshot.published_schema {
         write_command(

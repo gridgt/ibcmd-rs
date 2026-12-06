@@ -141,6 +141,16 @@ impl DbSchema {
         }
     }
 
+    /// First register relations append after the retained core schema.
+    pub fn append_initial(&mut self, entry: Brace) -> Result<()> {
+        let name = table_name(&entry).context("initial table name is absent")?;
+        if self.position(name).is_some() {
+            bail!("initial schema already has table {name}");
+        }
+        self.tables.push(entry);
+        Ok(())
+    }
+
     /// Puts a table the platform makes or rebuilds where the platform puts it: at the **end** of the list, in the order it
     /// makes them, ahead of `ConfigChngR` when that is the last table. On the БСП the change register is the last table
     /// because the platform rebuilds it in every apply, after the others; on the ERP УХ, where the register is empty, the
@@ -315,6 +325,11 @@ pub struct IndexEntry {
 impl IndexEntry {
     /// Native declaration for a generated index with the default index options.
     pub fn to_brace(&self) -> Brace {
+        self.to_brace_with_record_number(false)
+    }
+
+    /// The measured native recorder key carries its record-number flag.
+    fn to_brace_with_record_number(&self, record_number: bool) -> Brace {
         let mut keys = vec![Brace::atom(self.fields.len())];
         keys.extend(self.fields.iter().map(Brace::str));
         brace_list![
@@ -322,7 +337,7 @@ impl IndexEntry {
             Brace::flag(self.unique),
             Brace::List(keys),
             Brace::flag(self.clustered),
-            Brace::num(0),
+            Brace::flag(record_number),
             Brace::num(0),
             brace_list![Brace::num(0)],
             Brace::num(0),
@@ -362,6 +377,10 @@ impl IndexEntry {
     }
 }
 
+mod information_register;
+pub use ibcmd_schema::information_register as information_register_layout;
+pub use information_register::{InformationRegisterRelations, information_register_entries};
+
 // ---------------------------------------------------------------------------
 // A view of one table entry.
 
@@ -391,6 +410,17 @@ impl<'a> TableView<'a> {
     /// `N` for an object's table, `I` for a sub-table.
     pub fn kind(&self) -> &'a str {
         self.items[1].as_str().unwrap_or_default()
+    }
+
+    /// Native top-level system allocation number.
+    pub fn number(&self) -> Result<u64> {
+        unsigned(&self.items[2], "a table number")
+    }
+
+    /// Compare the complete schema-owned declaration except its assigned
+    /// number. Unknown fields remain part of the equality proof.
+    pub fn same_definition_except_number(&self, other: &Self) -> bool {
+        self.items[..2] == other.items[..2] && self.items[3..] == other.items[3..]
     }
 
     /// The owner's name for a sub-table.
@@ -602,6 +632,38 @@ fn index_brace(name: &str, unique: bool, fields: &[&str]) -> Brace {
         Brace::List(vec![Brace::num(0)]),
         Brace::num(0),
         Brace::num(0),
+    ])
+}
+
+/// The native main table of an enumeration without data separators. The
+/// enum values are records, not additional fields or DBNames allocations.
+/// The common physical table lowering owns the implicit reference primary
+/// key as well as the declared `ByOrder` index.
+pub fn enum_main_entry(number: u64) -> Result<Brace> {
+    if number == 0 || number > i64::MAX as u64 {
+        bail!("enumeration DBNames number is outside the native range");
+    }
+    let table = format!("Enum{number}");
+    let id = FieldEntry::new("ID", false, vec![TypeEntry::new("R", 0, 0, &table, 2)]);
+    let order = FieldEntry::new("EnumOrder", false, vec![TypeEntry::new("N", 10, 0, "", 0)]);
+    Ok(brace_list![
+        Brace::str(table),
+        Brace::str("N"),
+        Brace::atom(number),
+        Brace::str(""),
+        brace_list![Brace::num(2), id.to_brace(), order.to_brace()],
+        brace_list![Brace::num(0)],
+        brace_list![
+            Brace::num(1),
+            index_brace("ByOrder", true, &["EnumOrder", "ID"])
+        ],
+        Brace::num(1),
+        Brace::str("R"),
+        brace_list![Brace::num(0)],
+        brace_list![Brace::num(0)],
+        Brace::str(""),
+        Brace::num(0),
+        Brace::num(0)
     ])
 }
 
@@ -847,8 +909,25 @@ pub fn enumeration_entry(number: u64) -> Brace {
 
 /// Storage of a single, non-separated owned constant.
 pub fn constant_entry(number: u64, field_number: u64, value: TypeEntry) -> Brace {
+    constant_entry_types(number, field_number, vec![value])
+}
+
+/// Measured non-separated first-publication singleton; use the same
+/// native physical entry as the existing single-value owned constant.
+pub fn constant_main_entry(number: u64, field_number: u64, types: Vec<TypeEntry>) -> Result<Brace> {
+    anyhow::ensure!(
+        number > 0
+            && number.checked_add(1) == Some(field_number)
+            && field_number <= i64::MAX as u64
+            && !types.is_empty(),
+        "invalid constant DBNames allocation or value pattern"
+    );
+    Ok(constant_entry_types(number, field_number, types))
+}
+
+fn constant_entry_types(number: u64, field_number: u64, types: Vec<TypeEntry>) -> Brace {
     let name = format!("Const{number}");
-    let value = FieldEntry::new(&format!("Fld{field_number}"), false, vec![value]);
+    let value = FieldEntry::new(&format!("Fld{field_number}"), false, types);
     let key = FieldEntry::new("RecordKey", false, vec![TypeEntry::new("B", 1, 0, "", 0)]);
     let index = IndexEntry {
         name: "ByKey".into(),
@@ -955,7 +1034,7 @@ pub fn push_subtable(table: &mut Brace, subtable: Brace) -> Result<()> {
 // The SQL a table stands for.
 
 /// A storage type before backend-specific SQL rendering.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
 pub enum SqlType {
     /// Logical `L`, lowered to binary(1) on SQL Server and boolean on PostgreSQL.
     Boolean,
@@ -994,6 +1073,11 @@ mod backend_type_tests {
 }
 
 impl SqlType {
+    /// Unlimited variable-length values have no bounded index-key width.
+    pub fn is_unbounded(&self) -> bool {
+        matches!(self, Self::VarBinaryMax | Self::NVarCharMax)
+    }
+
     /// Lower logical storage roles to the SQL Server physical type. Keeping
     /// this conversion explicit lets physical-schema checks reuse one rule
     /// for binary columns without losing the source role in the plan.
@@ -1028,7 +1112,8 @@ impl SqlType {
 }
 
 /// A column of a physical table.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Column {
     pub name: String,
     pub sql_type: SqlType,
@@ -1060,7 +1145,8 @@ impl Column {
 }
 
 /// An index of a physical table.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct IndexDef {
     /// The SQL name; empty for the inline primary key, which SQL Server names.
     pub name: String,
@@ -1070,7 +1156,8 @@ pub struct IndexDef {
 }
 
 /// One physical table with its indexes in the platform's creation order.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct PhysicalTable {
     /// `_Reference20`, `_Reference20_VT155`.
     pub name: String,

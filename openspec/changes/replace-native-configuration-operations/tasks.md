@@ -73,6 +73,84 @@ and `verify-change` / `review-change` to each integrated increment.
   read receipts, reusing the existing native output and selection contract.
   Verify synthetic both-profile routes without native tools; actual
   disposable PostgreSQL acceptance remains required.
+- [ ] 7b (#877). Apply normal checked Source accounting to the complete CF
+  database load; convert the measured native/own archived version inventories
+  to strict complete database row inventories. Verify both profiles on
+  small retained fixtures without platform tools, preservation on refusal,
+  and shared synthetic staging for SQL; retain the live acceptance gap.
+- [ ] 7c (#879). Compose own create and first apply on MSSQLServer alongside
+  File and PostgreSQL, pinning the actual target/profile and preserving the
+  creation report on refusal. Complete acceptance on disposable real SQL bases.
+- [ ] 7d (#876). Reset the complete ordinary prepared main configuration
+  using held File/SQL snapshots. Confirm unchanged retained data and
+  postconditions before publication, including real SQL acceptance.
+- [ ] 7e (#875). Read the checked effective main configuration generation
+  identifier on File, PostgreSQL and MSSQL without export or modification.
+  Preserve complete physical admission and complete real SQL acceptance.
+- [ ] 7f (#882). Implement the documented declarative separator inventory on
+  all three backends and both profiles with protected read-only admission,
+  exact metadata identity and refusal tests. Native stdout serialization
+  and wider state acceptance remain separate. [Design](design-data-separation-list.md).
+- [ ] 7g (#880). Publish changes of existing ordinary modules on File and
+  PostgreSQL with exact held snapshots and retained application records.
+  Measured native counted-prefix inventory compatibility is implemented;
+  broader native database compatibility and real SQL acceptance remain.
+  [Counted-prefix evidence](evidence/existing-module-native-counted-prefix-880-20261206.md).
+- [ ] 7h (#881). Stage selected existing module files on File and PostgreSQL
+  without full-tree reconstruction, preserving unselected rows; complete
+  other selected-owner families and live SQL acceptance separately.
+- [ ] 7i (#885). Check read-only main metadata integrity on all storage types,
+  preserving complete preparation and active state; reuse the existing typed
+  graph and configuration snapshots. [Design](design-portable-config-check.md).
+- [ ] 7j (#890). Read active local extension registry with exact held
+  snapshots and measured native output; keep live SQL acceptance separate.
+  [Design](design-local-extension-inventory-890.md).
+- [ ] 7k (#884). Recover measured interrupted publication states; verify
+  exact stage, schema and pending physical preimages. The empty-pending
+  first File and settled-only SQL subroutes do not complete interrupted SQL,
+  populated File generations or later-phase acceptance.
+- [ ] 7l (#886). Publish declared Catalog/Document attributes and tabular
+  members through one shared typed first plan on both profiles. Verify exact
+  File XML/CF cycles and SQL plans/held paths; live SQL remains distinct.
+  [Design](design-first-owner-members-886.md).
+- [ ] 7m (#888). Publish measured descriptor-only registry families with
+  complete staged descriptor roundtrip and native root order, without
+  changing application schema or other service payloads.
+- [ ] 7n (#889). Publish the measured initial Enumeration cohort with
+  definition-bound typed generated rows. Verify actual File cycles on both
+  profiles and SQL transaction/rendered postimages; live SQL, further seed
+  families and interrupted recovery remain distinct.
+  [Design](design-first-enumeration-889.md).
+  [Local evidence](evidence/initial-enumeration-889-20261206.md).
+- [ ] 7o (#891). Save the settled local active named CFE on File and SQL
+  through exact reachable CAS and one held read snapshot, with no source
+  writes. Verify native-free File and synthetic SQL; prepared and live SQL
+  acceptance remain separate. [Design](design-active-extension-save-891.md).
+- [ ] 7p (#892). Publish measured DefinedType graphs and declared type
+  usage for Catalog/Document consumers. Check complete service and
+  physical state on both profiles, with real SQL acceptance separate.
+  [Design](design-initial-defined-type-892.md).
+- [ ] 7q (#896). Publish measured CommonPicture and scalar CommonTemplate
+  descriptors and packed bodies with exact Source grammar, independent of
+  standalone compatibility byte/ratio quotas. Verify File XML/CF and shared
+  plans; live SQL and other resource families/lifecycles remain open.
+  [Design](design-first-common-resources-896.md).
+- [ ] 7r (#894). Publish measured initial Constant singleton records and
+  FunctionalOption Boolean stores/content. Reuse the bound typed first
+  plan and DefinedType dependencies; verify real File XML/CF and synthetic
+  SQL postimages, keeping live SQL and populated recovery acceptance separate.
+  [Design](design-initial-constant-894.md).
+  [Local evidence](evidence/initial-constant-894-20261206.md).
+- [ ] 7s (#895). Publish measured independent and single-recorder
+  InformationRegister storage, dimensions/resources/attributes and generated
+  service data through the shared first-publication plan on both profiles.
+  Keep narrower measured recorder/period/filter scope and live SQL separate.
+  [Design](design-initial-information-register-895.md).
+- [ ] 7t (#897). Export the settled local active named PostgreSQL extension
+  as a complete XML tree and ConfigDumpInfo, using the CAS and base reference
+  graph from the same held snapshot and protected destination publication.
+  Both dialects are checked locally; live SQL and wider extension states remain.
+  [Design](design-postgres-extension-export-897.md).
 - [ ] 8a. Run create → import/load → apply → export → modify → apply →
   export → repeat on disposable File/PostgreSQL/MSSQL bases for 8.3.27
   and 8.5.1, with candidate PATH excluding native tools. Check schema,

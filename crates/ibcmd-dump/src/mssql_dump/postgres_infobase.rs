@@ -17,6 +17,8 @@ use anyhow::{Context, Result, bail, ensure};
 use super::offline_rows::OfflineRows;
 use crate::sql::postgres::{PgClient, PgConnection, PgTarget, TransactionStatus, decode_bytea};
 
+mod extension_base;
+
 /// A single export operation's retained PostgreSQL rows. Clones share the same
 /// single-use slot; neither a target key nor credentials enter shared state.
 #[derive(Clone)]
@@ -88,7 +90,7 @@ pub(super) fn load_published(
 /// The configuration the database publishes, as offline rows; with
 /// `stored_only` its `config` table alone (`config save --db`).
 pub(crate) fn load(target: &PgTarget, stored_only: bool) -> Result<OfflineRows> {
-    Ok(load_snapshot(target, stored_only)?.0)
+    Ok(load_snapshot(target, stored_only, false)?.0)
 }
 
 /// Preserve the actual Config inventory for save's unfinished-operation gate,
@@ -97,10 +99,134 @@ pub(super) fn load_with_stored_names(
     target: &PgTarget,
     stored_only: bool,
 ) -> Result<(OfflineRows, BTreeSet<String>)> {
-    load_snapshot(target, stored_only)
+    load_snapshot(target, stored_only, false)
 }
 
-fn load_snapshot(target: &PgTarget, stored_only: bool) -> Result<(OfflineRows, BTreeSet<String>)> {
+/// The declaration inventory is read only from a settled active generation,
+/// with the same ordinary-relation admission and certified held receipts.
+pub(super) fn load_settled_main(target: &PgTarget) -> Result<(OfflineRows, BTreeSet<String>)> {
+    load_snapshot(target, false, true)
+}
+
+fn load_snapshot(
+    target: &PgTarget,
+    stored_only: bool,
+    require_settled: bool,
+) -> Result<(OfflineRows, BTreeSet<String>)> {
+    protected_snapshot(target, stored_only, |connection| {
+        read_published(connection, stored_only, require_settled)
+    })
+}
+
+/// Metadata check must see both raw preparations before deciding the
+/// effective generation, using the same certified ordinary transaction.
+pub(super) fn load_checked_main_tables(
+    target: &PgTarget,
+) -> Result<super::config_check::MainTables> {
+    protected_snapshot(target, false, |connection| {
+        Ok((
+            read_table(connection, "config")?,
+            read_table(connection, "configsave")?,
+        ))
+    })
+}
+
+fn protected_snapshot<T>(
+    target: &PgTarget,
+    stored_only: bool,
+    read: impl FnOnce(&mut PgConnection) -> Result<T>,
+) -> Result<T> {
+    let scope = if stored_only {
+        MetadataReadScope::StoredMain
+    } else {
+        MetadataReadScope::EffectiveMain
+    };
+    protected_metadata_snapshot(target, scope, read)
+}
+
+#[derive(Clone, Copy)]
+enum MetadataReadScope {
+    StoredMain,
+    EffectiveMain,
+    ExtensionRegistry,
+    ActiveExtension,
+}
+
+impl MetadataReadScope {
+    fn names(self) -> &'static [&'static str] {
+        use ibcmd_schema::extension_registry::SqlExtensionStorageLayout as Layout;
+        match self {
+            Self::StoredMain => Layout::POSTGRES_STORED_MAIN_RELATIONS,
+            Self::EffectiveMain => Layout::POSTGRES_EFFECTIVE_MAIN_RELATIONS,
+            Self::ExtensionRegistry => Layout::POSTGRES_REGISTRY_RELATIONS,
+            Self::ActiveExtension => Layout::POSTGRES_ACTIVE_RELATIONS,
+        }
+    }
+}
+
+/// Read-only cursor tied to one certified ordinary metadata snapshot.
+#[doc(hidden)]
+pub struct PostgresMetadataReader<'a> {
+    connection: &'a mut PgConnection,
+    scope: MetadataReadScope,
+}
+
+impl PostgresMetadataReader<'_> {
+    /// Each SELECT must produce its exact completion and delivered row count.
+    pub fn select(
+        &mut self,
+        sql: &str,
+        each: &mut dyn FnMut(Vec<Option<Vec<u8>>>) -> Result<()>,
+    ) -> Result<()> {
+        ensure!(
+            sql.starts_with(HeldCommand::SELECT_PREFIX),
+            "metadata reader only admits SELECT queries"
+        );
+        held_query(self.connection, HeldCommand::Select, sql, each)
+    }
+
+    /// The selected base reference graph is only admitted with the ordinary
+    /// main relations and active extension graph held in this same snapshot.
+    pub fn extension_base_provider(&mut self) -> Result<super::extension::BaseIndexProvider> {
+        let held = matches!(self.scope, MetadataReadScope::ActiveExtension);
+        ensure!(held, "extension base is not held by this metadata reader");
+        extension_base::capture(self)
+    }
+}
+
+#[doc(hidden)]
+pub fn read_postgres_extension_registry<T>(
+    target: &PgTarget,
+    read: impl FnOnce(&mut PostgresMetadataReader<'_>) -> Result<T>,
+) -> Result<T> {
+    protected_metadata_snapshot(target, MetadataReadScope::ExtensionRegistry, |connection| {
+        read(&mut PostgresMetadataReader {
+            connection,
+            scope: MetadataReadScope::ExtensionRegistry,
+        })
+    })
+}
+
+/// The settled active graph and every guard relation must share the same
+/// admitted, held read-only snapshot as the registry.
+#[doc(hidden)]
+pub fn read_postgres_active_extension<T>(
+    target: &PgTarget,
+    read: impl FnOnce(&mut PostgresMetadataReader<'_>) -> Result<T>,
+) -> Result<T> {
+    protected_metadata_snapshot(target, MetadataReadScope::ActiveExtension, |connection| {
+        read(&mut PostgresMetadataReader {
+            connection,
+            scope: MetadataReadScope::ActiveExtension,
+        })
+    })
+}
+
+fn protected_metadata_snapshot<T>(
+    target: &PgTarget,
+    scope: MetadataReadScope,
+    read: impl FnOnce(&mut PgConnection) -> Result<T>,
+) -> Result<T> {
     PgClient::new(target.clone()).with_session(|connection| {
         let result: Result<_> = (|| {
             crate::cancel::check()?;
@@ -112,7 +238,7 @@ fn load_snapshot(target: &PgTarget, stored_only: bool) -> Result<(OfflineRows, B
             // row filtering before LOCK can touch their other relations.
             // This observation is outside BEGIN, so the actual MVCC snapshot
             // is still acquired only after the ONLY locks.
-            let admitted = configuration_relations(connection, stored_only, TransactionStatus::Idle)?;
+            let admitted = configuration_relations(connection, scope, TransactionStatus::Idle)?;
             let tags = connection.query_with_tags(
                 "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY",
                 &mut |_| bail!("unexpected PostgreSQL snapshot BEGIN row"),
@@ -125,8 +251,8 @@ fn load_snapshot(target: &PgTarget, stored_only: bool) -> Result<(OfflineRows, B
             let marker = connection.transaction_marker().context("missing PostgreSQL snapshot identity")?;
             // CONFIG, the CONFIGSAVE census and its lazy payload must belong to
             // the same generation, even when an import/apply commits meanwhile.
-            protect_configuration_reads(connection, stored_only, &admitted)?;
-            let rows = read_published(connection, stored_only)?;
+            protect_configuration_reads(connection, scope, &admitted)?;
+            let rows = read(connection)?;
             require_held_snapshot(connection)?;
             crate::cancel::check()?;
             ensure!(connection.transaction_marker() == Some(marker), "PostgreSQL configuration snapshot replaced");
@@ -177,6 +303,9 @@ enum HeldCommand {
 }
 
 impl HeldCommand {
+    // Fixed SQL wire command token, not a metadata-object name.
+    const SELECT_PREFIX: &'static str = "SELECT ";
+
     fn completed(self, tags: &[String], rows: u64) -> bool {
         match self {
             Self::Set => rows == 0 && tags == ["SET"],
@@ -242,16 +371,12 @@ fn certified_query(
 /// query. Carry their catalog identities across acquisition of the locks.
 fn configuration_relations(
     connection: &mut PgConnection,
-    stored_only: bool,
+    scope: MetadataReadScope,
     state: TransactionStatus,
 ) -> Result<BTreeMap<String, u32>> {
     // This is the backend's fixed relation scope, not a metadata object-name
     // rule. Derive the catalog predicate and validation from one set.
-    let expected: &[&str] = if stored_only {
-        &["config"]
-    } else {
-        &["config", "configsave"]
-    };
+    let expected = scope.names();
     let names = format!("('{}')", expected.join("','"));
     let statement = format!(
         "SELECT c.relname::pg_catalog.text, c.oid::pg_catalog.text, (c.relkind='r' AND NOT c.relrowsecurity AND NOT c.relforcerowsecurity AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_inherits i WHERE i.inhparent=c.oid OR i.inhrelid=c.oid)) FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relname IN {names} ORDER BY c.relname"
@@ -300,9 +425,9 @@ fn configuration_relations(
 /// Shared admission for the main configuration readers. Called inside a
 /// read-only repeatable-read transaction, before its first MVCC read.
 /// Stored-only save neither reads nor locks ConfigSave.
-pub(super) fn protect_configuration_reads(
+fn protect_configuration_reads(
     connection: &mut PgConnection,
-    stored_only: bool,
+    scope: MetadataReadScope,
     admitted: &BTreeMap<String, u32>,
 ) -> Result<()> {
     held_query(
@@ -317,11 +442,12 @@ pub(super) fn protect_configuration_reads(
         "SET LOCAL row_security=off",
         &mut |_| Ok(()),
     )?;
-    let tables = if stored_only {
-        "ONLY public.config"
-    } else {
-        "ONLY public.config, ONLY public.configsave"
-    };
+    let tables = scope
+        .names()
+        .iter()
+        .map(|name| format!("ONLY public.{name}"))
+        .collect::<Vec<_>>()
+        .join(", ");
     // A repeatable read alone cannot protect a table first accessed after a
     // concurrent TRUNCATE. Hold the selected relations before inspecting them.
     held_query(
@@ -330,8 +456,7 @@ pub(super) fn protect_configuration_reads(
         &format!("LOCK TABLE {tables} IN ACCESS SHARE MODE"),
         &mut |_| Ok(()),
     )?;
-    let current =
-        configuration_relations(connection, stored_only, TransactionStatus::InTransaction)?;
+    let current = configuration_relations(connection, scope, TransactionStatus::InTransaction)?;
     ensure!(
         &current == admitted,
         "PostgreSQL configuration relation identity changed before locked read"
@@ -342,6 +467,7 @@ pub(super) fn protect_configuration_reads(
 fn read_published(
     connection: &mut PgConnection,
     stored_only: bool,
+    require_settled: bool,
 ) -> Result<(OfflineRows, BTreeSet<String>)> {
     let config = read_table(connection, "config")?;
     let stored_names = config.keys().cloned().collect();
@@ -374,6 +500,10 @@ fn read_published(
             Ok(())
         },
     )?;
+    ensure!(
+        !require_settled || saved_names.is_empty(),
+        "prepared main configuration is not admitted for separator inventory"
+    );
     let genuinely_empty = config.is_empty() && saved_names.is_empty();
     let rows = super::file_infobase::publish(config, &saved_names, || {
         let staged = read_table(connection, "configsave")?;
@@ -677,6 +807,8 @@ mod tests {
         ConfigCountMismatch,
         SavedCensusMissing,
         SavedPartsCountMismatch,
+        SettledEmpty,
+        SettledPending,
     }
 
     fn capture_with_completion(
@@ -733,7 +865,9 @@ mod tests {
                             data_row(&mut stream, &[b"configsave", b"101", ordinary]);
                         }
                     } else if query.starts_with("SELECT DISTINCT") {
-                        data_row(&mut stream, &[b"versions"]);
+                        if completion != Completion::SettledEmpty {
+                            data_row(&mut stream, &[b"versions"]);
+                        }
                     } else if query.ends_with("FROM ONLY public.configsave") {
                         // An invalid inventory still exercises the lazy payload read;
                         // publication safely falls back to the stored configuration.
@@ -771,6 +905,11 @@ mod tests {
                                 b"T"
                             },
                         ),
+                        _ if query.starts_with("SELECT DISTINCT")
+                            && completion == Completion::SettledEmpty =>
+                        {
+                            (b"SELECT 0\0", b"T")
+                        }
                         _ => (b"SELECT 1\0", b"T"),
                     };
                     let receipt = match (completion, query.as_str()) {
@@ -825,12 +964,39 @@ mod tests {
                 Ok(())
             })()
             .is_ok()
+        } else if matches!(
+            completion,
+            Completion::SettledEmpty | Completion::SettledPending
+        ) {
+            load_settled_main(&target).is_ok()
         } else if save {
             load_with_stored_names(&target, stored_only).is_ok()
         } else {
             load(&target, stored_only).is_ok()
         };
         (ok, server.join().unwrap())
+    }
+
+    #[test]
+    fn postgres_settled_metadata_refuses_preparation_before_reading_saved_payload() {
+        for (completion, expected, final_command) in [
+            (Completion::SettledEmpty, true, "COMMIT"),
+            (Completion::SettledPending, false, "ROLLBACK"),
+        ] {
+            let (ok, queries) =
+                capture_with_completion(false, false, false, false, true, completion);
+            assert_eq!(ok, expected);
+            assert!(
+                queries
+                    .iter()
+                    .any(|q| q == "SELECT DISTINCT filename::text FROM ONLY public.configsave")
+            );
+            assert!(
+                !queries.iter().any(|q| q.starts_with("SELECT filename")
+                    && q.ends_with("FROM ONLY public.configsave"))
+            );
+            assert_eq!(queries.last().map(String::as_str), Some(final_command));
+        }
     }
 
     #[test]

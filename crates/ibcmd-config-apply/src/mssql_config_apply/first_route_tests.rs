@@ -57,7 +57,24 @@ pub(super) fn stage() -> ConfigurationSnapshot {
     stage_profile(false)
 }
 
+#[path = "../../../../tests/common/initial_constants.rs"]
+mod initial_constants;
+#[path = "../../../../tests/common/initial_enums.rs"]
+mod initial_enums;
+
 fn stage_profile(is85: bool) -> ConfigurationSnapshot {
+    stage_profile_with_cohort(is85, false, false)
+}
+
+pub(super) fn enum_stage_profile(is85: bool) -> ConfigurationSnapshot {
+    stage_profile_with_cohort(is85, true, false)
+}
+
+fn constant_stage_profile(is85: bool) -> ConfigurationSnapshot {
+    stage_profile_with_cohort(is85, false, true)
+}
+
+fn stage_profile_with_cohort(is85: bool, enums: bool, constants: bool) -> ConfigurationSnapshot {
     let fixtures =
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/file-infobase");
     let source = fixtures.join(if is85 {
@@ -65,7 +82,7 @@ fn stage_profile(is85: bool) -> ConfigurationSnapshot {
     } else {
         "empty-xml-8.3.27"
     });
-    let config = std::fs::read(source.join("Configuration.xml")).unwrap();
+    let mut config = std::fs::read(source.join("Configuration.xml")).unwrap();
     let mut files = vec![(source.join("Configuration.xml"), Arc::new(config.clone()))];
     for family in ["Languages", "CommonModules"] {
         let directory = source.join(family);
@@ -79,6 +96,12 @@ fn stage_profile(is85: bool) -> ConfigurationSnapshot {
                 files.push((path, Arc::new(bytes)));
             }
         }
+    }
+    if enums {
+        initial_enums::append(&fixtures, &source, is85, &mut config, &mut files);
+    }
+    if constants {
+        initial_constants::append(&fixtures, &source, is85, false, &mut config, &mut files);
     }
     let context =
         DescriptorContext::with_files(&source, if is85 { "2.21" } else { "2.20" }, &files).unwrap();
@@ -176,6 +199,7 @@ fn values(row: &StoredRow, meta: bool) -> Vec<SqlValue> {
 struct Mock {
     source: ConfigurationSnapshot,
     stage_drift: bool,
+    fail_seed_receipt: bool,
 }
 impl SqlClient for Mock {
     fn dbms(&self) -> Dbms {
@@ -184,7 +208,14 @@ impl SqlClient for Mock {
     fn max_connections(&self) -> usize {
         1
     }
-    fn run_script(&self, _: &str, _: ScriptVariables) -> Result<()> {
+    fn run_script(&self, script: &str, _: ScriptVariables) -> Result<()> {
+        if self.fail_seed_receipt {
+            assert!(
+                script.contains("_RecordKey=0x31") && script.contains("IF @seed_count<>1 THROW")
+            );
+            assert!(script.contains("IF @@TRANCOUNT>0 ROLLBACK TRANSACTION;"));
+            bail!("synthetic SQL Server initial records postcondition receipt failed");
+        }
         bail!("dry-run fixture must not publish")
     }
     fn execute(&self, _: &str, _: &[SqlParam<'_>]) -> Result<u64> {
@@ -396,6 +427,7 @@ fn mock(source: ConfigurationSnapshot) -> SqlExec {
         Box::new(Mock {
             source,
             stage_drift: false,
+            fail_seed_receipt: false,
         }),
     )
 }
@@ -418,6 +450,246 @@ fn first_route_uses_common_plan_instead_of_existing_change_gate() {
     assert!(script.contains("COMMIT TRANSACTION"));
     assert!(script.contains("DELETE FROM dbo.ConfigSave"));
     assert!(script.contains("snapshot guard requires a transaction"));
+}
+
+#[test]
+fn first_enum_route_renders_exact_seed_dml_and_held_postimage_before_finish() {
+    use ibcmd_restructure_engine::restructure::bootstrap::{BootstrapOptions, BootstrapProfile};
+
+    for (is85, profile) in [
+        (false, MssqlNativePlatformProfile::Platform8_3_27_2214),
+        (true, MssqlNativePlatformProfile::Platform8_5_1_1529),
+    ] {
+        let source = enum_stage_profile(is85);
+        let mut options = ConfigApplyOptions::new(
+            "synthetic",
+            profile,
+            |_, _| bail!("unused adoption reader"),
+            &UnusedActivation,
+        );
+        options.dry_run = true;
+        for rehearse in [false, true] {
+            options.rehearse = rehearse;
+            let plan = plan_with_gate(&mock(source.clone()), &options, &NeverGate).unwrap();
+            let script = plan.script.expect("ordinary first seeded transaction");
+            assert!(script.contains("create table dbo._Enum53"));
+            assert!(script.contains("create table dbo._Enum54"));
+            assert!(script.contains("_EnumOrder numeric(10, 0) not null"));
+            assert!(!script.contains("INSERT INTO dbo._Enum53"));
+            let seeds = [
+                "INSERT INTO dbo._Enum54 (_IDRRef,_EnumOrder) VALUES(0x000000000000C0030000000000000000,0);",
+                "INSERT INTO dbo._Enum54 (_IDRRef,_EnumOrder) VALUES(0x000000000000C0010000000000000000,1);",
+                "INSERT INTO dbo._Enum54 (_IDRRef,_EnumOrder) VALUES(0x000000000000C0020000000000000000,2);",
+            ];
+            let positions =
+                seeds.map(|seed| script.find(seed).expect("exact descriptor-ordered seed"));
+            assert!(positions.windows(2).all(|pair| pair[0] < pair[1]));
+            let proof = script.find("SELECT @seed_count=COUNT_BIG(*) FROM dbo._Enum54 WITH(TABLOCKX,HOLDLOCK) OPTION (EXPAND VIEWS)").unwrap();
+            let end = script
+                .find(if rehearse {
+                    "ROLLBACK TRANSACTION;\nEND TRY"
+                } else {
+                    "COMMIT TRANSACTION;\nEND TRY"
+                })
+                .unwrap();
+            assert!(positions[2] < proof && proof < end);
+            assert!(script[proof..end].contains("IF @seed_count<>3 THROW"));
+            for seed in [
+                "0x000000000000C0030000000000000000 AND _EnumOrder=0",
+                "0x000000000000C0010000000000000000 AND _EnumOrder=1",
+                "0x000000000000C0020000000000000000 AND _EnumOrder=2",
+            ] {
+                assert!(script[proof..end].contains(seed));
+            }
+            assert!(script.contains("sys.security_predicates"));
+            assert!(script.contains("IF @@TRANCOUNT>0 ROLLBACK TRANSACTION;"));
+        }
+        options.rehearse = false;
+        let published = crate::portable::plan_first(
+            &source,
+            &BootstrapOptions {
+                profile: if is85 {
+                    BootstrapProfile::Platform85
+                } else {
+                    BootstrapProfile::Platform83
+                },
+                ..Default::default()
+            },
+            &StoredTimestamp::SqlServer(CLOCK.into()),
+        )
+        .unwrap();
+        let repeat =
+            plan_with_gate(&mock(published.output().clone()), &options, &NeverGate).unwrap();
+        assert!(repeat.report.nothing_to_apply && repeat.script.is_none());
+    }
+}
+
+#[test]
+fn first_constant_route_renders_exact_typed_singletons_and_held_postimage() {
+    use ibcmd_restructure_engine::restructure::bootstrap::{BootstrapOptions, BootstrapProfile};
+    let cells = [
+        "0x00",
+        "N''",
+        "0",
+        "CONVERT(datetime2(0),N'2001-01-01T00:00:00',126)",
+        "N''",
+        "N''",
+        "0x00000000000000000000000000000000",
+        "0x01010800000000000000EFBBBF7B2255227D",
+    ];
+    for (is85, profile) in [
+        (false, MssqlNativePlatformProfile::Platform8_3_27_2214),
+        (true, MssqlNativePlatformProfile::Platform8_5_1_1529),
+    ] {
+        let source = constant_stage_profile(is85);
+        assert!(
+            source
+                .staged
+                .iter()
+                .any(|r| r.name == initial_constants::owner_id(0))
+        );
+        let mut options = ConfigApplyOptions::new(
+            "synthetic",
+            profile,
+            |_, _| bail!("unused adoption reader"),
+            &UnusedActivation,
+        );
+        options.dry_run = true;
+        for rehearse in [false, true] {
+            options.rehearse = rehearse;
+            let plan = plan_with_gate(&mock(source.clone()), &options, &NeverGate).unwrap();
+            let script = plan.script.unwrap();
+            let end = script
+                .find(if rehearse {
+                    "ROLLBACK TRANSACTION;\nEND TRY"
+                } else {
+                    "COMMIT TRANSACTION;\nEND TRY"
+                })
+                .unwrap();
+            for (i, cell) in cells.iter().enumerate() {
+                let n = 53 + 2 * i;
+                let fld = n + 1;
+                let seed = format!(
+                    "INSERT INTO dbo._Const{n} (_Fld{fld},_RecordKey) VALUES({cell},0x31);"
+                );
+                let written = script
+                    .find(&seed)
+                    .unwrap_or_else(|| panic!("missing {seed}"));
+                let lock = format!(
+                    "SELECT @seed_count=COUNT_BIG(*) FROM dbo._Const{n} WITH(TABLOCKX,HOLDLOCK) OPTION (EXPAND VIEWS)"
+                );
+                let proof = script.find(&lock).unwrap();
+                assert!(written < proof && proof < end);
+                let proof_slice = &script[proof..end];
+                assert!(proof_slice.contains("IF @seed_count<>1 THROW"));
+                assert!(proof_slice.contains("_RecordKey=0x31"));
+            }
+            for predicate in [
+                "_Fld54=0x00",
+                "DATALENGTH(_Fld56)=0",
+                "_Fld58=0",
+                "_Fld60=CONVERT(datetime2(0),N''2001-01-01T00:00:00'',126)",
+                "DATALENGTH(_Fld62)=10 AND CONVERT(varbinary(max),_Fld62)=CONVERT(varbinary(max),CONVERT(nchar(5),N''''))",
+                "DATALENGTH(_Fld64)=0",
+                "_Fld66=0x00000000000000000000000000000000",
+                "DATALENGTH(_Fld68)=18 AND _Fld68=0x01010800000000000000EFBBBF7B2255227D",
+            ] {
+                assert!(
+                    script.contains(predicate),
+                    "missing exact held postimage {predicate}"
+                );
+            }
+            assert!(
+                script.contains("sys.security_predicates")
+                    && script.contains("_YearOffset changed since the plan was made")
+                    && script.contains("IF @@TRANCOUNT>0 ROLLBACK TRANSACTION;")
+            );
+        }
+        options.rehearse = false;
+        let published = crate::portable::plan_first(
+            &source,
+            &BootstrapOptions {
+                profile: if is85 {
+                    BootstrapProfile::Platform85
+                } else {
+                    BootstrapProfile::Platform83
+                },
+                ..Default::default()
+            },
+            &StoredTimestamp::SqlServer(CLOCK.into()),
+        )
+        .unwrap();
+        let repeat =
+            plan_with_gate(&mock(published.output().clone()), &options, &NeverGate).unwrap();
+        assert!(repeat.report.nothing_to_apply && repeat.script.is_none());
+        let sql = SqlExec::with_client(
+            SqlTarget {
+                server: "synthetic".into(),
+                database: Some("synthetic".into()),
+                login: SqlLogin::Integrated,
+                trust_server_certificate: false,
+            },
+            Box::new(Mock {
+                source,
+                stage_drift: true,
+                fail_seed_receipt: false,
+            }),
+        );
+        assert!(plan_with_gate(&sql, &options, &NeverGate).is_err());
+    }
+}
+
+#[test]
+fn first_constant_route_propagates_failed_seed_receipt_and_retains_preimages() {
+    use crate::test_scratch::TestScratch;
+    for (is85, profile) in [
+        (false, MssqlNativePlatformProfile::Platform8_3_27_2214),
+        (true, MssqlNativePlatformProfile::Platform8_5_1_1529),
+    ] {
+        let source = constant_stage_profile(is85);
+        let fingerprint = model::hex_lower(&source.fingerprint().unwrap());
+        let client = SqlExec::with_client(
+            SqlTarget {
+                server: "synthetic".into(),
+                database: Some("synthetic".into()),
+                login: SqlLogin::Integrated,
+                trust_server_certificate: false,
+            },
+            Box::new(Mock {
+                source,
+                stage_drift: false,
+                fail_seed_receipt: true,
+            }),
+        );
+        let scratch = TestScratch::adopt(std::env::temp_dir().join(format!(
+            "ibcmd-first-constant-receipt-{}",
+            Uuid::new_v4().simple()
+        )));
+        let mut options = ConfigApplyOptions::new(
+            "synthetic",
+            profile,
+            |_, _| bail!("unused adoption reader"),
+            &UnusedActivation,
+        );
+        options.exclusivity = Exclusivity::Assumed;
+        options.backup = BackupPolicy::Acknowledged;
+        let artifact = scratch.join("recovery");
+        options.recovery_dir = Some(artifact.clone());
+        let err = apply_with_gate(&client, &options, &NeverGate).unwrap_err();
+        assert!(
+            format!("{err:#}")
+                .contains("synthetic SQL Server initial records postcondition receipt failed")
+        );
+        assert!(format!("{err:#}").contains("verify rollback or commit before retrying"));
+        let manifest: serde_json::Value =
+            serde_json::from_slice(&std::fs::read(artifact.join("manifest.json")).unwrap())
+                .unwrap();
+        assert_eq!(manifest["source_sha256"], fingerprint);
+        assert_eq!(manifest["initial_rows"].as_array().unwrap().len(), 8);
+        assert_eq!(manifest["schema_version"], 2);
+        assert!(artifact.join("changed-preimages.json").is_file());
+        assert!(!artifact.join("restore.sql").exists());
+    }
 }
 
 #[test]
@@ -454,6 +726,7 @@ fn first_route_refuses_staged_inventory_drift() {
         Box::new(Mock {
             source: stage(),
             stage_drift: true,
+            fail_seed_receipt: false,
         }),
     );
     let options = ConfigApplyOptions::new(
@@ -469,4 +742,46 @@ fn first_route_refuses_staged_inventory_drift() {
         error.to_string().contains("stage changed since inventory"),
         "{error:#}"
     );
+}
+
+#[test]
+fn combined_first_route_requires_original_stage_not_merely_generation() {
+    use crate::snapshot::StageIdentity;
+    for (modern, profile) in [
+        (false, MssqlNativePlatformProfile::Platform8_3_27_2214),
+        (true, MssqlNativePlatformProfile::Platform8_5_1_1529),
+    ] {
+        let source = stage_profile(modern);
+        let mut options = ConfigApplyOptions::new(
+            "synthetic",
+            profile,
+            |_, _| bail!("unused adoption reader"),
+            &UnusedActivation,
+        );
+        options.dry_run = true;
+        options.expected_stage = Some(StageIdentity::from_stored(&source.staged).unwrap());
+        assert!(
+            plan_with_gate(&mock(source.clone()), &options, &NeverGate)
+                .unwrap()
+                .script
+                .is_some()
+        );
+        for fault in ["cleared", "replaced", "active"] {
+            let mut drifted = source.clone();
+            match fault {
+                "cleared" => drifted.staged.clear(),
+                "replaced" => drifted.staged[0].attributes ^= 1,
+                "active" => drifted.active = source.staged.clone(),
+                _ => unreachable!(),
+            }
+            let error = plan_with_gate(&mock(drifted), &options, &NeverGate)
+                .err()
+                .expect("expected stage mismatch");
+            assert!(
+                error.to_string().contains("created stage")
+                    || error.to_string().contains("empty active configuration"),
+                "{error:#}"
+            );
+        }
+    }
 }

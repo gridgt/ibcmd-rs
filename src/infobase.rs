@@ -88,6 +88,10 @@ pub struct InfobaseConfigImportReport {
     pub target_config_rows: i64,
     pub staged_rows_before: i64,
     pub staged_rows_after: i64,
+    /// In-process identity from the original staging plan; never read back
+    /// from a possibly replaced ConfigSave for combined creation/application.
+    #[serde(skip)]
+    pub(crate) expected_stage: Option<ibcmd_config_apply::snapshot::StageIdentity>,
     pub scripts: Vec<PathBuf>,
     /// What the guard compared with the tree before the stage was written
     /// (absent when it did not run: a stage compiled from the tree, or
@@ -133,6 +137,9 @@ pub(crate) enum PlatformNeed<'a> {
         overwrite: bool,
         /// `--base`/`--sync`: the directory may hold an earlier export.
         incremental: bool,
+        /// Named PostgreSQL extensions infer their dialect inside the held
+        /// active CAS snapshot, not through a separate main-tree probe.
+        named_extension: bool,
     },
     /// An import of `source_dir`: the settings, then the tree's own
     /// `Configuration.xml`; a platform named for the database must be the
@@ -242,6 +249,7 @@ impl InfobaseConfigExportArgs {
                 output_dir: &self.output_dir,
                 overwrite: self.overwrite,
                 incremental: self.base.is_some() || self.sync,
+                named_extension: self.extension.is_some(),
             },
         }
     }
@@ -398,11 +406,7 @@ fn export_config_policy(
         );
     }
     let config = resolve_connection(args.connection())?;
-    if config.postgres()?.is_some() {
-        if args.extension.is_some() {
-            bail!("the export of extensions from PostgreSQL is not supported yet");
-        }
-    } else if config.file_infobase.is_none() {
+    if config.postgres()?.is_none() && config.file_infobase.is_none() {
         ensure_mssql(&config.dbms)?;
     }
     if let Some(extension) = args.extension.as_deref() {
@@ -553,10 +557,10 @@ fn export_config_report_policy(
 }
 
 /// `infobase config export --extension=<name>`: the tree of one extension, as
-/// the platform's export writes it (the staged image when the extension has
-/// one, else the active one). Like the export of the configuration it refuses
-/// a directory that holds files, and it fails, having written the tree, when
-/// a row of the extension cannot be written exactly.
+/// the platform's export writes it. Existing File/MSSQL routes select the
+/// staged image when available; PostgreSQL admits the settled local active
+/// image only, and publishes an entire verified tree atomically. All routes
+/// refuse a directory that already holds files.
 pub(crate) fn export_extension_report(
     config: &ConnectionConfig,
     sqlcmd: Option<&Path>,
@@ -565,19 +569,35 @@ pub(crate) fn export_extension_report(
     extension: &str,
     output_dir_arg: &Path,
 ) -> Result<InfobaseConfigExportReport> {
-    let source_version = config.legacy_source_version()?;
+    let mut source_version = config.legacy_source_version()?;
     if config.file_infobase.is_some()
         && fs::symlink_metadata(output_dir_arg)
             .is_ok_and(|metadata| metadata.file_type().is_symlink())
     {
         bail!("refusing to export an extension through an output symlink");
     }
-    let output_dir = absolute_path(output_dir_arg)?;
-    if output_dir.exists() {
+    let postgres = config.postgres()?;
+    let output_dir = if postgres.is_some() {
+        // Keep the caller's spelling until every linked ancestor has been
+        // refused. Canonicalizing before admission would erase that evidence.
+        env::current_dir()?.join(output_dir_arg)
+    } else {
+        absolute_path(output_dir_arg)?
+    };
+    if postgres.is_none() && output_dir.exists() {
         prepare_output_dir(&output_dir, false)?;
     }
     // An existing directory is empty by now; the tree replaces it.
-    let (export, backend) = if let Some(path) = config.file_infobase.as_deref() {
+    let (export, backend) = if let Some(target) = postgres {
+        let (report, observed) = crate::dropin::export_postgres_extension(
+            &target,
+            extension,
+            &output_dir,
+            config.xml_version_given.then_some(source_version),
+        )?;
+        source_version = observed;
+        (report, "postgres-extension-direct")
+    } else if let Some(path) = config.file_infobase.as_deref() {
         (
             crate::file_extension_export::export(path, extension, &output_dir, source_version)?,
             "file-infobase-extension",
@@ -666,7 +686,7 @@ fn extension_dump_args(
 
 /// The export of the connection's database into `output_dir`.
 #[allow(clippy::too_many_arguments)]
-fn dump_args(
+pub(crate) fn dump_args(
     config: &ConnectionConfig,
     postgres_snapshot: Option<crate::mssql_dump::PostgresExportSnapshot>,
     sqlcmd: Option<&Path>,
@@ -788,6 +808,7 @@ pub fn load_config(args: &InfobaseConfigLoadArgs) -> Result<InfobaseConfigImport
         target_config_rows: -1,
         staged_rows_before: loaded.config_save_rows_before,
         staged_rows_after: loaded.config_save_rows_after,
+        expected_stage: Some(loaded.expected_stage),
         scripts: Vec::new(),
         verification: None,
         overrides: None,
@@ -824,7 +845,6 @@ pub fn import_config(args: &InfobaseConfigImportArgs) -> Result<InfobaseConfigIm
         return crate::file_infobase::import(&config, args).map(finish_report);
     }
     if config.postgres()?.is_some() {
-        refuse_postgres_files(args)?;
         return crate::postgres_infobase::import(&config, args).map(finish_report);
     }
     ensure_mssql(&config.dbms)?;
@@ -916,6 +936,7 @@ pub fn import_config(args: &InfobaseConfigImportArgs) -> Result<InfobaseConfigIm
         target_config_rows,
         staged_rows_before: report.before.row_count,
         staged_rows_after: report.after.row_count,
+        expected_stage: report.expected_stage,
         scripts: report.scripts,
         verification: report.verification,
         overrides: report.overrides,
@@ -1261,6 +1282,7 @@ fn settle_platform(
             output_dir,
             overwrite,
             incremental,
+            named_extension,
         } => {
             if config.xml_version_given {
                 // An exact build on the command line spells its own
@@ -1279,6 +1301,24 @@ fn settle_platform(
                     crate::platform::note_export_platform(platform);
                 } else {
                     crate::platform::clear_export_platform();
+                }
+                return Ok(());
+            }
+            // Named PostgreSQL extension dialect and main-reference inventory
+            // must be selected in the same held snapshot as its CAS graph.
+            // A separate compatibility probe would observe another generation.
+            if named_extension && is_postgres(&config.dbms) {
+                crate::platform::clear_export_platform();
+                let resolved = crate::settings::resolve_platform_with_source(
+                    None,
+                    defaults.get()?,
+                    DatabaseTarget::new(Some(&config.db_server), &config.db_name),
+                    PlatformHint::None,
+                )?;
+                if resolved.source != SettingSource::Default {
+                    crate::platform::note_export_platform(resolved.value);
+                    config.legacy_adapter = adapter_for(resolved.value.xml_version())?;
+                    config.xml_version_given = true;
                 }
                 return Ok(());
             }
@@ -1540,20 +1580,6 @@ pub(crate) fn is_postgres(dbms: &str) -> bool {
     dbms.eq_ignore_ascii_case("PostgreSQL")
 }
 
-/// `import files` on PostgreSQL, the DBMS named by the settings too: the
-/// PostgreSQL import replaces the whole stage, so a file list is refused
-/// rather than ignored.
-fn refuse_postgres_files(args: &InfobaseConfigImportArgs) -> Result<()> {
-    if args.files.is_empty() {
-        return Ok(());
-    }
-    Err(crate::mssql::files_stage::FilesRefused {
-        message: crate::dropin::postgres_refusal("infobase config import files"),
-        unsupported: true,
-    }
-    .into())
-}
-
 pub(crate) fn ensure_mssql(dbms: &str) -> Result<()> {
     if dbms.eq_ignore_ascii_case("MSSQLServer") || dbms.eq_ignore_ascii_case("MSSQL") {
         return Ok(());
@@ -1796,19 +1822,6 @@ mod tests {
             "Constants/UseFeature.xml"
         )));
         assert!(!is_internal_dump_path(Path::new("ConfigDumpInfo.xml")));
-    }
-
-    #[test]
-    fn import_files_on_postgres_is_refused_not_widened() {
-        let mut args = import_args();
-        assert!(refuse_postgres_files(&args).is_ok());
-        args.files = vec!["Catalogs/Валюты.xml".to_string()];
-        let error = refuse_postgres_files(&args).unwrap_err();
-        let refused = error
-            .downcast_ref::<crate::mssql::files_stage::FilesRefused>()
-            .unwrap();
-        assert!(refused.unsupported);
-        assert!(refused.message.contains("для PostgreSQL не поддерживается"));
     }
 
     fn import_args() -> InfobaseConfigImportArgs {
