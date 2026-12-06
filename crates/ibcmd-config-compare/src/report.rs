@@ -149,7 +149,6 @@ const CONFIGURATION_REFERENCES: &[&str] = &[
     "StandaloneConfigurationRestrictionRoles",
     "DefaultStyle",
     "DefaultLanguage",
-    "DefaultReportAppearanceTemplate",
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -788,7 +787,14 @@ fn content_entries(element: Option<&Element>) -> Vec<(String, String)> {
     for child in &element.children {
         let text = match child.name.as_str() {
             "Object" => child.text.trim(),
-            "Item" => child.child_text("Metadata").unwrap_or_default().trim(),
+            "Item" => {
+                let metadata = child.child_text("Metadata").unwrap_or_default().trim();
+                if metadata.is_empty() {
+                    child.text.trim()
+                } else {
+                    metadata
+                }
+            }
             _ => continue,
         };
         let Some((kind, name)) = text.split_once('.') else {
@@ -801,14 +807,17 @@ fn content_entries(element: Option<&Element>) -> Vec<(String, String)> {
     out
 }
 
-fn content_group(kind: &str, language: Language) -> (&'static str, &'static str) {
+pub fn content_group(kind: &str, language: Language) -> (&'static str, &'static str) {
     // A configuration with an English language names the group in English;
-    // measured on the search-form and chart pairs.
+    // measured on the search-form, chart and 851 pairs.
     if matches!(language, Language::English) {
         match kind {
             "CommonForm" => return ("CommonForms", "CommonForm"),
             "Style" => return ("Styles", "Style"),
             "Language" => return ("Languages", "Language"),
+            "Role" => return ("Roles", "Role"),
+            "Constant" => return ("Constants", "Constant"),
+            "SettingsStorage" => return ("SettingsStorages", "SettingsStorage"),
             _ => {}
         }
     }
@@ -823,6 +832,7 @@ fn content_group(kind: &str, language: Language) -> (&'static str, &'static str)
         "Task" => ("Задачи", "Задача"),
         "Role" => ("Роли", "Роль"),
         "SettingsStorage" => ("ХранилищаНастроек", "ХранилищеНастроек"),
+        "Constant" => ("Константы", "Константа"),
         "CommonForm" => ("ОбщиеФормы", "ОбщаяФорма"),
         "Style" => ("Стили", "Стиль"),
         "Language" => ("Языки", "Язык"),
@@ -991,6 +1001,67 @@ fn reference_node(
     }
 }
 
+/// A configuration's content-list property (`Additional full-text search
+/// dictionaries`): the property group, one object-kind group, then the
+/// added or removed references.
+fn configuration_content_node(
+    tag: &str,
+    old: Option<&Element>,
+    new: Option<&Element>,
+    labels: &dyn Labels,
+) -> PropertyNode {
+    let mut groups = BTreeMap::<&'static str, (Vec<String>, Vec<String>)>::new();
+    for (kind, name) in content_entries(old) {
+        let (group, prefix) = content_group(&kind, labels.language());
+        groups
+            .entry(group)
+            .or_default()
+            .0
+            .push(format!("{prefix}.{name}"));
+    }
+    for (kind, name) in content_entries(new) {
+        let (group, prefix) = content_group(&kind, labels.language());
+        groups
+            .entry(group)
+            .or_default()
+            .1
+            .push(format!("{prefix}.{name}"));
+    }
+    let mut children = Vec::new();
+    for (group, (before, after)) in groups {
+        let mut leaves = Vec::new();
+        for name in &before {
+            if !after.contains(name) {
+                leaves.push(list_leaf("Configuration", name.clone(), Status::FirstOnly));
+            }
+        }
+        for name in &after {
+            if !before.contains(name) {
+                leaves.push(list_leaf("Configuration", name.clone(), Status::SecondOnly));
+            }
+        }
+        if !leaves.is_empty() {
+            children.push(PropertyNode {
+                name: group.to_owned(),
+                change: Some(group_property("Configuration", group, Status::Changed)),
+                variants: Vec::new(),
+                children: leaves,
+                inline: None,
+                body_text: None,
+            });
+        }
+    }
+    let name = labels.property("Configuration", tag).to_owned();
+    PropertyNode {
+        name: name.clone(),
+        change: Some(group_property("Configuration", &name, Status::Changed)),
+        variants: Vec::new(),
+        children,
+        inline: None,
+        body_text: None,
+    }
+}
+
 fn bool_text(value: Option<&str>) -> &'static str {
     if value.is_some_and(|value| value.trim() == "true") {
         "Истина"
@@ -1129,7 +1200,7 @@ fn functionalities_text(map: &BTreeMap<String, bool>, commas: bool, language: La
     lines.join("\n")
 }
 
-fn mobile_urls_text(element: Option<&Element>) -> String {
+fn mobile_urls_text(element: Option<&Element>, language: Language) -> String {
     let Some(element) =
         element.and_then(|element| element.path(&["Properties", "MobileApplicationURLs"]))
     else {
@@ -1143,27 +1214,53 @@ fn mobile_urls_text(element: Option<&Element>) -> String {
         out.push(format!(
             "\"{}\"; Android: {}; iOS: {}; Windows: {}",
             value.child_text("baseUrl").unwrap_or_default().trim(),
-            bool_text(value.child_text("useAndroid")),
-            bool_text(value.child_text("useIOS")),
-            bool_text(value.child_text("useWindows")),
+            logical_text(value.child_text("useAndroid"), language),
+            logical_text(value.child_text("useIOS"), language),
+            logical_text(value.child_text("useWindows"), language),
         ));
     }
     out.join("\n")
 }
 
-fn allowed_share_text(element: Option<&Element>) -> String {
+/// A logical value the platform prints as a word (`Истина`/`Ложь`,
+/// `True`/`False`).
+fn logical_text(value: Option<&str>, language: Language) -> &'static str {
+    let used = value.is_some_and(|value| value.trim() == "true");
+    match (language, used) {
+        (Language::English, true) => "True",
+        (Language::English, false) => "False",
+        (Language::Russian, true) => "Истина",
+        (Language::Russian, false) => "Ложь",
+    }
+}
+
+fn allowed_share_text(element: Option<&Element>, language: Language) -> String {
     let Some(element) = element
         .and_then(|element| element.path(&["Properties", "AllowedIncomingShareRequestTypes"]))
     else {
         return String::new();
     };
+    let english = matches!(language, Language::English);
     let mut out = Vec::new();
     for value in &element.children {
         if value.name != "Value" {
             continue;
         }
         let processing = match value.child_text("processingVariant").unwrap_or("").trim() {
-            "0" => "Просмотр",
+            "0" => {
+                if english {
+                    "View"
+                } else {
+                    "Просмотр"
+                }
+            }
+            "-1" => {
+                if english {
+                    "Edit"
+                } else {
+                    "Редактирование"
+                }
+            }
             other => other,
         };
         out.push(format!(
@@ -1172,7 +1269,7 @@ fn allowed_share_text(element: Option<&Element>) -> String {
             value.child_text("uti").unwrap_or_default().trim(),
             value.child_text("ext").unwrap_or_default().trim(),
             processing,
-            bool_text(value.child_text("isCustom")),
+            logical_text(value.child_text("isCustom"), language),
         ));
     }
     out.join("\n")
@@ -1567,19 +1664,39 @@ fn properties_of(
         }
         for tag in ["MobileApplicationURLs", "AllowedIncomingShareRequestTypes"] {
             let old = if tag == "MobileApplicationURLs" {
-                mobile_urls_text(before)
+                mobile_urls_text(before, labels.language())
             } else {
-                allowed_share_text(before)
+                allowed_share_text(before, labels.language())
             };
             let new = if tag == "MobileApplicationURLs" {
-                mobile_urls_text(after)
+                mobile_urls_text(after, labels.language())
             } else {
-                allowed_share_text(after)
+                allowed_share_text(after, labels.language())
             };
             if let Some(node) = config_text_node(object_kind, tag, old, new, labels) {
                 nodes.push(node);
                 handled_references.push(tag);
             }
+        }
+        if changes.iter().any(|change| {
+            change
+                .path
+                .iter()
+                .any(|segment| segment.name == "AdditionalFullTextSearchDictionaries")
+        }) {
+            let old = before.and_then(|element| {
+                element.path(&["Properties", "AdditionalFullTextSearchDictionaries"])
+            });
+            let new = after.and_then(|element| {
+                element.path(&["Properties", "AdditionalFullTextSearchDictionaries"])
+            });
+            nodes.push(configuration_content_node(
+                "AdditionalFullTextSearchDictionaries",
+                old,
+                new,
+                labels,
+            ));
+            handled_references.push("AdditionalFullTextSearchDictionaries");
         }
     }
     if let Some(node) = register_records_node(object_kind, before, after, labels) {
@@ -1855,12 +1972,29 @@ fn configuration_tags(element: Option<&Element>) -> Vec<String> {
                 .collect::<Vec<_>>()
         })
         .unwrap_or_default();
-    insert_tag_after(&mut tags, "DefaultSearchForm", "HomePageWorkArea");
+    // The root bodies sit where the platform prints them among the
+    // properties: the modules and the help after their property anchors, the
+    // home page and the client interface after the incoming-share types, and
+    // the standalone content before its restriction roles.
     insert_tag_after(
         &mut tags,
-        "MainClientApplicationWindowMode",
-        "ClientApplicationInterface",
+        "UpdateCatalogAddress",
+        "ManagedApplicationModule",
     );
+    insert_tag_after(&mut tags, "ManagedApplicationModule", "SessionModule");
+    insert_tag_after(&mut tags, "SessionModule", "ExternalConnectionModule");
+    insert_tag_after(&mut tags, "IncludeHelpInContents", "Help");
+    insert_tag_before(
+        &mut tags,
+        "StandaloneConfigurationRestrictionRoles",
+        "StandaloneConfigurationContent",
+    );
+    insert_tag_after(
+        &mut tags,
+        "AllowedIncomingShareRequestTypes",
+        "HomePageWorkArea",
+    );
+    insert_tag_after(&mut tags, "HomePageWorkArea", "ClientApplicationInterface");
     tags
 }
 
@@ -1870,6 +2004,17 @@ fn insert_tag_after(tags: &mut Vec<String>, anchor: &str, tag: &str) {
     }
     if let Some(position) = tags.iter().position(|existing| existing == anchor) {
         tags.insert(position + 1, tag.to_owned());
+    } else {
+        tags.push(tag.to_owned());
+    }
+}
+
+fn insert_tag_before(tags: &mut Vec<String>, anchor: &str, tag: &str) {
+    if tags.iter().any(|existing| existing == tag) {
+        return;
+    }
+    if let Some(position) = tags.iter().position(|existing| existing == anchor) {
+        tags.insert(position, tag.to_owned());
     } else {
         tags.push(tag.to_owned());
     }

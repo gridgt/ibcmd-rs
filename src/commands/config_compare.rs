@@ -25,7 +25,7 @@ use ibcmd_config_compare::{
     BodyFileNode, BodyNode, BodyTextInfo, ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, English,
     Inline, Labels, Language, MAIN_VS_FILE_TEXTS, Property, PropertyNode, RUSSIAN_TEXTS, Report,
     ReportVocabulary, Russian, Status, add_mapping_reference_changes, attach_body_property,
-    build_report, configuration_name, configuration_right_label, diff_bodies,
+    build_report, configuration_name, configuration_right_label, content_group, diff_bodies,
     expand_inline_children, kinds_are_english, render_text, rights_text,
     sort_configuration_properties,
 };
@@ -879,6 +879,9 @@ fn render_body(
             return Some(node);
         }
     }
+    if body.role == "StandaloneConfigurationContent" {
+        return render_standalone_content(body, old, new, texts, brief);
+    }
     if matches!(
         body.role.as_str(),
         "AdditionalIndexes"
@@ -953,7 +956,7 @@ fn render_body(
 }
 
 /// The root's `HomePageWorkArea` body: `Brief` names the area once, `Full`
-/// prints the template as a group with each side's template.
+/// prints the template and the columns whose items differ.
 fn render_home_page_work_area(
     body: &BodyNode,
     old: &ConfigurationObjects,
@@ -973,18 +976,61 @@ fn render_home_page_work_area(
             brief,
         );
     }
-    let old_text =
-        work_area_presentation(root_body_bytes(old, body, "HomePageWorkArea.xml"), texts);
-    let new_text =
-        work_area_presentation(root_body_bytes(new, body, "HomePageWorkArea.xml"), texts);
-    if old_text == new_text {
+    let old_body = body_file(old, body, "HomePageWorkArea.xml");
+    let new_body = body_file(new, body, "HomePageWorkArea.xml");
+    let mut children = Vec::new();
+    let old_text = work_area_presentation(old_body.clone(), texts);
+    let new_text = work_area_presentation(new_body.clone(), texts);
+    if old_text != new_text {
+        children.push(rights_group(
+            texts.home_page_template,
+            vec![
+                side_leaf(&old_text, Status::FirstOnly),
+                side_leaf(&new_text, Status::SecondOnly),
+            ],
+            &body.role,
+        ));
+    }
+    let old_has_body = old_body.is_some();
+    let new_has_body = new_body.is_some();
+    let old_columns = if old_has_body {
+        work_area_columns(old_body, texts)
+    } else {
+        // The platform prints no column items for a missing first-side body:
+        // the default layout's columns are not a difference.
+        Vec::new()
+    };
+    let new_columns = if old_has_body && new_has_body {
+        work_area_columns(new_body, texts)
+    } else {
+        Vec::new()
+    };
+    for index in 0..old_columns.len().max(new_columns.len()) {
+        let before = old_columns.get(index).cloned().unwrap_or_default();
+        let after = new_columns.get(index).cloned().unwrap_or_default();
+        let mut leaves = Vec::new();
+        for name in &before {
+            if !after.contains(name) {
+                leaves.push(property_leaf(name, Status::FirstOnly));
+            }
+        }
+        for name in &after {
+            if !before.contains(name) {
+                leaves.push(property_leaf(name, Status::SecondOnly));
+            }
+        }
+        if !leaves.is_empty() {
+            let name = format!("{} {}", texts.home_page_column, index + 1);
+            children.push(rights_group(&name, leaves, &body.role));
+        }
+    }
+    if children.is_empty() {
         return None;
     }
-    let name = texts.home_page_template.to_owned();
     Some(PropertyNode {
-        name: name.clone(),
+        name: String::new(),
         change: Some(Property {
-            name: name.clone(),
+            name: String::new(),
             owner: "Body".to_owned(),
             xml_name: body.role.clone(),
             status: Status::Changed,
@@ -994,28 +1040,50 @@ fn render_home_page_work_area(
             second: None,
         }),
         variants: Vec::new(),
-        children: vec![
-            side_leaf(&old_text, Status::FirstOnly),
-            side_leaf(&new_text, Status::SecondOnly),
-        ],
+        children,
         inline: None,
         body_text: None,
     })
 }
 
-/// One body file of the configuration root. The two configurations may carry
-/// different root uuids, so the root is also found by kind.
-fn root_body_bytes(objects: &ConfigurationObjects, body: &BodyNode, path: &str) -> Option<Vec<u8>> {
-    by_uuid(objects)
-        .get(body.uuid.as_str())
-        .copied()
-        .or_else(|| {
-            objects
-                .objects
-                .values()
-                .find(|object| object.kind == "Configuration")
-        })
-        .and_then(|object| object.ext.get(path).cloned())
+/// The home page's columns of item references. The 8.5 layout names the
+/// columns (`LeftColumn`, `RightColumn`); the 8.3 layout repeats `Column`.
+fn work_area_columns(bytes: Option<Vec<u8>>, texts: &Texts) -> Vec<Vec<String>> {
+    let Some(bytes) = bytes else {
+        return Vec::new();
+    };
+    let Ok(document) = ibcmd_xml::XmlReader::from_slice(&bytes) else {
+        return Vec::new();
+    };
+    let root = document.root();
+    let left = xml_child(root, "LeftColumn");
+    let right = xml_child(root, "RightColumn");
+    if left.is_some() || right.is_some() {
+        return vec![column_items(left, texts), column_items(right, texts)];
+    }
+    xml_children(root, "Column")
+        .into_iter()
+        .map(|column| column_items(Some(column), texts))
+        .collect()
+}
+
+fn column_items(column: Option<&XmlElement>, texts: &Texts) -> Vec<String> {
+    let Some(column) = column else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for item in xml_children(column, "Item") {
+        let Some(form) = xml_child(item, "Form") else {
+            continue;
+        };
+        let text = xml_text(form);
+        let Some((kind, name)) = text.trim().split_once('.') else {
+            continue;
+        };
+        let (_, prefix) = content_group(kind, texts.language);
+        out.push(format!("{prefix}.{name}"));
+    }
+    out
 }
 
 /// The printed name of the home page's working-area template. An absent body
@@ -1235,18 +1303,19 @@ fn render_client_interface(
     let old_panels = interface_panels(body_file(old, body, "ClientApplicationInterface.xml"));
     let new_panels = interface_panels(body_file(new, body, "ClientApplicationInterface.xml"));
     let mut children = Vec::new();
-    for (label, old_count, new_count) in [
-        (texts.interface_top, old_panels.0, new_panels.0),
-        (texts.interface_left, old_panels.1, new_panels.1),
+    for (label, old_ids, new_ids) in [
+        (texts.interface_top, &old_panels.top, &new_panels.top),
+        (texts.interface_left, &old_panels.left, &new_panels.left),
     ] {
-        if old_count == new_count {
+        let (old_only, new_only) = panel_difference(old_ids, new_ids);
+        if old_only == 0 && new_only == 0 {
             continue;
         }
         let mut leaves = Vec::new();
-        for _ in 0..old_count {
+        for _ in 0..old_only {
             leaves.push(property_leaf(texts.standard_panel, Status::FirstOnly));
         }
-        for _ in 0..new_count {
+        for _ in 0..new_only {
             leaves.push(property_leaf(texts.standard_panel, Status::SecondOnly));
         }
         children.push(rights_group(label, leaves, &body.role));
@@ -1261,22 +1330,168 @@ fn render_client_interface(
     ))
 }
 
-/// The top and left panel counts of a client interface. An absent body is the
-/// platform's default interface: two panels on top, none on the left.
-fn interface_panels(bytes: Option<Vec<u8>>) -> (usize, usize) {
+/// The platform's default interface: the section and functions panels on
+/// top, nothing on the left. Measured on the 8.3.27 chart pair and the 8.5.1
+/// default/non-default pair, each against an absent body.
+const DEFAULT_TOP_PANELS: [&str; 2] = [
+    "b553047f-c9aa-4157-978d-448ecad24248",
+    "b2735bd3-d822-4430-ba59-c9e869693b24",
+];
+
+struct InterfacePanels {
+    top: Vec<String>,
+    left: Vec<String>,
+}
+
+/// The top and left panels of a client interface by their definition uuid.
+/// An absent body is the platform's default interface.
+fn interface_panels(bytes: Option<Vec<u8>>) -> InterfacePanels {
     let Some(bytes) = bytes else {
-        return (2, 0);
+        return InterfacePanels {
+            top: DEFAULT_TOP_PANELS
+                .iter()
+                .map(|id| (*id).to_owned())
+                .collect(),
+            left: Vec::new(),
+        };
     };
     let Ok(document) = ibcmd_xml::XmlReader::from_slice(&bytes) else {
-        return (2, 0);
+        return InterfacePanels {
+            top: DEFAULT_TOP_PANELS
+                .iter()
+                .map(|id| (*id).to_owned())
+                .collect(),
+            left: Vec::new(),
+        };
     };
     let root = document.root();
-    let count = |part: &str| {
-        xml_child(root, part)
-            .map(|element| xml_children(element, "panel").len())
-            .unwrap_or(0)
+    let part = |name: &str| {
+        xml_child(root, name)
+            .map(|element| {
+                xml_children(element, "panel")
+                    .into_iter()
+                    .filter_map(|panel| {
+                        xml_child(panel, "uuid").map(|uuid| xml_text(uuid).trim().to_owned())
+                    })
+                    .filter(|uuid| !uuid.is_empty())
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default()
     };
-    (count("top"), count("left"))
+    InterfacePanels {
+        top: part("top"),
+        left: part("left"),
+    }
+}
+
+/// How many panels each side has that the other does not, by definition.
+fn panel_difference(first: &[String], second: &[String]) -> (usize, usize) {
+    let mut remaining = second.to_vec();
+    let mut first_only = 0;
+    for id in first {
+        if let Some(position) = remaining
+            .iter()
+            .position(|candidate| candidate.eq_ignore_ascii_case(id))
+        {
+            remaining.remove(position);
+        } else {
+            first_only += 1;
+        }
+    }
+    (first_only, remaining.len())
+}
+
+/// The standalone configuration content: one line in `Brief`, the content
+/// groups in `Full`.
+fn render_standalone_content(
+    body: &BodyNode,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    texts: &Texts,
+    brief: bool,
+) -> Option<PropertyNode> {
+    if brief {
+        return body_node(
+            body,
+            BodyTextInfo {
+                lines: Vec::new(),
+                always_brief: true,
+                marker: None,
+            },
+            texts,
+            brief,
+        );
+    }
+    let old_groups = standalone_groups(
+        body_file(old, body, "StandaloneConfigurationContent.bin"),
+        texts,
+    );
+    let new_groups = standalone_groups(
+        body_file(new, body, "StandaloneConfigurationContent.bin"),
+        texts,
+    );
+    let names = old_groups
+        .keys()
+        .chain(new_groups.keys())
+        .cloned()
+        .collect::<BTreeSet<_>>();
+    let mut children = Vec::new();
+    for group in names {
+        let before = old_groups.get(&group).cloned().unwrap_or_default();
+        let after = new_groups.get(&group).cloned().unwrap_or_default();
+        let mut leaves = Vec::new();
+        for name in &before {
+            if !after.contains(name) {
+                leaves.push(property_leaf(name, Status::FirstOnly));
+            }
+        }
+        for name in &after {
+            if !before.contains(name) {
+                leaves.push(property_leaf(name, Status::SecondOnly));
+            }
+        }
+        if !leaves.is_empty() {
+            children.push(rights_group(&group, leaves, &body.role));
+        }
+    }
+    if children.is_empty() {
+        return None;
+    }
+    Some(rights_group(
+        texts.standalone_configuration_content,
+        children,
+        &body.role,
+    ))
+}
+
+/// The content entries of `StandaloneConfigurationContent.bin`, grouped by
+/// the object kind's printed group.
+fn standalone_groups(bytes: Option<Vec<u8>>, texts: &Texts) -> BTreeMap<String, Vec<String>> {
+    let mut groups = BTreeMap::<String, Vec<String>>::new();
+    let Some(bytes) = bytes else {
+        return groups;
+    };
+    let Ok(document) = ibcmd_xml::XmlReader::from_slice(&bytes) else {
+        return groups;
+    };
+    for item in xml_children(document.root(), "UsedItem") {
+        let Some(metadata) = xml_child(item, "Metadata") else {
+            continue;
+        };
+        let text = xml_text(metadata);
+        let Some((kind, name)) = text.trim().split_once('.') else {
+            continue;
+        };
+        let (group, prefix) = content_group(kind, texts.language);
+        groups
+            .entry(group.to_owned())
+            .or_default()
+            .push(format!("{prefix}.{name}"));
+    }
+    for names in groups.values_mut() {
+        names.sort();
+    }
+    groups
 }
 
 /// A `- -->` / `- <--` leaf under a body group.

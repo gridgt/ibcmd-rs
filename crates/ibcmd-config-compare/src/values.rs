@@ -492,6 +492,11 @@ pub fn render(raw: &str, owner: &str, tag: &str, language: Language) -> Presenta
                 | "Synonym"
                 | "DetailedInformation"
                 | "BriefInformation"
+                | "Caption"
+                | "ShortCaption"
+                | "Copyright"
+                | "VendorInformationAddress"
+                | "ConfigurationInformationAddress"
         );
         let prefixed = prefixed
             || (matches!(
