@@ -22,8 +22,8 @@ use ibcmd_cf::archive::decode_packed_archive;
 use ibcmd_config_compare::body_text;
 use ibcmd_config_compare::text::{ReportType, Texts};
 use ibcmd_config_compare::{
-    BodyNode, BodyTextInfo, ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, English, Inline, Language,
-    MAIN_VS_FILE_TEXTS, Property, PropertyNode, RUSSIAN_TEXTS, Report, Russian, Status,
+    BodyNode, BodyTextInfo, ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, English, Inline, Labels,
+    Language, MAIN_VS_FILE_TEXTS, Property, PropertyNode, RUSSIAN_TEXTS, Report, Russian, Status,
     attach_body_property, build_report, diff_bodies, render_text,
 };
 use ibcmd_core::artifact::StorageProfileId;
@@ -129,7 +129,8 @@ pub struct ConfigCompareArgs {
         default_value = "ByObjectName"
     )]
     pub mapping_rule: MappingRuleArg,
-    /// A file with the list of objects to compare (not implemented yet).
+    /// A file with the list of objects to compare (`<Objects>` XML, as the
+    /// platform's `/CompareCfg -Objects` takes).
     #[arg(long = "Objects", value_name = "FILE")]
     pub objects: Option<PathBuf>,
     /// Include changed subordinate objects in the report.
@@ -301,11 +302,34 @@ fn cf_ext_files(
     let exported = read_tree_objects_with(&dir, true)?;
     let mut out = BTreeMap::new();
     for object in exported.objects.values() {
-        if !object.ext.is_empty() {
-            out.insert(object.uuid.clone(), object.ext.clone());
+        if object.ext.is_empty() {
+            continue;
         }
+        let mut files = object.ext.clone();
+        // A form stores its module inside the binary `Form.bin` container; the
+        // platform compares the module source, not the container.
+        if matches!(object.kind.as_str(), "Form" | "CommonForm")
+            && let Some(module) = form_module_text(&files)
+        {
+            files.insert("Module.bsl".to_owned(), module);
+        }
+        out.insert(object.uuid.clone(), files);
     }
     Ok((out, root_ext_files(&dir)))
+}
+
+/// The module source of a form: its `Form/Module.bsl` when the tree already
+/// holds it, else the `module` element of the binary `Form.bin` container.
+fn form_module_text(files: &BTreeMap<String, Vec<u8>>) -> Option<Vec<u8>> {
+    if let Some(text) = files.get("Form/Module.bsl") {
+        return Some(text.clone());
+    }
+    let blob = files.get("Form.bin")?;
+    ibcmd_module_blob::v8_container::parse_v8_container(blob)
+        .ok()?
+        .into_iter()
+        .find(|element| element.name == "module")
+        .map(|element| element.data)
 }
 
 /// Loads a source; with `bodies` an XML tree reads its `Ext` folders and a
@@ -366,7 +390,7 @@ fn add_body_only_objects(
     new: &ConfigurationObjects,
     bodies: &[BodyNode],
 ) {
-    let present = diff
+    let mut present = diff
         .objects
         .iter()
         .map(|object| object.name.clone())
@@ -392,9 +416,136 @@ fn add_body_only_objects(
             before_element: before.map(|object| object.element.clone()),
             after_element: after.map(|object| object.element.clone()),
         });
+        present.insert(object.name.clone());
     }
     diff.objects
         .sort_by(|left, right| left.name.cmp(&right.name));
+}
+
+/// The platform prints the owner header above a changed child even when the
+/// owner's own descriptor is unchanged (`Обработка.X` > `.Форма.Y`). Add the
+/// missing containers so `build_report` nests the objects as the platform does.
+fn add_missing_ancestors(
+    diff: &mut TreeDiff,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+) {
+    let mut present = diff
+        .objects
+        .iter()
+        .map(|object| object.name.clone())
+        .collect::<BTreeSet<_>>();
+    let old_by_name = old
+        .objects
+        .values()
+        .map(|object| (object.name.as_str(), object))
+        .collect::<BTreeMap<_, _>>();
+    let new_by_name = new
+        .objects
+        .values()
+        .map(|object| (object.name.as_str(), object))
+        .collect::<BTreeMap<_, _>>();
+    let mut additions = Vec::new();
+    for object in &diff.objects {
+        let segments = object.name.split('.').collect::<Vec<_>>();
+        for take in (2..segments.len()).step_by(2) {
+            let ancestor = segments[..take].join(".");
+            if present.contains(&ancestor) {
+                continue;
+            }
+            let Some(container) = new_by_name
+                .get(ancestor.as_str())
+                .copied()
+                .or_else(|| old_by_name.get(ancestor.as_str()).copied())
+            else {
+                continue;
+            };
+            additions.push(ObjectDiff {
+                kind: container.kind.clone(),
+                name: container.name.clone(),
+                id: container.uuid.clone(),
+                file_name: container.rel.clone(),
+                op: ObjectOp::Changed,
+                changes: Vec::new(),
+                before_element: Some(container.element.clone()),
+                after_element: Some(container.element.clone()),
+            });
+            present.insert(ancestor);
+        }
+    }
+    diff.objects.extend(additions);
+    diff.objects
+        .sort_by(|left, right| left.name.cmp(&right.name));
+}
+
+/// The platform's `-Objects` list: the full names it compares, each with the
+/// `includeChildObjects` flag that brings its subordinates in too.
+struct Selection {
+    entries: Vec<(String, bool)>,
+}
+
+impl Selection {
+    fn read(path: &Path) -> Result<Self> {
+        let bytes = std::fs::read(path)
+            .with_context(|| format!("failed to read the object list {}", path.display()))?;
+        let document = ibcmd_xml::XmlReader::from_slice(&bytes)
+            .with_context(|| format!("failed to parse the object list {}", path.display()))?;
+        let attribute = |element: &XmlElement, local: &str| -> Option<String> {
+            element
+                .attributes()
+                .iter()
+                .find_map(|attribute| match attribute.kind() {
+                    ibcmd_xml::AttributeKind::Ordinary(name) if name.local() == local => {
+                        Some(attribute.value().to_owned())
+                    }
+                    _ => None,
+                })
+        };
+        let mut entries = Vec::new();
+        for node in document.root().children().iter() {
+            let XmlNode::Element(element) = node else {
+                continue;
+            };
+            let local = element.name().local();
+            if local != "Object" && local != "Configuration" {
+                continue;
+            }
+            let full = if local == "Configuration" {
+                <Russian as Labels>::kind(&Russian, "Configuration").to_owned()
+            } else {
+                attribute(element, "fullName").unwrap_or_default()
+            };
+            if full.is_empty() {
+                continue;
+            }
+            let children = attribute(element, "includeChildObjects").as_deref() == Some("true");
+            entries.push((full, children));
+        }
+        Ok(Self { entries })
+    }
+
+    fn contains(&self, localized: &str) -> bool {
+        self.entries.iter().any(|(full, children)| {
+            localized == full || (*children && localized.starts_with(&format!("{full}.")))
+        })
+    }
+}
+
+/// The full name as the `-Objects` list spells it: the kind names in the
+/// configuration's language (`Справочник.X`, not `Catalog.X`).
+fn localized_name(canonical: &str, labels: &dyn Labels) -> String {
+    let segments = canonical.split('.').collect::<Vec<_>>();
+    let mut out = Vec::new();
+    let mut index = 0;
+    while index + 1 < segments.len() {
+        out.push(labels.kind(segments[index]).to_owned());
+        out.push(segments[index + 1].to_owned());
+        index += 2;
+    }
+    if index < segments.len() {
+        out.push(labels.kind(segments[index]).to_owned());
+    }
+    out.join(".")
 }
 
 fn body_property(body: &BodyNode, label: &str) -> Property {
@@ -548,7 +699,10 @@ fn render_body(
     new: &ConfigurationObjects,
     texts: &Texts,
 ) -> Option<PropertyNode> {
-    if matches!(body.role.as_str(), "AdditionalIndexes" | "Picture") {
+    if matches!(
+        body.role.as_str(),
+        "AdditionalIndexes" | "Picture" | "Style"
+    ) {
         return body_node(
             body,
             BodyTextInfo {
@@ -563,7 +717,19 @@ fn render_body(
         return render_help(body, old, new, texts);
     }
     if body.role == "Template" {
-        return render_template(body, old, new, texts);
+        // A spreadsheet prints its changed columns. Any other template (a
+        // binary `Template.bin`) is the platform's one-line `Макет` change.
+        return render_template(body, old, new, texts).or_else(|| {
+            body_node(
+                body,
+                BodyTextInfo {
+                    lines: Vec::new(),
+                    always_brief: true,
+                    marker: None,
+                },
+                texts,
+            )
+        });
     }
     if body.role == "Flowchart" {
         return render_flowchart(body, old, new, texts);
@@ -941,9 +1107,6 @@ fn attach_body_text(report: &mut Report, bodies: &[(BodyNode, PropertyNode)]) {
 
 /// Runs `config-compare`; the process exit code.
 pub fn run(args: &ConfigCompareArgs) -> Result<()> {
-    if args.objects.is_some() {
-        bail!("`-Objects` is not implemented yet");
-    }
     if args.report_format == ReportFormatArg::Mxl {
         bail!("`-ReportFormat mxl` is not implemented yet; use txt or json");
     }
@@ -1037,9 +1200,19 @@ fn build_for_texts(
     rule: MappingRule,
     texts: &Texts,
 ) -> Result<Report> {
+    let selection = match args.objects.as_deref() {
+        Some(path) => Some(Selection::read(path)?),
+        None => None,
+    };
+    let keep = |name: &str| {
+        selection
+            .as_ref()
+            .is_none_or(|selection| selection.contains(&localized_name(name, &Russian)))
+    };
     let bodies = if args.bodies {
         diff_bodies(old, new)
             .into_iter()
+            .filter(|body| keep(&body.object))
             .filter_map(|body| render_body(&body, old, new, texts).map(|text| (body, text)))
             .collect::<Vec<_>>()
     } else {
@@ -1050,9 +1223,11 @@ fn build_for_texts(
         .map(|(body, _)| body.clone())
         .collect::<Vec<_>>();
     let mut diff = diff_objects_by(old, new, rule);
+    diff.objects.retain(|object| keep(&object.name));
     if args.bodies {
         add_body_only_objects(&mut diff, old, new, &body_nodes);
     }
+    add_missing_ancestors(&mut diff, old, new);
     let labels: &dyn ibcmd_config_compare::Labels = if texts.language == Language::English {
         &English
     } else {

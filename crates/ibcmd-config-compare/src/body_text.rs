@@ -845,6 +845,8 @@ mod tests {
             additional_indexes: "",
             picture: "",
             help_topic: "",
+            template: "",
+            style: "",
             table: "",
             row_formats: "",
             row_format_default: "",

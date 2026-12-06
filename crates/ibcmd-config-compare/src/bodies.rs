@@ -90,6 +90,11 @@ pub fn diff_bodies(old: &ConfigurationObjects, new: &ConfigurationObjects) -> Ve
     for uuid in uuids {
         let before = old_by_uuid.get(uuid).copied();
         let after = new_by_uuid.get(uuid).copied();
+        // A one-sided object has no body to diff: the platform prints its
+        // header and added children, but no module or template text.
+        if before.is_none() || after.is_none() {
+            continue;
+        }
         let name = after
             .or(before)
             .map(|object| object.name.clone())
