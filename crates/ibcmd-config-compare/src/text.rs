@@ -57,6 +57,12 @@ pub struct Texts {
     pub style: &'static str,
     pub rights: &'static str,
     pub interface: &'static str,
+    pub client_application_interface: &'static str,
+    pub home_page_work_area: &'static str,
+    pub home_page_template: &'static str,
+    pub interface_top: &'static str,
+    pub interface_left: &'static str,
+    pub standard_panel: &'static str,
     /// The structured spreadsheet and graphical-schema property names.
     pub table: &'static str,
     pub row_formats: &'static str,
@@ -90,6 +96,8 @@ impl Texts {
             "Style" => self.style,
             "Rights" => self.rights,
             "Interface" => self.interface,
+            "ClientApplicationInterface" => self.client_application_interface,
+            "HomePageWorkArea" => self.home_page_work_area,
             "FormLayout" => self.form,
             _ => return None,
         })
@@ -132,6 +140,12 @@ pub static RUSSIAN_TEXTS: Texts = Texts {
     style: "Стиль",
     rights: "Права",
     interface: "Интерфейс",
+    client_application_interface: "Интерфейс клиентского приложения",
+    home_page_work_area: "Рабочая область начальной страницы",
+    home_page_template: "Шаблон начальной страницы",
+    interface_top: "Верх",
+    interface_left: "Лево",
+    standard_panel: "Стандартная панель",
     table: "Таблица",
     row_formats: "Форматы строк",
     row_format_default: "Формат строк (Основной)",
@@ -180,6 +194,12 @@ pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
     style: "Стиль",
     rights: "Права",
     interface: "Интерфейс",
+    client_application_interface: "Интерфейс клиентского приложения",
+    home_page_work_area: "Рабочая область начальной страницы",
+    home_page_template: "Шаблон начальной страницы",
+    interface_top: "Верх",
+    interface_left: "Лево",
+    standard_panel: "Стандартная панель",
     table: "Таблица",
     row_formats: "Форматы строк",
     row_format_default: "Формат строк (Основной)",
@@ -228,6 +248,12 @@ pub static ENGLISH_TEXTS: Texts = Texts {
     style: "Style",
     rights: "Rights",
     interface: "Interface",
+    client_application_interface: "Client application interface",
+    home_page_work_area: "Home page work area",
+    home_page_template: "Home page template",
+    interface_top: "Top",
+    interface_left: "Left",
+    standard_panel: "Standard panel",
     table: "Table",
     row_formats: "Row formats",
     row_format_default: "Row format (Default)",
@@ -277,6 +303,12 @@ pub static ENGLISH_MAIN_VS_FILE_TEXTS: Texts = Texts {
     style: "Style",
     rights: "Rights",
     interface: "Interface",
+    client_application_interface: "Client application interface",
+    home_page_work_area: "Home page work area",
+    home_page_template: "Home page template",
+    interface_top: "Top",
+    interface_left: "Left",
+    standard_panel: "Standard panel",
     table: "Table",
     row_formats: "Row formats",
     row_format_default: "Row format (Default)",
@@ -363,6 +395,14 @@ fn render_property(
     texts: &Texts,
     report_type: ReportType,
 ) {
+    // An unnamed group is a container: its children print in its place (the
+    // rights body's top groups sit directly under the role).
+    if node.name.is_empty() && !node.children.is_empty() {
+        for child in &node.children {
+            render_property(out, child, depth, texts, report_type);
+        }
+        return;
+    }
     let tabs = "\t".repeat(depth);
     if let Some(inline) = node.inline {
         match inline {
@@ -380,6 +420,9 @@ fn render_property(
                     _ => (texts.only_first_prefix, texts.first_side_legend),
                 };
                 let _ = writeln!(out, "{tabs}- {} {prefix}{legend}", node.name);
+            }
+            Inline::Marker(status) => {
+                let _ = writeln!(out, "{tabs}{}{}", status.marker(), node.name);
             }
         }
         return;
@@ -529,7 +572,11 @@ pub fn render_text(report: &Report, report_type: ReportType, texts: &Texts) -> S
     } else {
         ""
     };
-    let _ = writeln!(out, "\t- {}{}.{}", root_marker, root_kind, root_name);
+    // An object list that leaves the configuration out prints the listed
+    // objects at the top level, with no configuration header above them.
+    if report.root_header {
+        let _ = writeln!(out, "\t- {}{}.{}", root_marker, root_kind, root_name);
+    }
     // The platform nests every object under the configuration header, except
     // when the run names an object list: then the listed objects are top
     // level. The report type does not change this.
@@ -537,7 +584,7 @@ pub fn render_text(report: &Report, report_type: ReportType, texts: &Texts) -> S
     for object in &report.objects {
         // The configuration root is the header above: its own properties are
         // printed right under it, never as a second `Конфигурация.Конфигурация`.
-        if object.kind == root_kind && object.name == root_name {
+        if report.root_header && object.kind == root_kind && object.name == root_name {
             for property in &object.properties {
                 render_property(&mut out, property, 2, texts, report_type);
             }
@@ -587,6 +634,7 @@ mod tests {
             unreadable: Vec::new(),
             bodies: Vec::new(),
             nested: true,
+            root_header: true,
         }
     }
 
@@ -626,6 +674,27 @@ mod tests {
             render_text(&comment(Status::Changed), ReportType::Brief, &RUSSIAN_TEXTS),
             expected
         );
+    }
+
+    #[test]
+    fn a_selected_report_has_no_configuration_header() {
+        let mut report = comment(Status::Changed);
+        report.nested = false;
+        report.root_header = false;
+        let text = render_text(&report, ReportType::Full, &RUSSIAN_TEXTS);
+        assert!(!text.contains("Конфигурация."));
+        assert!(text.contains("\n\t- ***ОбщийМакет.Pictures\n"));
+        assert!(text.contains("\n\t\t- Комментарий - Различаются значения\n"));
+    }
+
+    #[test]
+    fn a_selected_report_keeps_the_header_when_the_configuration_is_listed() {
+        let mut report = comment(Status::Changed);
+        report.nested = false;
+        report.root_header = true;
+        let text = render_text(&report, ReportType::Full, &RUSSIAN_TEXTS);
+        assert!(text.contains("\n\t- ***Конфигурация.Конфигурация\n"));
+        assert!(text.contains("\n\t- ***ОбщийМакет.Pictures\n"));
     }
 
     #[test]

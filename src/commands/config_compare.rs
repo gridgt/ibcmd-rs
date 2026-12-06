@@ -16,7 +16,7 @@ use ibcmd_apply_check::apply_check::source::{
 };
 use ibcmd_apply_check::apply_check::{
     CommandModule, ConfigurationObjects, MappingRule, ObjectDiff, ObjectOp, TreeDiff, TreeObject,
-    diff_objects_by, read_tree_objects_with,
+    child_kinds, diff_objects_by, read_tree_objects_with,
 };
 use ibcmd_cf::archive::decode_packed_archive;
 use ibcmd_config_compare::body_text;
@@ -24,11 +24,14 @@ use ibcmd_config_compare::text::{ReportType, Texts};
 use ibcmd_config_compare::{
     BodyFileNode, BodyNode, BodyTextInfo, ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, English,
     Inline, Labels, Language, MAIN_VS_FILE_TEXTS, Property, PropertyNode, RUSSIAN_TEXTS, Report,
-    Russian, Status, attach_body_property, build_report, diff_bodies, expand_inline_children,
-    render_text,
+    ReportVocabulary, Russian, Status, add_mapping_reference_changes, attach_body_property,
+    build_report, configuration_name, configuration_right_label, diff_bodies,
+    expand_inline_children, kinds_are_english, render_text, rights_text,
+    sort_configuration_properties,
 };
 use ibcmd_core::artifact::StorageProfileId;
 use ibcmd_core::limits::ResourceLimits;
+use ibcmd_schema::configuration_rights::CONFIGURATION_RIGHT_ORDER;
 use ibcmd_xml::{XmlElement, XmlNode};
 
 use crate::legacy_version::InfobaseConfigSourceVersion;
@@ -414,7 +417,9 @@ fn form_module_text(files: &BTreeMap<String, Vec<u8>>) -> Option<Vec<u8>> {
 /// container, or a managed `Form.xml`; the module is compared separately.
 fn form_layout_text(files: &BTreeMap<String, Vec<u8>>) -> Option<Vec<u8>> {
     if let Some(xml) = files.get("Form.xml") {
-        return Some(xml.clone());
+        let mut xml = xml.clone();
+        drop_usual_form_behavior(&mut xml);
+        return Some(xml);
     }
     let blob = files.get("Form.bin")?;
     // The `form` member is the layout itself (`{27,...}`); the module is a
@@ -427,7 +432,33 @@ fn form_layout_text(files: &BTreeMap<String, Vec<u8>>) -> Option<Vec<u8>> {
     if data.starts_with(&[0xEF, 0xBB, 0xBF]) {
         data.drain(..3);
     }
+    drop_usual_form_behavior(&mut data);
     Some(data)
+}
+
+/// `Behavior=Usual` is the default form behaviour: the platform reads a form
+/// that only gained that line as unchanged, so it is not part of the layout
+/// the comparison sees.
+fn drop_usual_form_behavior(data: &mut Vec<u8>) {
+    let needle = b"<Behavior>Usual</Behavior>";
+    let Some(start) = data
+        .windows(needle.len())
+        .position(|window| window == needle)
+    else {
+        return;
+    };
+    let mut line_start = start;
+    while line_start > 0 && matches!(data[line_start - 1], b' ' | b'\t') {
+        line_start -= 1;
+    }
+    let mut end = start + needle.len();
+    if data.get(end) == Some(&b'\r') {
+        end += 1;
+    }
+    if data.get(end) == Some(&b'\n') {
+        end += 1;
+    }
+    data.drain(line_start..end);
 }
 
 /// Loads a source; with `bodies` an XML tree reads its `Ext` folders and a
@@ -520,8 +551,6 @@ fn add_body_only_objects(
         });
         present.insert(object.name.clone());
     }
-    diff.objects
-        .sort_by(|left, right| left.name.cmp(&right.name));
 }
 
 /// The platform prints the owner header above a changed child even when the
@@ -635,6 +664,13 @@ impl Selection {
         self.entries.iter().any(|(full, children)| {
             localized == full || (*children && localized.starts_with(&format!("{full}.")))
         })
+    }
+
+    /// Whether the list names the configuration itself: only then does the
+    /// platform print its header above the listed objects.
+    fn includes_configuration(&self, kinds: &dyn Labels) -> bool {
+        let configuration = kinds.kind("Configuration");
+        self.entries.iter().any(|(full, _)| full == configuration)
     }
 }
 
@@ -830,9 +866,28 @@ fn render_body(
     texts: &Texts,
     brief: bool,
 ) -> Option<PropertyNode> {
+    if body.role == "HomePageWorkArea" {
+        return render_home_page_work_area(body, old, new, texts, brief);
+    }
+    if body.role == "Rights" && !brief {
+        if let Some(node) = render_rights(body, old, new, texts) {
+            return Some(node);
+        }
+    }
+    if body.role == "ClientApplicationInterface" && !brief {
+        if let Some(node) = render_client_interface(body, old, new, texts) {
+            return Some(node);
+        }
+    }
     if matches!(
         body.role.as_str(),
-        "AdditionalIndexes" | "Picture" | "Style" | "Rights" | "Interface" | "FormLayout"
+        "AdditionalIndexes"
+            | "Picture"
+            | "Style"
+            | "Rights"
+            | "Interface"
+            | "ClientApplicationInterface"
+            | "FormLayout"
     ) {
         return body_node(
             body,
@@ -895,6 +950,354 @@ fn render_body(
         texts,
         brief,
     )
+}
+
+/// The root's `HomePageWorkArea` body: `Brief` names the area once, `Full`
+/// prints the template as a group with each side's template.
+fn render_home_page_work_area(
+    body: &BodyNode,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    texts: &Texts,
+    brief: bool,
+) -> Option<PropertyNode> {
+    if brief {
+        return body_node(
+            body,
+            BodyTextInfo {
+                lines: Vec::new(),
+                always_brief: true,
+                marker: None,
+            },
+            texts,
+            brief,
+        );
+    }
+    let old_text =
+        work_area_presentation(root_body_bytes(old, body, "HomePageWorkArea.xml"), texts);
+    let new_text =
+        work_area_presentation(root_body_bytes(new, body, "HomePageWorkArea.xml"), texts);
+    if old_text == new_text {
+        return None;
+    }
+    let name = texts.home_page_template.to_owned();
+    Some(PropertyNode {
+        name: name.clone(),
+        change: Some(Property {
+            name: name.clone(),
+            owner: "Body".to_owned(),
+            xml_name: body.role.clone(),
+            status: Status::Changed,
+            group_only: true,
+            localized: false,
+            first: None,
+            second: None,
+        }),
+        variants: Vec::new(),
+        children: vec![
+            side_leaf(&old_text, Status::FirstOnly),
+            side_leaf(&new_text, Status::SecondOnly),
+        ],
+        inline: None,
+        body_text: None,
+    })
+}
+
+/// One body file of the configuration root. The two configurations may carry
+/// different root uuids, so the root is also found by kind.
+fn root_body_bytes(objects: &ConfigurationObjects, body: &BodyNode, path: &str) -> Option<Vec<u8>> {
+    by_uuid(objects)
+        .get(body.uuid.as_str())
+        .copied()
+        .or_else(|| {
+            objects
+                .objects
+                .values()
+                .find(|object| object.kind == "Configuration")
+        })
+        .and_then(|object| object.ext.get(path).cloned())
+}
+
+/// The printed name of the home page's working-area template. An absent body
+/// is the platform's default, two columns of equal width.
+fn work_area_presentation(bytes: Option<Vec<u8>>, texts: &Texts) -> String {
+    let template = bytes
+        .as_deref()
+        .and_then(|bytes| {
+            let text = String::from_utf8_lossy(bytes);
+            let (_, rest) = text.split_once("<WorkingAreaTemplate>")?;
+            let (value, _) = rest.split_once("</WorkingAreaTemplate>")?;
+            Some(value.trim().to_owned())
+        })
+        .filter(|value| !value.is_empty())
+        .unwrap_or_else(|| "TwoColumnsEqualWidth".to_owned());
+    match (texts.language, template.as_str()) {
+        (Language::Russian, "OneColumn") => "Одна колонка".to_owned(),
+        (Language::Russian, "TwoColumnsEqualWidth") => "Две колонки одинаковой ширины".to_owned(),
+        (Language::Russian, "TwoColumnsVariableWidth") => "Две колонки разной ширины".to_owned(),
+        (Language::English, "OneColumn") => "One column".to_owned(),
+        (Language::English, "TwoColumnsEqualWidth") => "Two columns of equal width".to_owned(),
+        (Language::English, "TwoColumnsVariableWidth") => {
+            "Two columns of variable width".to_owned()
+        }
+        (_, other) => other.to_owned(),
+    }
+}
+
+/// A `-->` / `<--` leaf of a body group.
+fn side_leaf(name: &str, status: Status) -> PropertyNode {
+    PropertyNode {
+        name: name.to_owned(),
+        change: None,
+        variants: Vec::new(),
+        children: Vec::new(),
+        inline: Some(Inline::Marker(status)),
+        body_text: None,
+    }
+}
+
+/// A role's rights as the platform prints them in `Full`: the
+/// `setForNewObjects` default, then, per object, every right whose effective
+/// value differs. An unlisted right takes `setForNewObjects`.
+fn render_rights(
+    body: &BodyNode,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    texts: &Texts,
+) -> Option<PropertyNode> {
+    let words = rights_text(texts.language);
+    let old_data = parse_rights(body_file(old, body, "Rights.xml"))?;
+    let new_data = parse_rights(body_file(new, body, "Rights.xml"))?;
+    let mut top = Vec::new();
+    if old_data.set_for_new_objects != new_data.set_for_new_objects {
+        top.push(rights_group(
+            words.set_for_new_objects,
+            vec![
+                side_leaf(words.state(old_data.set_for_new_objects), Status::FirstOnly),
+                side_leaf(
+                    words.state(new_data.set_for_new_objects),
+                    Status::SecondOnly,
+                ),
+            ],
+            &body.role,
+        ));
+    }
+    let names = old_data
+        .objects
+        .keys()
+        .chain(new_data.objects.keys())
+        .cloned()
+        .collect::<BTreeSet<_>>();
+    let mut objects = Vec::new();
+    for name in names {
+        // The rights tree measured here is the configuration's own; another
+        // object's right list is not modelled, so the plain one-line body is
+        // printed instead.
+        let short = name.strip_prefix("Configuration.")?;
+        let mut right_nodes = Vec::new();
+        for right in CONFIGURATION_RIGHT_ORDER {
+            let old_value = effective_right(&old_data, &name, right);
+            let new_value = effective_right(&new_data, &name, right);
+            if old_value == new_value {
+                continue;
+            }
+            let label = configuration_right_label(right, texts.language).unwrap_or(right);
+            right_nodes.push(rights_group(
+                label,
+                vec![rights_group(
+                    words.value,
+                    vec![
+                        side_leaf(words.state(old_value), Status::FirstOnly),
+                        side_leaf(words.state(new_value), Status::SecondOnly),
+                    ],
+                    &body.role,
+                )],
+                &body.role,
+            ));
+        }
+        if !right_nodes.is_empty() {
+            objects.push(rights_group(
+                short,
+                vec![rights_group(words.rights, right_nodes, &body.role)],
+                &body.role,
+            ));
+        }
+    }
+    if !objects.is_empty() {
+        top.push(rights_group(words.objects, objects, &body.role));
+    }
+    if top.is_empty() {
+        return None;
+    }
+    // The rights body's groups sit directly under the role: an unnamed
+    // container prints its children in place.
+    Some(PropertyNode {
+        name: String::new(),
+        change: None,
+        variants: Vec::new(),
+        children: top,
+        inline: None,
+        body_text: None,
+    })
+}
+
+/// One role's `Rights.xml`.
+struct RightsData {
+    set_for_new_objects: bool,
+    objects: BTreeMap<String, BTreeMap<String, bool>>,
+}
+
+fn parse_rights(bytes: Option<Vec<u8>>) -> Option<RightsData> {
+    let bytes = bytes?;
+    let document = ibcmd_xml::XmlReader::from_slice(&bytes).ok()?;
+    let root = document.root();
+    let set_for_new_objects = xml_child(root, "setForNewObjects")
+        .map(|element| xml_text(element).trim() == "true")
+        .unwrap_or(false);
+    let mut objects = BTreeMap::new();
+    for object in xml_children(root, "object") {
+        let name = xml_child(object, "name")
+            .map(|element| xml_text(element).trim().to_owned())
+            .unwrap_or_default();
+        if name.is_empty() {
+            continue;
+        }
+        let mut rights = BTreeMap::new();
+        for right in xml_children(object, "right") {
+            let right_name = xml_child(right, "name")
+                .map(|element| xml_text(element).trim().to_owned())
+                .unwrap_or_default();
+            if right_name.is_empty() {
+                continue;
+            }
+            let value = xml_child(right, "value")
+                .map(|element| xml_text(element).trim() == "true")
+                .unwrap_or(false);
+            rights.insert(right_name, value);
+        }
+        objects.insert(name, rights);
+    }
+    Some(RightsData {
+        set_for_new_objects,
+        objects,
+    })
+}
+
+fn effective_right(data: &RightsData, object: &str, right: &str) -> bool {
+    data.objects
+        .get(object)
+        .and_then(|rights| rights.get(right))
+        .copied()
+        .unwrap_or(data.set_for_new_objects)
+}
+
+fn body_file(objects: &ConfigurationObjects, body: &BodyNode, path: &str) -> Option<Vec<u8>> {
+    by_uuid(objects)
+        .get(body.uuid.as_str())
+        .copied()
+        .or_else(|| {
+            objects
+                .objects
+                .values()
+                .find(|object| object.name == body.object)
+        })
+        .and_then(|object| object.ext.get(path).cloned())
+}
+
+fn rights_group(name: &str, children: Vec<PropertyNode>, role: &str) -> PropertyNode {
+    PropertyNode {
+        name: name.to_owned(),
+        change: Some(Property {
+            name: name.to_owned(),
+            owner: "Body".to_owned(),
+            xml_name: role.to_owned(),
+            status: Status::Changed,
+            group_only: true,
+            localized: false,
+            first: None,
+            second: None,
+        }),
+        variants: Vec::new(),
+        children,
+        inline: None,
+        body_text: None,
+    }
+}
+
+/// The client application interface as `Full` prints it: the top and left
+/// panels, each side's standard panels marked with its side.
+fn render_client_interface(
+    body: &BodyNode,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    texts: &Texts,
+) -> Option<PropertyNode> {
+    let old_panels = interface_panels(body_file(old, body, "ClientApplicationInterface.xml"));
+    let new_panels = interface_panels(body_file(new, body, "ClientApplicationInterface.xml"));
+    let mut children = Vec::new();
+    for (label, old_count, new_count) in [
+        (texts.interface_top, old_panels.0, new_panels.0),
+        (texts.interface_left, old_panels.1, new_panels.1),
+    ] {
+        if old_count == new_count {
+            continue;
+        }
+        let mut leaves = Vec::new();
+        for _ in 0..old_count {
+            leaves.push(property_leaf(texts.standard_panel, Status::FirstOnly));
+        }
+        for _ in 0..new_count {
+            leaves.push(property_leaf(texts.standard_panel, Status::SecondOnly));
+        }
+        children.push(rights_group(label, leaves, &body.role));
+    }
+    if children.is_empty() {
+        return None;
+    }
+    Some(rights_group(
+        texts.client_application_interface,
+        children,
+        &body.role,
+    ))
+}
+
+/// The top and left panel counts of a client interface. An absent body is the
+/// platform's default interface: two panels on top, none on the left.
+fn interface_panels(bytes: Option<Vec<u8>>) -> (usize, usize) {
+    let Some(bytes) = bytes else {
+        return (2, 0);
+    };
+    let Ok(document) = ibcmd_xml::XmlReader::from_slice(&bytes) else {
+        return (2, 0);
+    };
+    let root = document.root();
+    let count = |part: &str| {
+        xml_child(root, part)
+            .map(|element| xml_children(element, "panel").len())
+            .unwrap_or(0)
+    };
+    (count("top"), count("left"))
+}
+
+/// A `- -->` / `- <--` leaf under a body group.
+fn property_leaf(name: &str, status: Status) -> PropertyNode {
+    PropertyNode {
+        name: name.to_owned(),
+        change: Some(Property {
+            name: name.to_owned(),
+            owner: "Body".to_owned(),
+            xml_name: String::new(),
+            status,
+            group_only: true,
+            localized: false,
+            first: None,
+            second: None,
+        }),
+        variants: Vec::new(),
+        children: Vec::new(),
+        inline: None,
+        body_text: None,
+    }
 }
 
 /// The first element child with the local name `local`.
@@ -1340,10 +1743,28 @@ fn build_for_texts(
         Some(path) => Some(Selection::read(path)?),
         None => None,
     };
+    let report_code = if texts.language == Language::English {
+        "en"
+    } else {
+        "ru"
+    };
+    // Metadata kind names follow the configuration's language; property
+    // names follow the report's.
+    let kinds: &dyn Labels = if kinds_are_english(old, report_code) {
+        &English
+    } else {
+        &Russian
+    };
+    let properties: &dyn Labels = if texts.language == Language::English {
+        &English
+    } else {
+        &Russian
+    };
+    let vocabulary = ReportVocabulary { kinds, properties };
     let keep = |name: &str| {
         selection
             .as_ref()
-            .is_none_or(|selection| selection.contains(&localized_name(name, &Russian)))
+            .is_none_or(|selection| selection.contains(&localized_name(name, kinds)))
     };
     let brief = args.report_type == ReportTypeArg::Brief;
     let bodies = if args.bodies {
@@ -1414,6 +1835,9 @@ fn build_for_texts(
         .map(|(body, _)| body.clone())
         .collect::<Vec<_>>();
     let mut diff = diff_objects_by(old, new, rule);
+    if rule == MappingRule::ByObjectIds {
+        add_mapping_reference_changes(old, new, &mut diff);
+    }
     expand_inline_children(&mut diff);
     // A command's descriptor is inline in its owner and already expanded; the
     // module body alone needs an object node of its own.
@@ -1433,22 +1857,58 @@ fn build_for_texts(
     }
     add_missing_ancestors(&mut diff, old, new);
     add_order_changes(&mut diff, old, new, &body_nodes);
+    // The order pass adds unchanged objects of the first configuration and
+    // knows nothing of the object list: keep only what the list names and the
+    // ancestor headers a selected child needs.
+    if selection.is_some() {
+        retain_selected(&mut diff, &keep);
+    }
     // The platform prints objects of one kind in the configuration's own
     // order, not alphabetically. Sort last: a parent added for a changed
     // child takes its ranked place too.
     sort_by_configuration_order(&mut diff, old, new);
-    let labels: &dyn ibcmd_config_compare::Labels = if texts.language == Language::English {
-        &English
-    } else {
-        &Russian
-    };
-    let mut report = build_report(&diff, labels);
+    let mut report = build_report(&diff, &vocabulary);
+    // The platform prints the configuration's own name even when its root
+    // descriptor did not change; the diff alone does not carry it.
+    if let Some(name) = configuration_name(old) {
+        report.root = Some((vocabulary.kind("Configuration").to_owned(), name));
+    }
     report.nested = selection.is_none();
+    // A list that leaves the configuration itself out has no header above
+    // the listed objects; one that names it keeps the header, as the
+    // platform does.
+    report.root_header = selection
+        .as_ref()
+        .is_none_or(|selection| selection.includes_configuration(kinds));
     if args.bodies {
         report.bodies = body_nodes;
         attach_body_text(&mut report, &bodies);
+        // A body's root property belongs at the place its tag has in the
+        // configuration element, not after the properties it was appended to.
+        sort_configuration_properties(&mut report, &diff, &vocabulary);
     }
     Ok(report)
+}
+
+/// Drops the objects an object list did not select. The order pass adds the
+/// unchanged objects of the first configuration, so it is filtered here; a
+/// `placeholder` added as a selected child's ancestor stays.
+fn retain_selected(diff: &mut TreeDiff, keep: &dyn Fn(&str) -> bool) {
+    let selected = diff
+        .objects
+        .iter()
+        .filter(|object| keep(&object.name))
+        .map(|object| object.name.clone())
+        .collect::<Vec<_>>();
+    diff.objects.retain(|object| {
+        keep(&object.name)
+            || (object.placeholder
+                && selected.iter().any(|name| {
+                    name.len() > object.name.len()
+                        && name.starts_with(&object.name)
+                        && name.as_bytes()[object.name.len()] == b'.'
+                }))
+    });
 }
 
 /// Drops a form's module body in `Brief` when the same form also has a
@@ -1506,10 +1966,27 @@ fn sort_by_configuration_order(
             .copied()
             .unwrap_or(usize::MAX)
     };
+    // Within one owner the platform lists the children by kind in the order
+    // the object kind declares (`Document`: attributes, forms, tabular
+    // sections, ...), not by the order the stored row happens to keep them.
+    let mut kinds_by_name = HashMap::<&str, &str>::new();
+    for object in old.objects.values().chain(new.objects.values()) {
+        kinds_by_name.insert(object.name.as_str(), object.kind.as_str());
+    }
+    let kind_rank_of = |object: &ObjectDiff| {
+        let owner = parent_name(&object.name);
+        kinds_by_name
+            .get(owner.as_str())
+            .and_then(|owner_kind| child_kinds(owner_kind))
+            .and_then(|kinds| kinds.iter().position(|kind| *kind == object.kind))
+            .unwrap_or(usize::MAX)
+    };
     diff.objects.sort_by(|left, right| {
         // A stable sort only: unranked inline children keep their document
         // order instead of falling back to the alphabet.
-        rank_of(left).cmp(&rank_of(right))
+        kind_rank_of(left)
+            .cmp(&kind_rank_of(right))
+            .then_with(|| rank_of(left).cmp(&rank_of(right)))
     });
 }
 
@@ -1676,4 +2153,99 @@ fn utf16le(text: &str) -> Vec<u8> {
         out.extend_from_slice(&unit.to_le_bytes());
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ibcmd_apply_check::apply_check::Element;
+
+    fn catalog(name: &str) -> TreeObject {
+        let mut element = Element {
+            name: "Catalog".to_owned(),
+            ..Element::default()
+        };
+        element
+            .attrs
+            .push(("uuid".to_owned(), format!("uuid-{name}")));
+        TreeObject::named(name.to_owned(), name.to_owned(), element)
+    }
+
+    fn objects(names: &[&str]) -> ConfigurationObjects {
+        let mut objects = ConfigurationObjects::default();
+        for name in names {
+            let object = catalog(name);
+            objects.order.push(object.uuid.clone());
+            objects.objects.insert((*name).to_owned(), object);
+        }
+        objects
+    }
+
+    #[test]
+    fn an_object_list_drops_unselected_order_changes() {
+        let old = objects(&["Catalog.A", "Catalog.B"]);
+        let new = objects(&["Catalog.B", "Catalog.A"]);
+        let mut diff = diff_objects_by(&old, &new, MappingRule::ByObjectIds);
+        assert!(diff.objects.is_empty());
+        add_order_changes(&mut diff, &old, &new, &[]);
+        assert_eq!(diff.objects.len(), 2);
+        let keep = |name: &str| name == "Catalog.A";
+        retain_selected(&mut diff, &keep);
+        assert_eq!(
+            diff.objects
+                .iter()
+                .map(|object| object.name.as_str())
+                .collect::<Vec<_>>(),
+            ["Catalog.A"]
+        );
+    }
+
+    #[test]
+    fn a_selected_child_keeps_its_ancestor_header() {
+        let old = objects(&["Catalog.C"]);
+        let new = objects(&["Catalog.C"]);
+        let form = ObjectDiff {
+            kind: "Form".to_owned(),
+            name: "Catalog.C.Form.F".to_owned(),
+            id: "uuid-form".to_owned(),
+            file_name: "Catalog.C.Form.F".to_owned(),
+            op: ObjectOp::Changed,
+            changes: Vec::new(),
+            before_element: None,
+            after_element: None,
+            order_changed: false,
+            placeholder: false,
+            expanded: false,
+        };
+        let mut diff = TreeDiff {
+            objects: vec![form],
+            unreadable: Vec::new(),
+        };
+        add_missing_ancestors(&mut diff, &old, &new);
+        assert!(
+            diff.objects
+                .iter()
+                .any(|object| object.name == "Catalog.C" && object.placeholder)
+        );
+        let keep = |name: &str| name == "Catalog.C.Form.F";
+        retain_selected(&mut diff, &keep);
+        assert!(
+            diff.objects
+                .iter()
+                .any(|object| object.name == "Catalog.C" && object.placeholder)
+        );
+        assert_eq!(diff.objects.len(), 2);
+    }
+
+    #[test]
+    fn a_list_with_the_configuration_keeps_the_header() {
+        let configuration = Selection {
+            entries: vec![("Конфигурация".to_owned(), false)],
+        };
+        assert!(configuration.includes_configuration(&Russian));
+        let catalog = Selection {
+            entries: vec![("Справочник.A".to_owned(), true)],
+        };
+        assert!(!catalog.includes_configuration(&Russian));
+    }
 }

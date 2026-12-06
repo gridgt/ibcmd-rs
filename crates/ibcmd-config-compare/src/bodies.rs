@@ -92,71 +92,25 @@ pub fn diff_bodies(old: &ConfigurationObjects, new: &ConfigurationObjects) -> Ve
         let after = new_by_uuid.get(uuid).copied();
         // A one-sided object has no body to diff: the platform prints its
         // header and added children, but no module or template text.
-        if before.is_none() || after.is_none() {
+        let (Some(before), Some(after)) = (before, after) else {
             continue;
-        }
-        // A renamed object keeps the first side's name, the same identity
-        // `diff_objects` reports it under.
-        let name = before
-            .or(after)
-            .map(|object| object.name.clone())
-            .unwrap_or_default();
-        for role in role_names(before, after) {
-            let old_files = files_of(before, &role);
-            let new_files = files_of(after, &role);
-            let paths = old_files
-                .keys()
-                .chain(new_files.keys())
-                .copied()
-                .collect::<BTreeSet<_>>();
-            let mut files = Vec::new();
-            let mut first_only = true;
-            let mut second_only = true;
-            for path in paths {
-                let old_bytes = old_files.get(path).copied();
-                let new_bytes = new_files.get(path).copied();
-                let status = match (old_bytes, new_bytes) {
-                    (Some(old), Some(new)) if old == new => continue,
-                    (Some(_), Some(_)) => {
-                        first_only = false;
-                        second_only = false;
-                        Status::Changed
-                    }
-                    (Some(_), None) => {
-                        second_only = false;
-                        Status::FirstOnly
-                    }
-                    (None, Some(_)) => {
-                        first_only = false;
-                        Status::SecondOnly
-                    }
-                    (None, None) => continue,
-                };
-                files.push(BodyFileNode {
-                    path: path.to_owned(),
-                    status,
-                    first_len: old_bytes.map(<[u8]>::len),
-                    second_len: new_bytes.map(<[u8]>::len),
-                });
-            }
-            if files.is_empty() {
-                continue;
-            }
-            let status = if first_only {
-                Status::FirstOnly
-            } else if second_only {
-                Status::SecondOnly
-            } else {
-                Status::Changed
-            };
-            out.push(BodyNode {
-                object: name.clone(),
-                uuid: uuid.to_owned(),
-                role,
-                status,
-                files,
-            });
-        }
+        };
+        push_body_nodes(uuid, before, after, &mut out);
+    }
+    // The configuration root is unique: two unrelated configurations carry
+    // different root uuids, and their root bodies still pair by kind.
+    let old_root = old
+        .objects
+        .values()
+        .find(|object| object.kind == "Configuration");
+    let new_root = new
+        .objects
+        .values()
+        .find(|object| object.kind == "Configuration");
+    if let (Some(before), Some(after)) = (old_root, new_root)
+        && before.uuid != after.uuid
+    {
+        push_body_nodes(&before.uuid, before, after, &mut out);
     }
     out.sort_by(|left, right| {
         left.object
@@ -164,4 +118,67 @@ pub fn diff_bodies(old: &ConfigurationObjects, new: &ConfigurationObjects) -> Ve
             .then_with(|| left.role.cmp(&right.role))
     });
     out
+}
+
+/// The body roles whose files differ between two paired objects.
+fn push_body_nodes(uuid: &str, before: &TreeObject, after: &TreeObject, out: &mut Vec<BodyNode>) {
+    // A renamed object keeps the first side's name, the same identity
+    // `diff_objects` reports it under.
+    let name = before.name.clone();
+    for role in role_names(Some(before), Some(after)) {
+        let old_files = files_of(Some(before), &role);
+        let new_files = files_of(Some(after), &role);
+        let paths = old_files
+            .keys()
+            .chain(new_files.keys())
+            .copied()
+            .collect::<BTreeSet<_>>();
+        let mut files = Vec::new();
+        let mut first_only = true;
+        let mut second_only = true;
+        for path in paths {
+            let old_bytes = old_files.get(path).copied();
+            let new_bytes = new_files.get(path).copied();
+            let status = match (old_bytes, new_bytes) {
+                (Some(old), Some(new)) if old == new => continue,
+                (Some(_), Some(_)) => {
+                    first_only = false;
+                    second_only = false;
+                    Status::Changed
+                }
+                (Some(_), None) => {
+                    second_only = false;
+                    Status::FirstOnly
+                }
+                (None, Some(_)) => {
+                    first_only = false;
+                    Status::SecondOnly
+                }
+                (None, None) => continue,
+            };
+            files.push(BodyFileNode {
+                path: path.to_owned(),
+                status,
+                first_len: old_bytes.map(<[u8]>::len),
+                second_len: new_bytes.map(<[u8]>::len),
+            });
+        }
+        if files.is_empty() {
+            continue;
+        }
+        let status = if first_only {
+            Status::FirstOnly
+        } else if second_only {
+            Status::SecondOnly
+        } else {
+            Status::Changed
+        };
+        out.push(BodyNode {
+            object: name.clone(),
+            uuid: uuid.to_owned(),
+            role,
+            status,
+            files,
+        });
+    }
 }

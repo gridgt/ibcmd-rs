@@ -225,6 +225,11 @@ fn diff_element(old: &Element, new: &Element, path: &mut Vec<Seg>, out: &mut Vec
         attrs.entry(key).or_default().1 = Some(value);
     }
     for (key, (before, after)) in attrs {
+        // The uuid is the object's identity, not its data: two configurations
+        // that pair by name keep their own uuids without a change.
+        if key == "uuid" {
+            continue;
+        }
         if before != after {
             let mut at = path.clone();
             at.push(Seg {

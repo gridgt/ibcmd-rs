@@ -166,6 +166,11 @@ formats-designer = { path = "crates/ibcmd-edt/vendor/morph1c/crates/formats/desi
 name = "integration"
 path = "tests/integration.rs"
 
+# The report over the tracked `.cf` pairs: a byte fingerprint of each case.
+[[test]]
+name = "config_compare_fixtures"
+path = "tests/config_compare_fixtures.rs"
+
 [[test]]
 name = "coverage_round_trip"
 path = "tests/coverage_round_trip.rs"

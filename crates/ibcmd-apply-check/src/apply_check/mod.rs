@@ -60,6 +60,7 @@ mod s1h_corpus_tests;
 
 pub use check::{Inputs, RowProvider, check};
 pub use dbtree::check_tree_against_db;
+pub use ibcmd_metadata_model::metadata_model::objects::child_kinds;
 pub use ibcmd_metadata_model::metadata_model::xml::Element;
 pub use model::{Note, ObjectChange, ObjectOp, Reason, ReasonClass, Stats, Verdict};
 pub use rule_id::RuleId;

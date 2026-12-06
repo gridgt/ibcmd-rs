@@ -120,6 +120,12 @@ fn spec(kind: &str) -> Result<Spec> {
     })
 }
 
+/// The platform's order of the children a reference object lists in its
+/// element (`Attribute`, `Form`, `TabularSection`, ...).
+pub(crate) fn child_kinds(kind: &str) -> Option<&'static [&'static str]> {
+    spec(kind).ok().map(|spec| spec.children)
+}
+
 const CATALOG: &[&str] = &[
     "Name",
     "Synonym",

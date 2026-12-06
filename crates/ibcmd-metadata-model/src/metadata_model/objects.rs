@@ -29,6 +29,11 @@ use super::brace::Brace;
 use super::{DescriptorContext, ObjectXml};
 pub(crate) use ibcmd_restructure::descriptor::*;
 
+/// The platform's order of an object's children (`Attribute`, `Form`, ...).
+pub fn child_kinds(kind: &str) -> Option<&'static [&'static str]> {
+    export::child_kinds(kind)
+}
+
 pub fn compile(object: &ObjectXml<'_>, context: &DescriptorContext) -> Result<Brace> {
     let layout =
         layout(object.kind).ok_or_else(|| anyhow!("{} is not a reference object", object.kind))?;

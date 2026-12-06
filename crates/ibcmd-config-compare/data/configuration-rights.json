@@ -1,0 +1,30 @@
+{
+  "entries": {
+    "Administration": { "ru": "Администрирование", "en": "Administration" },
+    "DataAdministration": { "ru": "Администрирование данных", "en": "Data administration" },
+    "UpdateDataBaseConfiguration": { "ru": "Обновление конфигурации базы данных", "en": "Update database configuration" },
+    "ExclusiveMode": { "ru": "Монопольный режим", "en": "Exclusive mode" },
+    "ActiveUsers": { "ru": "Активные пользователи", "en": "Active users" },
+    "EventLog": { "ru": "Журнал регистрации", "en": "Event log" },
+    "ThinClient": { "ru": "Тонкий клиент", "en": "Thin client" },
+    "WebClient": { "ru": "Веб-клиент", "en": "Web client" },
+    "MobileClient": { "ru": "Мобильный клиент", "en": "Mobile client" },
+    "ThickClient": { "ru": "Толстый клиент", "en": "Thick client" },
+    "ExternalConnection": { "ru": "Внешнее соединение", "en": "External connection" },
+    "Automation": { "ru": "Automation", "en": "Automation" },
+    "TechnicalSpecialistMode": { "ru": "Режим технического специалиста", "en": "Advanced tools" },
+    "CollaborationSystemInfoBaseRegistration": { "ru": "Регистрация системы взаимодействия", "en": "Register collaboration system" },
+    "MainWindowModeNormal": { "ru": "Режим основного окна \"Обычный\"", "en": "Main window mode \"Normal\"" },
+    "MainWindowModeWorkplace": { "ru": "Режим основного окна \"Рабочее место\"", "en": "Main window mode \"Workspace\"" },
+    "MainWindowModeEmbeddedWorkplace": { "ru": "Режим основного окна \"Встроенное рабочее место\"", "en": "Main window mode \"Embedded workspace\"" },
+    "MainWindowModeFullscreenWorkplace": { "ru": "Режим основного окна \"Полноэкранное рабочее место\"", "en": "Main window mode \"Full-screen workspace\"" },
+    "MainWindowModeKiosk": { "ru": "Режим основного окна \"Киоск\"", "en": "Main window mode \"Kiosk\"" },
+    "AnalyticsSystemClient": { "ru": "Клиент системы аналитики", "en": "Analytics system client" },
+    "ExclusiveModeTerminationAtSessionStart": { "ru": "Завершение монопольного режима при начале сеанса", "en": "Exit exclusive mode upon session start" },
+    "SaveUserData": { "ru": "Сохранение данных пользователя", "en": "Save user data" },
+    "ConfigurationExtensionsAdministration": { "ru": "Администрирование расширений конфигурации", "en": "Configuration extension administration" },
+    "InteractiveOpenExtDataProcessors": { "ru": "Интерактивное открытие внешних обработок", "en": "Open external data processors interactively" },
+    "InteractiveOpenExtReports": { "ru": "Интерактивное открытие внешних отчетов", "en": "Open external reports interactively" },
+    "Output": { "ru": "Вывод", "en": "Output" }
+  }
+}

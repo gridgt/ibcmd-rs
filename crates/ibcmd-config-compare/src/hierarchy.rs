@@ -36,6 +36,7 @@ const INLINE_KINDS: &[&str] = &[
     "Method",
     "Parameter",
     "Operation",
+    "IntegrationServiceChannel",
 ];
 
 /// Turns the `ChildObjects/<Kind>` changes of every object into nested object

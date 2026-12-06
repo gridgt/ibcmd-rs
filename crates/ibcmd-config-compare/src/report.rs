@@ -4,7 +4,9 @@
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::sync::LazyLock;
 
-use ibcmd_apply_check::apply_check::{Change, ChangeOp, Element, ObjectDiff, ObjectOp, TreeDiff};
+use ibcmd_apply_check::apply_check::{
+    Change, ChangeOp, ConfigurationObjects, Element, ObjectDiff, ObjectOp, Seg, TreeDiff,
+};
 use serde::{Deserialize, Serialize};
 
 use crate::labels::Labels;
@@ -215,6 +217,9 @@ pub enum Inline {
     ValuesNested,
     /// `- Имя Объект присутствует только ...`.
     Presence(Status),
+    /// `-->Имя`: a marker line without the property dash, as a body group
+    /// (`***Шаблон начальной страницы`) prints its members.
+    Marker(Status),
 }
 
 /// A group or a property: groups carry children, the leaf carries the change.
@@ -271,6 +276,11 @@ pub struct Report {
     /// platform nests them unless the run names an object list.
     #[serde(skip)]
     pub nested: bool,
+    /// Whether the configuration header line is printed. The platform prints
+    /// it unless the run names an object list that leaves the configuration
+    /// out.
+    #[serde(skip)]
+    pub root_header: bool,
 }
 
 /// The object's name split into `(kind tag, name)` pairs.
@@ -791,7 +801,17 @@ fn content_entries(element: Option<&Element>) -> Vec<(String, String)> {
     out
 }
 
-fn content_group(kind: &str) -> (&'static str, &'static str) {
+fn content_group(kind: &str, language: Language) -> (&'static str, &'static str) {
+    // A configuration with an English language names the group in English;
+    // measured on the search-form and chart pairs.
+    if matches!(language, Language::English) {
+        match kind {
+            "CommonForm" => return ("CommonForms", "CommonForm"),
+            "Style" => return ("Styles", "Style"),
+            "Language" => return ("Languages", "Language"),
+            _ => {}
+        }
+    }
     match kind {
         "Catalog" => ("Справочники", "Справочник"),
         "Document" => ("Документы", "Документ"),
@@ -819,7 +839,7 @@ fn content_node(
 ) -> PropertyNode {
     let mut groups = BTreeMap::<&'static str, (Vec<String>, Vec<String>)>::new();
     for (kind, name) in content_entries(old) {
-        let (group, prefix) = content_group(&kind);
+        let (group, prefix) = content_group(&kind, labels.language());
         groups
             .entry(group)
             .or_default()
@@ -827,7 +847,7 @@ fn content_node(
             .push(format!("{prefix}.{name}"));
     }
     for (kind, name) in content_entries(new) {
-        let (group, prefix) = content_group(&kind);
+        let (group, prefix) = content_group(&kind, labels.language());
         groups
             .entry(group)
             .or_default()
@@ -915,12 +935,13 @@ fn reference_node(
     before: Option<&Element>,
     after: Option<&Element>,
     labels: &dyn Labels,
+    identity_only: bool,
 ) -> PropertyNode {
     let old = before.and_then(|element| element.path(&["Properties", tag]));
     let new = after.and_then(|element| element.path(&["Properties", tag]));
     let mut groups = BTreeMap::<&'static str, (Vec<String>, Vec<String>)>::new();
     for (kind, name) in reference_entries(old) {
-        let (group, prefix) = content_group(&kind);
+        let (group, prefix) = content_group(&kind, labels.language());
         groups
             .entry(group)
             .or_default()
@@ -928,7 +949,7 @@ fn reference_node(
             .push(format!("{prefix}.{name}"));
     }
     for (kind, name) in reference_entries(new) {
-        let (group, prefix) = content_group(&kind);
+        let (group, prefix) = content_group(&kind, labels.language());
         groups
             .entry(group)
             .or_default()
@@ -939,12 +960,12 @@ fn reference_node(
     for (group, (before, after)) in groups {
         let mut leaves = Vec::new();
         for name in &before {
-            if !after.contains(name) {
+            if identity_only || !after.contains(name) {
                 leaves.push(list_leaf(object_kind, name.clone(), Status::FirstOnly));
             }
         }
         for name in after.iter().rev() {
-            if !before.contains(name) {
+            if identity_only || !before.contains(name) {
                 leaves.push(list_leaf(object_kind, name.clone(), Status::SecondOnly));
             }
         }
@@ -978,6 +999,77 @@ fn bool_text(value: Option<&str>) -> &'static str {
     }
 }
 
+/// Under `ByObjectIds` a reference to an object the other configuration does
+/// not pair — same name, different uuid — is a property change even when the
+/// printed reference is the same. The text diff cannot see it; the reference
+/// resolves to a different identity.
+pub fn add_mapping_reference_changes(
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    diff: &mut TreeDiff,
+) {
+    let uuids = |objects: &ConfigurationObjects| {
+        objects
+            .objects
+            .values()
+            .map(|object| (object.name.clone(), object.uuid.clone()))
+            .collect::<BTreeMap<_, _>>()
+    };
+    let old_by_name = uuids(old);
+    let new_by_name = uuids(new);
+    let Some(root) = diff
+        .objects
+        .iter_mut()
+        .find(|object| object.kind == "Configuration")
+    else {
+        return;
+    };
+    let (Some(before), Some(after)) = (root.before_element.as_ref(), root.after_element.as_ref())
+    else {
+        return;
+    };
+    for tag in CONFIGURATION_REFERENCES {
+        let old_element = before.path(&["Properties", tag]);
+        let new_element = after.path(&["Properties", tag]);
+        let (Some(old_element), Some(new_element)) = (old_element, new_element) else {
+            continue;
+        };
+        let differs = reference_entries(Some(old_element))
+            .iter()
+            .any(|(kind, name)| {
+                let full = format!("{kind}.{name}");
+                matches!(
+                    (old_by_name.get(full.as_str()), new_by_name.get(full.as_str())),
+                    (Some(old_uuid), Some(new_uuid)) if old_uuid != new_uuid
+                )
+            });
+        if !differs
+            || root
+                .changes
+                .iter()
+                .any(|change| change.path.iter().any(|segment| segment.name == *tag))
+        {
+            continue;
+        }
+        root.changes.push(Change {
+            path: vec![
+                Seg {
+                    name: "Properties".to_owned(),
+                    label: None,
+                },
+                Seg {
+                    name: (*tag).to_owned(),
+                    label: None,
+                },
+            ],
+            op: ChangeOp::Modified {
+                old: old_element.text.trim().to_owned(),
+                new: new_element.text.trim().to_owned(),
+            },
+        });
+    }
+}
+
 fn functionality_map(element: Option<&Element>) -> BTreeMap<String, bool> {
     let mut map = BTreeMap::new();
     if let Some(element) = element
@@ -1004,11 +1096,26 @@ fn functionality_map(element: Option<&Element>) -> BTreeMap<String, bool> {
     map
 }
 
-fn functionalities_text(map: &BTreeMap<String, bool>, commas: bool) -> String {
-    let mut lines = vec!["Функциональность:".to_owned()];
+fn functionalities_text(map: &BTreeMap<String, bool>, commas: bool, language: Language) -> String {
+    let english = matches!(language, Language::English);
+    let mut lines = vec![if english {
+        "Functionality:".to_owned()
+    } else {
+        "Функциональность:".to_owned()
+    }];
     for (token, label) in &MOBILE_FUNCTIONALITIES.entries {
         let used = map.get(token).copied().unwrap_or(false);
-        let value = if used { "Истина" } else { "Ложь" };
+        let label = if english {
+            token.as_str()
+        } else {
+            label.as_str()
+        };
+        let value = match (english, used) {
+            (true, true) => "True",
+            (true, false) => "False",
+            (false, true) => "Истина",
+            (false, false) => "Ложь",
+        };
         lines.push(format!("{label} = {value}"));
     }
     if commas {
@@ -1350,6 +1457,18 @@ fn properties_of(
     after: Option<&Element>,
     labels: &dyn Labels,
 ) -> Vec<PropertyNode> {
+    // `InternalInfo` names the generated identities of the configuration's
+    // own objects, not configuration data: the platform never prints it.
+    let changes = &changes
+        .iter()
+        .filter(|change| {
+            change
+                .path
+                .first()
+                .is_none_or(|segment| segment.name != "InternalInfo")
+        })
+        .cloned()
+        .collect::<Vec<_>>();
     let mut nodes = Vec::new();
     let structured = type_node(changes, object_kind, before, after, labels);
     let has_type_group = structured.is_some();
@@ -1406,11 +1525,28 @@ fn properties_of(
     let mut handled_references = Vec::new();
     if object_kind == "Configuration" {
         for tag in CONFIGURATION_REFERENCES {
-            if changes
+            let mentions = changes
                 .iter()
-                .any(|change| change.path.iter().any(|segment| segment.name == *tag))
-            {
-                nodes.push(reference_node(object_kind, tag, before, after, labels));
+                .filter(|change| change.path.iter().any(|segment| segment.name == *tag))
+                .collect::<Vec<_>>();
+            if !mentions.is_empty() {
+                // An `old == new` change is the mapping rule's identity-only
+                // reference change: the name is the same, the target object is
+                // not paired, so both sides print as their own reference.
+                let identity_only = mentions.iter().any(|change| {
+                    matches!(
+                        &change.op,
+                        ChangeOp::Modified { old, new } if old == new
+                    )
+                });
+                nodes.push(reference_node(
+                    object_kind,
+                    tag,
+                    before,
+                    after,
+                    labels,
+                    identity_only,
+                ));
                 handled_references.push(*tag);
             }
         }
@@ -1421,8 +1557,8 @@ fn properties_of(
                 config_text_node(
                     object_kind,
                     "UsedMobileApplicationFunctionalities",
-                    functionalities_text(&old, false),
-                    functionalities_text(&new, true),
+                    functionalities_text(&old, false, labels.language()),
+                    functionalities_text(&new, true, labels.language()),
                     labels,
                 )
                 .expect("the functionality maps differ"),
@@ -1598,11 +1734,13 @@ fn properties_of(
         } else {
             property_status(&change.op)
         };
-        let localized = is_localizable_tag(&tag)
+        let localized = (is_localizable_tag(&tag)
             && change
                 .path
                 .iter()
-                .any(|segment| segment.name == "item" || segment.name == "content");
+                .any(|segment| segment.name == "item" || segment.name == "content"))
+            || localized_value(after, &change.path).is_some()
+            || localized_value(before, &change.path).is_some();
         let (first, second) = if tag == "ChoiceParameters" {
             (
                 Some(choice_parameters(before)),
@@ -1687,15 +1825,104 @@ fn properties_of(
             body_text: None,
         });
     }
+    // A group and a direct change of the same property (a localized block
+    // that the diff also reaches through its items) would print twice; the
+    // platform prints the property once.
+    let direct = nodes
+        .iter()
+        .filter(|node| node.change.is_some())
+        .map(|node| node.name.clone())
+        .collect::<HashSet<_>>();
+    nodes.retain(|node| node.change.is_some() || !direct.contains(&node.name));
     if object_kind == "Configuration" {
-        nodes.sort_by_key(|node| {
-            CONFIGURATION_ORDER
-                .iter()
-                .position(|tag| labels.property("Configuration", tag) == node.name)
-                .unwrap_or(usize::MAX)
-        });
+        let tags = configuration_tags(after.or(before));
+        nodes.sort_by_key(|node| configuration_position(node, &tags, labels));
     }
     nodes
+}
+
+/// The root property tags in the order the configuration's element lists
+/// them, with the bodies the report prints as root properties inserted where
+/// the platform prints them.
+fn configuration_tags(element: Option<&Element>) -> Vec<String> {
+    let mut tags = element
+        .and_then(|element| element.child("Properties"))
+        .map(|properties| {
+            properties
+                .children
+                .iter()
+                .map(|child| child.name.clone())
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
+    insert_tag_after(&mut tags, "DefaultSearchForm", "HomePageWorkArea");
+    insert_tag_after(
+        &mut tags,
+        "MainClientApplicationWindowMode",
+        "ClientApplicationInterface",
+    );
+    tags
+}
+
+fn insert_tag_after(tags: &mut Vec<String>, anchor: &str, tag: &str) {
+    if tags.iter().any(|existing| existing == tag) {
+        return;
+    }
+    if let Some(position) = tags.iter().position(|existing| existing == anchor) {
+        tags.insert(position + 1, tag.to_owned());
+    } else {
+        tags.push(tag.to_owned());
+    }
+}
+
+/// The position of a root property in the configuration element's own order.
+/// A group has no `xml_name` and is found by its printed name; the measured
+/// order is the fallback for a property the element does not list.
+fn configuration_position(node: &PropertyNode, tags: &[String], labels: &dyn Labels) -> usize {
+    let xml_name = node
+        .change
+        .as_ref()
+        .map(|change| change.xml_name.as_str())
+        .unwrap_or("");
+    if let Some(position) = tags
+        .iter()
+        .position(|tag| tag == xml_name || labels.property("Configuration", tag) == node.name)
+    {
+        return position;
+    }
+    tags.len()
+        + CONFIGURATION_ORDER
+            .iter()
+            .position(|tag| labels.property("Configuration", tag) == node.name)
+            .unwrap_or(CONFIGURATION_ORDER.len())
+}
+
+/// Puts the root properties back into the configuration element's order after
+/// the body properties were attached: a body's place is defined by the tag
+/// the report prints it under, not by when it was attached.
+pub fn sort_configuration_properties(report: &mut Report, diff: &TreeDiff, labels: &dyn Labels) {
+    let Some((root_kind, root_name)) = report.root.as_ref() else {
+        return;
+    };
+    let configuration = diff
+        .objects
+        .iter()
+        .find(|object| object.kind == "Configuration");
+    let tags = configuration_tags(configuration.and_then(|object| {
+        object
+            .after_element
+            .as_ref()
+            .or(object.before_element.as_ref())
+    }));
+    let Some(node) = report
+        .objects
+        .iter_mut()
+        .find(|node| node.kind == *root_kind && node.name == *root_name)
+    else {
+        return;
+    };
+    node.properties
+        .sort_by_key(|property| configuration_position(property, &tags, labels));
 }
 
 /// Puts one object under its owner: the longest object name that is a strict
@@ -1950,6 +2177,7 @@ pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
         unreadable: diff.unreadable.clone(),
         bodies: Vec::new(),
         nested: true,
+        root_header: true,
     }
 }
 

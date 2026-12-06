@@ -183,6 +183,11 @@ pub enum MappingRule {
 }
 
 fn object_key(object: &TreeObject, rule: MappingRule) -> String {
+    // The configuration root is unique in a configuration: the platform pairs
+    // it even when two unrelated configurations carry different root uuids.
+    if object.kind == "Configuration" {
+        return "Configuration".to_owned();
+    }
     match rule {
         MappingRule::ByObjectName => format!("{}\u{1f}{}", object.kind, object.name),
         MappingRule::ByObjectIds => object.uuid.clone(),

@@ -489,6 +489,9 @@ pub fn render(raw: &str, owner: &str, tag: &str, language: Language) -> Presenta
                 | "RecordPresentation"
                 | "ExtendedRecordPresentation"
                 | "Explanation"
+                | "Synonym"
+                | "DetailedInformation"
+                | "BriefInformation"
         );
         let prefixed = prefixed
             || (matches!(

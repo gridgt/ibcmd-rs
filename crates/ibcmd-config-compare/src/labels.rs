@@ -51,7 +51,9 @@ static NAMES_EN: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
 
 impl Labels for English {
     fn kind<'a>(&self, tag: &'a str) -> &'a str {
-        Russian.kind(tag)
+        // The English report names a metadata kind by its internal name
+        // (`CommonForm`), not by a translated phrase.
+        tag
     }
 
     fn property<'a>(&self, owner: &str, tag: &'a str) -> &'a str {
@@ -83,6 +85,31 @@ impl Labels for English {
 
     fn language(&self) -> crate::values::Language {
         crate::values::Language::English
+    }
+}
+
+/// A report's two vocabularies: the kind names follow the configuration's
+/// language, the property names the report's language.
+pub struct ReportVocabulary<'a> {
+    pub kinds: &'a dyn Labels,
+    pub properties: &'a dyn Labels,
+}
+
+impl Labels for ReportVocabulary<'_> {
+    fn kind<'a>(&self, tag: &'a str) -> &'a str {
+        self.kinds.kind(tag)
+    }
+
+    fn property<'a>(&self, owner: &str, tag: &'a str) -> &'a str {
+        self.properties.property(owner, tag)
+    }
+
+    fn standard_attribute<'a>(&self, object_kind: &str, tag: &'a str) -> &'a str {
+        self.properties.standard_attribute(object_kind, tag)
+    }
+
+    fn language(&self) -> crate::values::Language {
+        self.properties.language()
     }
 }
 
@@ -135,6 +162,8 @@ const PROPERTIES: &[(&str, &str, &str)] = &[
     ("Configuration", "DefaultReportSettingsForm", "Основная форма настроек отчета"),
     ("Configuration", "DefaultDynamicListSettingsForm", "Основная форма настроек динамического списка"),
     ("Configuration", "DefaultSearchForm", "Основная форма поиска"),
+    ("Configuration", "HomePageWorkArea", "Рабочая область начальной страницы"),
+    ("Configuration", "ClientApplicationInterface", "Интерфейс клиентского приложения"),
     ("Configuration", "DefaultDataHistoryChangeHistoryForm", "Основная форма истории изменений истории данных"),
     ("Configuration", "DefaultDataHistoryVersionDataForm", "Основная форма данных версии истории данных"),
     ("Configuration", "DefaultDataHistoryVersionDifferencesForm", "Основная форма различий версий истории данных"),
@@ -424,6 +453,7 @@ const PROPERTIES: &[(&str, &str, &str)] = &[
     ("ChartOfCharacteristicTypes", "SearchStringModeOnInputByString", "Способ поиска строки при вводе по строке"),
     ("ChartOfCharacteristicTypes", "UpdateDataHistoryImmediatelyAfterWrite", "Обновлять историю данных сразу после записи"),
     ("ChartOfCharacteristicTypes", "UseStandardCommands", "Использовать стандартные команды"),
+    ("Command", "ToolTip", "Подсказка"),
     ("CommandGroup", "Category", "Категория"),
     ("CommandGroup", "Picture", "Картинка"),
     ("CommandGroup", "Representation", "Отображение"),
@@ -1367,6 +1397,11 @@ impl Labels for Russian {
             "IntegrationService" => "СервисИнтеграции",
             "Attribute" => "Реквизит",
             "TabularSection" => "ТабличнаяЧасть",
+            "Operation" => "Операция",
+            "Parameter" => "Параметр",
+            "URLTemplate" => "ШаблонURL",
+            "Method" => "Метод",
+            "IntegrationServiceChannel" => "КаналСервисаИнтеграции",
             "Form" => "Форма",
             "Template" => "Макет",
             "Command" => "Команда",
@@ -1393,5 +1428,20 @@ impl Labels for Russian {
                     .find_map(|(name, label)| (*name == tag).then_some(*label))
             })
             .unwrap_or(tag)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{English, Labels, Russian};
+
+    #[test]
+    fn a_command_tooltip_has_its_russian_label() {
+        assert_eq!(Russian.property("Command", "ToolTip"), "Подсказка");
+    }
+
+    #[test]
+    fn a_command_tooltip_is_english_in_the_english_report() {
+        assert_eq!(English.property("Command", "ToolTip"), "Tooltip");
     }
 }
