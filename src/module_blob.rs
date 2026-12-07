@@ -3003,6 +3003,26 @@ mod tests {
         );
         assert_eq!(packed.plain_bytes, text.len());
 
+        // The same two items, written in the opposite order: the platform
+        // keeps the list in uuid order, so the row does not change.
+        let reversed = br#"<?xml version="1.0" encoding="UTF-8"?>
+<ExchangePlanContent xmlns="http://v8.1c.ru/8.3/xcf/extrnprops" version="2.20">
+	<Item>
+		<Metadata>InformationRegister.Prices</Metadata>
+		<AutoRecord>Auto</AutoRecord>
+	</Item>
+	<Item>
+		<Metadata>Catalog.Customers</Metadata>
+		<AutoRecord>Deny</AutoRecord>
+	</Item>
+</ExchangePlanContent>
+"#;
+        let reversed = super::pack_exchange_plan_content_blob_from_xml(&base, reversed, &source)?;
+        assert_eq!(
+            String::from_utf8(super::inflate_raw(&reversed.blob)?)?,
+            text
+        );
+
         let _ = std::fs::remove_dir_all(root);
         Ok(())
     }

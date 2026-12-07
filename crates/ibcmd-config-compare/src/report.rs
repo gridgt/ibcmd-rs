@@ -330,6 +330,20 @@ fn group(nodes: &mut Vec<PropertyNode>, name: &str) -> usize {
 
 fn insert_property(nodes: &mut Vec<PropertyNode>, groups: &[String], leaf: Property) {
     let Some((first, rest)) = groups.split_first() else {
+        // A localized value arrives as one change per `item`/`content` leaf;
+        // they all name the same property. Keep the first node: the platform
+        // prints one `Синоним` line with every pair.
+        if leaf.localized
+            && nodes.iter().any(|node| {
+                node.name == leaf.name
+                    && node
+                        .change
+                        .as_ref()
+                        .is_some_and(|change| change.localized && change.xml_name == leaf.xml_name)
+            })
+        {
+            return;
+        }
         nodes.push(PropertyNode {
             name: leaf.name.clone(),
             change: Some(leaf),
@@ -452,11 +466,24 @@ fn localized_value(
                 ) || child.attr("name") == segment.label.as_deref())
         })?;
     }
-    let (lang, text) = node
+    let mut pairs = node
         .localized()
         .into_iter()
-        .find(|(_, text)| !text.is_empty())?;
-    Some(format!("\"{lang}\" - \"{text}\""))
+        .filter(|(_, text)| !text.is_empty())
+        .collect::<Vec<_>>();
+    if pairs.is_empty() {
+        return None;
+    }
+    // The platform prints every pair of a localized value on one line, in
+    // language order and without a separator (`"en" - "Matrix""ru" - ...`).
+    pairs.sort_by(|left, right| left.0.cmp(&right.0));
+    Some(
+        pairs
+            .into_iter()
+            .map(|(lang, text)| format!("\"{lang}\" - \"{text}\""))
+            .collect::<Vec<_>>()
+            .join(""),
+    )
 }
 
 /// The platform prints a type description as one structured property:
@@ -588,10 +615,10 @@ fn type_name(
 ) -> String {
     let raw = raw.trim();
     if let Some(reference) = raw.strip_prefix("cfg:") {
-        if let Some((kind, name)) = reference.split_once('.') {
-            if let Some(prefix) = reference_kind(kind) {
-                return format!("{prefix}.{name}");
-            }
+        if let Some((kind, name)) = reference.split_once('.')
+            && let Some(prefix) = reference_kind(kind)
+        {
+            return format!("{prefix}.{name}");
         }
         return reference.to_owned();
     }
@@ -921,18 +948,19 @@ fn reference_entries(element: Option<&Element>) -> Vec<(String, String)> {
         if child.name != "Item" {
             continue;
         }
-        if let Some((kind, name)) = child.text.trim().split_once('.') {
-            if !kind.is_empty() && !name.is_empty() {
-                out.push((kind.to_owned(), name.to_owned()));
-            }
+        if let Some((kind, name)) = child.text.trim().split_once('.')
+            && !kind.is_empty()
+            && !name.is_empty()
+        {
+            out.push((kind.to_owned(), name.to_owned()));
         }
     }
-    if out.is_empty() {
-        if let Some((kind, name)) = element.text.trim().split_once('.') {
-            if !kind.is_empty() && !name.is_empty() {
-                out.push((kind.to_owned(), name.to_owned()));
-            }
-        }
+    if out.is_empty()
+        && let Some((kind, name)) = element.text.trim().split_once('.')
+        && !kind.is_empty()
+        && !name.is_empty()
+    {
+        out.push((kind.to_owned(), name.to_owned()));
     }
     out
 }
@@ -1059,14 +1087,6 @@ fn configuration_content_node(
         children,
         inline: None,
         body_text: None,
-    }
-}
-
-fn bool_text(value: Option<&str>) -> &'static str {
-    if value.is_some_and(|value| value.trim() == "true") {
-        "Истина"
-    } else {
-        "Ложь"
     }
 }
 
@@ -1361,25 +1381,10 @@ enum EvidencedDefault {
 }
 
 fn evidenced_default(kind: &str, name: &str) -> Option<EvidencedDefault> {
-    if kind == "Configuration" {
-        use ibcmd_schema::ConfigurationPropertyEvidencedDefault as Schema;
-        return match ibcmd_schema::configuration_v85_projection::default_property(name)? {
-            Schema::Empty => Some(EvidencedDefault::Empty),
-            Schema::Text(text) => Some(EvidencedDefault::Text(text)),
-            Schema::Block(_) => None,
-        };
-    }
-    Some(match (kind, name) {
-        ("Form" | "CommonForm", "UseInInterfaceCompatibilityMode") => EvidencedDefault::Text("Any"),
-        ("EnumValue", "Color") => EvidencedDefault::Text("auto"),
-        (
-            "Report",
-            "AuxiliaryVariantForm"
-            | "AuxiliaryObjectForm"
-            | "AuxiliaryListForm"
-            | "AuxiliaryChoiceForm",
-        ) => EvidencedDefault::Empty,
-        _ => return None,
+    use ibcmd_schema::comparison_defaults::{PropertyDefault, comparison_default};
+    Some(match comparison_default(kind, name)? {
+        PropertyDefault::Empty => EvidencedDefault::Empty,
+        PropertyDefault::Text(text) => EvidencedDefault::Text(text),
     })
 }
 
@@ -1444,13 +1449,18 @@ fn register_record_items(element: Option<&Element>) -> BTreeSet<String> {
 }
 
 fn register_records_group(kind: &str) -> (&'static str, usize) {
-    match kind {
-        "AccountingRegister" => ("РегистрыБухгалтерии", 0),
-        "AccumulationRegister" => ("РегистрыНакопления", 1),
-        "CalculationRegister" => ("РегистрыРасчета", 2),
-        "InformationRegister" => ("РегистрыСведений", 3),
-        _ => ("Регистры", 4),
-    }
+    // The group titles are Russian in both report languages: the platform
+    // does not translate them, so they stay beside the schema's rank.
+    let title = match kind {
+        "AccountingRegister" => "РегистрыБухгалтерии",
+        "AccumulationRegister" => "РегистрыНакопления",
+        "CalculationRegister" => "РегистрыРасчета",
+        "InformationRegister" => "РегистрыСведений",
+        _ => "Регистры",
+    };
+    let rank = ibcmd_schema::register_records::register_record_rank(kind)
+        .unwrap_or(ibcmd_schema::register_records::REGISTER_RECORD_KINDS.len());
+    (title, rank)
 }
 
 fn register_record_leaf(

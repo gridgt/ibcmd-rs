@@ -27,6 +27,7 @@
 //! and their literals stay in the guard's baseline. A file added here is in
 //! the slice at once and fails the guard until its record is reviewed.
 
+pub mod generated_order;
 mod interface_assets;
 pub mod role_rights_writer;
 pub mod xml;
@@ -2775,15 +2776,24 @@ pub fn pack_exchange_plan_content_blob_from_xml(
         }
     }
 
-    let mut plain = format!("{{2,{}", items.len());
+    let mut resolved = Vec::with_capacity(items.len());
     for item in items {
         let uuid = source
             .resolve_metadata_reference_uuid(&item.metadata)
             .with_context(|| format!("failed to resolve ExchangePlanContent {}", item.metadata))?;
+        resolved.push((uuid, item.auto_record));
+    }
+    // The platform keeps the list in uuid order, not in the XML order: a tree
+    // whose items were reversed loads back into this order. Measured on
+    // 8.5.1.1150, see `generated_order`.
+    generated_order::sort_by_uuid(&mut resolved, |(uuid, _)| uuid.as_str());
+
+    let mut plain = format!("{{2,{}", resolved.len());
+    for (uuid, auto_record) in resolved {
         plain.push(',');
         plain.push_str(&uuid);
         plain.push(',');
-        plain.push_str(&item.auto_record.to_string());
+        plain.push_str(&auto_record.to_string());
     }
     // Every stored content row of both corpora ends with one more `0` after
     // the items, and opens with the UTF-8 BOM.

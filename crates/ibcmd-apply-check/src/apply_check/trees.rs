@@ -158,18 +158,6 @@ pub struct ConfigurationObjects {
     /// platform compares and reports them in. Empty when the source does not
     /// state it.
     pub order: Vec<String>,
-    /// The modules of the commands stored inline in their owners' rows, by
-    /// command uuid. A command has no descriptor row of its own.
-    pub commands: BTreeMap<String, CommandModule>,
-}
-
-/// A command's module: the full command name, its descriptor element (from
-/// the owner's `ChildObjects`) and the module bytes.
-#[derive(Debug, Clone, Default)]
-pub struct CommandModule {
-    pub object: String,
-    pub element: Element,
-    pub module: Vec<u8>,
 }
 
 /// The platform's `/CompareCfg -MappingRule`.
@@ -587,7 +575,7 @@ fn ext_dir(root: &Path, rel: &str) -> PathBuf {
 }
 
 /// The files of one `Ext` folder, by `/`-separated path relative to it.
-fn read_ext_files(dir: &Path) -> BTreeMap<String, Vec<u8>> {
+pub(crate) fn read_ext_files(dir: &Path) -> BTreeMap<String, Vec<u8>> {
     let mut out = BTreeMap::new();
     if !dir.is_dir() {
         return out;
@@ -654,8 +642,17 @@ pub fn read_tree_objects_with(root: &Path, bodies: bool) -> Result<Configuration
                 }
                 if bodies {
                     object.ext = read_ext_files(&ext_dir(root, &rel));
+                    super::bodies::add_form_parts(&object.kind, &mut object.ext);
                 }
+                let commands = if bodies {
+                    super::bodies::command_objects(root, &object)
+                } else {
+                    Vec::new()
+                };
                 out.objects.insert(rel, object);
+                for command in commands {
+                    out.objects.insert(command.rel.clone(), command);
+                }
             }
             Err(error) => out.unreadable.push((rel, format!("{error:#}"))),
         }

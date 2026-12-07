@@ -270,13 +270,11 @@ fn push_child_order(
             let mut children = owned_objects(row);
             // The platform lists a source's tables, then its cubes, then the
             // functions it stores inline; the row keeps another order.
-            let rank = |kind: &str| match kind {
-                "Table" => 0,
-                "Cube" => 1,
-                "DimensionTable" => 2,
-                _ => 3,
-            };
-            children.sort_by_key(|(kind, _)| rank(kind));
+            children.sort_by_key(|(kind, _)| {
+                ibcmd_metadata_model::metadata_model::external_data_source_children::root_child_rank(
+                    kind,
+                )
+            });
             for (_, child) in children {
                 if seen.insert(child.clone()) {
                     out.push(child.clone());

@@ -424,6 +424,11 @@ fn reference_list(
     context: &ExportContext,
 ) -> Result<Vec<(String, String)>> {
     let node = list(item(tuple, index)?)?;
+    // An absent list is `{0,0}`; trees written by an older compiler kept the
+    // one-member `{0}`, which means the same empty list.
+    if node.len() == 1 && atom(item(node, 0)?)? == "0" {
+        return Ok(Vec::new());
+    }
     if atom(item(node, 0)?)? != "0" {
         bail!("reference list {index} does not open with 0");
     }

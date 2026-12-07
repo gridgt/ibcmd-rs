@@ -32,7 +32,7 @@ ibcmd-schema = { path = "../ibcmd-schema" }
 ibcmd-xml = { path = "../ibcmd-xml" }
 rayon = "1.10"
 serde = { version = "1.0", features = ["derive"] }
-uuid = "1.19"
+uuid = { version = "1.19", features = ["v4"] }
 walkdir = "2.5"
 
 [dev-dependencies]

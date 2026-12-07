@@ -1800,8 +1800,8 @@ mod tests {
         let fields = properties_tuple_fields(std::str::from_utf8(&plain).unwrap());
         assert_eq!(fields[44], "2");
         assert_eq!(fields[45], "4");
-        for index in 46..=48 {
-            assert_eq!(fields[index], form.to_string(), "field {index}");
+        for (offset, field) in fields[46..=48].iter().enumerate() {
+            assert_eq!(field, &form.to_string(), "field {}", 46 + offset);
         }
         assert_eq!(fields[50], form.to_string());
     }

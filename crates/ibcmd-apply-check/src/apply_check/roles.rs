@@ -57,6 +57,7 @@ const fn data(name: &'static str) -> BodyRole {
 /// for the module group the configuration's own assets are stored under.
 const ROLES: &[(&str, &str, BodyRole)] = &[
     ("Configuration", "0", safe("OrdinaryApplicationModule")),
+    ("Configuration", "1", safe("Logo")),
     ("Configuration", "2", safe("Splash")),
     ("Configuration", "3", safe("Help")),
     ("Configuration", "4", safe("ParentConfigurations")),
@@ -134,7 +135,9 @@ const ROLES: &[(&str, &str, BodyRole)] = &[
     ("InformationRegister", "0", safe("Help")),
     ("InformationRegister", "1", safe("RecordSetModule")),
     ("InformationRegister", "2", safe("ManagerModule")),
+    ("InformationRegister", "3", safe("AdditionalIndexes")),
     ("IntegrationService", "0", safe("Module")),
+    ("Interface", "0", safe("Interface")),
     ("Report", "0", safe("ObjectModule")),
     ("Report", "1", safe("Help")),
     ("Report", "2", safe("ManagerModule")),

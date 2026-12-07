@@ -33,9 +33,13 @@ pub mod bodies_predefined;
 pub mod bodies_rows;
 pub mod bodies_value_table;
 #[doc(hidden)]
+pub mod body_views;
+#[doc(hidden)]
 pub mod external_data_source;
 #[doc(hidden)]
 pub mod external_data_source_children;
+#[doc(hidden)]
+pub mod external_data_source_children_compile;
 pub mod objects;
 pub mod registers;
 pub mod root;
@@ -648,7 +652,7 @@ pub fn compile_descriptor(
         ibcmd_xml::metadata::validate_older_configuration_v85_defaults(document, &context.version)?;
     }
     let tree = if let Some(canonical) = external_data_source.as_ref() {
-        external_data_source::compile_admitted(&object, canonical)?
+        external_data_source::compile_admitted(&object, canonical, context)?
     } else {
         compile_object(&object, context)?
     };
@@ -693,6 +697,10 @@ pub fn compile_object(object: &ObjectXml<'_>, context: &DescriptorContext) -> Re
         | "WSReference" | "WebSocketClient" | "IntegrationService" | "Bot"
         | "ExternalDataSource" | "Subsystem" | "Form" | "Template" | "CommonForm" | "Interface"
         | "PaletteColor" => common::compile(object, context),
+        // ExternalDataSource children: their own descriptor rows.
+        "Cube" | "Table" | "DimensionTable" => {
+            external_data_source_children_compile::compile(object, context)
+        }
         "Configuration" => root::compile(object, context),
         other => bail!("unknown metadata kind {other}"),
     }

@@ -10,11 +10,9 @@
 //! child's element); a one-sided object carries no changes, so its whole
 //! subtree is re-added as `Added`/`Removed` children from its element.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
-use ibcmd_apply_check::apply_check::{
-    Change, ChangeOp, Element, ObjectDiff, ObjectOp, Seg, TreeDiff,
-};
+use ibcmd_apply_check::apply_check::{Change, ChangeOp, Element, ObjectDiff, ObjectOp, TreeDiff};
 
 /// Child kinds stored inside the owner's row and printed as nested headers.
 /// Forms, templates and other kinds with their own rows are excluded: they are
@@ -42,9 +40,17 @@ const INLINE_KINDS: &[&str] = &[
 /// Turns the `ChildObjects/<Kind>` changes of every object into nested object
 /// headers, recursively (a tabular section's attributes become its children).
 pub fn expand_inline_children(diff: &mut TreeDiff) {
+    // An object that already has a node of its own (a command whose module
+    // lives in the tree, for one) is not printed again as its owner's inline
+    // child.
+    let present = diff
+        .objects
+        .iter()
+        .map(|object| object.name.clone())
+        .collect::<HashSet<_>>();
     let mut additions = Vec::new();
     for object in &mut diff.objects {
-        expand(object, &mut additions);
+        expand(object, &present, &mut additions);
     }
     diff.objects.extend(additions);
     // Children keep the owner's document order; only a parent has to precede
@@ -53,9 +59,9 @@ pub fn expand_inline_children(diff: &mut TreeDiff) {
         .sort_by_key(|object| object.name.matches('.').count());
 }
 
-fn expand(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
+fn expand(object: &mut ObjectDiff, present: &HashSet<String>, out: &mut Vec<ObjectDiff>) {
     match object.op {
-        ObjectOp::Changed => split_changes(object, out),
+        ObjectOp::Changed => split_changes(object, present, out),
         ObjectOp::Added => {
             if let Some(element) = object.after_element.clone() {
                 add_children(
@@ -63,6 +69,7 @@ fn expand(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
                     &element,
                     ObjectOp::Added,
                     &object.file_name,
+                    present,
                     out,
                 );
             }
@@ -74,6 +81,7 @@ fn expand(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
                     &element,
                     ObjectOp::Removed,
                     &object.file_name,
+                    present,
                     out,
                 );
             }
@@ -81,7 +89,7 @@ fn expand(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
     }
 }
 
-fn split_changes(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
+fn split_changes(object: &mut ObjectDiff, present: &HashSet<String>, out: &mut Vec<ObjectDiff>) {
     // The owner's change list is in document order; keep the children in that
     // order instead of the alphabetic order a map would give.
     let mut order = Vec::<(String, String)>::new();
@@ -131,6 +139,9 @@ fn split_changes(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
             }
         }
         let full = format!("{}.{}.{}", object.name, kind, name);
+        if present.contains(&full) {
+            continue;
+        }
         let mut child = ObjectDiff {
             kind,
             name: full,
@@ -148,7 +159,7 @@ fn split_changes(object: &mut ObjectDiff, out: &mut Vec<ObjectDiff>) {
             placeholder: false,
             expanded: true,
         };
-        expand(&mut child, out);
+        expand(&mut child, present, out);
         out.push(child);
     }
 }
@@ -177,9 +188,54 @@ fn child_element<'a>(owner: Option<&'a Element>, kind: &str, wanted: &str) -> Op
     })
 }
 
+fn add_children(
+    parent: &str,
+    element: &Element,
+    op: ObjectOp,
+    file_name: &str,
+    present: &HashSet<String>,
+    out: &mut Vec<ObjectDiff>,
+) {
+    let Some(children) = element.child("ChildObjects") else {
+        return;
+    };
+    for child in &children.children {
+        let kind = child.name.as_str();
+        if !INLINE_KINDS.contains(&kind) {
+            continue;
+        }
+        let Some(name) = child
+            .path(&["Properties", "Name"])
+            .map(|name| name.text.trim())
+            .filter(|name| !name.is_empty())
+        else {
+            continue;
+        };
+        let full = format!("{parent}.{kind}.{name}");
+        if present.contains(&full) {
+            continue;
+        }
+        // The tabular section's own attributes and columns are its children.
+        add_children(&full, child, op, file_name, present, out);
+        out.push(ObjectDiff {
+            kind: kind.to_owned(),
+            name: full,
+            id: child.attr("uuid").unwrap_or_default().to_owned(),
+            file_name: file_name.to_owned(),
+            op,
+            changes: Vec::new(),
+            before_element: (op == ObjectOp::Removed).then(|| child.clone()),
+            after_element: (op == ObjectOp::Added).then(|| child.clone()),
+            order_changed: false,
+            placeholder: false,
+            expanded: true,
+        });
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;
+    use ibcmd_apply_check::apply_check::Seg;
 
     fn tag(name: &str) -> Element {
         Element {
@@ -333,45 +389,24 @@ mod tests {
         assert!(names.contains(&"DataProcessor.X.TabularSection.T"));
         assert!(names.contains(&"DataProcessor.X.TabularSection.T.Attribute.C"));
     }
-}
 
-fn add_children(
-    parent: &str,
-    element: &Element,
-    op: ObjectOp,
-    file_name: &str,
-    out: &mut Vec<ObjectDiff>,
-) {
-    let Some(children) = element.child("ChildObjects") else {
-        return;
-    };
-    for child in &children.children {
-        let kind = child.name.as_str();
-        if !INLINE_KINDS.contains(&kind) {
-            continue;
-        }
-        let Some(name) = child
-            .path(&["Properties", "Name"])
-            .map(|name| name.text.trim())
-            .filter(|name| !name.is_empty())
-        else {
-            continue;
+    #[test]
+    fn a_command_object_is_not_a_second_inline_child() {
+        let mut parent = object("DataProcessor.X", ObjectOp::Added);
+        parent.after_element = Some(owner(vec![child("Command", "Cmd")]));
+        let mut command = object("DataProcessor.X.Command.Cmd", ObjectOp::Added);
+        command.kind = "Command".to_owned();
+        let mut diff = TreeDiff {
+            objects: vec![parent, command],
+            unreadable: Vec::new(),
         };
-        let full = format!("{parent}.{kind}.{name}");
-        // The tabular section's own attributes and columns are its children.
-        add_children(&full, child, op, file_name, out);
-        out.push(ObjectDiff {
-            kind: kind.to_owned(),
-            name: full,
-            id: child.attr("uuid").unwrap_or_default().to_owned(),
-            file_name: file_name.to_owned(),
-            op,
-            changes: Vec::new(),
-            before_element: (op == ObjectOp::Removed).then(|| child.clone()),
-            after_element: (op == ObjectOp::Added).then(|| child.clone()),
-            order_changed: false,
-            placeholder: false,
-            expanded: true,
-        });
+        expand_inline_children(&mut diff);
+        assert_eq!(
+            diff.objects
+                .iter()
+                .filter(|object| object.name == "DataProcessor.X.Command.Cmd")
+                .count(),
+            1
+        );
     }
 }

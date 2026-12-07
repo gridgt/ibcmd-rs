@@ -816,6 +816,7 @@ mod tests {
     fn texts_without_side_names_still_render() {
         let static_texts = Texts {
             language: Language::Russian,
+            platform_compatibility: None,
             configuration: "",
             object_changed: "",
             order_changed: "",
@@ -842,6 +843,8 @@ mod tests {
             external_connection_module: "",
             session_module: "",
             module: "",
+            schedule: "",
+            logo: "",
             form: "",
             additional_indexes: "",
             picture: "",

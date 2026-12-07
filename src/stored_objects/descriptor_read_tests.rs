@@ -1,8 +1,6 @@
 //! Version custody of the exact conversion used for a requested descriptor.
 use super::*;
-#[path = "../../tests/common/mcp_export_fixture.rs"]
-mod fixture;
-use fixture::{Case, Scenario};
+use crate::mcp::export_completeness_tests::fixture::{Case, Scenario};
 #[test]
 fn changed_versions_during_descriptor_conversion_refuse_then_retry_fresh() {
     if crate::test_process::isolated_engine_test(

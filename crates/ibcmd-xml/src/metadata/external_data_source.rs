@@ -81,6 +81,26 @@ pub fn decode_empty_external_data_source(
     profile: ProfileId,
     path: ObjectPath,
 ) -> Result<MetadataEnvelope, MetadataDecodeError> {
+    decode_external_data_source_impl(document, profile, path, false)
+}
+
+/// The same admission, but the object may carry `Cube`, `Table` and
+/// `Function` children: each of those is its own descriptor row, compiled by
+/// its own codec, so only the child list shape is checked here.
+pub fn decode_external_data_source(
+    document: &XmlDocument,
+    profile: ProfileId,
+    path: ObjectPath,
+) -> Result<MetadataEnvelope, MetadataDecodeError> {
+    decode_external_data_source_impl(document, profile, path, true)
+}
+
+fn decode_external_data_source_impl(
+    document: &XmlDocument,
+    profile: ProfileId,
+    path: ObjectPath,
+    allow_children: bool,
+) -> Result<MetadataEnvelope, MetadataDecodeError> {
     let uris = resolve_namespaces(document.root())?;
     let root = document.root();
     if !typed(root, "MetaDataObject", Some(MD_NAMESPACE), &uris) {
@@ -117,10 +137,34 @@ pub fn decode_empty_external_data_source(
     attributes(info, &[])?;
     attributes(props, &[])?;
     attributes(child_objects, &[])?;
-    if !elements(child_objects)?.is_empty() {
-        return Err(invalid(
-            "nonempty ExternalDataSource requires a child codec",
-        ));
+    let children = elements(child_objects)?;
+    if !children.is_empty() {
+        if !allow_children {
+            return Err(invalid(
+                "nonempty ExternalDataSource requires a child codec",
+            ));
+        }
+        // `Cube` and `Table` name a separate descriptor row; `Function` is an
+        // inline record. Their own properties are compiled and validated by
+        // the model, so the envelope admits the list by shape only.
+        for child in children {
+            if typed(child, "Cube", Some(MD_NAMESPACE), &uris)
+                || typed(child, "Table", Some(MD_NAMESPACE), &uris)
+            {
+                attributes(child, &[])?;
+                if scalar(child)?.is_empty() {
+                    return Err(invalid("ExternalDataSource child name is empty"));
+                }
+            } else if typed(child, "Function", Some(MD_NAMESPACE), &uris) {
+                attributes(child, &["uuid"])?;
+                let parts = elements(child)?;
+                if parts.len() != 1 || !typed(parts[0], "Properties", Some(MD_NAMESPACE), &uris) {
+                    return Err(invalid("unsupported ExternalDataSource Function fields"));
+                }
+            } else {
+                return Err(invalid("unsupported ExternalDataSource child object"));
+            }
+        }
     }
     let values = elements(props)?;
     if values.len() != 4 {

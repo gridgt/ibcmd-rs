@@ -915,7 +915,7 @@ fn properties_tuple(
         )?,
         // 18: the additional full-text search dictionaries (measured with a
         // filled root: the platform stores the Constant list in field 18).
-        reference_property(p, "AdditionalFullTextSearchDictionaries", context)?,
+        reference_property(p, "AdditionalFullTextSearchDictionaries", context, shape)?,
         enum_of(
             p,
             "ObjectAutonumerationMode",
@@ -944,7 +944,7 @@ fn properties_tuple(
         // 26
         compatibility_brace,
         // 27
-        reference_property(p, "Content", context)?,
+        reference_property(p, "Content", context, shape)?,
         // 28, 29
         flag_of(p, "UseManagedFormInOrdinaryApplication")?,
         flag_of(p, "UseOrdinaryFormInManagedApplication")?,
@@ -1051,7 +1051,7 @@ fn properties_tuple(
         // 51
         permission_flags(&legacy_permissions, &legacy_messages, shape),
         // 52
-        reference_property(p, "StandaloneConfigurationRestrictionRoles", context)?,
+        reference_property(p, "StandaloneConfigurationRestrictionRoles", context, shape)?,
         // 53
         functionality_table(&functionalities, shape, &messages),
         // 54 .. 58
@@ -1245,9 +1245,21 @@ fn roles_list(roles: &[String]) -> Brace {
 /// `{0,<n>,{"#",<design-time reference>,{1,<uuid>}}...}` for an arbitrary
 /// `Kind.Name` reference-list property (`Content`, the full-text dictionaries,
 /// the standalone restriction roles).
-fn reference_property(p: &Element, name: &str, context: &DescriptorContext) -> Result<Brace> {
+fn reference_property(
+    p: &Element,
+    name: &str,
+    context: &DescriptorContext,
+    shape: ConfigurationShape,
+) -> Result<Brace> {
     let Some(element) = p.child(name) else {
-        return Ok(brace_list![Brace::num(0)]);
+        // The 8.5 (V76) root stores an absent reference list as `{0,0}`, the
+        // older V68 root as the one-member `{0}`: both sides are measured by
+        // the compiled-root tests, which pin 61 and 77 tuple members.
+        return Ok(if shape == ConfigurationShape::V76 {
+            roles_list(&[])
+        } else {
+            brace_list![Brace::num(0)]
+        });
     };
     let mut refs = Vec::new();
     for item in element.children_named("Item") {

@@ -342,7 +342,76 @@ fn empty_value(language: Language) -> &'static str {
     }
 }
 
+/// The platform's own wording for "the compatibility is not restricted":
+/// the report prints it when the configuration's mode equals the comparing
+/// platform's release.
+fn not_used(language: Language) -> &'static str {
+    match language {
+        Language::Russian => "Не используется",
+        Language::English => "None",
+    }
+}
+
+/// `Version8_3_27` -> `80327`; `None` for the legacy small codes and other
+/// values, which the vocabulary table handles.
+fn packed_compatibility(value: &str) -> Option<u32> {
+    let rest = value.strip_prefix("Version")?;
+    let parts = rest
+        .split('_')
+        .map(str::parse::<u32>)
+        .collect::<Result<Vec<_>, _>>()
+        .ok()?;
+    let [major, minor, patch] = parts.as_slice() else {
+        return None;
+    };
+    Some(major * 10000 + minor * 100 + patch)
+}
+
+/// A compatibility property depends on the platform that runs the
+/// comparison: without one the report always prints the explicit version
+/// (`Версия 8.3.27`); with `--platform` the platform's own release prints as
+/// `Не используется` / `None` and every other version as `Версия X.Y.Z`.
+/// Measured on 8.5.1 (`Version8_5_1` -> `None`, `Version8_3_27` ->
+/// `Version 8.3.27`) and on 8.3.27 (`Version8_3_27` -> `Не используется`).
+fn compatibility_presentation(
+    tag: &str,
+    value: &str,
+    platform: Option<u32>,
+    language: Language,
+) -> Option<String> {
+    if !matches!(
+        tag,
+        "CompatibilityMode" | "ConfigurationExtensionCompatibilityMode"
+    ) {
+        return None;
+    }
+    let packed = packed_compatibility(value)?;
+    if platform == Some(packed) {
+        return Some(not_used(language).to_owned());
+    }
+    let [major, minor, patch] = [packed / 10000, (packed / 100) % 100, packed % 100];
+    Some(match language {
+        Language::Russian => format!("Версия {major}.{minor}.{patch}"),
+        Language::English => format!("Version {major}.{minor}.{patch}"),
+    })
+}
+
 pub fn render(raw: &str, owner: &str, tag: &str, language: Language) -> Presentation {
+    render_for_platform(raw, owner, tag, language, None)
+}
+
+/// [`render`] for the platform that runs the comparison, packed as the rows
+/// store it (`80327`, `80501`); `None` prints every compatibility explicitly.
+pub fn render_for_platform(
+    raw: &str,
+    owner: &str,
+    tag: &str,
+    language: Language,
+    platform: Option<u32>,
+) -> Presentation {
+    if let Some(text) = compatibility_presentation(tag, raw.trim(), platform, language) {
+        return Presentation::new(Form::Bare, text);
+    }
     // A standard attribute's own properties share the forms of an ordinary
     // attribute; the report's own vocabulary keeps their names separately.
     let owner = if owner == "StandardAttribute" {
@@ -658,6 +727,39 @@ mod tests {
                 Language::Russian,
             ),
             Presentation::new(Form::Nothing, "")
+        );
+    }
+
+    #[test]
+    fn compatibility_wording_follows_the_platform() {
+        let russian = |value: &str, platform| {
+            render_for_platform(
+                value,
+                "Configuration",
+                "CompatibilityMode",
+                Language::Russian,
+                platform,
+            )
+            .text
+        };
+        // Without `--platform` the version is always explicit.
+        assert_eq!(russian("Version8_5_1", None), "Версия 8.5.1");
+        assert_eq!(russian("Version8_3_27", None), "Версия 8.3.27");
+        // 8.5.1: its own mode is "not used", an older mode keeps its number.
+        assert_eq!(russian("Version8_5_1", Some(80501)), "Не используется");
+        assert_eq!(russian("Version8_3_27", Some(80501)), "Версия 8.3.27");
+        // 8.3.27: its own mode is "not used" there.
+        assert_eq!(russian("Version8_3_27", Some(80327)), "Не используется");
+        assert_eq!(
+            render_for_platform(
+                "Version8_5_1",
+                "Configuration",
+                "CompatibilityMode",
+                Language::English,
+                Some(80501),
+            )
+            .text,
+            "None"
         );
     }
 }

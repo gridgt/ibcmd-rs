@@ -128,6 +128,7 @@ pub const ROOT_COLLECTIONS: &[(&str, &str)] = &[
 pub const NESTED_COLLECTIONS: &[(&str, &str)] = &[
     ("Forms", "Form"),
     ("Templates", "Template"),
+    ("Commands", "Command"),
     ("Recalculations", "Recalculation"),
     ("PaletteColors", "PaletteColor"),
     // ExternalDataSource children; their owner chain is EDS -> Cube -> DimensionTable.

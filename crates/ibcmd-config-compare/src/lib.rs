@@ -6,8 +6,11 @@
 
 pub mod bodies;
 pub mod body_text;
+pub mod build;
 pub mod hierarchy;
 pub mod labels;
+pub mod order;
+pub mod render;
 pub mod report;
 pub mod rights;
 pub mod text;
@@ -21,7 +24,10 @@ pub use report::{
     Inline, ObjectNode, Property, PropertyNode, Report, Status, add_mapping_reference_changes,
     attach_body_property, build_report, content_group, sort_configuration_properties,
 };
-pub use rights::{RightsText, configuration_right_label, rights_text};
+pub use rights::{
+    RightsText, configuration_right_label, object_right_label, object_right_order, rights_folder,
+    rights_text,
+};
 pub use text::{
     ENGLISH_MAIN_VS_FILE_TEXTS, ENGLISH_TEXTS, MAIN_VS_FILE_TEXTS, RUSSIAN_TEXTS, Texts,
     render_text,
@@ -30,11 +36,11 @@ pub use values::Language;
 
 use ibcmd_apply_check::apply_check::ConfigurationObjects;
 
-/// Whether metadata kind names are printed in English. The platform names a
-/// kind in the report language when the first configuration has a language
-/// object for it, else in the configuration's default language, else by the
-/// internal name.
-pub fn kinds_are_english(objects: &ConfigurationObjects, report: &str) -> bool {
+/// Whether metadata kind names are printed in English. The platform follows
+/// the configuration's default language, not the report language: a Russian
+/// report of an English-default configuration still names kinds in English
+/// (`Language.English`), measured on the all-kinds matrix.
+pub fn kinds_are_english(objects: &ConfigurationObjects, _report: &str) -> bool {
     let mut languages = Vec::<(String, String)>::new();
     let mut default = None::<String>;
     for object in objects.objects.values() {
@@ -62,17 +68,23 @@ pub fn kinds_are_english(objects: &ConfigurationObjects, report: &str) -> bool {
             _ => {}
         }
     }
-    let code = if languages.iter().any(|(_, code)| code == report) {
-        report.to_owned()
-    } else if let Some(default) = &default {
-        languages
-            .iter()
-            .find(|(name, _)| name == default)
-            .map(|(_, code)| code.clone())
-            .unwrap_or_else(|| "en".to_owned())
-    } else {
-        "en".to_owned()
-    };
+    let code = default
+        .as_ref()
+        .and_then(|default| {
+            // `DefaultLanguage` holds a reference (`Language.Русский`), and
+            // a hand-written tree may hold the bare name or code.
+            let wanted = default.rsplit('.').next().unwrap_or(default);
+            languages
+                .iter()
+                .find(|(name, _)| name == wanted || name == default)
+                .map(|(_, code)| code.clone())
+                .or_else(|| {
+                    let lowered = wanted.to_ascii_lowercase();
+                    (lowered.len() == 2 && lowered.chars().all(|c| c.is_ascii_alphabetic()))
+                        .then_some(lowered)
+                })
+        })
+        .unwrap_or_else(|| "en".to_owned());
     code != "ru"
 }
 

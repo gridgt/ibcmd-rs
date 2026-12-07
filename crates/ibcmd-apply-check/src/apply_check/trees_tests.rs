@@ -292,6 +292,10 @@ fn names_follow_the_folders() {
     assert_eq!(full_name("Catalogs/X.xml"), "Catalog.X");
     assert_eq!(full_name("Catalogs/X/Forms/F.xml"), "Catalog.X.Form.F");
     assert_eq!(
+        full_name("Catalogs/X/Commands/Open.xml"),
+        "Catalog.X.Command.Open"
+    );
+    assert_eq!(
         full_name("Subsystems/A/Subsystems/B.xml"),
         "Subsystem.A.Subsystem.B"
     );

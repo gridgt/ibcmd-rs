@@ -1,10 +1,10 @@
 //! ExternalDataSource child descriptor facts (`Cube`, `Table`, `DimensionTable`).
 //!
 //! The native CF layout below was measured on two independent corpora:
-//! the target matrix configuration and the stepwise
-//! `TEST123/_ВнешнийИсточникДанных` configurations. The XML order is the
-//! platform's Designer order. Keep this table declarative: object identities
-//! and property values come from the stored row.
+//! the target matrix configuration and a stepwise external-data-source
+//! corpus. The XML order is the platform's Designer order. Keep this table
+//! declarative: object identities and property values come from the stored
+//! row.
 
 pub const CUBE_KIND: &str = "Cube";
 pub const CUBE_COLLECTION: &str = "Cubes";
@@ -371,6 +371,21 @@ pub fn unmodeled_defaults(kind: &str) -> &'static [UnmodeledDefault] {
 }
 
 pub const ROW_COLLECTION_COUNT_SLOT: usize = 2;
+/// The platform's display order of an external data source's children: its
+/// tables, then its cubes, then the inline functions. A cube lists its
+/// dimension tables ahead of its own dimensions and resources, so the same
+/// table ranks a cube's children.
+pub const ROOT_CHILD_ORDER: &[&str] = &[TABLE_KIND, CUBE_KIND, DIMENSION_TABLE_KIND];
+
+/// Where a child kind prints: its place in [`ROOT_CHILD_ORDER`], or after
+/// everything when the list does not name it.
+#[must_use]
+pub fn root_child_rank(kind: &str) -> usize {
+    ROOT_CHILD_ORDER
+        .iter()
+        .position(|candidate| *candidate == kind)
+        .unwrap_or(ROOT_CHILD_ORDER.len())
+}
 pub const ROW_COLLECTIONS_START: usize = 3;
 pub const COLLECTION_COUNT_SLOT: usize = 1;
 pub const COLLECTION_ITEMS_START: usize = 2;
@@ -415,4 +430,18 @@ pub fn collection_is_rendered(kind: &str, id: &str) -> Option<bool> {
     collections
         .iter()
         .find_map(|(known, rendered)| (*known == id).then_some(*rendered))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_table_prints_before_a_cube_and_a_dimension_table_after_it() {
+        assert_eq!(root_child_rank(TABLE_KIND), 0);
+        assert_eq!(root_child_rank(CUBE_KIND), 1);
+        assert_eq!(root_child_rank(DIMENSION_TABLE_KIND), 2);
+        assert_eq!(root_child_rank("Function"), ROOT_CHILD_ORDER.len());
+        assert_eq!(root_child_rank("Unknown"), ROOT_CHILD_ORDER.len());
+    }
 }

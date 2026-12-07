@@ -1024,13 +1024,21 @@ pub(super) fn source_asset_paths_with_indexes(
     // An EDS child's assets hang off `ExternalDataSources/<root>/...`, which
     // its own folder does not name.
     let eds_dirs = super::eds_export::owner_dirs(metadata_texts);
+    // The configuration declares the uuid its own assets are stored under
+    // (`<xr:ContainedObject>` of the module-group class). A configuration
+    // with no modules at all -- only a logo, say -- has no module suffix to
+    // recognise it by, so the declaration is the reliable marker.
+    let declared_configuration_group = metadata_texts
+        .iter()
+        .find_map(|row| super::refs::configuration_module_group(&row.text, &row.file_name));
 
     let mut paths = BTreeMap::new();
     for (metadata_id, suffixes) in suffixes_by_id {
         if file_names.contains(metadata_id) {
             continue;
         }
-        let is_configuration_group = is_configuration_module_group(metadata_id, &suffixes);
+        let is_configuration_group = is_configuration_module_group(metadata_id, &suffixes)
+            || declared_configuration_group.as_deref() == Some(metadata_id);
         for route in ibcmd_compiler_families::compiler::families::assets::SourceAssetRegistry
             .configuration_routes()
         {

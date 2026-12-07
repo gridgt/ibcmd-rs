@@ -1561,3 +1561,10 @@ mod eds_guard_additional {
         );
     }
 }
+
+/// The platform's display order of an EDS child kind: forwarded from the
+/// schema so the apply-check does not take a direct schema dependency.
+#[doc(hidden)]
+pub fn root_child_rank(kind: &str) -> usize {
+    schema::root_child_rank(kind)
+}

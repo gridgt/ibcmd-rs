@@ -65,9 +65,10 @@ const ROOT_KINDS: [(&str, &str); 48] = [
 ];
 
 /// `(kind, folder)` of the remaining nested kinds.
-const NESTED_KINDS: [(&str, &str); 7] = [
+const NESTED_KINDS: [(&str, &str); 8] = [
     ("Form", "Forms"),
     ("Template", "Templates"),
+    ("Command", "Commands"),
     ("Recalculation", "Recalculations"),
     ("PaletteColor", "PaletteColors"),
     ("Cube", "Cubes"),
@@ -134,7 +135,7 @@ fn the_table_is_exactly_the_two_it_replaced() {
         .iter()
         .map(|&(kind, folder)| (folder, kind))
         .collect();
-    assert_eq!(NESTED_COLLECTIONS.len(), 7);
+    assert_eq!(NESTED_COLLECTIONS.len(), 8);
     assert_eq!(nested, expected_nested);
     // One folder per kind and one kind per folder, root and nested together.
     let all: Vec<_> = ROOT_COLLECTIONS.iter().chain(NESTED_COLLECTIONS).collect();

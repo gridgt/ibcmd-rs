@@ -1682,4 +1682,4 @@ mod import_boundary_tests {
 
 #[cfg(test)]
 #[path = "mcp_export_tests.rs"]
-mod export_completeness_tests;
+pub(crate) mod export_completeness_tests;

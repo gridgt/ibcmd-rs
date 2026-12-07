@@ -77,6 +77,16 @@ const CHART_FIRST: &str = "ut-chart-policy/explicit-english-zero-series/source.c
 const CHART_SECOND: &str = "external/default_style/input.cf";
 const RIGHTS_FIRST: &str = "external/role_rights/new_false_emt_true/input.cf";
 const RIGHTS_SECOND: &str = "external/role_rights/new_true_emt_false/input.cf";
+// A role with object rights on a catalog: the platform prints the
+// `Объекты` / kind folder / name / `Права` tree that the configuration's own
+// rights do not exercise.
+const OBJECT_RIGHTS_FIRST: &str = "external/role_object_rights/on/input.cf";
+const OBJECT_RIGHTS_SECOND: &str = "external/role_object_rights/off/input.cf";
+// The configuration's own `Ext/Logo.xml` and a scheduled job's
+// `Ext/Schedule.xml`: bodies the platform prints as changed headers only
+// (`Логотип - Изменено`, `Расписание - Изменено`), measured over this pair.
+const LOGO_FIRST: &str = "external/logo_schedule/off/input.cf";
+const LOGO_SECOND: &str = "external/logo_schedule/on/input.cf";
 const GROUP_FIRST: &str = "external/group_behavior/Version8_3_19/input.cf";
 const GROUP_SECOND: &str = "external/group_behavior/Version8_3_20/input.cf";
 const SEARCH_FIRST: &str = "external/search_form/input.cf";
@@ -111,6 +121,8 @@ const CASES: &[Case] = &[
     case("rights", RIGHTS_FIRST, RIGHTS_SECOND, "Full", "ByObjectIDs", "en", "b921367738772d18d4d1ae5b8ad0f890d9c6dcc0c247c1a087bf58102da0f308"),
     case("rights", RIGHTS_FIRST, RIGHTS_SECOND, "Brief", "ByObjectName", "ru", "fd9be97d735f2b0af915336c87eee1ee46c54d6c7fd5e88b63fb369522bb5bf5"),
     case("rights", RIGHTS_FIRST, RIGHTS_SECOND, "Brief", "ByObjectName", "en", "9649ab5f90c6e142a2b875a74361449dbc3204831c81915e299c40b590d89747"),
+ case("object_rights", OBJECT_RIGHTS_FIRST, OBJECT_RIGHTS_SECOND, "Full", "ByObjectName", "ru", "11ebe4c02582db655d9d6cc1740db4578d8b480e2ef967c63454da9eee4ecd54"),
+ case("object_rights", OBJECT_RIGHTS_FIRST, OBJECT_RIGHTS_SECOND, "Full", "ByObjectName", "en", "56574d592639cb7ba82e881f91340f59cb6fcc31ce4203bf0d931291799d62ed"),
     case("rights", RIGHTS_FIRST, RIGHTS_SECOND, "Brief", "ByObjectIDs", "ru", "fd9be97d735f2b0af915336c87eee1ee46c54d6c7fd5e88b63fb369522bb5bf5"),
     case("rights", RIGHTS_FIRST, RIGHTS_SECOND, "Brief", "ByObjectIDs", "en", "9649ab5f90c6e142a2b875a74361449dbc3204831c81915e299c40b590d89747"),
 
@@ -123,6 +135,17 @@ const CASES: &[Case] = &[
     case("group", GROUP_FIRST, GROUP_SECOND, "Brief", "ByObjectName", "en", "b4c52775729ebdbd9f8d5ba83dd5aa2cf72e131ef93c67e093d43bd71d916ab2"),
     case("group", GROUP_FIRST, GROUP_SECOND, "Brief", "ByObjectIDs", "ru", "cab16ce76c2706a4a813e549ae5bab44b8adf50d171b7cc9f8af2b73eccd7779"),
     case("group", GROUP_FIRST, GROUP_SECOND, "Brief", "ByObjectIDs", "en", "b4c52775729ebdbd9f8d5ba83dd5aa2cf72e131ef93c67e093d43bd71d916ab2"),
+
+    // logo_schedule: the configuration's logo and a scheduled job's schedule
+    // print as changed headers only, in `Full` and `Brief` alike.
+    case("logo_schedule", LOGO_FIRST, LOGO_SECOND, "Full", "ByObjectName", "ru", "764aea83bb5dcfc3c9a9f12018db612dd302ef646f455409e9cc93dc79a8bc4d"),
+    case("logo_schedule", LOGO_FIRST, LOGO_SECOND, "Full", "ByObjectName", "en", "86d97da8d9b75c953b9a9a7298247dcd723e209a67153c083382ea9db1746b06"),
+    case("logo_schedule", LOGO_FIRST, LOGO_SECOND, "Full", "ByObjectIDs", "ru", "764aea83bb5dcfc3c9a9f12018db612dd302ef646f455409e9cc93dc79a8bc4d"),
+    case("logo_schedule", LOGO_FIRST, LOGO_SECOND, "Full", "ByObjectIDs", "en", "86d97da8d9b75c953b9a9a7298247dcd723e209a67153c083382ea9db1746b06"),
+    case("logo_schedule", LOGO_FIRST, LOGO_SECOND, "Brief", "ByObjectName", "ru", "764aea83bb5dcfc3c9a9f12018db612dd302ef646f455409e9cc93dc79a8bc4d"),
+    case("logo_schedule", LOGO_FIRST, LOGO_SECOND, "Brief", "ByObjectName", "en", "86d97da8d9b75c953b9a9a7298247dcd723e209a67153c083382ea9db1746b06"),
+    case("logo_schedule", LOGO_FIRST, LOGO_SECOND, "Brief", "ByObjectIDs", "ru", "764aea83bb5dcfc3c9a9f12018db612dd302ef646f455409e9cc93dc79a8bc4d"),
+    case("logo_schedule", LOGO_FIRST, LOGO_SECOND, "Brief", "ByObjectIDs", "en", "86d97da8d9b75c953b9a9a7298247dcd723e209a67153c083382ea9db1746b06"),
 
     // search_home: a root reference and a root body.
     case("search_home", SEARCH_FIRST, SEARCH_SECOND, "Full", "ByObjectName", "ru", "085a9b64c772cd45f593dbc6033ad83a86d23b25462f10dc65d000b5e71735f2"),
@@ -227,10 +250,80 @@ fn the_pair_reports_keep_their_bytes() {
                 Err(error) => format!("the actual report could not be kept: {error}"),
             }
         ));
+        if let Some(reference) = reference_path(case) {
+            failures.push(diagnose(&reference, &bytes));
+        }
     }
     assert!(
         failures.is_empty(),
         "the report bytes changed:\n{}",
         failures.join("\n")
     );
+}
+
+/// The platform's own report, when the developer points
+/// `IBCMD_FIXTURE_REPORTS` at the directory it was written to. A hash alone
+/// does not say which line moved, so a mismatch is summarised against it.
+fn reference_path(case: &Case) -> Option<PathBuf> {
+    let dir = std::env::var_os("IBCMD_FIXTURE_REPORTS")?;
+    let mapping = if case.mapping == "ByObjectIDs" {
+        "-byids"
+    } else {
+        ""
+    };
+    Some(Path::new(&dir).join(format!(
+        "{}-{}-{}{}.txt",
+        case.name,
+        case.report.to_lowercase(),
+        case.language,
+        mapping
+    )))
+}
+
+/// A compact `same / differ / only-ours / only-reference` summary with the
+/// first differing line, like the export audit's per-kind report.
+fn diagnose(reference: &Path, actual: &[u8]) -> String {
+    let Ok(bytes) = fs::read(reference) else {
+        return format!("  no reference report at {}", reference.display());
+    };
+    let text = |bytes: &[u8]| {
+        let body = bytes.strip_prefix(&[0xFF, 0xFE]).unwrap_or(bytes);
+        if body.len() % 2 == 0 && body.iter().skip(1).step_by(2).any(|byte| *byte == 0) {
+            let units = body
+                .chunks_exact(2)
+                .map(|pair| u16::from_le_bytes([pair[0], pair[1]]))
+                .collect::<Vec<_>>();
+            String::from_utf16_lossy(&units)
+        } else {
+            String::from_utf8_lossy(body).into_owned()
+        }
+    };
+    let expected = text(&bytes);
+    let got = text(actual);
+    let expected_lines = expected.split("\r\n").collect::<Vec<_>>();
+    let got_lines = got.split("\r\n").collect::<Vec<_>>();
+    let shared = expected_lines
+        .iter()
+        .filter(|line| got_lines.contains(line))
+        .count();
+    let mut first = None;
+    for (index, (left, right)) in expected_lines.iter().zip(&got_lines).enumerate() {
+        if left != right {
+            first = Some((index, left, right));
+            break;
+        }
+    }
+    let mut summary = format!(
+        "  summary: reference {} lines, ours {} lines, {} shared",
+        expected_lines.len(),
+        got_lines.len(),
+        shared
+    );
+    if let Some((index, left, right)) = first {
+        summary.push_str(&format!(
+            "\n  first difference at line {}:\n    reference: {left}\n    ours:      {right}",
+            index + 1
+        ));
+    }
+    summary
 }

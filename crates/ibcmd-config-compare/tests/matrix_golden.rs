@@ -5,7 +5,7 @@
 //! ```
 
 use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use ibcmd_apply_check::apply_check::diff_trees;
 use ibcmd_config_compare::text::ReportType;

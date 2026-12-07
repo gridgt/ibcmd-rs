@@ -80,9 +80,15 @@ pub(crate) fn attribute_body_with_type_pattern(
     inherited_type_pattern: Option<&Brace>,
 ) -> Result<Brace> {
     let fill_value = match properties.child("FillValue") {
-        // Owners without a fill value (constants) store the empty string.
+        // Owners without a fill value (constants) store the empty string, and
+        // so does an empty `<FillValue/>`: only `xsi:nil` writes `{"U"}`.
         None => empty_string_value(),
-        Some(value) => typed_value(Some(value), context)?,
+        Some(value)
+            if value.attrs.is_empty() && value.children.is_empty() && value.text.is_empty() =>
+        {
+            empty_string_value()
+        }
+        Some(value) => typed_value_or_empty(Some(value), context)?,
     };
     Ok(brace_list![
         Brace::num(27),
@@ -96,8 +102,8 @@ pub(crate) fn attribute_body_with_type_pattern(
         bool_prop(properties, "MarkNegatives")?,
         string_prop(properties, "Mask"),
         bool_prop(properties, "MultiLine")?,
-        typed_value(properties.child("MinValue"), context)?,
-        typed_value(properties.child("MaxValue"), context)?,
+        typed_value_or_empty(properties.child("MinValue"), context)?,
+        typed_value_or_empty(properties.child("MaxValue"), context)?,
         choice_folders_and_items(properties.child_text("ChoiceFoldersAndItems"))?,
         Brace::uuid(&form_uuid(
             properties.child_text("ChoiceForm").unwrap_or_default(),
@@ -115,6 +121,21 @@ pub(crate) fn attribute_body_with_type_pattern(
         create_on_input(properties.child_text("CreateOnInput"))?,
         choice_history_on_input(properties.child_text("ChoiceHistoryOnInput"))?,
     ])
+}
+
+/// An empty typed-value element (`<FillValue/>`, `<MinValue/>`) stores the
+/// empty string; only `xsi:nil` writes the undefined value.
+fn typed_value_or_empty(value: Option<&Element>, context: &DescriptorContext) -> Result<Brace> {
+    match value {
+        Some(element)
+            if element.attrs.is_empty()
+                && element.children.is_empty()
+                && element.text.is_empty() =>
+        {
+            Ok(empty_string_value())
+        }
+        other => typed_value(other, context),
+    }
 }
 
 /// A `true`/`false` property as `1`/`0`; absent is `0`.

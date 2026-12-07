@@ -6,7 +6,7 @@ use std::fmt::Write;
 use crate::report::{Inline, ObjectNode, PropertyNode, Report, Status};
 use crate::values::{self, Form, Language};
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ReportType {
     Brief,
     Full,
@@ -14,9 +14,14 @@ pub enum ReportType {
 
 /// The report's sentences and side names. Another language — or another pair
 /// of configuration types — is another value.
+#[derive(Clone, Copy)]
 pub struct Texts {
     /// The vocabulary language of property names and enum presentations.
     pub language: Language,
+    /// The platform release the report's compatibility wording follows,
+    /// packed as the rows store it (`80327`, `80501`): a compatibility
+    /// equal to it prints as `Не используется` / `None`.
+    pub platform_compatibility: Option<u32>,
     pub configuration: &'static str,
     pub object_changed: &'static str,
     pub order_changed: &'static str,
@@ -47,6 +52,10 @@ pub struct Texts {
     pub external_connection_module: &'static str,
     pub session_module: &'static str,
     pub module: &'static str,
+    /// A scheduled job's schedule body.
+    pub schedule: &'static str,
+    /// The configuration's logo body.
+    pub logo: &'static str,
     /// The `Form` kind, used by `Brief` where a form's body is named after
     /// the form rather than its module role.
     pub form: &'static str,
@@ -91,6 +100,8 @@ impl Texts {
             "ExternalConnectionModule" => self.external_connection_module,
             "SessionModule" => self.session_module,
             "Module" => self.module,
+            "Schedule" => self.schedule,
+            "Logo" => self.logo,
             "AdditionalIndexes" => self.additional_indexes,
             "Picture" => self.picture,
             "Help" => self.help_topic,
@@ -108,6 +119,7 @@ impl Texts {
 }
 
 pub static RUSSIAN_TEXTS: Texts = Texts {
+    platform_compatibility: None,
     configuration: "Конфигурация",
     language: Language::Russian,
     object_changed: "Объект изменен",
@@ -135,6 +147,8 @@ pub static RUSSIAN_TEXTS: Texts = Texts {
     external_connection_module: "Модуль внешнего соединения",
     session_module: "Модуль сеанса",
     module: "Модуль",
+    schedule: "Расписание",
+    logo: "Логотип",
     form: "Форма",
     additional_indexes: "Дополнительные индексы",
     picture: "Картинка",
@@ -164,6 +178,7 @@ pub static RUSSIAN_TEXTS: Texts = Texts {
 
 /// The platform's names when the main configuration is compared with a file.
 pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
+    platform_compatibility: None,
     configuration: "Конфигурация",
     language: Language::Russian,
     object_changed: "Объект изменен",
@@ -191,6 +206,8 @@ pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
     external_connection_module: "Модуль внешнего соединения",
     session_module: "Модуль сеанса",
     module: "Модуль",
+    schedule: "Расписание",
+    logo: "Логотип",
     form: "Форма",
     additional_indexes: "Дополнительные индексы",
     picture: "Картинка",
@@ -220,6 +237,7 @@ pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
 
 /// The platform's English texts when two configurations are compared.
 pub static ENGLISH_TEXTS: Texts = Texts {
+    platform_compatibility: None,
     configuration: "Configuration",
     language: Language::English,
     object_changed: "Object changed",
@@ -247,6 +265,8 @@ pub static ENGLISH_TEXTS: Texts = Texts {
     external_connection_module: "External connection module",
     session_module: "Session module",
     module: "Module",
+    schedule: "Schedule",
+    logo: "Logo",
     form: "Form",
     additional_indexes: "Additional indexes",
     picture: "Picture",
@@ -277,6 +297,7 @@ pub static ENGLISH_TEXTS: Texts = Texts {
 /// The platform's English names when the main configuration is compared with
 /// a file.
 pub static ENGLISH_MAIN_VS_FILE_TEXTS: Texts = Texts {
+    platform_compatibility: None,
     configuration: "Configuration",
     language: Language::English,
     object_changed: "Object changed",
@@ -304,6 +325,8 @@ pub static ENGLISH_MAIN_VS_FILE_TEXTS: Texts = Texts {
     external_connection_module: "External connection module",
     session_module: "Session module",
     module: "Module",
+    schedule: "Schedule",
+    logo: "Logo",
     form: "Form",
     additional_indexes: "Additional indexes",
     picture: "Picture",
@@ -364,15 +387,21 @@ fn value_line(
     // rule as an empty value: a string is `""`, a reference is
     // `Пустое значение`, a list is blank.
     if localized && value.unwrap_or("").is_empty() {
-        let blank = (property == "Format" && owner == "Attribute")
-            || (owner == "Attribute" && matches!(property, "EditFormat" | "ToolTip"));
+        let blank = owner == "Attribute"
+            && (property == "Format" || matches!(property, "EditFormat" | "ToolTip"));
         return if blank {
             String::new()
         } else {
             format!("{}: ", texts.value)
         };
     }
-    let found = values::render(value.unwrap_or(""), owner, property, texts.language);
+    let found = values::render_for_platform(
+        value.unwrap_or(""),
+        owner,
+        property,
+        texts.language,
+        texts.platform_compatibility,
+    );
     match found.form {
         Form::Bare | Form::Localized => found.text,
         Form::LocalizedPrefixed => format!("{}: {}", texts.value, found.text),

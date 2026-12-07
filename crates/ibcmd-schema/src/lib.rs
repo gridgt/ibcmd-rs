@@ -8,6 +8,7 @@
 
 pub mod characteristics;
 pub mod common_resource;
+pub mod comparison_defaults;
 pub mod configuration_mobile;
 pub mod configuration_rights;
 pub mod configuration_root;
@@ -22,6 +23,7 @@ pub mod external_data_source_children;
 pub mod external_named;
 pub mod form_source_defaults;
 pub mod interface;
+pub mod register_records;
 pub mod role_rights;
 pub mod spreadsheet_value_list;
 

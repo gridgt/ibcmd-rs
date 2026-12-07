@@ -32,6 +32,7 @@
 //! such an object is what the stronger test may confirm or withdraw. The
 //! generator of those entries is not part of this module.
 
+pub mod bodies;
 mod check;
 pub mod cli;
 mod dbtree;
@@ -50,6 +51,8 @@ mod trees;
 mod upgrade;
 
 #[cfg(test)]
+mod bodies_tests;
+#[cfg(test)]
 mod corpus_tests;
 #[cfg(test)]
 mod record_format_tests;
@@ -60,6 +63,7 @@ mod s1h_corpus_tests;
 
 pub use check::{Inputs, RowProvider, check};
 pub use dbtree::check_tree_against_db;
+pub use ibcmd_metadata_model::metadata_model::body_views;
 pub use ibcmd_metadata_model::metadata_model::objects::child_kinds;
 pub use ibcmd_metadata_model::metadata_model::xml::Element;
 pub use model::{Note, ObjectChange, ObjectOp, Reason, ReasonClass, Stats, Verdict};
@@ -67,7 +71,6 @@ pub use rule_id::RuleId;
 pub use sql::{check_staged, staged_row_count};
 pub use tree_diff::{Change, ChangeOp, Seg};
 pub use trees::{
-    CommandModule, ConfigurationObjects, MappingRule, ObjectDiff, TreeDiff, TreeObject,
-    check_trees, diff_objects, diff_objects_by, diff_trees, read_tree_objects,
-    read_tree_objects_with,
+    ConfigurationObjects, MappingRule, ObjectDiff, TreeDiff, TreeObject, check_trees, diff_objects,
+    diff_objects_by, diff_trees, read_tree_objects, read_tree_objects_with,
 };

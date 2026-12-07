@@ -1,7 +1,7 @@
 //! The exact MCP export-arm helper, without changing transport/custody guards.
 use super::*;
 #[path = "../tests/common/mcp_export_fixture.rs"]
-mod fixture;
+pub(crate) mod fixture;
 use fixture::{Case, Scenario};
 fn config(c: &Case) -> stored_objects::StoredConfiguration {
     let mut reader = ibcmd_filedb::FileDb::open(&c.database).unwrap();

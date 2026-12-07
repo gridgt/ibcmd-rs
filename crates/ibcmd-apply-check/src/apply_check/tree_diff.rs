@@ -469,12 +469,12 @@ mod tests {
             vec!["ChildObjects/Module[B]: removed"]
         );
 
-        // Reordered values are one change; equal values are told apart by number.
+        // Plain values form an unordered list, like `RegisterRecords`: the
+        // platform reports an added or removed value, not a reordering of
+        // them. Objects and named children (`ChildObjects/Attribute`) keep
+        // their order check, covered by the test above.
         let swapped = "<X><ChildObjects><Module>A</Module><Module>C</Module><Module>B</Module><Module>D</Module></ChildObjects></X>";
-        assert_eq!(
-            changes(longer, swapped),
-            vec!["ChildObjects/Module: reordered"]
-        );
+        assert!(changes(longer, swapped).is_empty());
         let twice = "<X><P><V>A</V><V>A</V></P></X>";
         let once = "<X><P><V>A</V></P></X>";
         assert_eq!(changes(twice, once), vec!["P/V[A]: removed"]);

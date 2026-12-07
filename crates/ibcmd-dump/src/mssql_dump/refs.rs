@@ -4876,6 +4876,22 @@ pub(super) fn is_configuration_root_row(text: &str, uuid: &str) -> bool {
     parse_configuration_root_layout(text, uuid).is_some()
 }
 
+/// The uuid a configuration stores its own assets under, taken from the
+/// module-group `<ContainedObject>` of its root row: the configuration may
+/// have no modules at all (only a logo, say), so no suffix marks the group.
+pub(super) fn configuration_module_group(text: &str, uuid: &str) -> Option<String> {
+    let layout = parse_configuration_root_layout(text, uuid)?;
+    layout
+        .contained_objects
+        .into_iter()
+        .find(|contained| {
+            contained.class_id.eq_ignore_ascii_case(
+                ibcmd_metadata_model::metadata_model::root::MODULE_GROUP_CLASS_ID,
+            )
+        })
+        .map(|contained| contained.object_id.to_ascii_lowercase())
+}
+
 fn parse_configuration_root_layout(text: &str, uuid: &str) -> Option<ConfigurationRootLayout> {
     let envelope = parse_configuration_root_envelope(text)?;
     // Both evidenced footer variants carry the identical

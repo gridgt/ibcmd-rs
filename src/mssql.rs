@@ -2730,6 +2730,17 @@ fn configuration_asset_bootstrap_rows(
         source_root,
         properties,
         object_path,
+        infer_configuration_ext_body_path(xml_path, "Logo.xml"),
+        "1",
+        "configuration_picture_body",
+        BootstrapGeneration::CanGenerateWithoutBaseBlob,
+        false,
+        "configuration picture body creates a new ExtPicture wrapper from source bytes without reading the active Config row",
+    ));
+    rows.extend(optional_body_bootstrap_row(
+        source_root,
+        properties,
+        object_path,
         infer_configuration_ext_body_path(xml_path, "ParentConfigurations.bin"),
         "4",
         "configuration_binary_body",

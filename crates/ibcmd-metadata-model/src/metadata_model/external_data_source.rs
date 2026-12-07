@@ -8,8 +8,9 @@ use ibcmd_core::artifact::ProfileId;
 use ibcmd_core::diagnostic::ObjectPath;
 use ibcmd_core::identity::ObjectUuid;
 use ibcmd_schema::external_data_source as schema;
-use ibcmd_xml::{XmlReader, decode_empty_external_data_source, metadata::MetadataEnvelope};
+use ibcmd_xml::{XmlReader, decode_external_data_source, metadata::MetadataEnvelope};
 
+use super::attribute::attribute_body;
 use super::brace::{Brace, NIL_UUID, parse_row};
 use super::common::Header;
 use super::export::values::{attribute_header, header, header_elements, type_element};
@@ -35,7 +36,7 @@ struct Record {
 /// Exact original source admission precedes the legacy local-name DOM.
 pub(crate) fn validate_source(xml: &[u8], version: &str) -> Result<MetadataEnvelope> {
     let document = XmlReader::from_slice(xml)?;
-    Ok(decode_empty_external_data_source(
+    Ok(decode_external_data_source(
         &document,
         ProfileId::parse(&format!("xml-{version}"))?,
         ObjectPath::root(),
@@ -54,14 +55,32 @@ pub(crate) fn compile(object: &ObjectXml<'_>, context: &DescriptorContext) -> Re
     // Decoded host-owned DOMs have the established writer's own bindings.
     // Original source compilation instead retains its admitted envelope and
     // calls compile_admitted directly, without losing inherited namespaces.
-    let bytes = write_document(object.element, &context.version);
+    // The canonical admission reads the object itself; its children are
+    // separate descriptor rows and inline records the model compiles, so a
+    // childless copy is admitted and the original element keeps them.
+    let has_children = object
+        .child_objects()
+        .is_some_and(|children| !children.children.is_empty());
+    let bytes = if has_children {
+        let mut element = object.element.clone();
+        if let Some(children) = element
+            .children
+            .iter_mut()
+            .find(|child| child.name == "ChildObjects")
+        {
+            children.children.clear();
+        }
+        write_document(&element, &context.version)
+    } else {
+        write_document(object.element, &context.version)
+    };
     let document = XmlReader::from_slice(bytes.as_bytes())?;
-    let canonical = decode_empty_external_data_source(
+    let canonical = decode_external_data_source(
         &document,
         ProfileId::parse(&format!("xml-{}", context.version))?,
         ObjectPath::root(),
     )?;
-    compile_admitted(object, &canonical)
+    compile_admitted(object, &canonical, context)
 }
 
 /// Encode the same canonical envelope admitted from the original source.
@@ -69,6 +88,7 @@ pub(crate) fn compile(object: &ObjectXml<'_>, context: &DescriptorContext) -> Re
 pub(crate) fn compile_admitted(
     object: &ObjectXml<'_>,
     canonical: &MetadataEnvelope,
+    context: &DescriptorContext,
 ) -> Result<Brace> {
     let head = Header::of(object)?;
     if head.uuid != canonical.root().identity().uuid().to_string() || head.name != object.name {
@@ -96,21 +116,79 @@ pub(crate) fn compile_admitted(
             .unwrap_or_default(),
     )
     .ok_or_else(|| anyhow!("ExternalDataSource unknown DataLockControlMode"))?;
-    if object
+    let children = object
         .child_objects()
-        .is_some_and(|children| !children.children.is_empty())
-    {
-        bail!("ExternalDataSource children are exported but not compiled yet");
+        .map(|children| children.children.as_slice())
+        .unwrap_or_default();
+    let owner = object.name.clone();
+    let mut cubes = Vec::new();
+    let mut tables = Vec::new();
+    let mut functions = Vec::new();
+    for child in children {
+        match child.name.as_str() {
+            "Cube" => cubes.push(resolve_member("Cube", &owner, child, context)?),
+            "Table" => tables.push(resolve_member("Table", &owner, child, context)?),
+            "Function" => functions.push(inline_function_record(child, context)?),
+            other => bail!("ExternalDataSource unknown child <{other}>"),
+        }
     }
     Ok(Record {
         head,
         generated,
         lock_mode,
-        cubes: Vec::new(),
-        tables: Vec::new(),
-        functions: Vec::new(),
+        cubes,
+        tables,
+        functions,
     }
     .to_brace())
+}
+
+/// A `<Cube>`/`<Table>` child names a separate descriptor row by its name.
+fn resolve_member(
+    kind: &str,
+    owner: &str,
+    child: &Element,
+    context: &DescriptorContext,
+) -> Result<String> {
+    let full = format!("ExternalDataSource.{owner}.{kind}.{}", child.text.trim());
+    context
+        .index
+        .uuid_of(&full)
+        .map(str::to_string)
+        .ok_or_else(|| anyhow!("ExternalDataSource: unknown {full}"))
+}
+
+/// `{{0,{27,...},<ReturnValue>,<expression>},0}`: an inline function record.
+fn inline_function_record(child: &Element, context: &DescriptorContext) -> Result<Brace> {
+    let uuid = child
+        .attr("uuid")
+        .ok_or_else(|| anyhow!("ExternalDataSource <Function> has no uuid"))?;
+    let properties = child
+        .child("Properties")
+        .ok_or_else(|| anyhow!("ExternalDataSource <Function> has no <Properties>"))?;
+    let body = attribute_body(uuid, properties, context)?;
+    let returned = match properties.child_text("ReturnValue") {
+        Some(text) if text.trim() == "true" => Brace::num(1),
+        _ => Brace::num(0),
+    };
+    let expression = match properties.child_text("ExpressionInDataSource") {
+        Some(text) => Brace::str(text),
+        None => Brace::str(""),
+    };
+    Ok(brace_list![
+        brace_list![
+            Brace::num(0),
+            body,
+            returned,
+            brace_list![
+                Brace::num(0),
+                expression,
+                Brace::str(""),
+                brace_list![Brace::num(0), Brace::num(0), Brace::num(0)]
+            ]
+        ],
+        Brace::num(0)
+    ])
 }
 
 impl Record {
@@ -126,11 +204,27 @@ impl Record {
         body.push(Brace::num(0));
         body.push(Brace::num(self.lock_mode));
         let mut outer = vec![Brace::num(1), Brace::List(body), Brace::num(3)];
-        outer.extend(
-            schema::EMPTY_COLLECTIONS
-                .iter()
-                .map(|id| brace_list![Brace::uuid(id), Brace::num(0)]),
-        );
+        // The schema's three root collections, in its order: cubes, formulas
+        // (inline function records), tables.
+        let collection = |class: &str, items: Vec<Brace>| {
+            let mut list = Vec::with_capacity(items.len() + 2);
+            list.push(Brace::uuid(class));
+            list.push(Brace::num(items.len() as i64));
+            list.extend(items);
+            Brace::List(list)
+        };
+        outer.push(collection(
+            schema::EMPTY_COLLECTIONS[0],
+            self.cubes.iter().map(|uuid| Brace::uuid(uuid)).collect(),
+        ));
+        outer.push(collection(
+            schema::EMPTY_COLLECTIONS[1],
+            self.functions.clone(),
+        ));
+        outer.push(collection(
+            schema::EMPTY_COLLECTIONS[2],
+            self.tables.iter().map(|uuid| Brace::uuid(uuid)).collect(),
+        ));
         Brace::List(outer)
     }
 
