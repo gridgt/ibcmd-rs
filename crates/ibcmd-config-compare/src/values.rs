@@ -432,6 +432,12 @@ pub fn render_for_platform(
         return Presentation::new(Form::Bare, value);
     }
     if tag == "Handler" {
+        // An event subscription keeps a method reference: the platform prints
+        // its presentation (`Модуль.Метод`), not the stored string. A web
+        // service method keeps a plain string, quoted.
+        if owner == "EventSubscription" {
+            return Presentation::new(Form::Bare, reference_value(value).text);
+        }
         return Presentation::new(Form::Quoted, value.to_owned());
     }
     if tag == "XDTOValueType" && !value.is_empty() {

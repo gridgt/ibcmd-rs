@@ -9,7 +9,7 @@ use ibcmd_apply_check::apply_check::{
 };
 use serde::{Deserialize, Serialize};
 
-use crate::labels::Labels;
+use crate::labels::{Labels, NodeClass};
 use crate::values::Language;
 use crate::values::{event_presentation, is_localizable_tag};
 
@@ -524,11 +524,11 @@ fn type_node(
     // (`Число(10, 0)`, `Дата(Дата)`) — on every kind, not just a constant.
     let old = before
         .and_then(|element| element.path(&["Properties", structured]))
-        .map(|element| type_variants(element, false, false, labels.language()))
+        .map(|element| type_variants(element, false, false, labels.kind_language()))
         .unwrap_or_default();
     let new = after
         .and_then(|element| element.path(&["Properties", structured]))
-        .map(|element| type_variants(element, true, true, labels.language()))
+        .map(|element| type_variants(element, true, true, labels.kind_language()))
         .unwrap_or_default();
     let mut variants = Vec::new();
     for name in &old {
@@ -547,7 +547,7 @@ fn type_node(
             });
         }
     }
-    let name = labels.property(object_kind, structured).to_owned();
+    let name = node_label(object_kind, structured, labels);
     Some(PropertyNode {
         name: name.clone(),
         change: Some(Property {
@@ -757,11 +757,11 @@ fn set_list_value(
                     ""
                 } else {
                     match value {
-                        "false" => match labels.language() {
+                        "false" => match labels.kind_language() {
                             Language::Russian => "Ложь",
                             Language::English => "False",
                         },
-                        "true" => match labels.language() {
+                        "true" => match labels.kind_language() {
                             Language::Russian => "Истина",
                             Language::English => "True",
                         },
@@ -852,6 +852,13 @@ fn use_purposes(element: Option<&Element>, object_kind: &str, language: Language
         .collect::<Vec<_>>();
     let _ = object_kind;
     names.join(", ")
+}
+
+/// The printed name of a property of an object of `object_kind`: the class
+/// of the node decides the vocabulary, the object kind is the fallback.
+fn node_label(object_kind: &str, tag: &str, labels: &dyn Labels) -> String {
+    let class = NodeClass::from_tag(object_kind).unwrap_or(NodeClass::Object);
+    labels.property_of(class, object_kind, tag).to_owned()
 }
 
 fn group_property(object_kind: &str, name: &str, status: Status) -> Property {
@@ -949,7 +956,7 @@ fn content_node(
 ) -> PropertyNode {
     let mut groups = BTreeMap::<&'static str, (Vec<String>, Vec<String>)>::new();
     for (kind, name) in content_entries(old) {
-        let (group, prefix) = content_group(&kind, labels.language());
+        let (group, prefix) = content_group(&kind, labels.kind_language());
         groups
             .entry(group)
             .or_default()
@@ -957,7 +964,7 @@ fn content_node(
             .push(format!("{prefix}.{name}"));
     }
     for (kind, name) in content_entries(new) {
-        let (group, prefix) = content_group(&kind, labels.language());
+        let (group, prefix) = content_group(&kind, labels.kind_language());
         groups
             .entry(group)
             .or_default()
@@ -1052,7 +1059,7 @@ fn reference_node(
     let new = after.and_then(|element| element.path(&["Properties", tag]));
     let mut groups = BTreeMap::<&'static str, (Vec<String>, Vec<String>)>::new();
     for (kind, name) in reference_entries(old) {
-        let (group, prefix) = content_group(&kind, labels.language());
+        let (group, prefix) = content_group(&kind, labels.kind_language());
         groups
             .entry(group)
             .or_default()
@@ -1060,7 +1067,7 @@ fn reference_node(
             .push(format!("{prefix}.{name}"));
     }
     for (kind, name) in reference_entries(new) {
-        let (group, prefix) = content_group(&kind, labels.language());
+        let (group, prefix) = content_group(&kind, labels.kind_language());
         groups
             .entry(group)
             .or_default()
@@ -1091,7 +1098,7 @@ fn reference_node(
             });
         }
     }
-    let name = labels.property(object_kind, tag).to_owned();
+    let name = node_label(object_kind, tag, labels);
     PropertyNode {
         name: name.clone(),
         change: Some(group_property(object_kind, &name, Status::Changed)),
@@ -1113,7 +1120,7 @@ fn configuration_content_node(
 ) -> PropertyNode {
     let mut groups = BTreeMap::<&'static str, (Vec<String>, Vec<String>)>::new();
     for (kind, name) in content_entries(old) {
-        let (group, prefix) = content_group(&kind, labels.language());
+        let (group, prefix) = content_group(&kind, labels.kind_language());
         groups
             .entry(group)
             .or_default()
@@ -1121,7 +1128,7 @@ fn configuration_content_node(
             .push(format!("{prefix}.{name}"));
     }
     for (kind, name) in content_entries(new) {
-        let (group, prefix) = content_group(&kind, labels.language());
+        let (group, prefix) = content_group(&kind, labels.kind_language());
         groups
             .entry(group)
             .or_default()
@@ -1378,7 +1385,7 @@ fn config_text_node(
     if first == second {
         return None;
     }
-    let name = labels.property(object_kind, tag).to_owned();
+    let name = node_label(object_kind, tag, labels);
     Some(PropertyNode {
         name: name.clone(),
         change: Some(Property {
@@ -1485,6 +1492,15 @@ fn is_evidenced_default(
     before: Option<&Element>,
     after: Option<&Element>,
 ) -> bool {
+    // `xsi:nil` against a typed empty value is a change of the value's form,
+    // not an equal default text.
+    if change
+        .path
+        .last()
+        .is_some_and(|segment| segment.name.starts_with('@'))
+    {
+        return false;
+    }
     let mut segments = change.path.iter();
     let mut name = None;
     while let Some(segment) = segments.next() {
@@ -1662,7 +1678,7 @@ fn choice_form_node(
             Some(("CommonForm", name)) => {
                 format!(
                     "{}.{name}",
-                    content_group("CommonForm", labels.language()).1
+                    content_group("CommonForm", labels.kind_language()).1
                 )
             }
             _ => text.to_owned(),
@@ -1689,7 +1705,9 @@ fn choice_form_node(
         return None;
     }
     let group = PropertyNode {
-        name: content_group("CommonForm", labels.language()).0.to_owned(),
+        name: content_group("CommonForm", labels.kind_language())
+            .0
+            .to_owned(),
         change: Some(group_property(object_kind, "CommonForms", Status::Changed)),
         variants,
         children: Vec::new(),
@@ -1738,8 +1756,9 @@ const FIELD_LIST_TAGS: &[&str] = &["KeyFields", "DataLockFields", "InputByString
 
 const OBJECT_REFERENCE_TAGS: &[&str] = &["BasedOn"];
 
-/// `UnfilledParentValue` is not part of the platform's `/CompareCfg` report.
-const SKIPPED_EXTERNAL_TAGS: &[&str] = &["UnfilledParentValue"];
+/// A property the platform's `Full` report hides but its `Brief` report names
+/// as changed (`UnfilledParentValue` of an external data source table).
+pub(crate) const SKIPPED_EXTERNAL_TAGS: &[&str] = &["UnfilledParentValue"];
 
 fn mentions_tag(changes: &[Change], tag: &str) -> bool {
     changes
@@ -1904,7 +1923,7 @@ fn reference_nodes(
             let Some((kind, name)) = text.split_once('.') else {
                 continue;
             };
-            let (group, singular) = content_group(kind, labels.language());
+            let (group, singular) = content_group(kind, labels.kind_language());
             let entry = groups.entry(group.to_owned()).or_default();
             let leaf = format!("{singular}.{name}");
             if second {
@@ -1916,7 +1935,7 @@ fn reference_nodes(
         if let Some(node) = grouped_references(
             object_kind,
             tag,
-            labels.property(object_kind, tag).to_owned(),
+            node_label(object_kind, tag, labels),
             groups,
             labels,
         ) {
@@ -1938,7 +1957,7 @@ fn reference_nodes(
             if text.is_empty() {
                 continue;
             }
-            let (group, _) = content_group(root, labels.language());
+            let (group, _) = content_group(root, labels.kind_language());
             let entry = groups.entry(group.to_owned()).or_default();
             let leaf = reference_path(&text, labels);
             if second {
@@ -1950,7 +1969,7 @@ fn reference_nodes(
         if let Some(node) = grouped_references(
             object_kind,
             tag,
-            labels.property(object_kind, tag).to_owned(),
+            node_label(object_kind, tag, labels),
             groups,
             labels,
         ) {
@@ -1977,7 +1996,7 @@ fn reference_nodes(
             continue;
         }
         nodes.push(PropertyNode {
-            name: labels.property(object_kind, tag).to_owned(),
+            name: node_label(object_kind, tag, labels),
             change: Some(group_property(object_kind, tag, Status::Changed)),
             variants,
             children: Vec::new(),
@@ -1996,7 +2015,7 @@ fn reference_nodes(
                 let Some((kind, name)) = text.split_once('.') else {
                     continue;
                 };
-                let (group, singular) = content_group(kind, labels.language());
+                let (group, singular) = content_group(kind, labels.kind_language());
                 let entry = groups.entry(group.to_owned()).or_default();
                 let leaf = format!("{singular}.{name}");
                 if second {
@@ -2009,7 +2028,7 @@ fn reference_nodes(
         if let Some(node) = grouped_references(
             object_kind,
             tag,
-            labels.property(object_kind, tag).to_owned(),
+            node_label(object_kind, tag, labels),
             groups,
             labels,
         ) {
@@ -2025,7 +2044,6 @@ fn properties_of(
     before: Option<&Element>,
     after: Option<&Element>,
     labels: &dyn Labels,
-    sides_main_file: bool,
 ) -> Vec<PropertyNode> {
     let all_changes = changes;
     // `InternalInfo` names the generated identities of the configuration's
@@ -2046,13 +2064,6 @@ fn properties_of(
                         .path
                         .iter()
                         .any(|segment| segment.name == "StandardAttributes"))
-                && !(change
-                    .path
-                    .iter()
-                    .any(|segment| segment.name.starts_with("StandardAttributes."))
-                    && change.path.last().is_some_and(|segment| {
-                        matches!(segment.name.as_str(), "ChoiceParameterLinks" | "LinkByType")
-                    }))
                 && !(EXTERNAL_DATA_SOURCE_KINDS.contains(&object_kind)
                     && change.path.iter().any(|segment| {
                         let name = segment.name.as_str();
@@ -2060,7 +2071,6 @@ fn properties_of(
                             || FIELD_REFERENCE_TAGS.contains(&name)
                             || FIELD_LIST_TAGS.contains(&name)
                             || OBJECT_REFERENCE_TAGS.contains(&name)
-                            || (!sides_main_file && SKIPPED_EXTERNAL_TAGS.contains(&name))
                     }))
         })
         .cloned()
@@ -2212,7 +2222,43 @@ fn properties_of(
         nodes.push(node);
         handled_references.push("RegisterRecords");
     }
+    let mut saw_unfilled = false;
     for change in changes {
+        // A typed value changed its form (`xsi:nil` -> `xsi:type`): the
+        // platform prints one property change, not one per XML attribute.
+        if change
+            .path
+            .last()
+            .is_some_and(|segment| segment.name.starts_with('@'))
+            && change
+                .path
+                .iter()
+                .any(|segment| segment.name == "UnfilledParentValue")
+        {
+            if saw_unfilled {
+                continue;
+            }
+            saw_unfilled = true;
+            let name = node_label(object_kind, "UnfilledParentValue", labels);
+            nodes.push(PropertyNode {
+                name: name.clone(),
+                change: Some(Property {
+                    name,
+                    owner: object_kind.to_owned(),
+                    xml_name: "UnfilledParentValue".to_owned(),
+                    status: Status::Changed,
+                    group_only: false,
+                    localized: false,
+                    first: None,
+                    second: None,
+                }),
+                variants: Vec::new(),
+                children: Vec::new(),
+                inline: None,
+                body_text: None,
+            });
+            continue;
+        }
         // A common form's `FormType` is printed as the form's own body
         // (`Форма - Изменено`), not as a second property line.
         if matches!(object_kind, "CommonForm" | "Form")
@@ -2306,6 +2352,10 @@ fn properties_of(
             other => other,
         }
         .to_owned();
+        // A nested object's diff carries the class as its kind
+        // (`Dimension`, `Attribute`, `Table`); an inline path names it by the
+        // segment the change steps through.
+        let mut class = NodeClass::from_tag(object_kind).unwrap_or(NodeClass::Object);
         let mut path = Vec::<(String, String)>::new();
         let mut inside_standard_tabular_section = false;
         for segment in &change.path {
@@ -2325,6 +2375,7 @@ fn properties_of(
                     let label = labels.standard_attribute(&owner, &name).to_owned();
                     path.push((name, label));
                     owner = format!("StandardAttribute:{object_kind}");
+                    class = NodeClass::StandardAttribute;
                     inside_standard_tabular_section = true;
                 }
                 "StandardAttributes" => {
@@ -2333,6 +2384,7 @@ fn properties_of(
                         path.push(("StandardAttributes".to_owned(), label));
                     }
                     owner = format!("StandardAttribute:{object_kind}");
+                    class = NodeClass::StandardAttribute;
                 }
                 "StandardAttribute" => {
                     let name = segment.label.clone().unwrap_or_default();
@@ -2350,15 +2402,23 @@ fn properties_of(
                         labels.standard_attribute("Attribute", &name)
                     }
                     .to_owned();
-                    if name == "Ref" || name == "Ссылка" {
+                    if name == "Ref" {
                         owner = format!("StandardAttribute:{object_kind}:Ref");
                     } else if owner.starts_with("StandardAttribute:") {
                         owner = format!("{owner}:{name}");
                     }
+                    class = NodeClass::StandardAttribute;
                     path.push((name, label));
                 }
                 name => {
-                    let label = labels.property(&owner, name).to_owned();
+                    // The property belongs to the class the path is already
+                    // in; a tag that names a class too (`Predefined`, `Table`)
+                    // is a property here and only changes the class for the
+                    // node's children, not for its own label.
+                    let label = labels.property_of(class, &owner, name).to_owned();
+                    if let Some(next) = NodeClass::from_tag(name) {
+                        class = next;
+                    }
                     path.push((name.to_owned(), label));
                 }
             }
@@ -2730,6 +2790,9 @@ pub fn build_report_with_sides(
     labels: &dyn Labels,
     sides_main_file: bool,
 ) -> Report {
+    // The platform's report does not compare `UnfilledParentValue` in either
+    // side pairing; the option stays for the callers that ask for `main-file`.
+    let _ = sides_main_file;
     // An object whose only differences are evidenced defaults prints nothing,
     // and its ancestors do not become headers for a dropped leaf either.
     let mut dropped = HashSet::new();
@@ -2764,6 +2827,17 @@ pub fn build_report_with_sides(
             prefix.push('.');
             prefix.push_str(segments[index * 2 + 1]);
             kept_prefixes.insert(prefix.clone());
+        }
+    }
+    // The objects whose header carries nested object children: a service is
+    // dropped only when no child of its own is printed under it.
+    let mut parents_with_children = HashSet::new();
+    for object in &diff.objects {
+        let segments = object.name.split('.').collect::<Vec<_>>();
+        let mut end = segments.len().saturating_sub(2);
+        while end >= 2 {
+            parents_with_children.insert(segments[..end].join("."));
+            end -= 2;
         }
     }
     let mut entries = diff.objects.iter().collect::<Vec<&ObjectDiff>>();
@@ -2806,7 +2880,6 @@ pub fn build_report_with_sides(
             object.before_element.as_ref(),
             object.after_element.as_ref(),
             labels,
-            sides_main_file,
         );
         let order_only = object.order_changed && object.changes.is_empty();
         if object.order_changed {
@@ -2831,6 +2904,18 @@ pub fn build_report_with_sides(
         // A configuration root with no printed property is absent from the
         // platform's report: the root header appears only with a body.
         if object.kind == "Configuration" && properties.is_empty() {
+            continue;
+        }
+        // The platform prints an object only when it has a printed change:
+        // dropping the invisible children of a service can empty it. An
+        // object the body pass added has no changes at all and keeps its
+        // header until the body property is attached.
+        if matches!(object.kind.as_str(), "WebService" | "HTTPService")
+            && object.op == ObjectOp::Changed
+            && properties.is_empty()
+            && !object.order_changed
+            && !parents_with_children.contains(&object.name)
+        {
             continue;
         }
         let node = ObjectNode {
@@ -2948,5 +3033,115 @@ mod tests {
         };
         let report = build_report(&diff, &crate::labels::Russian);
         assert_eq!(report.objects[0].properties[0].name, "Комментарий");
+    }
+
+    fn names(nodes: &[PropertyNode]) -> Vec<String> {
+        let mut out = Vec::new();
+        for node in nodes {
+            out.push(node.name.clone());
+            out.extend(names(&node.children));
+        }
+        out
+    }
+
+    fn element(name: &str, text: &str, children: Vec<Element>) -> Element {
+        Element {
+            name: name.to_owned(),
+            text: text.to_owned(),
+            children,
+            ..Default::default()
+        }
+    }
+
+    fn nested(kind: &str, name: &str, path: Vec<Seg>, old: &str, new: &str) -> ObjectDiff {
+        let tag = path.last().expect("a property path").name.clone();
+        ObjectDiff {
+            kind: kind.to_owned(),
+            name: name.to_owned(),
+            id: name.to_owned(),
+            file_name: name.to_owned(),
+            op: ObjectOp::Changed,
+            changes: vec![Change {
+                path,
+                op: ChangeOp::Modified {
+                    old: old.to_owned(),
+                    new: new.to_owned(),
+                },
+            }],
+            before_element: Some(element(
+                kind,
+                "",
+                vec![element(
+                    "Properties",
+                    "",
+                    vec![element(&tag, old, Vec::new())],
+                )],
+            )),
+            after_element: Some(element(
+                kind,
+                "",
+                vec![element(
+                    "Properties",
+                    "",
+                    vec![element(&tag, new, Vec::new())],
+                )],
+            )),
+            order_changed: false,
+            placeholder: false,
+            expanded: false,
+        }
+    }
+
+    #[test]
+    fn a_websocket_client_predefined_property_is_english() {
+        let object = nested(
+            "WebSocketClient",
+            "WebSocketClient.X",
+            vec![seg("Properties"), seg("Predefined")],
+            "true",
+            "false",
+        );
+        let diff = TreeDiff {
+            objects: vec![object],
+            unreadable: Vec::new(),
+        };
+        let report = build_report(&diff, &crate::labels::English);
+        let flat = names(&report.objects[0].properties);
+        assert_eq!(flat, vec!["Predefined"]);
+    }
+
+    #[test]
+    fn a_dimension_property_is_named_by_its_class() {
+        let diff = TreeDiff {
+            objects: vec![nested(
+                "Dimension",
+                "AccumulationRegister.X.Dimension.Измерение1",
+                vec![seg("Properties"), seg("Balance")],
+                "false",
+                "true",
+            )],
+            unreadable: Vec::new(),
+        };
+        let report = build_report(&diff, &crate::labels::English);
+        assert_eq!(report.objects[0].name, "Измерение1");
+        let flat = names(&report.objects[0].properties);
+        assert_eq!(flat, vec!["Balance"]);
+    }
+
+    #[test]
+    fn an_addressing_attribute_property_uses_the_attribute_names() {
+        let diff = TreeDiff {
+            objects: vec![nested(
+                "AddressingAttribute",
+                "Task.X.AddressingAttribute.РеквизитАдресации1",
+                vec![seg("Properties"), seg("ChoiceParameterLinks")],
+                "<xr:ChoiceParameterLinks/>",
+                "<xr:ChoiceParameterLinks>Filter</xr:ChoiceParameterLinks>",
+            )],
+            unreadable: Vec::new(),
+        };
+        let report = build_report(&diff, &crate::labels::English);
+        let flat = names(&report.objects[0].properties);
+        assert_eq!(flat, vec!["Filter by reference"]);
     }
 }

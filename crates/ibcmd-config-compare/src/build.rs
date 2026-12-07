@@ -5,7 +5,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use ibcmd_apply_check::apply_check::{
-    ChangeOp, ConfigurationObjects, ObjectDiff, ObjectOp, TreeDiff,
+    ChangeOp, ConfigurationObjects, Element, ObjectDiff, ObjectOp, TreeDiff,
 };
 
 use crate::BodyNode;
@@ -322,18 +322,49 @@ fn drop_platform_invisible_children(diff: &mut TreeDiff) {
         if !matches!(object.kind.as_str(), "WebService" | "HTTPService") {
             continue;
         }
+        let before = object.before_element.as_ref();
         object.changes.retain(|change| {
-            let added_first = change.op == ChangeOp::Added
-                && change.path.iter().any(|segment| {
-                    segment.name.ends_with("_1")
-                        || segment
-                            .label
-                            .as_deref()
-                            .is_some_and(|label| label.ends_with("_1"))
-                });
-            !added_first
+            if change.op != ChangeOp::Added {
+                return true;
+            }
+            // An added child's path ends with the child itself; its parent is
+            // the collection the platform compares.
+            let Some((child, parent_path)) = change.path.split_last() else {
+                return true;
+            };
+            let Some(parent) = element_at(before, parent_path) else {
+                return true;
+            };
+            // The platform does not report a member added to a collection
+            // that was empty: only an addition beside an existing member of
+            // the same kind is printed.
+            parent
+                .children
+                .iter()
+                .any(|sibling| sibling.name == child.name)
         });
     }
+}
+
+/// The element at a change path below `element`: kind segments by name, name
+/// segments by the child's `Properties/Name`.
+fn element_at<'a>(
+    element: Option<&'a Element>,
+    path: &[ibcmd_apply_check::apply_check::Seg],
+) -> Option<&'a Element> {
+    let mut node = element?;
+    for segment in path {
+        node = node.children.iter().find(|child| {
+            child.name == segment.name
+                && segment.label.as_deref().is_none_or(|label| {
+                    child
+                        .path(&["Properties", "Name"])
+                        .map(|name| name.text.trim() == label)
+                        .unwrap_or(false)
+                })
+        })?;
+    }
+    Some(node)
 }
 
 /// The report of two sources: the descriptor diff, the object order, the
@@ -352,8 +383,9 @@ pub fn build_report_for(
     } else {
         "ru"
     };
-    // Metadata kind names follow the configuration's language; property
-    // names follow the report's.
+    // Metadata kind names follow the platform's rule (8.5: the report's
+    // language, 8.3: the configuration's); property names follow the
+    // report's.
     let kinds: &dyn Labels = if crate::kinds_are_english(old, report_code) {
         &crate::English
     } else {
@@ -364,7 +396,21 @@ pub fn build_report_for(
     } else {
         &crate::Russian
     };
-    let vocabulary = ReportVocabulary { kinds, properties };
+    // The names inside a value follow the report on 8.5 and the configuration
+    // on 8.3.27; `None` is the current release (8.5).
+    let content_language = if texts
+        .platform_compatibility
+        .is_none_or(|release| release >= 80_500)
+    {
+        texts.language
+    } else {
+        kinds.language()
+    };
+    let vocabulary = ReportVocabulary {
+        kinds,
+        properties,
+        content_language,
+    };
     let keep = |name: &str| {
         selection.is_none_or(|selection| selection.contains(&localized_name(name, kinds)))
     };

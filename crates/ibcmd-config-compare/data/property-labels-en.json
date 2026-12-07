@@ -152,7 +152,6 @@
   "Constant|ExtendedPresentation": "Extended presentation",
   "Form|ExtendedPresentation": "Extended presentation",
   "Dimension|BaseDimension": "Base",
-  "Dimension|Balance": "Balance",
   "Operation|Nillable": "Value can be blank",
   "Operation|TransferDirection": "Transfer direction",
   "Operation|XDTOValueType": "Value type",
@@ -414,7 +413,6 @@
   "CommonCommand|Representation": "View",
   "CommonCommand|ToolTip": "Tooltip",
   "CommonForm|Explanation": "Note",
-  "CommonForm|ExtendedPresentation": "Extended presentation",
   "CommonForm|FormType": "Form",
   "CommonForm|IncludeHelpInContents": "Include in help contents",
   "CommonForm|UseStandardCommands": "Use standard commands",
@@ -436,7 +434,6 @@
   "Constant|ExecuteAfterWriteDataHistoryVersionProcessing": "Post-process object versions after write",
   "Constant|Explanation": "Note",
   "Constant|ExtendedEdit": "Advanced edit",
-  "Constant|ExtendedPresentation": "Extended presentation",
   "Constant|FillChecking": "Required field",
   "Constant|Format": "Format",
   "Constant|MarkNegatives": "Highlight negative values",
@@ -612,8 +609,6 @@
   "WebSocketClient|User": "User",
   "XDTOPackage|Namespace": "Namespace URI",
   "Table|UnfilledParentValue": "Value of unfilled parent",
-  "DataProcessor|ExtendedPresentation": "Extended presentation",
-  "Report|ExtendedPresentation": "Extended presentation",
   "Interface|Switchable": "Switchable",
   "Language|LanguageCode": "Language code",
   "IntegrationService|ExternalIntegrationServiceChannelName": "Name of the channel of external integration service",
@@ -628,6 +623,7 @@
   "WebService|DataLockControlMode": "Data lock control mode",
   "HTTPService|Handler": "Handler",
   "HTTPService|Template": "Template",
-  "HTTPService|HTTPMethod": "HTTP method"
+  "HTTPService|HTTPMethod": "HTTP method",
+  "DimensionTable|UnfilledParentValue": "Value of unfilled parent"
  }
 }

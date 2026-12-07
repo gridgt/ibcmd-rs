@@ -40,7 +40,8 @@ use ibcmd_apply_check::apply_check::ConfigurationObjects;
 /// Whether metadata kind names are printed in English. The platform follows
 /// the configuration's default language, not the report language: a Russian
 /// report of an English-default configuration still names kinds in English
-/// (`Language.English`), measured on the all-kinds matrix.
+/// (`Language.Русский`), measured on the all-kinds matrix and on the 8.5.1
+/// fixtures.
 pub fn kinds_are_english(objects: &ConfigurationObjects, _report: &str) -> bool {
     let mut languages = Vec::<(String, String)>::new();
     let mut default = None::<String>;
@@ -77,7 +78,9 @@ pub fn kinds_are_english(objects: &ConfigurationObjects, _report: &str) -> bool 
             let wanted = default.rsplit('.').next().unwrap_or(default);
             languages
                 .iter()
-                .find(|(name, _)| name == wanted || name == default)
+                .find(|(name, _)| {
+                    name == wanted || name == default || name.rsplit('.').next() == Some(wanted)
+                })
                 .map(|(_, code)| code.clone())
                 .or_else(|| {
                     let lowered = wanted.to_ascii_lowercase();

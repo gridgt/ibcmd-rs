@@ -472,6 +472,17 @@ fn render_property(
     texts: &Texts,
     report_type: ReportType,
 ) {
+    // The platform's `Full` report does not print the external data source's
+    // unfilled-parent value; its `Brief` report names it as a changed
+    // property. A raw event and its presentation are one line in `Brief`.
+    if let Some(change) = &node.change {
+        let hidden = (matches!(report_type, ReportType::Full)
+            && crate::report::SKIPPED_EXTERNAL_TAGS.contains(&change.xml_name.as_str()))
+            || (matches!(report_type, ReportType::Brief) && change.xml_name == "EventPresentation");
+        if hidden {
+            return;
+        }
+    }
     // An unnamed group is a container: its children print in its place (the
     // rights body's top groups sit directly under the role).
     if node.name.is_empty() && !node.children.is_empty() {

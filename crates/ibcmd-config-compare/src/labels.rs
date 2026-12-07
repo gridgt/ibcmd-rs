@@ -7,12 +7,154 @@ use std::sync::LazyLock;
 
 use serde::Deserialize;
 
+/// The metadata class of the node whose property the report names. The
+/// platform keeps one vocabulary per class: an ordinary attribute, a standard
+/// attribute and an external data source field spell the same XML tag
+/// differently, and the platform's English report translates them separately.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NodeClass {
+    Object,
+    StandardAttribute,
+    StandardTabularSection,
+    Attribute,
+    TabularSection,
+    Dimension,
+    Resource,
+    Column,
+    LineNumber,
+    TurnoversOnly,
+    Predefined,
+    PredefinedItem,
+    ExtDimensionType,
+    CalculationType,
+    AddressingAttribute,
+    Field,
+    Table,
+    Cube,
+    DimensionTable,
+    Function,
+    Form,
+    Template,
+    Command,
+    EnumValue,
+    Operation,
+    Parameter,
+    Method,
+    UrlTemplate,
+    IntegrationServiceChannel,
+    Recalculation,
+}
+
+impl NodeClass {
+    /// The class of the XML element a change path steps through.
+    pub fn from_tag(tag: &str) -> Option<Self> {
+        let class = match tag {
+            "StandardAttribute" | "StandardAttributes" => Self::StandardAttribute,
+            "StandardTabularSection" | "StandardTabularSections" => Self::StandardTabularSection,
+            "Attribute" => Self::Attribute,
+            "TabularSection" => Self::TabularSection,
+            "Dimension" => Self::Dimension,
+            "Resource" => Self::Resource,
+            "Column" => Self::Column,
+            "LineNumber" => Self::LineNumber,
+            "TurnoversOnly" => Self::TurnoversOnly,
+            "Predefined" => Self::Predefined,
+            "ExtDimensionType" => Self::ExtDimensionType,
+            "CalculationType" => Self::CalculationType,
+            "AddressingAttribute" => Self::AddressingAttribute,
+            "Field" => Self::Field,
+            "Table" => Self::Table,
+            "Cube" => Self::Cube,
+            "DimensionTable" => Self::DimensionTable,
+            "Function" => Self::Function,
+            "Form" => Self::Form,
+            "Template" => Self::Template,
+            "Command" => Self::Command,
+            "EnumValue" => Self::EnumValue,
+            "Operation" => Self::Operation,
+            "Parameter" => Self::Parameter,
+            "Method" => Self::Method,
+            "URLTemplate" => Self::UrlTemplate,
+            "IntegrationServiceChannel" => Self::IntegrationServiceChannel,
+            "Recalculation" => Self::Recalculation,
+            _ => return None,
+        };
+        Some(class)
+    }
+
+    /// The class whose vocabulary this one borrows: a predefined item borrows
+    /// the predefined section's names.
+    fn family(self) -> Self {
+        match self {
+            Self::PredefinedItem => Self::Predefined,
+            other => other,
+        }
+    }
+
+    /// The class keeps the concatenated identifiers the platform prints even
+    /// in an English report (`СвязиПараметровВыбора`, `БыстрыйВыбор`).
+    fn is_standard(self) -> bool {
+        matches!(
+            self.family(),
+            Self::StandardAttribute
+                | Self::StandardTabularSection
+                | Self::LineNumber
+                | Self::TurnoversOnly
+                | Self::Predefined
+                | Self::ExtDimensionType
+                | Self::CalculationType
+        )
+    }
+
+    /// The class key of the bundled vocabularies.
+    fn key(self) -> &'static str {
+        match self.family() {
+            Self::Object => "Object",
+            Self::StandardAttribute => "StandardAttribute",
+            Self::StandardTabularSection => "StandardTabularSection",
+            Self::Attribute => "Attribute",
+            Self::TabularSection => "TabularSection",
+            Self::Dimension => "Dimension",
+            Self::Resource => "Resource",
+            Self::Column => "Column",
+            Self::LineNumber => "LineNumber",
+            Self::TurnoversOnly => "TurnoversOnly",
+            Self::Predefined => "Predefined",
+            Self::PredefinedItem => "PredefinedItem",
+            Self::ExtDimensionType => "ExtDimensionType",
+            Self::CalculationType => "CalculationType",
+            Self::AddressingAttribute => "AddressingAttribute",
+            Self::Field => "Field",
+            Self::Table => "Table",
+            Self::Cube => "Cube",
+            Self::DimensionTable => "DimensionTable",
+            Self::Function => "Function",
+            Self::Form => "Form",
+            Self::Template => "Template",
+            Self::Command => "Command",
+            Self::EnumValue => "EnumValue",
+            Self::Operation => "Operation",
+            Self::Parameter => "Parameter",
+            Self::Method => "Method",
+            Self::UrlTemplate => "UrlTemplate",
+            Self::IntegrationServiceChannel => "IntegrationServiceChannel",
+            Self::Recalculation => "Recalculation",
+        }
+    }
+}
+
 /// The names the report prints for XML elements.
 pub trait Labels {
     fn kind<'a>(&self, tag: &'a str) -> &'a str;
     fn property<'a>(&self, owner: &str, tag: &'a str) -> &'a str;
-    /// The name of a standard attribute. The platform keeps it in the
-    /// configuration language even in an English report.
+    /// The property of a node of a metadata class. The class decides the
+    /// wording; `owner` stays the object kind for the labels that belong to
+    /// the object itself.
+    fn property_of<'a>(&self, class: NodeClass, owner: &str, tag: &'a str) -> &'a str {
+        let _ = class;
+        self.property(owner, tag)
+    }
+
     fn standard_attribute<'a>(&self, object_kind: &str, tag: &'a str) -> &'a str {
         self.property(object_kind, tag)
     }
@@ -20,6 +162,13 @@ pub trait Labels {
     /// The vocabulary language of the report.
     fn language(&self) -> crate::values::Language {
         crate::values::Language::Russian
+    }
+
+    /// The language of the metadata names (kinds, type groups, type names).
+    /// The platform follows the configuration's own language there, not the
+    /// report's.
+    fn kind_language(&self) -> crate::values::Language {
+        self.language()
     }
 }
 
@@ -31,11 +180,26 @@ pub struct English;
 
 const PROPERTY_LABELS_EN: &str = include_str!("../data/property-labels-en.json");
 const PROPERTY_NAMES_EN: &str = include_str!("../data/property-names-en.json");
+const CLASS_LABELS_EN: &str = include_str!("../data/class-labels-en.json");
 
 #[derive(Deserialize)]
 struct Vocabulary {
     entries: HashMap<String, String>,
 }
+
+#[derive(Deserialize)]
+struct ClassVocabulary {
+    labels: HashMap<String, String>,
+}
+
+/// The English names of a class's properties, keyed by the class and the
+/// platform's own name of the property. Measured on the all-kinds pair: the
+/// standard classes keep the configuration language there, and are absent.
+static CLASSES_EN: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
+    serde_json::from_str::<ClassVocabulary>(CLASS_LABELS_EN)
+        .expect("the bundled class vocabulary is valid JSON")
+        .labels
+});
 
 static PROPERTIES_EN: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
     serde_json::from_str::<Vocabulary>(PROPERTY_LABELS_EN)
@@ -62,7 +226,18 @@ impl Labels for English {
         if owner.starts_with("StandardAttribute") {
             return Russian.property("StandardAttribute", tag);
         }
-        if matches!(owner, "Attribute" | "TabularAttribute" | "TabularSection") {
+        if matches!(
+            owner,
+            "Attribute"
+                | "TabularAttribute"
+                | "TabularSection"
+                | "Field"
+                | "Table"
+                | "Cube"
+                | "DimensionTable"
+                | "Function"
+                | "ExternalDataSource"
+        ) {
             if let Some(name) = STANDARD_ATTRIBUTE_PROPERTIES_EN
                 .iter()
                 .find_map(|(name, label)| (*name == tag).then_some(*label))
@@ -86,6 +261,38 @@ impl Labels for English {
         Russian.property(owner, tag)
     }
 
+    fn property_of<'a>(&self, class: NodeClass, owner: &str, tag: &'a str) -> &'a str {
+        // A standard attribute's own properties keep the configuration
+        // language (`СвязиПараметровВыбора`), whatever the report language.
+        if class.is_standard() {
+            return Russian.property_of(class, owner, tag);
+        }
+        let russian = Russian.property_of(class, owner, tag);
+        // The class's measured vocabulary wins for a class node: a dimension's
+        // `Режим пароля` is `Conceal value`, not the attribute table's
+        // `Password Mode`.
+        if class != NodeClass::Object
+            && let Some(name) = CLASSES_EN.get(&format!("{}|{russian}", class.key()))
+        {
+            return name.as_str();
+        }
+        // A measured name of the object kind resolves the tags that share a
+        // Russian name but differ in English (`Periodicity` on a calculation
+        // register is `Period`).
+        let key = format!("{owner}|{tag}");
+        if let Some(name) = PROPERTIES_EN.get(&key) {
+            return name.as_str();
+        }
+        // An object-level property that no kind table names (`Predefined` on
+        // a web socket client) is still in the measured object vocabulary.
+        if class == NodeClass::Object
+            && let Some(name) = CLASSES_EN.get(&format!("Object|{russian}"))
+        {
+            return name.as_str();
+        }
+        self.property(owner, tag)
+    }
+
     fn standard_attribute<'a>(&self, object_kind: &str, tag: &'a str) -> &'a str {
         Russian.property(object_kind, tag)
     }
@@ -100,6 +307,10 @@ impl Labels for English {
 pub struct ReportVocabulary<'a> {
     pub kinds: &'a dyn Labels,
     pub properties: &'a dyn Labels,
+    /// The language of the metadata names inside a value (`Languages`, the
+    /// `Style.Основной` of a content entry, `Число` of a type). 8.5 follows
+    /// the report, 8.3.27 the configuration.
+    pub content_language: crate::values::Language,
 }
 
 impl Labels for ReportVocabulary<'_> {
@@ -111,12 +322,20 @@ impl Labels for ReportVocabulary<'_> {
         self.properties.property(owner, tag)
     }
 
+    fn property_of<'a>(&self, class: NodeClass, owner: &str, tag: &'a str) -> &'a str {
+        self.properties.property_of(class, owner, tag)
+    }
+
     fn standard_attribute<'a>(&self, object_kind: &str, tag: &'a str) -> &'a str {
         self.properties.standard_attribute(object_kind, tag)
     }
 
     fn language(&self) -> crate::values::Language {
         self.properties.language()
+    }
+
+    fn kind_language(&self) -> crate::values::Language {
+        self.content_language
     }
 }
 
@@ -754,6 +973,7 @@ const PROPERTIES: &[(&str, &str, &str)] = &[
     ("HTTPService", "Template", "Шаблон"),
     ("HTTPService", "HTTPMethod", "HTTP-метод"),
     ("Table", "UnfilledParentValue", "Значение незаполненного родителя"),
+    ("DimensionTable", "UnfilledParentValue", "Значение незаполненного родителя"),
     ("Table", "NameInDataSource", "Имя в источнике данных"),
     ("Table", "ExpressionInDataSource", "Выражение в источнике данных"),
     ("Table", "ReadOnly", "Только чтение"),
@@ -1691,11 +1911,37 @@ impl Labels for Russian {
             })
             .unwrap_or(tag)
     }
+
+    fn property_of<'a>(&self, class: NodeClass, owner: &str, tag: &'a str) -> &'a str {
+        // A standard attribute's own properties keep the concatenated
+        // identifiers (`СвязиПараметровВыбора`, `БыстрыйВыбор`): the owner
+        // already names its kind, and the attribute table holds them.
+        if class.is_standard() {
+            return self.property(owner, tag);
+        }
+        // A register's addressing attribute is an ordinary attribute for the
+        // platform, even though its XML tag is its own.
+        if class == NodeClass::AddressingAttribute {
+            return self.property("Attribute", tag);
+        }
+        let class = class.family();
+        if class != NodeClass::Object && class != NodeClass::Attribute {
+            // A class with its own vocabulary names its properties itself
+            // (`Table`, `Cube`, `Dimension`); the object-level names are the
+            // fallback for the tags the class does not have.
+            if let Some(label) = PROPERTIES.iter().find_map(|(name, tag_name, label)| {
+                (*name == class.key() && *tag_name == tag).then_some(*label)
+            }) {
+                return label;
+            }
+        }
+        self.property(owner, tag)
+    }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{English, Labels, Russian};
+    use super::{English, Labels, NodeClass, Russian};
 
     #[test]
     fn a_command_tooltip_has_its_russian_label() {
@@ -1705,5 +1951,90 @@ mod tests {
     #[test]
     fn a_command_tooltip_is_english_in_the_english_report() {
         assert_eq!(English.property("Command", "ToolTip"), "Tooltip");
+    }
+
+    #[test]
+    fn a_standard_attribute_keeps_its_concatenated_name_in_both_reports() {
+        let owner = "StandardAttribute:Catalog";
+        assert_eq!(
+            Russian.property_of(NodeClass::StandardAttribute, owner, "DataHistory"),
+            "ИсторияДанных"
+        );
+        assert_eq!(
+            English.property_of(NodeClass::StandardAttribute, owner, "DataHistory"),
+            "ИсторияДанных"
+        );
+    }
+
+    #[test]
+    fn an_ordinary_attribute_keeps_the_spaced_name() {
+        assert_eq!(
+            Russian.property_of(NodeClass::Attribute, "Catalog", "DataHistory"),
+            "История данных"
+        );
+        assert_eq!(
+            English.property_of(NodeClass::Attribute, "Catalog", "DataHistory"),
+            "Track versions"
+        );
+    }
+
+    #[test]
+    fn an_addressing_attribute_borrows_the_attribute_vocabulary() {
+        assert_eq!(
+            Russian.property_of(
+                NodeClass::AddressingAttribute,
+                "Task",
+                "ChoiceParameterLinks"
+            ),
+            "Связи параметров выбора"
+        );
+        assert_eq!(
+            English.property_of(
+                NodeClass::AddressingAttribute,
+                "Task",
+                "ChoiceParameterLinks"
+            ),
+            "Filter by reference"
+        );
+    }
+
+    #[test]
+    fn a_class_vocabulary_names_its_own_properties() {
+        assert_eq!(
+            English.property_of(NodeClass::Dimension, "AccumulationRegister", "Format"),
+            "Format"
+        );
+        assert_eq!(
+            English.property_of(NodeClass::Field, "ExternalDataSource", "FillValue"),
+            "Default value"
+        );
+        assert_eq!(
+            English.property_of(NodeClass::Table, "ExternalDataSource", "TableType"),
+            "Table type"
+        );
+    }
+
+    #[test]
+    fn an_object_property_falls_back_to_the_object_vocabulary() {
+        assert_eq!(
+            English.property_of(NodeClass::Object, "WebSocketClient", "Predefined"),
+            "Predefined"
+        );
+        assert_eq!(
+            Russian.property_of(NodeClass::Object, "WebSocketClient", "Predefined"),
+            "Предопределенный"
+        );
+    }
+
+    #[test]
+    fn the_object_kind_resolves_a_shared_russian_name() {
+        assert_eq!(
+            English.property_of(NodeClass::Object, "CalculationRegister", "Periodicity"),
+            "Period"
+        );
+        assert_eq!(
+            English.property_of(NodeClass::Object, "InformationRegister", "Periodicity"),
+            "Periodicity"
+        );
     }
 }
