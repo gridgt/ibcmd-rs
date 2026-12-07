@@ -8,7 +8,9 @@ use std::path::PathBuf;
 use ibcmd_module_blob::v8_container::{V8Element, build_v8_container, make_v8_element_header};
 
 use super::Element;
-use super::bodies::{add_form_parts, configuration_ext, merge_exported, undecoded_body_files};
+use super::bodies::{
+    add_form_parts, configuration_ext, merge_exported, read_archive_bodies, undecoded_body_files,
+};
 use super::trees::{ConfigurationObjects, TreeObject, read_tree_objects_with};
 
 /// A tree in the temp folder, removed with the value.
@@ -357,6 +359,58 @@ fn object_with(kind: &str, uuid: &str) -> (ConfigurationObjects, TreeObject) {
     let mut objects = ConfigurationObjects::default();
     objects.objects.insert(object.rel.clone(), object.clone());
     (objects, object)
+}
+
+#[test]
+fn a_configuration_body_row_attaches_to_the_configuration() {
+    let (objects, object) = object_with("Configuration", "00000000-0000-0000-0000-000000000001");
+    let bytes = b"\xef\xbb\xbf{1,0,2}";
+    let packed = ibcmd_module_blob::deflate_raw(bytes).unwrap();
+    let bodies = read_archive_bodies(
+        &objects,
+        [("00000000-0000-0000-0000-000000000002.8", packed.as_slice())],
+    );
+    assert_eq!(
+        bodies
+            .get(&object.uuid)
+            .and_then(|files| files.get("HomePageWorkArea.bin"))
+            .map(Vec::as_slice),
+        Some(bytes.as_slice())
+    );
+}
+
+#[test]
+fn a_module_row_becomes_the_bsl_text() {
+    let (objects, object) = object_with("CommonModule", "aaaaaaaa-0000-4000-8000-000000000002");
+    let text = "Процедура Тест() КонецПроцедуры\r\n".as_bytes();
+    let packed = ibcmd_module_blob::pack_module_blob_bytes_base_free(text, None)
+        .unwrap()
+        .blob;
+    let name = format!("{}.0", object.uuid);
+    let bodies = read_archive_bodies(&objects, [(name.as_str(), packed.as_slice())]);
+    assert_eq!(
+        bodies
+            .get(&object.uuid)
+            .and_then(|files| files.get("Module.bsl"))
+            .map(Vec::as_slice),
+        Some(text)
+    );
+}
+
+#[test]
+fn a_picture_row_keeps_its_bytes() {
+    let (objects, object) = object_with("CommonPicture", "aaaaaaaa-0000-4000-8000-000000000003");
+    let bytes = b"\xef\xbb\xbf{1,{0,0,-1,-1}}";
+    let packed = ibcmd_module_blob::deflate_raw(bytes).unwrap();
+    let name = format!("{}.0", object.uuid);
+    let bodies = read_archive_bodies(&objects, [(name.as_str(), packed.as_slice())]);
+    assert_eq!(
+        bodies
+            .get(&object.uuid)
+            .and_then(|files| files.get("Picture.bin"))
+            .map(Vec::as_slice),
+        Some(bytes.as_slice())
+    );
 }
 
 #[test]

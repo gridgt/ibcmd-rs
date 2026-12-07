@@ -31,7 +31,7 @@ pub(crate) use ibcmd_restructure::descriptor::*;
 
 /// The platform's order of an object's children (`Attribute`, `Form`, ...).
 pub fn child_kinds(kind: &str) -> Option<&'static [&'static str]> {
-    export::child_kinds(kind)
+    export::child_kinds(kind).or_else(|| super::registers::export::child_kinds(kind))
 }
 
 pub fn compile(object: &ObjectXml<'_>, context: &DescriptorContext) -> Result<Brace> {

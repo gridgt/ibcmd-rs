@@ -72,5 +72,6 @@ pub use sql::{check_staged, staged_row_count};
 pub use tree_diff::{Change, ChangeOp, Seg};
 pub use trees::{
     ConfigurationObjects, MappingRule, ObjectDiff, TreeDiff, TreeObject, check_trees, diff_objects,
-    diff_objects_by, diff_trees, read_tree_objects, read_tree_objects_with,
+    diff_objects_by, diff_trees, read_tree_objects, read_tree_objects_from_files,
+    read_tree_objects_with,
 };

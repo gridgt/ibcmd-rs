@@ -22,7 +22,8 @@ pub use hierarchy::expand_inline_children;
 pub use labels::{English, Labels, ReportVocabulary, Russian};
 pub use report::{
     Inline, ObjectNode, Property, PropertyNode, Report, Status, add_mapping_reference_changes,
-    attach_body_property, build_report, content_group, sort_configuration_properties,
+    attach_body_property, build_report, build_report_with_sides, content_group,
+    sort_configuration_properties,
 };
 pub use rights::{
     RightsText, configuration_right_label, object_right_label, object_right_order, rights_folder,

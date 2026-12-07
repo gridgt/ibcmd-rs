@@ -661,6 +661,67 @@ pub fn read_tree_objects_with(root: &Path, bodies: bool) -> Result<Configuration
     Ok(out)
 }
 
+/// The same tree, read from the files an in-memory export produced instead of
+/// a directory: every key is a `/`-separated path below the export's root.
+/// Bodies are attached from the same map, so nothing reaches the disk.
+pub fn read_tree_objects_from_files(
+    files: &BTreeMap<String, Vec<u8>>,
+    bodies: bool,
+) -> Result<ConfigurationObjects> {
+    let mut out = ConfigurationObjects::default();
+    let mut seen = HashMap::<String, String>::new();
+    for (rel, bytes) in files {
+        if !rel.ends_with(".xml") || rel == "ConfigDumpInfo.xml" {
+            continue;
+        }
+        if !is_metadata_xml(bytes) {
+            continue;
+        }
+        match parse_object(rel, bytes) {
+            Ok((uuid, mut object)) => {
+                if let Some(first) = seen.insert(uuid.clone(), rel.clone()) {
+                    out.unreadable.push((
+                        rel.clone(),
+                        format!("the same object (uuid {uuid}) is also in {first}"),
+                    ));
+                    continue;
+                }
+                if bodies {
+                    object.ext = ext_files_from_map(files, rel);
+                    super::bodies::add_form_parts(&object.kind, &mut object.ext);
+                }
+                out.objects.insert(rel.clone(), object);
+            }
+            Err(error) => out.unreadable.push((rel.clone(), format!("{error:#}"))),
+        }
+    }
+    out.unreadable.sort();
+    Ok(out)
+}
+
+/// The `Ext` prefix of one exported descriptor: `Configuration.xml` keeps its
+/// files directly under `Ext/`, every other object under `<stem>/Ext/`.
+fn ext_prefix(rel: &str) -> Option<String> {
+    if rel == "Configuration.xml" {
+        return Some("Ext/".to_owned());
+    }
+    let stem = rel.strip_suffix(".xml")?;
+    Some(format!("{stem}/Ext/"))
+}
+
+fn ext_files_from_map(files: &BTreeMap<String, Vec<u8>>, rel: &str) -> BTreeMap<String, Vec<u8>> {
+    let Some(prefix) = ext_prefix(rel) else {
+        return BTreeMap::new();
+    };
+    files
+        .iter()
+        .filter_map(|(path, bytes)| {
+            path.strip_prefix(&prefix)
+                .map(|key| (key.to_owned(), bytes.clone()))
+        })
+        .collect()
+}
+
 /// Compares two already-loaded sources by `uuid`. The comparison sees no
 /// paths, no archives and no database: only [`ConfigurationObjects`].
 pub fn diff_objects(old: &ConfigurationObjects, new: &ConfigurationObjects) -> TreeDiff {

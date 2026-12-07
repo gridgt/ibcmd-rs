@@ -378,17 +378,14 @@ fn value_line(
     texts: &Texts,
 ) -> String {
     // A standard attribute's own properties use the attribute value forms.
-    let owner = if owner == "StandardAttribute" {
-        "Attribute"
-    } else {
-        owner
-    };
+    let standard_attribute = owner.starts_with("StandardAttribute");
+    let standard_bare = standard_attribute;
     // A property that exists on one side only is rendered by the same form
     // rule as an empty value: a string is `""`, a reference is
     // `Пустое значение`, a list is blank.
     if localized && value.unwrap_or("").is_empty() {
-        let blank = owner == "Attribute"
-            && (property == "Format" || matches!(property, "EditFormat" | "ToolTip"));
+        let blank =
+            standard_bare && (property == "Format" || matches!(property, "EditFormat" | "ToolTip"));
         return if blank {
             String::new()
         } else {
@@ -403,19 +400,59 @@ fn value_line(
         texts.platform_compatibility,
     );
     match found.form {
-        Form::Bare | Form::Localized => found.text,
-        Form::LocalizedPrefixed => format!("{}: {}", texts.value, found.text),
-        Form::Prefixed => format!("{}: {}", texts.value, found.text),
+        Form::Bare => {
+            if !standard_attribute
+                && matches!(property, "Mask" | "MinValue" | "MaxValue" | "FillValue")
+                && !found.text.is_empty()
+            {
+                format!("{}: {}", texts.value, found.text)
+            } else {
+                found.text
+            }
+        }
+        Form::Localized => {
+            if standard_bare {
+                found.text
+            } else if !found.text.is_empty() {
+                format!("{}: {}", texts.value, found.text)
+            } else {
+                found.text
+            }
+        }
+        Form::LocalizedPrefixed => {
+            if standard_bare {
+                found.text
+            } else {
+                format!("{}: {}", texts.value, found.text)
+            }
+        }
+        Form::Prefixed => {
+            if standard_bare {
+                found.text
+            } else {
+                format!("{}: {}", texts.value, found.text)
+            }
+        }
         Form::ShortcutSet => format!("{}:{}", texts.values_prefix, found.text),
-        Form::SetValues => format!("{}: {}", texts.values_prefix, found.text),
-        Form::Quoted => format!("{}: \"{}\"", texts.value, found.text),
+        Form::SetValues => {
+            if found.text.is_empty() {
+                format!("{}:", texts.values_prefix)
+            } else {
+                format!("{}: {}", texts.values_prefix, found.text)
+            }
+        }
+        Form::Quoted => {
+            if standard_bare {
+                format!("\"{}\"", found.text)
+            } else {
+                format!("{}: \"{}\"", texts.value, found.text)
+            }
+        }
         Form::Empty => format!("{}: ", texts.value),
         Form::Nothing => String::new(),
         Form::Boolean(flag) => {
             let word = if flag { texts.yes } else { texts.no };
-            // A standard attribute's own properties are printed as their
-            // presentation; an object's scalar property after `Значение:`.
-            if owner == "Attribute" {
+            if standard_bare {
                 word.to_owned()
             } else {
                 format!("{}: {word}", texts.value)
@@ -523,7 +560,15 @@ fn render_property(
                 let _ = writeln!(out, "{tabs}- {} - {}", node.name, texts.changed);
             }
             ReportType::Full => {
-                let is_set = matches!(change.xml_name.as_str(), "Shortcut" | "Group")
+                let is_set = !change.owner.starts_with("StandardAttribute")
+                    && matches!(
+                        change.xml_name.as_str(),
+                        "Shortcut"
+                            | "Group"
+                            | "ChoiceParameters"
+                            | "ChoiceParameterLinks"
+                            | "LinkByType"
+                    )
                     || (matches!(change.owner.as_str(), "Constant" | "CommonAttribute")
                         && change.xml_name == "ChoiceParameters");
                 let differs = if is_set {
@@ -778,7 +823,7 @@ mod tests {
                 false,
                 &RUSSIAN_TEXTS
             ),
-            "Истина"
+            "Значение: Истина"
         );
         assert_eq!(
             value_line(Some("20"), "Catalog", "Comment", false, &RUSSIAN_TEXTS),

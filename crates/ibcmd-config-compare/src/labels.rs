@@ -57,11 +57,18 @@ impl Labels for English {
     }
 
     fn property<'a>(&self, owner: &str, tag: &'a str) -> &'a str {
-        // Standard attributes and their own properties keep the configuration
-        // language: the platform's English report prints them as measured in
-        // the Russian report.
-        if owner == "StandardAttribute" {
-            return Russian.property("Attribute", tag);
+        // A standard attribute's own properties keep the configuration
+        // language; an ordinary attribute's properties are translated.
+        if owner.starts_with("StandardAttribute") {
+            return Russian.property("StandardAttribute", tag);
+        }
+        if matches!(owner, "Attribute" | "TabularAttribute" | "TabularSection") {
+            if let Some(name) = STANDARD_ATTRIBUTE_PROPERTIES_EN
+                .iter()
+                .find_map(|(name, label)| (*name == tag).then_some(*label))
+            {
+                return name;
+            }
         }
         if tag == "StandardAttributes" {
             return "Standard attributes";
@@ -183,6 +190,7 @@ const PROPERTIES: &[(&str, &str, &str)] = &[
     ("Configuration", "StandaloneConfigurationRestrictionRoles", "Роли ограничения автономной конфигурации"),
     ("Attribute", "EndOfBasePeriod", "БазовыйПериодКонец"),
     ("CalculationRegister", "EndOfBasePeriod", "БазовыйПериодКонец"),
+    ("CalculationRegister", "BaseDimension", "Базовое"),
     ("Attribute", "ReversingEntry", "Сторно"),
     ("CalculationRegister", "ReversingEntry", "Сторно"),
     ("Attribute", "ActionPeriod", "ПериодДействия"),
@@ -259,6 +267,32 @@ const PROPERTIES: &[(&str, &str, &str)] = &[
     ("EventSubscription", "Event", "Событие"),
     ("StyleItem", "Type", "Вид"),
     ("AccountingRegister", "Correspondence", "Корреспонденция"),
+    ("AccountingRegister", "Balance", "Балансовый"),
+    ("Resource", "Balance", "Балансовый"),
+    ("Attribute", "Balance", "Балансовый"),
+    ("Attribute", "BaseDimension", "Базовое"),
+    ("Dimension", "Balance", "Балансовый"),
+    ("Dimension", "BaseDimension", "Базовое"),
+    ("Attribute", "ExtendedPresentation", "Расширенное представление"),
+    ("CommonForm", "ExtendedPresentation", "Расширенное представление"),
+    ("Constant", "ExtendedPresentation", "Расширенное представление"),
+    ("Form", "ExtendedPresentation", "Расширенное представление"),
+    ("Operation", "Nillable", "Возможно пустое значение"),
+    ("Operation", "TransferDirection", "Направление передачи"),
+    ("Operation", "XDTOValueType", "Тип значения"),
+    ("Operation", "ProcedureName", "Имя процедуры"),
+    ("Operation", "Transactioned", "В транзакции"),
+    ("Operation", "DataLockControlMode", "Режим управления блокировкой данных"),
+    ("Parameter", "Nillable", "Возможно пустое значение"),
+    ("Parameter", "TransferDirection", "Направление передачи"),
+    ("Parameter", "XDTOValueType", "Тип значения"),
+    ("Method", "Handler", "Обработчик"),
+    ("Method", "HTTPMethod", "HTTP-метод"),
+    ("URLTemplate", "Template", "Шаблон"),
+    ("IntegrationServiceChannel", "ExternalIntegrationServiceChannelName", "Имя канала внешнего сервиса интеграции"),
+    ("IntegrationServiceChannel", "MessageDirection", "Направление сообщения"),
+    ("IntegrationServiceChannel", "ReceiveMessageProcessing", "Обработчик получения сообщения"),
+    ("IntegrationServiceChannel", "Transactioned", "В транзакции"),
     ("AccountingRegister", "DataLockControlMode", "Режим управления блокировкой данных"),
     ("AccountingRegister", "EnableTotalsSplitting", "Разрешить разделение итогов"),
     ("AccountingRegister", "Explanation", "Пояснение"),
@@ -458,6 +492,14 @@ const PROPERTIES: &[(&str, &str, &str)] = &[
     ("ChartOfCharacteristicTypes", "SearchStringModeOnInputByString", "Способ поиска строки при вводе по строке"),
     ("ChartOfCharacteristicTypes", "UpdateDataHistoryImmediatelyAfterWrite", "Обновлять историю данных сразу после записи"),
     ("ChartOfCharacteristicTypes", "UseStandardCommands", "Использовать стандартные команды"),
+    ("Command", "CommandParameterType", "Тип параметра команды"),
+    ("Command", "Group", "Группа"),
+    ("Command", "ModifiesData", "Изменяет данные"),
+    ("Command", "OnMainServerUnavalableBehavior", "Поведение при недоступности основного сервера"),
+    ("Command", "ParameterUseMode", "Режим использования параметра"),
+    ("Command", "Picture", "Картинка"),
+    ("Command", "Representation", "Отображение"),
+    ("Command", "Shortcut", "Сочетание клавиш"),
     ("Command", "ToolTip", "Подсказка"),
     ("CommandGroup", "Category", "Категория"),
     ("CommandGroup", "Picture", "Картинка"),
@@ -694,6 +736,95 @@ const PROPERTIES: &[(&str, &str, &str)] = &[
     ("WebSocketClient", "UseOSProxy", "Использовать прокси ОС"),
     ("WebSocketClient", "User", "Пользователь"),
     ("XDTOPackage", "Namespace", "URI пространства имен"),
+    ("DataProcessor", "ExtendedPresentation", "Расширенное представление"),
+    ("Report", "ExtendedPresentation", "Расширенное представление"),
+    ("Interface", "Switchable", "Переключаемый"),
+    ("Language", "LanguageCode", "Код языка"),
+    ("IntegrationService", "ExternalIntegrationServiceChannelName", "Имя канала внешнего сервиса интеграции"),
+    ("IntegrationService", "MessageDirection", "Направление сообщения"),
+    ("IntegrationService", "ReceiveMessageProcessing", "Обработчик получения сообщения"),
+    ("IntegrationService", "Transactioned", "В транзакции"),
+    ("WebService", "Nillable", "Возможно пустое значение"),
+    ("WebService", "TransferDirection", "Направление передачи"),
+    ("WebService", "XDTOValueType", "Тип значения"),
+    ("WebService", "ProcedureName", "Имя процедуры"),
+    ("WebService", "Transactioned", "В транзакции"),
+    ("WebService", "DataLockControlMode", "Режим управления блокировкой данных"),
+    ("HTTPService", "Handler", "Обработчик"),
+    ("HTTPService", "Template", "Шаблон"),
+    ("HTTPService", "HTTPMethod", "HTTP-метод"),
+    ("Table", "UnfilledParentValue", "Значение незаполненного родителя"),
+    ("Table", "NameInDataSource", "Имя в источнике данных"),
+    ("Table", "ExpressionInDataSource", "Выражение в источнике данных"),
+    ("Table", "ReadOnly", "Только чтение"),
+    ("Table", "TableType", "Вид таблицы"),
+    ("Table", "DataLockControlMode", "Режим управления блокировкой данных"),
+    ("Table", "TransactionsIsolationLevel", "Уровень изоляции транзакций"),
+    ("Table", "UseStandardCommands", "Использовать стандартные команды"),
+    ("Table", "Explanation", "Пояснение"),
+    ("Table", "ObjectPresentation", "Представление объекта"),
+    ("Table", "ListPresentation", "Представление списка"),
+    ("Table", "RecordPresentation", "Представление записи"),
+    ("Table", "ExtendedObjectPresentation", "Расширенное представление объекта"),
+    ("Table", "ExtendedListPresentation", "Расширенное представление списка"),
+    ("Table", "ExtendedRecordPresentation", "Расширенное представление записи"),
+    ("Table", "DefaultObjectForm", "Основная форма объекта"),
+    ("Table", "DefaultRecordForm", "Основная форма записи"),
+    ("Table", "DefaultListForm", "Основная форма списка"),
+    ("Table", "DefaultChoiceForm", "Основная форма выбора"),
+    ("Table", "DefaultRecordAddForm", "Дополнительная форма записи"),
+    ("Table", "KeyFields", "Поля ключа"),
+    ("Table", "DataLockFields", "Поля блокировки данных"),
+    ("Table", "InputByString", "Ввод по строке"),
+    ("Table", "BasedOn", "Вводится на основании"),
+    ("Table", "EditType", "Способ редактирования"),
+    ("Table", "ChoiceDataGetModeOnInputByString", "Режим получения данных выбора при вводе по строке"),
+    ("Table", "SearchStringModeOnInputByString", "Способ поиска строки при вводе по строке"),
+    ("Table", "ParentField", "Поле родителя"),
+    ("Table", "PresentationField", "Поле представления"),
+    ("Table", "DataVersionField", "Поле версии данных"),
+    ("Cube", "NameInDataSource", "Имя в источнике данных"),
+    ("Cube", "ExpressionInDataSource", "Выражение в источнике данных"),
+    ("Cube", "UseStandardCommands", "Использовать стандартные команды"),
+    ("Cube", "Explanation", "Пояснение"),
+    ("Cube", "ObjectPresentation", "Представление объекта"),
+    ("Cube", "ListPresentation", "Представление списка"),
+    ("Cube", "RecordPresentation", "Представление записи"),
+    ("Cube", "ExtendedObjectPresentation", "Расширенное представление объекта"),
+    ("Cube", "ExtendedListPresentation", "Расширенное представление списка"),
+    ("Cube", "ExtendedRecordPresentation", "Расширенное представление записи"),
+    ("Cube", "DefaultObjectForm", "Основная форма объекта"),
+    ("Cube", "DefaultRecordForm", "Основная форма записи"),
+    ("Cube", "DefaultListForm", "Основная форма списка"),
+    ("Cube", "DefaultChoiceForm", "Основная форма выбора"),
+    ("Cube", "DefaultRecordAddForm", "Дополнительная форма записи"),
+    ("DimensionTable", "NameInDataSource", "Имя в источнике данных"),
+    ("DimensionTable", "ExpressionInDataSource", "Выражение в источнике данных"),
+    ("DimensionTable", "HierarchyNameInDataSource", "Имя иерархии в источнике данных"),
+    ("DimensionTable", "LevelNumber", "Номер уровня"),
+    ("DimensionTable", "Hierarchical", "Иерархическая"),
+    ("DimensionTable", "UseStandardCommands", "Использовать стандартные команды"),
+    ("DimensionTable", "Explanation", "Пояснение"),
+    ("DimensionTable", "ObjectPresentation", "Представление объекта"),
+    ("DimensionTable", "ListPresentation", "Представление списка"),
+    ("DimensionTable", "ExtendedObjectPresentation", "Расширенное представление объекта"),
+    ("DimensionTable", "ExtendedListPresentation", "Расширенное представление списка"),
+    ("DimensionTable", "DefaultObjectForm", "Основная форма объекта"),
+    ("DimensionTable", "DefaultListForm", "Основная форма списка"),
+    ("DimensionTable", "DefaultChoiceForm", "Основная форма выбора"),
+    ("DimensionTable", "KeyFields", "Поля ключа"),
+    ("DimensionTable", "DataLockFields", "Поля блокировки данных"),
+    ("DimensionTable", "InputByString", "Ввод по строке"),
+    ("DimensionTable", "BasedOn", "Вводится на основании"),
+    ("DimensionTable", "EditType", "Способ редактирования"),
+    ("DimensionTable", "PresentationField", "Поле представления"),
+    ("DimensionTable", "DataVersionField", "Поле версии данных"),
+    ("Field", "NameInDataSource", "Имя в источнике данных"),
+    ("Field", "ReadOnly", "Только чтение"),
+    ("Field", "AllowNull", "Разрешить Null"),
+    ("Function", "NameInDataSource", "Имя в источнике данных"),
+    ("Function", "ReturnValue", "Возвращает значение"),
+    ("Function", "ExpressionInDataSource", "Выражение в источнике данных"),
 ];
 
 /// Names the matrices do not carry, by tag alone: mostly the object names
@@ -714,6 +845,31 @@ const NAMES: &[(&str, &str)] = &[
     ("PredefinedDataName", "ИмяПредопределенныхДанных"),
     ("Ref", "Ссылка"),
     ("StandardAttributes", "Стандартные реквизиты"),
+    ("ChoiceFoldersAndItems", "Выбор групп и элементов"),
+    ("ChoiceHistoryOnInput", "История выбора при вводе"),
+    ("ChoiceParameters", "Параметры выбора"),
+    ("CreateOnInput", "Создание при вводе"),
+    ("DataHistory", "История данных"),
+    ("EditFormat", "Формат редактирования"),
+    ("ExtendedEdit", "Расширенное редактирование"),
+    ("FillChecking", "Проверка заполнения"),
+    ("FillFromFillingValue", "Заполнять из данных заполнения"),
+    ("FillValue", "Значение заполнения"),
+    ("Format", "Формат"),
+    ("FullTextSearch", "Полнотекстовый поиск"),
+    ("Indexing", "Индексировать"),
+    ("MarkNegatives", "Выделять отрицательные"),
+    ("Mask", "Маска"),
+    ("MaxValue", "Максимальное значение"),
+    ("MinValue", "Минимальное значение"),
+    ("MultiLine", "Многострочный режим"),
+    ("PasswordMode", "Режим пароля"),
+    ("QuickChoice", "Быстрый выбор"),
+    ("ToolTip", "Подсказка"),
+    ("IncludeHelpInContents", "Включать в содержание справки"),
+    ("Lead", "Ведущее"),
+    ("Type", "Тип"),
+    ("UsePurposes", "Назначения использования"),
     ("StandardAttributes.Account.ChoiceForm", "ФормаВыбора"),
     ("StandardAttributes.Account.ChoiceHistoryOnInput", "ИсторияВыбораПриВводе"),
     ("StandardAttributes.Account.ChoiceParameters", "ПараметрыВыбора"),
@@ -1335,6 +1491,99 @@ const NAMES: &[(&str, &str)] = &[
     ("value", "value"),
 ];
 
+/// Properties of an object's standard attributes. The platform prints them
+/// with its object wording (spaces), not with the concatenated attribute
+/// spelling (`Проверка заполнения`, not `ПроверкаЗаполнения`).
+#[rustfmt::skip]
+const STANDARD_ATTRIBUTE_PROPERTIES: &[(&str, &str)] = &[
+    ("ChoiceFoldersAndItems", "Выбор групп и элементов"),
+    ("ChoiceForm", "Форма выбора"),
+    ("ChoiceHistoryOnInput", "История выбора при вводе"),
+    ("ChoiceParameterLinks", "Связи параметров выбора"),
+    ("ChoiceParameters", "Параметры выбора"),
+    ("CreateOnInput", "Создание при вводе"),
+    ("DataHistory", "История данных"),
+    ("DefaultPresentation", "Основное представление"),
+    ("DenyIncompleteValues", "Запрет незаполненных значений"),
+    ("EditFormat", "Формат редактирования"),
+    ("ExtendedEdit", "Расширенное редактирование"),
+    ("ExtendedRecordPresentation", "Расширенное представление записи"),
+    ("FillChecking", "Проверка заполнения"),
+    ("FillFromFillingValue", "Заполнять из данных заполнения"),
+    ("FillValue", "Значение заполнения"),
+    ("Format", "Формат"),
+    ("FullTextSearch", "Полнотекстовый поиск"),
+    ("Group", "Группа"),
+    ("IncludeHelpInContents", "Включать в содержание справки"),
+    ("Indexing", "Индексировать"),
+    ("Lead", "Ведущее"),
+    ("LineNumberLength", "Длина номера строки"),
+    ("LinkByType", "Связь по типу"),
+    ("MainFilter", "Основной отбор"),
+    ("MarkNegatives", "Выделять отрицательные"),
+    ("Mask", "Маска"),
+    ("Master", "Ведущее"),
+    ("MaxValue", "Максимальное значение"),
+    ("MinValue", "Минимальное значение"),
+    ("MultiLine", "Многострочный режим"),
+    ("PasswordMode", "Режим пароля"),
+    ("ProhibitIncompleteValues", "Запрет незаполненных значений"),
+    ("QuickChoice", "Быстрый выбор"),
+    ("RecordPresentation", "Представление записи"),
+    ("Shortcut", "Сочетание клавиш"),
+    ("ToolTip", "Подсказка"),
+    ("Type", "Тип"),
+    ("TypeReductionMode", "Режим сокращения типа"),
+    ("Use", "Использование"),
+    ("UsePurposes", "Назначения использования"),
+];
+
+/// The English wording of the standard attribute properties, measured on the
+/// platform's English `/CompareCfg` reports.
+#[rustfmt::skip]
+const STANDARD_ATTRIBUTE_PROPERTIES_EN: &[(&str, &str)] = &[
+    ("ChoiceFoldersAndItems", "Group/item selection"),
+    ("ChoiceForm", "Choice form"),
+    ("ChoiceHistoryOnInput", "Show choice history"),
+    ("ChoiceParameterLinks", "Filter by reference"),
+    ("ChoiceParameters", "Filter by value"),
+    ("CreateOnInput", "Create items from drop-down list"),
+    ("DataHistory", "Track versions"),
+    ("DefaultPresentation", "Default presentation"),
+    ("DenyIncompleteValues", "No empty values"),
+    ("EditFormat", "Editing format"),
+    ("ExtendedEdit", "Advanced edit"),
+    ("ExtendedRecordPresentation", "Extended record presentation"),
+    ("FillChecking", "Required field"),
+    ("FillFromFillingValue", "Autofill"),
+    ("FillValue", "Default value"),
+    ("Format", "Format"),
+    ("FullTextSearch", "Full-text search"),
+    ("Group", "Group"),
+    ("IncludeHelpInContents", "Include in help contents"),
+    ("Indexing", "Index"),
+    ("Lead", "Master"),
+    ("LineNumberLength", "Line number length"),
+    ("LinkByType", "Link by type"),
+    ("MainFilter", "Main filter"),
+    ("MarkNegatives", "Highlight negative values"),
+    ("Mask", "Mask"),
+    ("Master", "Master"),
+    ("MaxValue", "Maximum value"),
+    ("MinValue", "Minimum value"),
+    ("MultiLine", "Multiline mode"),
+    ("PasswordMode", "Conceal value"),
+    ("ProhibitIncompleteValues", "No empty values"),
+    ("QuickChoice", "Show in drop-down list"),
+    ("RecordPresentation", "Record presentation"),
+    ("Shortcut", "Keyboard shortcut"),
+    ("ToolTip", "Tooltip"),
+    ("Type", "Type"),
+    ("TypeReductionMode", "Type shrinking mode"),
+    ("Use", "Use"),
+    ("UsePurposes", "Use purposes"),
+];
+
 impl Labels for Russian {
     fn kind<'a>(&self, tag: &'a str) -> &'a str {
         match tag {
@@ -1419,7 +1668,15 @@ impl Labels for Russian {
     }
 
     fn property<'a>(&self, owner: &str, tag: &'a str) -> &'a str {
-        let owner = if owner == "StandardAttribute" {
+        let owner = if owner.starts_with("StandardAttribute") {
+            "Attribute"
+        } else if matches!(owner, "Attribute" | "TabularAttribute" | "TabularSection") {
+            if let Some(label) = STANDARD_ATTRIBUTE_PROPERTIES
+                .iter()
+                .find_map(|(name, label)| (*name == tag).then_some(*label))
+            {
+                return label;
+            }
             "Attribute"
         } else {
             owner

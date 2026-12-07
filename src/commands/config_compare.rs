@@ -5,8 +5,9 @@
 //! only extensions are an XML tree as a `File` path and JSON as a report
 //! format; everything else keeps the platform's names and values.
 
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::sync::{Arc, Mutex};
 
 use anyhow::{Context, Result, bail};
 use clap::{Args, ValueEnum};
@@ -14,7 +15,9 @@ use ibcmd_apply_check::apply_check::bodies::{merge_exported, undecoded_body_file
 use ibcmd_apply_check::apply_check::source::{
     DatabaseOptions, Source, load_source, read_cf_objects, source_from_path,
 };
-use ibcmd_apply_check::apply_check::{ConfigurationObjects, MappingRule, read_tree_objects_with};
+use ibcmd_apply_check::apply_check::{
+    ConfigurationObjects, MappingRule, read_tree_objects_from_files, read_tree_objects_with,
+};
 use ibcmd_cf::archive::decode_packed_archive;
 use ibcmd_config_compare::build::{BuildOptions, ObjectSelection, build_report_for};
 use ibcmd_config_compare::text::{ReportType, Texts};
@@ -24,9 +27,50 @@ use ibcmd_config_compare::{
 };
 use ibcmd_core::artifact::StorageProfileId;
 use ibcmd_core::limits::ResourceLimits;
+use ibcmd_dump::mssql_dump::{FileSink, export_packed_entries_to_sink};
 use ibcmd_xml::{XmlElement, XmlNode};
 
 use crate::legacy_version::InfobaseConfigSourceVersion;
+
+/// A [`FileSink`] that keeps every exported file in memory, keyed by the
+/// `/`-separated path below the in-memory root.
+#[derive(Default)]
+struct MemoryFiles {
+    root: PathBuf,
+    files: Mutex<BTreeMap<String, Vec<u8>>>,
+}
+
+impl MemoryFiles {
+    fn new(root: &Path) -> Self {
+        Self {
+            root: root.to_path_buf(),
+            files: Mutex::new(BTreeMap::new()),
+        }
+    }
+
+    fn take(&self) -> BTreeMap<String, Vec<u8>> {
+        self.files
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
+    }
+}
+
+impl FileSink for MemoryFiles {
+    fn accept(&self, path: &Path, bytes: &[u8]) -> Result<()> {
+        let relative = path.strip_prefix(&self.root).unwrap_or(path);
+        let key = relative
+            .components()
+            .map(|component| component.as_os_str().to_string_lossy())
+            .collect::<Vec<_>>()
+            .join("/");
+        self.files
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .insert(key, bytes.to_vec());
+        Ok(())
+    }
+}
 
 /// The platform's `/FirstConfigurationType` and `/SecondConfigurationType`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
@@ -230,20 +274,8 @@ fn source_of(
     })
 }
 
-/// A temporary export directory removed when the body read finishes, even on
-/// an error. The comparison itself still writes nothing; this is the bridge
-/// to the existing family decoders until they expose body rows directly.
-struct ScratchDir(PathBuf);
-
-impl Drop for ScratchDir {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
-    }
-}
-
-/// The descriptors of a `.cf` with the bodies its exported source tree
-/// carries: the stored rows keep the configuration's own order, the tree
-/// supplies the `Ext` files, the commands and the configuration's root `Ext`.
+/// The descriptors of a `.cf` with its bodies read straight from the stored
+/// rows: `<uuid>.<suffix>` -> role -> `Ext` file, with no exported tree.
 fn cf_with_bodies(path: &Path, xml_version: Option<&str>) -> Result<ConfigurationObjects> {
     let mut objects = read_cf_objects(path, xml_version)?;
     let input = std::fs::metadata(path)
@@ -255,13 +287,6 @@ fn cf_with_bodies(path: &Path, xml_version: Option<&str>) -> Result<Configuratio
         .with_context(|| format!("failed to open `{}`", path.display()))?;
     let archive = decode_packed_archive(file, limits, profile)
         .with_context(|| format!("failed to read packed CF archive `{}`", path.display()))?;
-    let nanos = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|duration| duration.as_nanos())
-        .unwrap_or_default();
-    let dir = std::env::temp_dir().join(format!("ibcmd-rs-bodies-{}-{nanos}", std::process::id()));
-    std::fs::create_dir_all(&dir).with_context(|| format!("failed to create {}", dir.display()))?;
-    let _scratch = ScratchDir(dir.clone());
     // The Interface body is a `.0` record the source exporter does not decode;
     // the bodies layer keeps it keyed by owner as `Interface.bin`.
     let undecoded = undecoded_body_files(
@@ -271,15 +296,39 @@ fn cf_with_bodies(path: &Path, xml_version: Option<&str>) -> Result<Configuratio
             .iter()
             .map(|entry| (entry.name(), entry.payload())),
     );
-    crate::extension::export_packed_cf_archive_to_source(
-        archive,
-        &dir,
-        true,
+    // The family decoders run exactly as for a folder export, but every file
+    // goes to the sink: no output directory is created or written.
+    let memory_root = Path::new("ibcmd-rs-memory");
+    let sink = Arc::new(MemoryFiles::new(memory_root));
+    export_packed_entries_to_sink(
+        archive
+            .entries()
+            .iter()
+            .map(|entry| (entry.name().to_owned(), entry.payload().to_vec()))
+            .collect(),
+        memory_root,
         InfobaseConfigSourceVersion::V2_20,
+        sink.clone(),
     )
-    .with_context(|| format!("failed to export the bodies of {}", path.display()))?;
-    let exported = read_tree_objects_with(&dir, true)?;
-    merge_exported(&mut objects, exported, &dir);
+    .with_context(|| format!("failed to decode the bodies of {}", path.display()))?;
+    let files = sink.take();
+    let exported = read_tree_objects_from_files(&files, true)?;
+    let configuration_ext = exported
+        .objects
+        .values()
+        .find(|object| object.kind == "Configuration")
+        .map(|object| object.ext.clone())
+        .unwrap_or_default();
+    merge_exported(&mut objects, exported, memory_root);
+    if let Some(configuration) = objects
+        .objects
+        .values_mut()
+        .find(|object| object.kind == "Configuration")
+    {
+        for (path, bytes) in configuration_ext {
+            configuration.ext.entry(path).or_insert(bytes);
+        }
+    }
     for object in objects.objects.values_mut() {
         if let Some(files) = undecoded.get(&object.uuid) {
             object.ext.extend(files.clone());
@@ -289,8 +338,8 @@ fn cf_with_bodies(path: &Path, xml_version: Option<&str>) -> Result<Configuratio
 }
 
 /// Loads a source; with `bodies` an XML tree reads its `Ext` folders and a
-/// `.cf` exports them through the existing family decoders. A database keeps
-/// descriptors only for now.
+/// `.cf` reads its stored body rows. A database keeps descriptors only for
+/// now.
 fn load_with_bodies(
     source: &Source,
     options: &DatabaseOptions<'_>,
@@ -400,14 +449,15 @@ pub fn run(args: &ConfigCompareArgs) -> Result<()> {
         .as_deref()
         .map(platform_compatibility)
         .transpose()?;
-    let (mut russian, mut english) = if args.sides == Some(SidesArg::FirstSecond) {
-        (RUSSIAN_TEXTS, ENGLISH_TEXTS)
-    } else if args.first_configuration_type == ConfigurationType::MainConfiguration
-        && args.second_configuration_type == ConfigurationType::File
-    {
-        (MAIN_VS_FILE_TEXTS, ENGLISH_MAIN_VS_FILE_TEXTS)
-    } else {
-        (RUSSIAN_TEXTS, ENGLISH_TEXTS)
+    let (mut russian, mut english) = match args.sides {
+        Some(SidesArg::FirstSecond) => (RUSSIAN_TEXTS, ENGLISH_TEXTS),
+        Some(SidesArg::MainFile) => (MAIN_VS_FILE_TEXTS, ENGLISH_MAIN_VS_FILE_TEXTS),
+        None if args.first_configuration_type == ConfigurationType::MainConfiguration
+            && args.second_configuration_type == ConfigurationType::File =>
+        {
+            (MAIN_VS_FILE_TEXTS, ENGLISH_MAIN_VS_FILE_TEXTS)
+        }
+        None => (RUSSIAN_TEXTS, ENGLISH_TEXTS),
     };
     russian.platform_compatibility = platform;
     english.platform_compatibility = platform;
@@ -483,6 +533,10 @@ fn build_for_texts(
         },
         bodies: args.bodies,
         mapping: rule,
+        sides_main_file: matches!(args.sides, Some(SidesArg::MainFile))
+            || (args.sides.is_none()
+                && args.first_configuration_type == ConfigurationType::MainConfiguration
+                && args.second_configuration_type == ConfigurationType::File),
     };
     Ok(build_report_for(old, new, texts, &options))
 }

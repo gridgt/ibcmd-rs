@@ -414,33 +414,48 @@ pub fn render_for_platform(
     }
     // A standard attribute's own properties share the forms of an ordinary
     // attribute; the report's own vocabulary keeps their names separately.
-    let owner = if owner == "StandardAttribute" {
+    let standard_attribute = owner.starts_with("StandardAttribute");
+    let owner = if standard_attribute {
         "Attribute"
     } else {
         owner
     };
+    let attribute_value = !standard_attribute
+        && matches!(
+            owner,
+            "Attribute" | "Dimension" | "Resource" | "TabularAttribute"
+        );
     let value = raw.trim();
     // A preformatted line (the common-attribute fill value carries its own
     // `Значение:` prefix and quotes); print it exactly as measured.
     if tag == "FillValueDisplay" {
         return Presentation::new(Form::Bare, value);
     }
+    if tag == "Handler" {
+        return Presentation::new(Form::Quoted, value.to_owned());
+    }
+    if tag == "XDTOValueType" && !value.is_empty() {
+        return Presentation::new(
+            Form::Bare,
+            value.rsplit(':').next().unwrap_or(value).to_owned(),
+        );
+    }
     if tag == "ChoiceParameters" {
-        return if value.is_empty() {
-            if prefixed_owner(owner) {
-                Presentation::new(Form::ShortcutSet, "")
-            } else {
-                Presentation::new(Form::Nothing, "")
-            }
+        return if standard_attribute {
+            Presentation::new(Form::Nothing, "")
         } else {
-            Presentation::new(Form::ShortcutSet, value)
+            Presentation::new(Form::ShortcutSet, value.to_owned())
         };
     }
     if tag == "PeriodAdjustmentLength" && value == "-1" {
         return Presentation::new(Form::Prefixed, "0");
     }
     if tag == "ChoiceParameterLinks" || tag == "LinkByType" {
-        return Presentation::new(Form::Nothing, "");
+        return if standard_attribute || value.is_empty() || value.starts_with('<') {
+            Presentation::new(Form::Nothing, "")
+        } else {
+            Presentation::new(Form::ShortcutSet, value.to_owned())
+        };
     }
     // The platform prints a mask as a quoted literal: bare for an attribute,
     // after `Значение:` for a common attribute or a constant.
@@ -476,8 +491,9 @@ pub fn render_for_platform(
         return Presentation::new(Form::ShortcutSet, value);
     }
     if tag == "FillValue" {
+        let prefixed = prefixed_owner(owner) || attribute_value;
         if value.is_empty() {
-            return if owner == "CommonAttribute" {
+            return if prefixed {
                 Presentation::new(Form::Prefixed, invalid_value(language))
             } else {
                 Presentation::new(Form::Bare, invalid_value(language))
@@ -495,7 +511,7 @@ pub fn render_for_platform(
         {
             let presentation = reference_value(value);
             return Presentation::new(
-                if prefixed_owner(owner) {
+                if prefixed {
                     Form::Prefixed
                 } else {
                     presentation.form
@@ -506,11 +522,7 @@ pub fn render_for_platform(
         // A common attribute's fill value is a property of the configuration
         // (`Значение: "A"`), an attribute's own fill value is bare (`"A"`).
         return Presentation::new(
-            if prefixed_owner(owner) {
-                Form::Prefixed
-            } else {
-                Form::Bare
-            },
+            if prefixed { Form::Prefixed } else { Form::Bare },
             format!("\"{value}\""),
         );
     }
@@ -570,7 +582,7 @@ pub fn render_for_platform(
         let prefixed = prefixed
             || (matches!(
                 owner,
-                "CommonAttribute" | "CommonCommand" | "CommandGroup" | "Constant"
+                "Command" | "CommonAttribute" | "CommonCommand" | "CommandGroup" | "Constant"
             ) && matches!(tag, "EditFormat" | "ToolTip" | "Format"));
         return Presentation::new(
             if prefixed {

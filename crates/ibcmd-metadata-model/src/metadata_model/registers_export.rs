@@ -331,6 +331,18 @@ fn field_in_order(
     Ok(el(tag).attr("uuid", head.uuid).child(properties))
 }
 
+pub(crate) fn child_kinds(kind: &str) -> Option<&'static [&'static str]> {
+    Some(match kind {
+        "InformationRegister" => &["Resource", "Attribute", "Dimension", "Command"],
+        "AccumulationRegister" => &["Resource", "Attribute", "Dimension", "Command"],
+        "AccountingRegister" => &["Dimension", "Resource", "Attribute", "Command"],
+        "CalculationRegister" => &["Resource", "Attribute", "Dimension", "Command"],
+        "DocumentJournal" => &["Column", "Command"],
+        "Sequence" => &["Dimension"],
+        _ => return None,
+    })
+}
+
 fn children_of(
     row: &Row<'_>,
     class: &str,

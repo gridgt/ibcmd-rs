@@ -3629,6 +3629,30 @@ pub struct ForeignReferences {
     pub external_report_owner: Option<String>,
 }
 
+/// Exports `(name, packed payload)` rows into a sink: the family decoders run
+/// exactly as for a folder export, but every file goes to [`FileSink`] and no
+/// directory is created or written. `output_root` only names the paths.
+#[doc(hidden)]
+pub fn export_packed_entries_to_sink(
+    entries: Vec<(String, Vec<u8>)>,
+    output_root: &Path,
+    source_version: InfobaseConfigSourceVersion,
+    sink: Arc<dyn FileSink>,
+) -> Result<StateExportReport> {
+    let rows = entries
+        .into_iter()
+        .map(|(name, payload)| (name, Arc::new(payload)))
+        .collect::<BTreeMap<_, _>>();
+    export_staged_state(
+        StateBase::Memory(&rows),
+        &[],
+        &[],
+        source_version,
+        output_root,
+        sink,
+    )
+}
+
 /// Same as [`export_packed_cf_archive_to_source`] for `(name, packed payload)`
 /// entries already taken out of a container: the external-object adapter
 /// (`crate::external`) rewrites a few of them before the export.

@@ -28,7 +28,7 @@
     "Attribute|ExtendedEdit": "bare",
     "Attribute|FillChecking": "bare",
     "Attribute|FillFromFillingValue": "bare",
-    "Attribute|FillValue": "bare",
+    "Attribute|FillValue": "prefixed",
     "Attribute|Format": "localized",
     "Attribute|FullTextSearch": "bare",
     "Attribute|MarkNegatives": "bare",

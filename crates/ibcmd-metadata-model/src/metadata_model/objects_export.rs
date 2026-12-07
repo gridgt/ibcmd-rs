@@ -1527,7 +1527,10 @@ pub(crate) fn command(body: &Brace, context: &ExportContext) -> Result<Element> 
         .child(leaf("Shortcut", shortcut(item(record, 5)?)?))
         .child(leaf(
             "OnMainServerUnavalableBehavior",
-            code_text(item(record, 12)?, &[("Auto", 0)])?,
+            code_text(
+                item(record, 12)?,
+                &[("Auto", 0), ("MakeDisable", 1), ("DontChangeBehavior", 2)],
+            )?,
         ));
     Ok(el("Command").attr("uuid", uuid).child(properties))
 }

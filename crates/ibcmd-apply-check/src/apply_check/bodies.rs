@@ -177,6 +177,70 @@ pub fn merge_exported(
     }
 }
 
+/// The stored bodies of a source, read straight from the archive rows:
+/// `<uuid>.<suffix>` -> role (`roles::body_role`) -> `Ext`-relative file.
+///
+/// Modules are the V8 container with `info` and `text`; their `text` element
+/// is the `.bsl` source. Every other role keeps the inflated payload as its
+/// record bytes (`Form.bin`, `Template.bin`, `Help.bin`, ...), which is what
+/// the platform stores and compares.
+const CONFIGURATION_BODY_OWNER: &str = "00000000-0000-0000-0000-000000000002";
+
+pub fn read_archive_bodies<'a>(
+    objects: &ConfigurationObjects,
+    entries: impl IntoIterator<Item = (&'a str, &'a [u8])>,
+) -> BTreeMap<String, BTreeMap<String, Vec<u8>>> {
+    let kinds = objects
+        .objects
+        .values()
+        .map(|object| (object.uuid.as_str(), object.kind.as_str()))
+        .collect::<BTreeMap<_, _>>();
+    let configuration_uuid = objects
+        .objects
+        .values()
+        .find(|object| object.kind == "Configuration")
+        .map(|object| object.uuid.as_str());
+    let mut out = BTreeMap::<String, BTreeMap<String, Vec<u8>>>::new();
+    for (name, packed) in entries {
+        let Some((uuid, suffix)) = name.rsplit_once('.') else {
+            continue;
+        };
+        let (kind, owner) = match kinds.get(uuid) {
+            Some(kind) => (*kind, uuid),
+            // The configuration's own bodies live under a fixed owner row,
+            // not under the configuration descriptor's uuid.
+            None if uuid == CONFIGURATION_BODY_OWNER => {
+                let Some(configuration) = configuration_uuid else {
+                    continue;
+                };
+                ("Configuration", configuration)
+            }
+            None => continue,
+        };
+        let Some(role) = super::roles::body_role(kind, suffix) else {
+            continue;
+        };
+        let bytes = ibcmd_module_blob::inflate_raw(packed).unwrap_or_else(|_| packed.to_vec());
+        let (path, body) = if is_module_role(role.name) {
+            let text = ibcmd_module_blob::unpack_module_blob_text(packed)
+                .or_else(|_| {
+                    ibcmd_module_blob::unpack_plain_text_module_body(packed)
+                        .ok_or_else(|| anyhow::anyhow!("not a module body"))
+                })
+                .unwrap_or(bytes);
+            (format!("{}.bsl", role.name), text)
+        } else {
+            (format!("{}.bin", role.name), bytes)
+        };
+        out.entry(owner.to_owned()).or_default().insert(path, body);
+    }
+    out
+}
+
+fn is_module_role(role: &str) -> bool {
+    role == "Module" || role.ends_with("Module")
+}
+
 /// The stored bodies a source exporter leaves un-decoded: the platform
 /// compares their native bytes, so the comparison keeps them as `<role>.bin`.
 pub const UNDECODED_BODY_ROLES: &[&str] = &["Interface"];

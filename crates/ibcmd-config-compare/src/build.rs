@@ -4,7 +4,9 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
-use ibcmd_apply_check::apply_check::{ConfigurationObjects, ObjectDiff, ObjectOp, TreeDiff};
+use ibcmd_apply_check::apply_check::{
+    ChangeOp, ConfigurationObjects, ObjectDiff, ObjectOp, TreeDiff,
+};
 
 use crate::BodyNode;
 use crate::PropertyNode;
@@ -307,6 +309,31 @@ pub struct BuildOptions<'a> {
     /// Whether the sources carry bodies to diff.
     pub bodies: bool,
     pub mapping: ibcmd_apply_check::apply_check::MappingRule,
+    /// The report's side pairing: `main-file` resolves values that only exist
+    /// against the main configuration (`UnfilledParentValue`).
+    pub sides_main_file: bool,
+}
+
+/// A service's first added child (`Operation_1`, `URLTemplate_1`,
+/// `Parameter_1`, `Method_1`) is not printed by the platform; a numbered
+/// second child (`..._12`) is.
+fn drop_platform_invisible_children(diff: &mut TreeDiff) {
+    for object in &mut diff.objects {
+        if !matches!(object.kind.as_str(), "WebService" | "HTTPService") {
+            continue;
+        }
+        object.changes.retain(|change| {
+            let added_first = change.op == ChangeOp::Added
+                && change.path.iter().any(|segment| {
+                    segment.name.ends_with("_1")
+                        || segment
+                            .label
+                            .as_deref()
+                            .is_some_and(|label| label.ends_with("_1"))
+                });
+            !added_first
+        });
+    }
 }
 
 /// The report of two sources: the descriptor diff, the object order, the
@@ -369,6 +396,7 @@ pub fn build_report_for(
     if options.mapping == ibcmd_apply_check::apply_check::MappingRule::ByObjectIds {
         crate::add_mapping_reference_changes(old, new, &mut diff);
     }
+    drop_platform_invisible_children(&mut diff);
     crate::expand_inline_children(&mut diff);
     diff.objects.retain(|object| keep(&object.name));
     if options.bodies {
@@ -386,7 +414,7 @@ pub fn build_report_for(
     // order, not alphabetically. Sort last: a parent added for a changed
     // child takes its ranked place too.
     crate::order::sort_by_configuration_order(&mut diff, old, new);
-    let mut report = crate::build_report(&diff, &vocabulary);
+    let mut report = crate::build_report_with_sides(&diff, &vocabulary, options.sides_main_file);
     // The platform prints the configuration's own name even when its root
     // descriptor did not change; the diff alone does not carry it.
     if let Some(name) = crate::configuration_name(old) {
