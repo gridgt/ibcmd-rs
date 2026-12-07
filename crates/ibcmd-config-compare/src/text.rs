@@ -550,7 +550,19 @@ fn render_property(
         }
         let _ = writeln!(out, "{tabs}- {}{}", change.status.marker(), node.name);
         for variant in &node.variants {
-            let _ = writeln!(out, "{tabs}\t- {}{}", variant.status.marker(), variant.name);
+            // The template-type group lists the presentations bare; every
+            // other group (`Тип`, `Характеристики`) keeps the list dash.
+            let dash = if change.xml_name == "TemplateType" {
+                ""
+            } else {
+                "- "
+            };
+            let _ = writeln!(
+                out,
+                "{tabs}\t{dash}{}{}",
+                variant.status.marker(),
+                variant.name
+            );
         }
         for child in &node.children {
             render_property(out, child, depth + 1, texts, report_type);

@@ -567,6 +567,101 @@ fn type_node(
     })
 }
 
+/// A template's `TemplateType` is a group of type presentations: the platform
+/// prints `- ***Тип макетов различается` and one `-->`/`<--` leaf per side,
+/// not a `TemplateType` property with a stored value.
+fn template_type_node(
+    changes: &[Change],
+    object_kind: &str,
+    before: Option<&Element>,
+    after: Option<&Element>,
+    language: Language,
+) -> Option<PropertyNode> {
+    if !matches!(object_kind, "Template" | "CommonTemplate") {
+        return None;
+    }
+    if !changes.iter().any(|change| {
+        change
+            .path
+            .last()
+            .is_some_and(|segment| segment.name == "TemplateType")
+    }) {
+        return None;
+    }
+    let value = |element: Option<&Element>| {
+        element
+            .and_then(|element| element.path(&["Properties", "TemplateType"]))
+            .map(|element| element.text.trim().to_owned())
+            .filter(|text| !text.is_empty())
+    };
+    let old = value(before);
+    let new = value(after);
+    let mut variants = Vec::new();
+    if let Some(old) = old.as_deref()
+        && Some(old) != new.as_deref()
+    {
+        variants.push(Variant {
+            status: Status::FirstOnly,
+            name: template_type_presentation(old, language),
+        });
+    }
+    if let Some(new) = new.as_deref()
+        && Some(new) != old.as_deref()
+    {
+        variants.push(Variant {
+            status: Status::SecondOnly,
+            name: template_type_presentation(new, language),
+        });
+    }
+    if variants.is_empty() {
+        return None;
+    }
+    let name = match language {
+        Language::Russian => "Тип макетов различается".to_owned(),
+        Language::English => "Template types differ".to_owned(),
+    };
+    Some(PropertyNode {
+        name: name.clone(),
+        change: Some(Property {
+            name,
+            owner: object_kind.to_owned(),
+            xml_name: "TemplateType".to_owned(),
+            status: Status::Changed,
+            group_only: true,
+            localized: false,
+            first: None,
+            second: None,
+        }),
+        variants,
+        children: Vec::new(),
+        inline: None,
+        body_text: None,
+    })
+}
+
+fn template_type_presentation(token: &str, language: Language) -> String {
+    let (ru, en) = match token {
+        "SpreadsheetDocument" => ("Табличный документ", "Spreadsheet document"),
+        "TextDocument" => ("Текстовый документ", "Text document"),
+        "BinaryData" => ("Двоичные данные", "Binary data"),
+        "ActiveDocument" => ("Активный документ", "Active document"),
+        "HTMLDocument" => ("HTML документ", "HTML document"),
+        "GeographicalSchema" => ("Географическая схема", "Geographical schema"),
+        "GraphicalSchema" => ("Графическая схема", "Graphical schema"),
+        "DataCompositionSchema" => ("Схема компоновки данных", "Data composition schema"),
+        "DataCompositionAppearanceTemplate" => (
+            "Макет оформления компоновки данных",
+            "Data composition appearance template",
+        ),
+        "AddIn" => ("Внешняя компонента", "Add-in"),
+        _ => return token.to_owned(),
+    };
+    match language {
+        Language::Russian => ru.to_owned(),
+        Language::English => en.to_owned(),
+    }
+}
+
 fn type_variants(
     element: &Element,
     show_qualifiers: bool,
@@ -2076,6 +2171,11 @@ fn properties_of(
         .cloned()
         .collect::<Vec<_>>();
     let mut nodes = Vec::new();
+    let template_type = template_type_node(changes, object_kind, before, after, labels.language());
+    let has_template_type = template_type.is_some();
+    if let Some(node) = template_type {
+        nodes.push(node);
+    }
     let structured = type_node(changes, object_kind, before, after, labels);
     let has_type_group = structured.is_some();
     if let Some(node) = structured {
@@ -2319,6 +2419,15 @@ fn properties_of(
                 .path
                 .iter()
                 .any(|segment| segment.name == "Type" || segment.name == "CommandParameterType")
+        {
+            continue;
+        }
+        // A template's type is a group of type presentations, not a value.
+        if has_template_type
+            && change
+                .path
+                .last()
+                .is_some_and(|segment| segment.name == "TemplateType")
         {
             continue;
         }
