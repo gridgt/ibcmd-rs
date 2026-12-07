@@ -15,6 +15,7 @@ pub mod index;
 // The metadata XML element tree is `ibcmd-metadata-blob`'s, beside the
 // packers that read the same XML.
 pub use ibcmd_metadata_blob::xml;
+pub use ibcmd_xml::names as xml_names;
 
 // Shared encoders owned by the simple-objects track: type descriptions,
 // typed values and the attribute body every "attribute-like" object shares.
@@ -589,6 +590,30 @@ pub fn compile_descriptor(
     xml: &[u8],
     context: &DescriptorContext,
 ) -> Result<Vec<u8>> {
+    compile_descriptor_with_layout(kind, xml_path, xml, context, false)
+}
+
+/// Compiles a descriptor for an import over an existing main configuration.
+/// In the 2.20 patch route, the writer uses its own Catalog and Document
+/// record layout even when the configuration runs in an older mode.
+pub fn compile_patch_descriptor(
+    kind: &str,
+    xml_path: &Path,
+    xml: &[u8],
+    context: &DescriptorContext,
+) -> Result<Vec<u8>> {
+    const PATCH_DESCRIPTOR_FAMILIES: &[&str] = &["Catalog", "Document"];
+    let writer_layout = !context.is_xml_2_21() && PATCH_DESCRIPTOR_FAMILIES.contains(&kind);
+    compile_descriptor_with_layout(kind, xml_path, xml, context, writer_layout)
+}
+
+fn compile_descriptor_with_layout(
+    kind: &str,
+    xml_path: &Path,
+    xml: &[u8],
+    context: &DescriptorContext,
+    writer_layout: bool,
+) -> Result<Vec<u8>> {
     validate_orphan_characteristics_source(kind, xml, context)?;
     let configuration_document = if kind == "Configuration" {
         let document = ibcmd_xml::XmlReader::from_slice(xml)?;
@@ -653,6 +678,8 @@ pub fn compile_descriptor(
     }
     let tree = if let Some(canonical) = external_data_source.as_ref() {
         external_data_source::compile_admitted(&object, canonical, context)?
+    } else if writer_layout {
+        objects::compile_in_writer_layout(&object, context)?
     } else {
         compile_object(&object, context)?
     };

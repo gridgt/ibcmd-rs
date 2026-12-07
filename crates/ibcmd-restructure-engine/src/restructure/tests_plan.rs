@@ -25,6 +25,41 @@ fn lf(text: &str) -> String {
 }
 
 #[test]
+fn a_present_names_tables_cache_must_be_readable() {
+    let baseline = inputs(OLD_ROW, NEW_ROW);
+    assert!(plan(&baseline, &options()).is_ok());
+
+    let name = super::caches::plan::rows::NAMES_TABLES;
+    for (row, error) in [
+        (vec![0x07], "inflate the stored NamesTables cache"),
+        (
+            deflate(b"{0}").unwrap(),
+            "parse the stored NamesTables cache",
+        ),
+    ] {
+        let mut inputs = inputs(OLD_ROW, NEW_ROW);
+        inputs.cache_rows.push((name.to_owned(), row));
+        assert!(error_of(&inputs).contains(error));
+    }
+}
+
+#[test]
+fn plans_with_a_plain_names_tables_cache() {
+    let name = super::caches::plan::rows::NAMES_TABLES;
+    let cache = b"{0,{0}}";
+    let mut baseline = inputs(OLD_ROW, NEW_ROW);
+    baseline
+        .cache_rows
+        .push((name.to_owned(), deflate(cache).unwrap()));
+    let mut plain = inputs(OLD_ROW, NEW_ROW);
+    plain.cache_rows.push((name.to_owned(), cache.to_vec()));
+    let expected = plan(&baseline, &options()).unwrap();
+    let actual = plan(&plain, &options()).unwrap();
+    assert_eq!(actual.new_schema, expected.new_schema);
+    assert_eq!(actual.new_names_row, expected.new_names_row);
+}
+
+#[test]
 fn the_fixtures_are_where_the_tests_expect_them() {
     assert!(
         std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
@@ -73,6 +108,83 @@ fn plans_case_a2_like_the_platform_did() {
         crate::restructure::names::parse_version(&plan.names_version_row).unwrap(),
         VERSION
     );
+}
+
+#[test]
+fn column_copies_expose_sources_defaults_and_folder_predicates() {
+    use super::plan::value::{ColumnValue, FolderCondition, FolderMarker, NativeDefault};
+    let plan = plan(&inputs(OLD_ROW, NEW_ROW), &options()).unwrap();
+    let table = &plan.objects[0].tables[0];
+    let value = |name: &str| {
+        &table.copy_values[table
+            .insert_columns
+            .iter()
+            .position(|column| column == name)
+            .unwrap()]
+    };
+    assert_eq!(
+        value("_IDRRef"),
+        &ColumnValue::Source {
+            table: "_Reference20".into(),
+            column: "_IDRRef".into()
+        }
+    );
+    assert_eq!(
+        value("_Fld11034"),
+        &ColumnValue::Default {
+            value: NativeDefault::EmptyString,
+            column_type: SqlType::NVarChar(50),
+            when: Some(FolderCondition {
+                table: "_Reference20".into(),
+                marker: FolderMarker::Item
+            }),
+        }
+    );
+    let sources: Vec<_> = plan.objects[0]
+        .tables
+        .iter()
+        .map(|table| table.table.name.as_str())
+        .collect();
+    assert_eq!(
+        table
+            .copy_values
+            .iter()
+            .map(|value| value.mssql(&sources).unwrap())
+            .collect::<Vec<_>>(),
+        table.insert_values
+    );
+}
+
+#[test]
+fn alter_defaults_and_predicates_have_the_same_typed_source() {
+    use super::plan::{
+        Method,
+        value::{ColumnValue, FolderCondition, FolderMarker, NativeDefault},
+    };
+    let mut settings = options();
+    settings.method = Method::AlterAdd;
+    let plan = plan(&inputs(OLD_ROW, NEW_ROW), &settings).unwrap();
+    let added = &plan.objects[0].alter[0];
+    assert_eq!(
+        added.value_model,
+        ColumnValue::Default {
+            value: NativeDefault::EmptyString,
+            column_type: SqlType::NVarChar(50),
+            when: None
+        }
+    );
+    assert_eq!(
+        added.predicate,
+        Some(FolderCondition {
+            table: "_Reference20".into(),
+            marker: FolderMarker::Item
+        })
+    );
+    assert_eq!(
+        added.value,
+        added.value_model.mssql(&["_Reference20"]).unwrap()
+    );
+    assert_eq!(added.marker.as_deref(), Some(FolderMarker::Item.mssql()));
 }
 
 #[test]
@@ -231,6 +343,10 @@ fn a_populated_predefined_heap_guards_its_storage_before_any_ddl() {
         },
         insert_columns: vec!["_PDInitialized".to_owned()],
         insert_values: vec!["T4._PDInitialized".to_owned()],
+        copy_values: vec![super::plan::value::ColumnValue::Source {
+            table: "_RefSInf100".into(),
+            column: "_PDInitialized".into(),
+        }],
         create: false,
     });
 

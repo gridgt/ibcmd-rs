@@ -7,6 +7,7 @@
 #![forbid(unsafe_code)]
 
 pub mod characteristics;
+pub mod command_service_cache;
 pub mod common_resource;
 pub mod comparison_defaults;
 pub mod configuration_mobile;
@@ -15,6 +16,8 @@ pub mod configuration_root;
 pub mod configuration_v85_projection;
 pub mod dcs_parameter_names;
 pub mod defined_type;
+pub mod descriptor_values;
+pub mod event_subscription;
 pub mod extension_registry;
 pub mod extension_schema;
 pub mod external_artifact;
@@ -19654,6 +19657,7 @@ pub mod websocket_client;
 /// Native collection envelopes preserve absence independently of item count.
 pub mod optional_metadata_collection;
 
+pub mod accumulation_register;
 pub mod dcs_picture_values;
 pub mod information_register;
 pub mod information_register_policy;

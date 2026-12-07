@@ -554,8 +554,11 @@ fn parse_main_versions(
         let version = Uuid::parse_str(version_text)
             .with_context(|| format!("Config versions entry {name:?} has invalid UUID"))?;
         if name.is_empty() {
-            if pair_index != 0 || generation.is_some() {
-                bail!("Config versions generation entry is not the first pair");
+            if generation.is_some() {
+                bail!("Config versions row contains duplicate generation entry");
+            }
+            if pair_index >= count {
+                bail!("Config versions generation entry is outside the counted prefix");
             }
             generation = Some(version);
             continue;
@@ -563,7 +566,8 @@ fn parse_main_versions(
         if require_complete && !folded_names.insert(name.to_lowercase()) {
             bail!("Config versions row contains aliased entry {name}");
         }
-        // The generation entry is the first of the `count` pairs.
+        // Only the first `count` pairs (including the single `""` generation
+        // entry, wherever it sits) are counted.
         if named
             .insert(name.clone(), (version, pair_index < count))
             .is_some()
@@ -749,6 +753,19 @@ pub fn validate_ordinary_inventory(blob: &[u8], names: &BTreeSet<String>) -> Res
         "selected import needs the complete ordinary Config inventory"
     );
     validate_effective_inventory(blob, names)
+}
+
+/// A standalone CF carries the complete archive inventory, including service
+/// rows under the CF-specific manifest rules. Validate its own framing and
+/// all entry identities before an atomic source export recognizes them.
+pub(super) fn validate_cf_inventory(blob: &[u8], names: &BTreeSet<String>) -> Result<()> {
+    let plain = ibcmd_restructure::configuration_service::inflate_complete_row(blob)?;
+    ibcmd_restructure::brace::parse_row_strict(&plain).context("CF versions framing")?;
+    let text = std::str::from_utf8(&plain)?.trim_start_matches('\u{feff}');
+    let (_, versions) = parse_main_versions(text, true)?;
+    let origin = VersionsBlobOrigin::CfStorageImage;
+    let versions = without_unstored_nil_versions(versions, names);
+    validate_versions_inventory(&versions, names, origin)
 }
 
 fn validate_versions_inventory(
@@ -1728,4 +1745,34 @@ pub fn read_config_dump_info_reusing(
         reuse.finish(&bytes);
     }
     Ok(bytes)
+}
+
+#[cfg(test)]
+mod versions_parsing_tests {
+    use super::*;
+
+    #[test]
+    fn parse_main_versions_accepts_nonfirst_generation_entry_and_rejects_duplicates() {
+        let generation_id = Uuid::parse_str("22222222-2222-4222-8222-222222222222").unwrap();
+        let a = Uuid::parse_str("11111111-1111-4111-8111-111111111111").unwrap();
+        let b = Uuid::parse_str("33333333-3333-4333-8333-333333333333").unwrap();
+        let text = format!(r#"{{1,3,"obj-a",{a},"",{generation_id},"obj-b",{b}}}"#);
+        let (parsed_gen, entries) = parse_main_versions(&text, true).unwrap();
+        assert_eq!(parsed_gen, generation_id);
+        assert_eq!(entries.len(), 2);
+        assert_eq!(entries[0].id, "obj-a");
+        assert!(entries[0].counted);
+        assert_eq!(entries[1].id, "obj-b");
+        assert!(entries[1].counted);
+
+        let duplicate =
+            format!(r#"{{1,4,"obj-a",{a},"",{generation_id},"obj-b",{b},"",{generation_id}}}"#);
+        assert!(parse_main_versions(&duplicate, true).is_err());
+
+        let missing = format!(r#"{{1,2,"obj-a",{a},"obj-b",{b}}}"#);
+        assert!(parse_main_versions(&missing, true).is_err());
+
+        let uncounted_gen = format!(r#"{{1,1,"obj-a",{a},"",{generation_id},"obj-b",{b}}}"#);
+        assert!(parse_main_versions(&uncounted_gen, false).is_err());
+    }
 }

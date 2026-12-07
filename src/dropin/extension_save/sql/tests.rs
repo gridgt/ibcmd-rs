@@ -17,11 +17,20 @@ enum Fault {
     BasePayload,
     BaseGraph,
     BaseTag,
+    MissingPeer,
+    BadEpoch,
+    BadVersion,
+    BadSelectedEpoch,
+    BadSelectedVersion,
+    UnknownCas,
+    MissingSelected,
+    WrongDialect,
 }
 
 struct Fixture {
     packed: BTreeMap<CasHash, Vec<u8>>,
     blob: Vec<u8>,
+    peer: Option<Vec<u8>>,
     base: BTreeMap<String, Vec<u8>>,
     fault: Fault,
 }
@@ -34,6 +43,7 @@ impl Fixture {
             Self {
                 packed,
                 blob,
+                peer: None,
                 base: BTreeMap::new(),
                 fault,
             },
@@ -42,10 +52,9 @@ impl Fixture {
     }
     fn parts(&self, name: &str) -> Result<Vec<CasPart>> {
         let hash = CasHash::parse_hex(name)?;
-        let bytes = self
-            .packed
-            .get(&hash)
-            .context("unexpected fixture CAS address")?;
+        let Some(bytes) = self.packed.get(&hash) else {
+            return Ok(Vec::new());
+        };
         let split = bytes.len() / 2;
         Ok([&bytes[..split], &bytes[split..]]
             .into_iter()
@@ -58,6 +67,32 @@ impl Fixture {
                 bytes: bytes_part.to_vec(),
             })
             .collect())
+    }
+
+    fn registry(&self) -> Vec<(&str, &[u8])> {
+        let mut entries = Vec::new();
+        if !self.blob.is_empty() {
+            entries.push(("E", self.blob.as_slice()));
+        }
+        if let Some(peer) = &self.peer {
+            entries.push(("F", peer.as_slice()));
+        }
+        entries
+    }
+
+    fn with_peer(mut self) -> Self {
+        let mut peer = self.blob.clone();
+        if self.fault == Fault::MissingPeer {
+            peer[Registry::MAGIC.len()..Registry::PREFIX_BYTES].fill(0xab);
+        }
+        self.peer = Some(peer);
+        self
+    }
+
+    fn peer_address(&self) -> Option<String> {
+        self.peer
+            .as_ref()
+            .map(|bytes| hex(&bytes[Registry::MAGIC.len()..Registry::PREFIX_BYTES]))
     }
 
     fn base_parts(&self, descriptors_only: bool) -> Vec<Vec<String>> {
@@ -163,25 +198,44 @@ impl SqlClient for Fixture {
             }
         } else if query.starts_with("SELECT COUNT_BIG(*)") && query.contains("dbo._ExtensionsInfo")
         {
+            let entries = self.registry();
             each(row(vec![
-                number(1),
-                number(2),
-                number(self.blob.len() as i64),
-                number((Registry::EMPTY_FILE_MASTER_NODE.len() * 2) as i64),
+                number(entries.len() as i64),
+                number(if entries.is_empty() { 0 } else { 2 }),
+                number(
+                    entries
+                        .iter()
+                        .map(|(_, blob)| blob.len())
+                        .max()
+                        .unwrap_or(0) as i64,
+                ),
+                number(if entries.is_empty() {
+                    0
+                } else {
+                    (Registry::EMPTY_FILE_MASTER_NODE.len() * 2) as i64
+                }),
             ]))?;
         } else if query.starts_with("SELECT CONVERT(varbinary(max),_IDRRef)") {
-            each(row(vec![
-                binary(&[1; 16]),
-                text("E"),
-                number(1),
-                number(1),
-                number(1),
-                binary(&[0]),
-                binary(&self.blob),
-                text(Registry::EMPTY_FILE_MASTER_NODE),
-            ]))?;
+            for (i, (name, blob)) in self.registry().into_iter().enumerate() {
+                each(row(vec![
+                    binary(&[(i + 1) as u8; 16]),
+                    text(name),
+                    number((i + 1) as i64),
+                    number(1),
+                    number(1),
+                    binary(&[0]),
+                    binary(blob),
+                    text(Registry::EMPTY_FILE_MASTER_NODE),
+                ]))?;
+            }
         } else if query.starts_with("SELECT CONVERT(nvarchar(max),FileName) FROM dbo.") {
-            // Empty main name census.
+            if query.contains("dbo.Config ") {
+                for name in self.base.keys() {
+                    for _ in 0..2 {
+                        each(row(vec![text(name)]))?;
+                    }
+                }
+            }
         } else if query.starts_with("SELECT CONVERT(varbinary(max),SerializedData)") {
             each(row(vec![binary(EMPTY_GENERATION)]))?;
         } else if query.starts_with("SELECT CONVERT(bigint,SchemaID)") {
@@ -192,6 +246,25 @@ impl SqlClient for Fixture {
                 binary(EMPTY_GENERATION),
                 binary(EMPTY_GENERATION),
             ]))?;
+        } else if query.contains("FROM dbo.Config WHERE CHARINDEX")
+            || query.ends_with("FROM dbo.Config OPTION (EXPAND VIEWS)")
+        {
+            let selected = query.contains("CHARINDEX");
+            for fields in self.base_parts(selected) {
+                let mut values = vec![
+                    text(&fields[0]),
+                    number(fields[1].parse()?),
+                    number(fields[2].parse()?),
+                    number(fields[3].parse()?),
+                    number(fields[4].parse()?),
+                ];
+                if selected {
+                    values.push(SqlValue::Binary(crate::sql::postgres::decode_bytea(
+                        fields[5].as_bytes(),
+                    )?));
+                }
+                each(row(values))?;
+            }
         } else if query.starts_with("SELECT COUNT_BIG(*) FROM dbo.ConfigCAS") {
             let [SqlParam::Text(name)] = params else {
                 bail!("missing CAS digest bind");
@@ -315,31 +388,70 @@ fn pg_rows(fixture: &Fixture, query: &str, locked: bool) -> Result<Vec<Vec<Strin
                 ]);
             }
         }
+    } else if query.starts_with("SELECT CASE WHEN\n EXISTS(SELECT 1 FROM pg_catalog.pg_class WHERE oid='public.configcassave'") {
+        result.push(vec!["1".into()]);
     } else if query == "SELECT count(*) FROM ONLY public.config" {
         result.push(vec![(fixture.base.len() * 2).to_string()]);
-    } else if query.starts_with("SELECT count(*) FROM ONLY public.") && !query.contains("WHERE") {
+    } else if query == "SELECT count(*) FROM ONLY public.configcas" {
+        result.push(vec![
+            (fixture.packed.len() * 2 + usize::from(fixture.fault == Fault::UnknownCas))
+                .to_string(),
+        ]);
+    } else if (query.starts_with("SELECT count(*) FROM ONLY public.") || query.starts_with("SELECT count(*)::bigint FROM ONLY public.")) && !query.contains("WHERE") {
         result.push(vec![
             usize::from(fixture.fault == Fault::Prepared && query.ends_with(".configcassave"))
                 .to_string(),
         ]);
     } else if query.starts_with("SELECT count(*),coalesce") {
+        let entries = fixture.registry();
         result.push(vec![
-            "1".into(),
-            "1".into(),
-            fixture.blob.len().to_string(),
-            Registry::EMPTY_FILE_MASTER_NODE.len().to_string(),
+            entries.len().to_string(),
+            usize::from(!entries.is_empty()).to_string(),
+            entries
+                .iter()
+                .map(|(_, blob)| blob.len())
+                .max()
+                .unwrap_or(0)
+                .to_string(),
+            (if entries.is_empty() {
+                0
+            } else {
+                Registry::EMPTY_FILE_MASTER_NODE.len()
+            })
+            .to_string(),
         ]);
+    } else if query.starts_with("SELECT encode(_idrref") && query.ends_with("FROM ONLY public._extensionsinfongs") {
+        // Empty next-generation registry.
     } else if query.starts_with("SELECT encode(_idrref") {
-        result.push(vec![
-            hex(&[1; 16]),
-            "E".into(),
-            "1".into(),
-            "1".into(),
-            "1".into(),
-            "f".into(),
-            hex(&fixture.blob),
-            Registry::EMPTY_FILE_MASTER_NODE.into(),
-        ]);
+        for (i, (name, blob)) in fixture.registry().into_iter().enumerate() {
+            let epoch = if (fixture.fault == Fault::BadEpoch && i == 1)
+                || (fixture.fault == Fault::BadSelectedEpoch && i == 0)
+            {
+                "0"
+            } else {
+                "12"
+            };
+            if query.contains("_extensionorder::bigint,_extname::text") {
+                // Complete retained postimage census for the stage writer.
+                result.push(vec![hex(&[(i + 1) as u8; 16]), (i+1).to_string(), name.into(), "2026-12-06 12:00:00".into(), "1".into(), "1".into(), hex(blob), Registry::EMPTY_FILE_MASTER_NODE.into(), "f".into(), epoch.into()]);
+                continue;
+            }
+            let mut fields = vec![
+                hex(&[(i + 1) as u8; 16]),
+                name.into(),
+                (i + 1).to_string(),
+                "1".into(),
+                "1".into(),
+                "f".into(),
+                hex(blob),
+                Registry::EMPTY_FILE_MASTER_NODE.into(),
+            ];
+            if query.contains("_version::bigint") {
+                fields.push("2026-12-06 12:00:00".into());
+                fields.push(epoch.into());
+            }
+            result.push(fields);
+        }
     } else if query == "SELECT filename::text FROM ONLY public.config" {
         for name in fixture.base.keys() {
             result.extend([vec![name.clone()], vec![name.clone()]]);
@@ -356,6 +468,28 @@ fn pg_rows(fixture: &Fixture, query: &str, locked: bool) -> Result<Vec<Vec<Strin
             hex(EMPTY_GENERATION),
             hex(EMPTY_GENERATION),
         ]);
+    } else if query.starts_with("SELECT filename::text,partno::bigint,creation::text,modified::text") {
+        let mut add = |name: &str, part: usize, total: usize, payload: &[u8]| {
+            result.push(vec![name.into(),part.to_string(),"2026-12-06 12:00:00".into(),"2026-12-06 12:00:00".into(),"0".into(),total.to_string(),hex(payload),payload.len().to_string()]);
+        };
+        if query.ends_with("FROM ONLY public.config") {
+            for (name, bytes) in &fixture.base {
+                let split = bytes.len() / 2;
+                for (part, payload) in [&bytes[..split], &bytes[split..]].into_iter().enumerate() {
+                    add(name, part, bytes.len(), payload);
+                }
+            }
+        } else if query.ends_with("FROM ONLY public.configcas") {
+            for (hash, bytes) in &fixture.packed {
+                let name = hash.to_hex();
+                let split = bytes.len() / 2;
+                for (part, payload) in [&bytes[..split], &bytes[split..]].into_iter().enumerate() {
+                    add(&name, part, bytes.len(), payload);
+                }
+            }
+        } else {
+            ensure!(query.ends_with("FROM ONLY public.configsave") || query.ends_with("FROM ONLY public.configcassave") || query.ends_with("FROM ONLY public.params"), "unexpected full stage census");
+        }
     } else if query.contains("FROM ONLY public.config WHERE position(") {
         result = fixture.base_parts(true);
     } else if query.starts_with("SELECT filename::text,partno::bigint")
@@ -368,6 +502,11 @@ fn pg_rows(fixture: &Fixture, query: &str, locked: bool) -> Result<Vec<Vec<Strin
             .keys()
             .map(|hash| hash.to_hex())
             .find(|name| query.contains(&format!("'{name}'")))
+            .or_else(|| {
+                fixture
+                    .peer_address()
+                    .filter(|name| query.contains(&format!("'{name}'")))
+            })
             .context("unknown fixture address")?;
         let parts = fixture.parts(&name)?;
         if query.starts_with("SELECT count(*)") {
@@ -383,6 +522,29 @@ fn pg_rows(fixture: &Fixture, query: &str, locked: bool) -> Result<Vec<Vec<Strin
                     hex(&part.bytes),
                 ]);
             }
+        }
+    } else if query.starts_with("SELECT filename::text,partno::bigint")
+        && query.ends_with("FROM ONLY public.configcas")
+    {
+        for hash in fixture.packed.keys() {
+            for part in fixture.parts(&hash.to_hex())? {
+                result.push(vec![
+                    part.name,
+                    part.part.to_string(),
+                    part.total.to_string(),
+                    part.attributes.to_string(),
+                    part.bytes.len().to_string(),
+                ]);
+            }
+        }
+        if fixture.fault == Fault::UnknownCas {
+            result.push(vec![
+                "unknown-cas".into(),
+                "0".into(),
+                "0".into(),
+                "0".into(),
+                "0".into(),
+            ]);
         }
     } else {
         bail!("unknown PostgreSQL fixture query {query}");
@@ -408,6 +570,14 @@ fn row(stream: &mut std::net::TcpStream, fields: &[String]) {
 }
 
 fn with_pg_wire<T>(fixture: Fixture, read: impl FnOnce(&PgTarget) -> T) -> (T, Vec<String>) {
+    with_pg_wire_wait(fixture, std::time::Duration::from_secs(8), read)
+}
+
+fn with_pg_wire_wait<T>(
+    fixture: Fixture,
+    accept_wait: std::time::Duration,
+    read: impl FnOnce(&PgTarget) -> T,
+) -> (T, Vec<String>) {
     use std::{
         io::{ErrorKind, Read},
         net::TcpListener,
@@ -426,7 +596,7 @@ fn with_pg_wire<T>(fixture: Fixture, read: impl FnOnce(&PgTarget) -> T) -> (T, V
     .unwrap();
     let (finished, done) = mpsc::channel();
     let server = std::thread::spawn(move || {
-        let deadline = Instant::now() + Duration::from_secs(8);
+        let deadline = Instant::now() + accept_wait;
         let (mut stream, _) = loop {
             match listener.accept() {
                 Ok(connection) => break connection,
@@ -506,6 +676,11 @@ fn with_pg_wire<T>(fixture: Fixture, read: impl FnOnce(&PgTarget) -> T) -> (T, V
             message(&mut stream, b'C', format!("{tag}\0").as_bytes());
             message(&mut stream, b'Z', if tx { b"T" } else { b"I" });
         }
+        if log.is_empty() {
+            // An accepted connection that issued no SQL is not a
+            // preconnection refusal.
+            log.push("CONNECTED WITHOUT SQL".to_owned());
+        }
         log
     });
     let result = read(&target);
@@ -554,6 +729,453 @@ fn postgres_active_graph_is_one_held_snapshot_on_both_profiles() {
 
 fn named_export_fixture(format: u32, fault: Fault) -> Fixture {
     named_export_fixture_with(format, fault, |_, _| {})
+}
+
+fn ordinary_registry_fixture(format: u32, fault: Fault) -> Fixture {
+    // Align the synthetic counted registry Version with the existing clean
+    // CFE's empty root Version. This affects only the loopback fixture.
+    let mut fixture = named_export_fixture(format, fault);
+    let version_end = fixture.blob.len() - Registry::TRAILER_BYTES;
+    assert_eq!(
+        &fixture.blob[version_end - 5..version_end],
+        &[Registry::UTF8_MARKER, 3, b'1', b'.', b'0']
+    );
+    fixture.blob.splice(
+        version_end - 5..version_end,
+        [Registry::EMPTY_STRING_MARKER],
+    );
+    let mut fixture = fixture.with_peer();
+    if fault == Fault::BadVersion {
+        let peer = fixture.peer.as_mut().unwrap();
+        let index = peer.len() - Registry::TRAILER_BYTES - 1;
+        peer.splice(index..=index, [Registry::UTF8_MARKER, 3, b'1', b'.', b'0']);
+    }
+    if fault == Fault::BadSelectedVersion {
+        let index = fixture.blob.len() - Registry::TRAILER_BYTES - 1;
+        fixture
+            .blob
+            .splice(index..=index, [Registry::UTF8_MARKER, 3, b'1', b'.', b'0']);
+    }
+    fixture
+}
+
+#[test]
+fn postgres_bundle_and_named_stage_require_complete_registry_preimage() {
+    for (format, platform, expected) in [
+        (80327, "8.3.27.2214", "external/test_extension/expected"),
+        (80501, "8.5.1.1529", "external/v85_extension/test_extension"),
+    ] {
+        for named in [true, false] {
+            for fault in [
+                Fault::BadEpoch,
+                Fault::BadVersion,
+                Fault::BadSelectedEpoch,
+                Fault::BadSelectedVersion,
+                Fault::None,
+            ] {
+                let scratch = crate::test_scratch::TestScratch::new("pg-stage-held-registry");
+                let settings = scratch.join("settings.json");
+                std::fs::write(&settings, "{}").unwrap();
+                let fixture = ordinary_registry_fixture(format, fault);
+                let file = if named {
+                    let root = CasHash::parse_hex(&hex(
+                        &fixture.blob[Registry::MAGIC.len()..Registry::PREFIX_BYTES]
+                    ))
+                    .unwrap();
+                    let source = super::super::read_archive(root, None, |hashes| {
+                        hashes
+                            .iter()
+                            .map(|&hash| Ok((hash, fixture.parts(&hash.to_hex())?)))
+                            .collect()
+                    })
+                    .unwrap();
+                    let file = scratch.join("source.cfe");
+                    super::super::write_test_cfe(source.rows, &file).unwrap();
+                    file
+                } else {
+                    let tree = scratch.join("source");
+                    let source = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                        .join("tests/fixtures")
+                        .join(expected);
+                    let files = exact_source_tree(&source);
+                    for name in ["E", "F"] {
+                        for (path, bytes) in &files {
+                            let dest = tree.join(name).join(path);
+                            std::fs::create_dir_all(dest.parent().unwrap()).unwrap();
+                            std::fs::write(dest, bytes).unwrap();
+                        }
+                    }
+                    if fault != Fault::None {
+                        // Attempt a real ordinary root Version change. An
+                        // invalid held peer must refuse before any write even
+                        // when the input is not an exact replay.
+                        let path = tree.join("E/Configuration.xml");
+                        let old = std::fs::read_to_string(&path).unwrap();
+                        let new = old.replacen("<Version/>", "<Version>1.0.1</Version>", 1);
+                        assert_ne!(old, new);
+                        std::fs::write(path, new).unwrap();
+                    }
+                    tree
+                };
+                let (code, log) =
+                    with_pg_wire_wait(fixture, std::time::Duration::from_secs(60), |target| {
+                        let mut args = vec!["config".into()];
+                        if named {
+                            args.extend(["load".into(), "--extension=E".into()]);
+                        } else {
+                            args.extend(["import".into(), "all-extensions".into()]);
+                        }
+                        args.extend([
+                            "--dbms=PostgreSQL".into(),
+                            format!("--db-server={}:{}", target.host, target.port),
+                            "--db-name=synthetic_cfe".into(),
+                            format!("--platform={platform}"),
+                            format!("--settings={}", settings.display()),
+                            file.display().to_string(),
+                        ]);
+                        crate::dropin::run_infobase(
+                            &args
+                                .into_iter()
+                                .map(std::ffi::OsString::from)
+                                .collect::<Vec<_>>(),
+                        )
+                    });
+                if fault == Fault::None {
+                    assert_eq!(code, 0, "{platform} named={named}");
+                    assert_eq!(log.last().map(String::as_str), Some("COMMIT"));
+                } else {
+                    assert_ne!(code, 0, "accepted stale {platform} named={named} {fault:?}");
+                    assert_eq!(log.last().map(String::as_str), Some("ROLLBACK"));
+                    assert!(
+                        log.iter().any(
+                            |q| q.contains("_version::bigint FROM ONLY public._extensionsinfo")
+                        )
+                    );
+                    assert!(log.iter().all(|q| !q.starts_with(
+                        "SELECT filename::text,partno::bigint,creation::text,modified::text"
+                    )));
+                }
+                assert!(log.iter().all(|q| !q.starts_with("INSERT")
+                    && !q.starts_with("UPDATE")
+                    && !q.starts_with("DELETE")));
+            }
+        }
+    }
+}
+
+#[test]
+fn postgres_named_apply_settled_noop_requires_complete_held_ordinary_graph() {
+    for (format, platform) in [(80327, "8.3.27.2214"), (80501, "8.5.1.1529")] {
+        for fault in [
+            Fault::None,
+            Fault::Prepared,
+            Fault::BadEpoch,
+            Fault::BadVersion,
+            Fault::UnknownCas,
+            Fault::MissingPeer,
+            Fault::MissingSelected,
+            Fault::WrongDialect,
+            Fault::BaseGraph,
+            Fault::Truncated,
+            Fault::ChangedOid,
+            Fault::Commit,
+        ] {
+            let mut fixture = ordinary_registry_fixture(format, fault);
+            if fault == Fault::MissingSelected {
+                fixture.blob.clear();
+            }
+            let requested_platform = if fault == Fault::WrongDialect {
+                if format == 80327 {
+                    "8.5.1.1529"
+                } else {
+                    "8.3.27.2214"
+                }
+            } else {
+                platform
+            };
+            let scratch = crate::test_scratch::TestScratch::new("pg-ordinary-apply-noop");
+            let settings = scratch.join("settings.json");
+            let report = scratch.join("report.json");
+            std::fs::write(&settings, "{}").unwrap();
+            // The public apply route owns its engine mutex. The fixture may
+            // wait for another root unit test holding that same global gate.
+            let (code, log) =
+                with_pg_wire_wait(fixture, std::time::Duration::from_secs(60), |target| {
+                    let args = [
+                        "config".into(),
+                        "apply".into(),
+                        "--extension=E".into(),
+                        "--dbms=PostgreSQL".into(),
+                        format!("--db-server={}:{}", target.host, target.port),
+                        "--db-name=synthetic_cfe".into(),
+                        format!("--platform={requested_platform}"),
+                        format!("--settings={}", settings.display()),
+                        format!("--report={}", report.display()),
+                    ];
+                    crate::dropin::run_infobase(
+                        &args
+                            .into_iter()
+                            .map(std::ffi::OsString::from)
+                            .collect::<Vec<_>>(),
+                    )
+                });
+            let value: serde_json::Value =
+                serde_json::from_slice(&std::fs::read(&report).unwrap()).unwrap();
+            if fault == Fault::None {
+                assert_eq!(code, 0, "{platform} {value}");
+                assert_eq!(value["extension"], "E");
+                assert_eq!(value["no_op"], true);
+                assert_eq!(value["applied"], false);
+                assert_eq!(value["consumed_staged_rows"], 0);
+                assert_eq!(value["new_cas_rows"], 0);
+                assert_eq!(log.last().unwrap(), "COMMIT");
+            } else {
+                assert_ne!(code, 0, "accepted {platform} {fault:?}");
+                assert_eq!(value["ok"], false);
+                if fault == Fault::Prepared {
+                    assert!(
+                        value["error"]
+                            .as_str()
+                            .unwrap()
+                            .contains("independent lifecycle storage evidence")
+                    );
+                }
+                if fault != Fault::Commit {
+                    assert_eq!(log.last().unwrap(), "ROLLBACK");
+                }
+            }
+            assert!(
+                log.iter()
+                    .any(|query| query == "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
+            );
+            assert!(log.iter().all(|query| !query.starts_with("INSERT")
+                && !query.starts_with("UPDATE")
+                && !query.starts_with("DELETE")));
+        }
+    }
+}
+
+#[test]
+fn postgres_named_apply_refuses_unmeasured_or_managed_requests_before_connecting() {
+    for (platform, option) in [
+        ("8.3.27.2214", "--user=example"),
+        (
+            "8.3.27.2214",
+            "--cluster-id=00000000-0000-0000-0000-000000000001",
+        ),
+        (
+            "8.3.27.2214",
+            "--infobase-id=00000000-0000-0000-0000-000000000001",
+        ),
+        ("8.3.27.2214", "--rac=unused"),
+        ("8.3.27.2214", "--sqlcmd=unused"),
+        ("8.3.27.2214", "--db-path=unused"),
+        ("8.3.27.2214", "--ras-endpoint=unused"),
+        ("8.3.27.2214", "--dynamic=force"),
+        ("8.3.27.2214", "--session-terminate=force"),
+        ("8.3.27.2214", "--exclusivity=assumed"),
+        ("8.5.1.1150", "--dynamic=disable"),
+    ] {
+        let scratch = crate::test_scratch::TestScratch::new("pg-ordinary-apply-direct-only");
+        let settings = scratch.join("settings.json");
+        std::fs::write(&settings, "{}").unwrap();
+        let (code, log) = with_pg_wire_wait(
+            named_export_fixture(80327, Fault::None),
+            std::time::Duration::from_secs(60),
+            |target| {
+                let args = [
+                    "config".into(),
+                    "apply".into(),
+                    "--extension=E".into(),
+                    "--dbms=PostgreSQL".into(),
+                    format!("--db-server={}:{}", target.host, target.port),
+                    "--db-name=synthetic_cfe".into(),
+                    format!("--platform={platform}"),
+                    format!("--settings={}", settings.display()),
+                    option.to_owned(),
+                ];
+                crate::dropin::run_infobase(
+                    &args
+                        .into_iter()
+                        .map(std::ffi::OsString::from)
+                        .collect::<Vec<_>>(),
+                )
+            },
+        );
+        assert_ne!(code, 0, "accepted {platform} {option}");
+        assert!(log.is_empty(), "opened database for {platform} {option}");
+    }
+}
+
+#[test]
+fn postgres_apply_refuses_unsupported_session_message_and_backup_before_connecting() {
+    for named in [true, false] {
+        for (option, diagnostic) in [
+            (
+                "--session-terminate-message=x",
+                "завершение чужих сеансов не поддерживается",
+            ),
+            ("--recovery-backup=file", "PostgreSQL --recovery-backup"),
+        ] {
+            let scratch = crate::test_scratch::TestScratch::new("pg-ordinary-apply-options");
+            let settings = scratch.join("settings.json");
+            let report = scratch.join("report.json");
+            std::fs::write(&settings, "{}").unwrap();
+            let (code, log) = with_pg_wire_wait(
+                named_export_fixture(80327, Fault::None),
+                std::time::Duration::from_secs(60),
+                |target| {
+                    let mut args = vec![
+                        "config".into(),
+                        "apply".into(),
+                        "--dbms=PostgreSQL".into(),
+                        format!("--db-server={}:{}", target.host, target.port),
+                        "--db-name=synthetic_cfe".into(),
+                        "--platform=8.3.27.2214".into(),
+                        format!("--settings={}", settings.display()),
+                        format!("--report={}", report.display()),
+                        "--session-terminate=disable".into(),
+                        option.to_owned(),
+                    ];
+                    if named {
+                        args.push("--extension=E".into());
+                    }
+                    crate::dropin::run_infobase(
+                        &args
+                            .into_iter()
+                            .map(std::ffi::OsString::from)
+                            .collect::<Vec<_>>(),
+                    )
+                },
+            );
+            assert_ne!(code, 0, "accepted named={named} {option}");
+            assert!(log.is_empty(), "opened database for named={named} {option}");
+            let value: serde_json::Value =
+                serde_json::from_slice(&std::fs::read(report).unwrap()).unwrap();
+            assert_eq!(value["ok"], false);
+            assert!(value["error"].as_str().unwrap().contains(diagnostic));
+        }
+    }
+}
+
+#[test]
+fn postgres_named_apply_refuses_rebound_storage_backend() {
+    use crate::dropin::{
+        extension_bundle_import::activation,
+        parse::{Invocation, parse_infobase},
+    };
+    let scratch = crate::test_scratch::TestScratch::new("pg-ordinary-apply-backend-binding");
+    let settings = scratch.join("settings.json");
+    let report = scratch.join("report.json");
+    std::fs::write(&settings, "{}").unwrap();
+    let (code, log) = with_pg_wire(named_export_fixture(80327, Fault::None), |target| {
+        let args = [
+            "config".into(),
+            "apply".into(),
+            "--extension=E".into(),
+            "--dbms=MSSQLServer".into(),
+            format!("--db-server={}:{}", target.host, target.port),
+            "--db-name=synthetic_cfe".into(),
+            "--platform=8.3.27.2214".into(),
+            format!("--settings={}", settings.display()),
+            format!("--report={}", report.display()),
+        ];
+        let Invocation::Apply(request) = parse_infobase(
+            &args
+                .into_iter()
+                .map(std::ffi::OsString::from)
+                .collect::<Vec<_>>(),
+        )
+        .unwrap() else {
+            panic!("expected apply request")
+        };
+        activation::run_cli(&request, true)
+    });
+    assert_ne!(code, 0);
+    assert!(log.is_empty());
+    let value: serde_json::Value = serde_json::from_slice(&std::fs::read(report).unwrap()).unwrap();
+    assert!(
+        value["error"]
+            .as_str()
+            .unwrap()
+            .contains("resolved another storage backend")
+    );
+}
+
+#[test]
+fn first_install_inventory_uses_held_read_only_sql_evidence_on_both_profiles() {
+    use super::super::super::extension_first_install::{mssql_registry, postgres_registry};
+    let _engine = ibcmd_cancel::engine();
+    for (format, version) in [(80327, Version::V2_20), (80501, Version::V2_21)] {
+        for (empty, fault) in [
+            (true, Fault::None),
+            (false, Fault::None),
+            (true, Fault::Prepared),
+            (false, Fault::Truncated),
+            (false, Fault::ChangedOid),
+            (false, Fault::Commit),
+        ] {
+            let mut pg = named_export_fixture(format, fault);
+            if empty {
+                pg.blob.clear();
+                pg.packed.clear();
+            }
+            let (result, log) = with_pg_wire(pg, |target| postgres_registry(target, version));
+            if fault == Fault::None {
+                assert_eq!(result.unwrap().len(), usize::from(!empty));
+                assert_eq!(log.last().unwrap(), "COMMIT");
+            } else {
+                assert!(result.is_err());
+                if fault != Fault::Commit {
+                    assert_eq!(log.last().unwrap(), "ROLLBACK");
+                }
+            }
+            assert!(
+                log.iter()
+                    .any(|query| query == "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
+            );
+            assert!(!log.iter().any(|query| query.starts_with("INSERT")
+                || query.starts_with("UPDATE")
+                || query.starts_with("DELETE")));
+            if matches!(fault, Fault::ChangedOid | Fault::Commit) {
+                continue;
+            }
+            let mut ms = named_export_fixture(format, fault);
+            if empty {
+                ms.blob.clear();
+                ms.packed.clear();
+            }
+            let counts = BTreeMap::from([
+                ("Config", (ms.base.len() * 2) as u64),
+                ("ConfigSave", 0),
+                ("ConfigCAS", (ms.packed.len() * 2) as u64),
+                ("ConfigCASSave", u64::from(fault == Fault::Prepared)),
+                ("Params", 0),
+                ("DBSchema", 1),
+                ("SchemaStorage", 1),
+                ("_ExtensionsInfo", u64::from(!empty)),
+                ("_ExtensionsInfoNGS", 0),
+                ("_ExtensionsRestruct", 0),
+                ("_ExtensionsRestructNGS", 0),
+                ("_YearOffset", 1),
+            ]);
+            let sql = SqlExec::with_client(
+                SqlTarget {
+                    server: "synthetic".into(),
+                    database: Some("fixture".into()),
+                    login: SqlLogin::Integrated,
+                    trust_server_certificate: false,
+                },
+                Box::new(ms),
+            );
+            let result = mssql_registry(&sql, &counts, version);
+            if fault == Fault::None {
+                assert_eq!(result.unwrap().len(), usize::from(!empty));
+            } else {
+                assert!(result.is_err());
+            }
+        }
+    }
 }
 
 fn named_export_fixture_with(
@@ -612,8 +1234,162 @@ fn named_export_fixture_with(
     Fixture {
         packed,
         blob,
+        peer: None,
         base,
         fault,
+    }
+}
+
+fn exact_source_tree(root: &std::path::Path) -> BTreeMap<std::path::PathBuf, Vec<u8>> {
+    walkdir::WalkDir::new(root)
+        .into_iter()
+        .map(|entry| entry.unwrap())
+        .filter(|entry| entry.file_type().is_file())
+        .map(|entry| {
+            (
+                entry.path().strip_prefix(root).unwrap().to_owned(),
+                std::fs::read(entry.path()).unwrap(),
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn postgres_complete_bundle_keeps_one_snapshot_and_never_publishes_a_prefix() {
+    let _export = crate::test_scratch::extension_export_lock();
+    let _engine = ibcmd_cancel::engine();
+    for (format, expected) in [
+        (80327, "external/test_extension/expected"),
+        (80501, "external/v85_extension/test_extension"),
+    ] {
+        let expected = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("tests/fixtures")
+            .join(expected);
+        for fault in [
+            Fault::None,
+            Fault::MissingPeer,
+            Fault::Commit,
+            Fault::BaseTag,
+            Fault::Prepared,
+        ] {
+            let scratch = crate::test_scratch::TestScratch::new("postgres-extension-bundle");
+            let output = scratch.join("nested/bundle");
+            let fixture = named_export_fixture(format, fault).with_peer();
+            let (result, queries) = with_pg_wire(fixture, |target| {
+                super::super::export_all_pg(target, &output, None)
+            });
+            assert_eq!(queries.iter().filter(|q| q.starts_with("BEGIN")).count(), 1);
+            assert_eq!(
+                queries
+                    .iter()
+                    .filter(|q| q.starts_with("LOCK TABLE"))
+                    .count(),
+                1
+            );
+            if fault == Fault::None {
+                let report = result.unwrap();
+                assert_eq!(
+                    report
+                        .extensions
+                        .iter()
+                        .map(|entry| entry.name.as_str())
+                        .collect::<Vec<_>>(),
+                    ["E", "F"]
+                );
+                for name in ["E", "F"] {
+                    assert_eq!(
+                        exact_source_tree(&output.join(name)),
+                        exact_source_tree(&expected)
+                    );
+                }
+                assert_eq!(queries.last().unwrap(), "COMMIT");
+                assert_eq!(
+                    queries
+                        .iter()
+                        .filter(|q| q.contains("FROM ONLY public.config WHERE position("))
+                        .count(),
+                    1
+                );
+            } else {
+                assert!(result.is_err(), "{fault:?}");
+                assert!(!output.parent().unwrap().exists());
+                assert_eq!(
+                    queries.last().unwrap(),
+                    if fault == Fault::Commit {
+                        "COMMIT"
+                    } else {
+                        "ROLLBACK"
+                    }
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn mssql_complete_bundle_uses_exact_held_base_and_refuses_late_failure() {
+    let _export = crate::test_scratch::extension_export_lock();
+    let _engine = ibcmd_cancel::engine();
+    for (format, expected) in [
+        (80327, "external/test_extension/expected"),
+        (80501, "external/v85_extension/test_extension"),
+    ] {
+        let expected = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("tests/fixtures")
+            .join(expected);
+        for fault in [
+            Fault::None,
+            Fault::MissingPeer,
+            Fault::BaseHeader,
+            Fault::BasePayload,
+            Fault::Commit,
+            Fault::Prepared,
+        ] {
+            let fixture = named_export_fixture(format, fault).with_peer();
+            let counts = BTreeMap::from([
+                ("Config", (fixture.base.len() * 2) as u64),
+                ("ConfigSave", 0),
+                ("ConfigCAS", (fixture.packed.len() * 2) as u64),
+                ("ConfigCASSave", u64::from(fault == Fault::Prepared)),
+                ("Params", 0),
+                ("DBSchema", 1),
+                ("SchemaStorage", 1),
+                ("_ExtensionsInfo", 2),
+                ("_ExtensionsInfoNGS", 0),
+                ("_ExtensionsRestruct", 0),
+                ("_ExtensionsRestructNGS", 0),
+            ]);
+            let sql = SqlExec::with_client(
+                SqlTarget {
+                    server: "synthetic".into(),
+                    database: Some("fixture".into()),
+                    login: SqlLogin::Integrated,
+                    trust_server_certificate: false,
+                },
+                Box::new(fixture),
+            );
+            let scratch = crate::test_scratch::TestScratch::new("mssql-extension-bundle");
+            let output = scratch.join("nested/bundle");
+            let result = crate::dropin::extension_bundle::write_bundle(&output, |writer| {
+                read_mssql_bundle(&sql, &counts, None, writer)?;
+                // The real dedicated owner confirms rollback before its
+                // callback returns. Model the owner's late refusal here.
+                ensure!(fault != Fault::Commit, "held read rollback receipt refused");
+                Ok(())
+            });
+            if fault == Fault::None {
+                assert_eq!(result.unwrap().extensions.len(), 2);
+                for name in ["E", "F"] {
+                    assert_eq!(
+                        exact_source_tree(&output.join(name)),
+                        exact_source_tree(&expected)
+                    );
+                }
+            } else {
+                assert!(result.is_err(), "{fault:?}");
+                assert!(!output.parent().unwrap().exists());
+            }
+        }
     }
 }
 

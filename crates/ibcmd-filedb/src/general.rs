@@ -28,6 +28,20 @@ pub enum Cell {
 
 pub type Row = Vec<Cell>;
 
+/// Both native row-version halves identify the fresh data-object generation
+/// and the measured zero-based physical live-record traversal ordinal.
+pub fn regenerated_row_version(ordinal: usize) -> Result<[u8; 16]> {
+    let ordinal = u32::try_from(ordinal)
+        .map_err(|_| refused("File record-version ordinal exceeds the native u32 wire field"))?;
+    let mut version = [0; 16];
+    for half in version.chunks_exact_mut(8) {
+        let (generation, sequence) = half.split_at_mut(4);
+        generation.copy_from_slice(&Object::first_written_counter().to_le_bytes());
+        sequence.copy_from_slice(&ordinal.to_le_bytes());
+    }
+    Ok(version)
+}
+
 fn refused(message: impl Into<std::string::String>) -> Error {
     Error::Refused(message.into())
 }
@@ -556,13 +570,7 @@ fn key(table: &Table, index: &IndexDefinition, row: &Row, collation: Collation) 
                     component.length.min(field.length)
                 };
                 let text: std::string::String = value.chars().take(length as usize).collect();
-                let encoded = index::config_key(collation, &text, 0)?;
-                let end = encoded
-                    .iter()
-                    .position(|b| *b == 1)
-                    .ok_or_else(|| corrupt("missing collation separator"))?
-                    + 3;
-                key.extend_from_slice(&encoded[..end]);
+                key.extend(index::collation_name_key(collation, &text)?);
                 capacity += length as usize * 3 + 2;
             }
             _ => {
@@ -700,10 +708,16 @@ pub(crate) fn replace(
     let size = table.record_size();
     let offsets = layout(table);
     let mut records = Object::open(pager, table.records_page)?;
-    let count = (rows.len() + 1).max(
-        usize::try_from(records.len).map_err(|_| refused("record object exceeds address space"))?
-            / size,
-    );
+    let unwritten = records.len == 0 && rows.is_empty();
+    let count = if unwritten {
+        0
+    } else {
+        (rows.len() + 1).max(
+            usize::try_from(records.len)
+                .map_err(|_| refused("record object exceeds address space"))?
+                / size,
+        )
+    };
     u32::try_from(count).map_err(|_| refused("record count exceeds native width"))?;
     let mut content = vec![
         0;
@@ -730,13 +744,15 @@ pub(crate) fn replace(
             }
         }
     }
-    content[0] = 1;
     let first = if rows.len() + 1 < count {
         rows.len() as u32 + 1
     } else {
         0
     };
-    content[1..5].copy_from_slice(&first.to_le_bytes());
+    if !unwritten {
+        content[0] = 1;
+        content[1..5].copy_from_slice(&first.to_le_bytes());
+    }
     for n in rows.len() + 1..count {
         let at = n * size;
         content[at] = 1;
@@ -783,7 +799,9 @@ pub(crate) fn replace(
         None
     };
     let mut pages = BTreeSet::new();
-    records.rewrite(pager, &content)?;
+    if !unwritten {
+        records.rewrite(pager, &content)?;
+    }
     pages.extend(records.owned_pages());
     if let (Some(object), Some(data)) = (&mut blobs, blob_content) {
         object.rewrite(pager, &data)?;
@@ -799,20 +817,20 @@ pub(crate) fn replace(
 
 pub(crate) fn create(pager: &mut Pager<'_>, definition: &TableDefinition) -> Result<Table> {
     validate(definition)?;
-    let records = Object::create(pager, &[])?;
+    let records = Object::allocate(pager)?;
     let blob = if definition
         .fields
         .iter()
         .any(|f| matches!(f.kind, FieldKind::Image | FieldKind::Text))
     {
-        Object::create(pager, &vec![0; blob::BLOCK])?.header_page
+        Object::allocate(pager)?.header_page
     } else {
         0
     };
     let index = if definition.indexes.is_empty() {
         0
     } else {
-        Object::create(pager, &[])?.header_page
+        Object::allocate(pager)?.header_page
     };
     Ok(Table {
         name: definition.name.clone(),
@@ -849,6 +867,70 @@ mod tests {
         io::Read,
         sync::atomic::{AtomicU64, Ordering},
     };
+
+    #[test]
+    fn long_general_collation_component_preserves_secondary_run_terminator() {
+        let definition = IndexDefinition {
+            name: "BYNAMEANDID".into(),
+            unique: true,
+            fields: vec![
+                IndexField {
+                    name: "NAME".into(),
+                    length: 128,
+                },
+                IndexField {
+                    name: "ID".into(),
+                    length: 2,
+                },
+            ],
+        };
+        let table = Table {
+            name: "TESTKEYS".into(),
+            fields: vec![
+                Field {
+                    name: "NAME".into(),
+                    kind: FieldKind::VarString,
+                    nullable: false,
+                    length: 128,
+                    precision: 0,
+                    case_insensitive: true,
+                },
+                Field {
+                    name: "ID".into(),
+                    kind: FieldKind::Binary,
+                    nullable: false,
+                    length: 2,
+                    precision: 0,
+                    case_insensitive: false,
+                },
+            ],
+            index_names: vec![definition.name.clone()],
+            indexes: vec![definition.clone()],
+            records_page: 0,
+            blob_page: 0,
+            index_page: 0,
+        };
+        for (collation, primary) in [
+            (Collation::Posix, &[0x28, 0x25][..]),
+            (Collation::Russian, &[0x27][..]),
+        ] {
+            for (length, secondary) in [
+                (64, &[0x44][..]),
+                (65, &[0x45, 0x05][..]),
+                (66, &[0x45, 0x06][..]),
+                (128, &[0x45, 0x44][..]),
+            ] {
+                let row = vec![String("A".repeat(length)), Binary(vec![0xA5, 0x5A])];
+                let actual = key(&table, &definition, &row, collation).unwrap();
+                let mut expected = primary.repeat(length);
+                expected.push(1);
+                expected.extend_from_slice(secondary);
+                expected.extend_from_slice(&[0, 0xA5, 0x5A]);
+                expected.resize(128 * 3 + 2 + 2, 0);
+                assert_eq!(actual, expected, "{collation:?}/{length}");
+            }
+        }
+    }
 
     fn fixture() -> TestScratch {
         static NEXT: AtomicU64 = AtomicU64::new(0);
@@ -913,6 +995,54 @@ mod tests {
         let collation = crate::known_collation(&db.locale).unwrap();
         let error = verify(&mut db.pager, &declared, collation).unwrap_err();
         assert!(error.to_string().contains("duplicate unique index key"));
+    }
+
+    #[test]
+    fn fresh_record_object_versions_follow_first_content_generation() {
+        let scratch = fixture();
+        let definition = TableDefinition {
+            name: "TESTRV".into(),
+            fields: vec![Field {
+                name: "VERSION".into(),
+                kind: FieldKind::RowVersion,
+                nullable: false,
+                length: 0,
+                precision: 0,
+                case_insensitive: false,
+            }],
+            indexes: Vec::new(),
+        };
+        open_for_write(&scratch)
+            .unwrap()
+            .mutate(&[Mutation::Define {
+                definition: &definition,
+                rows: &[],
+            }])
+            .unwrap();
+        let mut db = FileDb::open(&scratch).unwrap();
+        let page = db.table(&definition.name).unwrap().records_page;
+        assert_eq!(
+            Object::open(&mut db.pager, page).unwrap().change_counter(),
+            0
+        );
+        drop(db);
+        let rows = (0..2)
+            .map(|ordinal| vec![RowVersion(regenerated_row_version(ordinal).unwrap())])
+            .collect::<Vec<_>>();
+        open_for_write(&scratch)
+            .unwrap()
+            .mutate(&[Mutation::Define {
+                definition: &definition,
+                rows: &rows,
+            }])
+            .unwrap();
+        let mut db = FileDb::open(&scratch).unwrap();
+        let page = db.table(&definition.name).unwrap().records_page;
+        assert_eq!(
+            Object::open(&mut db.pager, page).unwrap().change_counter(),
+            Object::first_written_counter()
+        );
+        assert_eq!(db.rows(&definition.name).unwrap(), rows);
     }
 
     fn empty_indexed_table(scratch: &TestScratch) -> TableDefinition {

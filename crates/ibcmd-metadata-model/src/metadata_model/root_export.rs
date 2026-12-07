@@ -18,7 +18,7 @@ use super::{
     SHARE_REQUEST_TYPE_CLASS_ID, USE_PURPOSE_CLASS_ID, Wrapper, legacy_permissions_of,
     permission_flags, permission_table, permissions_of,
 };
-use crate::metadata_model::brace::{Brace, NIL_UUID, serialize};
+use crate::metadata_model::brace::{Brace, NIL_UUID, parse_row, serialize, serialize_row};
 use crate::metadata_model::export::values::{Header, header, localized_element, reference_name};
 use crate::metadata_model::export::{
     Build, ExportContext, ObjectNames, atom, el, item, leaf, list, number, short, string, xml_text,
@@ -269,6 +269,68 @@ pub fn top_level_objects(row: &Brace) -> Result<Vec<(String, String)>> {
         .into_iter()
         .flat_map(|(kind, uuids)| uuids.into_iter().map(move |uuid| (kind.to_string(), uuid)))
         .collect())
+}
+
+/// Updates the roster of a supported stored Configuration descriptor while keeping
+/// its properties, contained identities and CF footer. Use only after the
+/// tree comparison proves that the roster is the entire change.
+pub fn replace_child_roster(stored: &[u8], compiled: &[u8]) -> Result<Vec<u8>> {
+    let mut row = parse_row(stored)?;
+    let desired_row = parse_row(compiled)?;
+    let current = read_row(&row)?;
+    let desired = read_row(&desired_row)?;
+    if current.uuid != desired.uuid
+        || current.contained != desired.contained
+        || serialize_row(&row) != stored
+    {
+        bail!("Configuration roster replacement requires a matching stored descriptor");
+    }
+    let mut objects = desired.objects.into_iter().collect::<BTreeMap<_, _>>();
+    let [_, _, _, sections @ .., _] = row.as_list_mut().unwrap().as_mut_slice() else {
+        unreachable!("read_row validated the Configuration row");
+    };
+    for (node, section) in sections.iter_mut().zip(SECTIONS) {
+        let [_, body, ..] = node.as_list_mut().unwrap().as_mut_slice() else {
+            unreachable!("read_row validated the section");
+        };
+        let body = if matches!(section.wrapper, Wrapper::Directory) {
+            let [_, inner, ..] = body.as_list_mut().unwrap().as_mut_slice() else {
+                unreachable!("read_row validated the directory section");
+            };
+            inner
+        } else {
+            body
+        };
+        let [_, _, _, slots @ ..] = body.as_list_mut().unwrap().as_mut_slice() else {
+            unreachable!("read_row validated the section slots");
+        };
+        let mut seen = BTreeSet::new();
+        for slot in slots {
+            let [class, ..] = slot.as_list().unwrap() else {
+                unreachable!("read_row validated the collection");
+            };
+            let class_id = class.as_atom().unwrap();
+            if !seen.insert(class_id.to_string()) {
+                bail!("duplicate Configuration collection {class_id}");
+            }
+            let Some(kind) = section
+                .slots
+                .iter()
+                .find(|spec| spec.class_id == class_id)
+                .and_then(|spec| spec.kind)
+            else {
+                continue;
+            };
+            let ids = objects.remove(kind).unwrap_or_default();
+            let mut members = vec![class.clone(), Brace::num(ids.len() as i64)];
+            members.extend(ids.iter().map(|id| Brace::uuid(id)));
+            *slot = Brace::List(members);
+        }
+    }
+    if !objects.is_empty() {
+        bail!("the stored Configuration has no slot for a compiled child collection");
+    }
+    Ok(serialize_row(&row))
 }
 
 /// Configuration facts used by service-information writers. The root UUID
@@ -537,6 +599,10 @@ fn code(tuple: &[Brace], index: usize, table: &[(&'static str, &str)]) -> Result
         })
 }
 
+/// Legacy `Version8_1` compatibility code stored in Configuration field 26
+/// (measured on native 8.3.27.2214 and 8.5.1.1529).
+const VERSION_8_1_PACKED: u32 = 1;
+
 /// `80324` -> `Version8_3_24`; `0` -> `Version8_2_16`, `1` -> `Version8_1`,
 /// `2` -> `Version8_2_13` (the legacy small codes measured on both 8.3.27 and
 /// 8.5.1).
@@ -544,7 +610,7 @@ fn code(tuple: &[Brace], index: usize, table: &[(&'static str, &str)]) -> Result
 pub fn version_text(value: u32) -> String {
     match value {
         0 => "Version8_2_16".to_owned(),
-        1 => "Version8_1".to_owned(),
+        VERSION_8_1_PACKED => "Version8_1".to_owned(),
         2 => "Version8_2_13".to_owned(),
         value => format!(
             "Version{}_{}_{}",
@@ -592,7 +658,15 @@ fn child_objects(row: &RootRow<'_>, context: &ExportContext) -> Result<Element> 
             let name = full
                 .strip_prefix(kind)
                 .and_then(|rest| rest.strip_prefix('.'))
-                .filter(|name| !name.is_empty() && !name.contains('.'))
+                // CommonAttribute's declared top-level name may itself
+                // contain a period (the root collection proves ownership).
+                .filter(|name| {
+                    if kind == ibcmd_schema::common_attribute::KIND {
+                        ibcmd_1c_text::is_source_path_segment(name)
+                    } else {
+                        !name.is_empty() && !name.contains('.')
+                    }
+                })
                 .ok_or_else(|| anyhow!("{uuid} is {full}, not a top-level {kind}"))?;
             element.children.push(leaf(kind, name));
         }
@@ -663,12 +737,9 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     // so the two fields are not expected to agree there.
     let older_v66 = shape == ConfigurationShape::V66;
     let staged = compat_43 > compat_26
-        && shape == ConfigurationShape::V68
-        && own_shape == ConfigurationShape::V68;
-    // An 8.5.1 tree saved from XML 2.21 keeps the configuration's own
-    // compatibility in field 26 and the platform edition in 43.
-    let split_v76 = shape == ConfigurationShape::V76;
-    if compat_26 != compat_43 && !staged && !split_v76 && !older_v66 {
+        && shape == own_shape
+        && matches!(shape, ConfigurationShape::V68 | ConfigurationShape::V76);
+    if compat_26 != compat_43 && !staged && !older_v66 {
         bail!(
             "Configuration fields 26 and 43 hold {compat_26} and {compat_43}; no corpus shows which one the platform prints"
         );
@@ -1297,8 +1368,10 @@ mod tests {
     use super::super::super::objects::parts::compatibility;
     use super::super::super::{DescriptorContext, compile_descriptor};
     use super::super::{FUNCTIONALITIES, SECTIONS};
-    use super::configuration_service_facts;
-    use super::top_level_objects;
+    use super::{
+        ConfigurationShape, configuration_service_facts, replace_child_roster, stored_shape,
+        top_level_objects,
+    };
 
     const NAMESPACES: &str = r#"xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance""#;
 
@@ -1475,6 +1548,19 @@ mod tests {
             "<ConfigurationExtensionCompatibilityMode>Version8_3_27</ConfigurationExtensionCompatibilityMode>"
         ));
         assert_eq!(exported.replace("Version8_3_24", "Version8_3_27"), xml);
+        // Legacy `Version8_1` stores `1` in field 26 while field 43 keeps the
+        // platform's extension compatibility mode.
+        let staged_v81 = text.replacen("80327", "1", 1);
+        assert_ne!(staged_v81, text);
+        let exported_v81 =
+            export_descriptor("Configuration", staged_v81.as_bytes(), &context).unwrap();
+        assert!(exported_v81.contains("<CompatibilityMode>Version8_1</CompatibilityMode>"));
+        assert!(exported_v81.contains(
+            "<ConfigurationExtensionCompatibilityMode>Version8_3_27</ConfigurationExtensionCompatibilityMode>"
+        ));
+        let service_v81 =
+            configuration_service_facts(&parse_row(staged_v81.as_bytes()).unwrap()).unwrap();
+        assert_eq!(service_v81.compatibility, 1);
         let tree = parse_row(&row).unwrap();
         let service = configuration_service_facts(&tree).unwrap();
         assert_eq!(service.uuid, "11111111-1111-1111-1111-111111111111");
@@ -1501,5 +1587,62 @@ mod tests {
             top_level_objects(&tree).unwrap(),
             vec![("Language".to_string(), language_uuid.to_string())]
         );
+
+        // Simulate removing the language from a CF-loaded configuration. Its
+        // extension compatibility and opaque footer belong to the stored row.
+        let staged = staged.replace("{0,\"\",\"\"}", "{1,\"\",\"\"},\r\n{42}");
+        let removed = xml.replace("<Language>Русский</Language>", "").replace(
+            "<CompatibilityMode>Version8_3_27",
+            "<CompatibilityMode>Version8_3_24",
+        );
+        let compiled = compile_descriptor(
+            "Configuration",
+            &path,
+            removed.as_bytes(),
+            &descriptor_context,
+        )
+        .unwrap();
+        let grafted = replace_child_roster(staged.as_bytes(), &compiled).unwrap();
+        let expected = staged.replace(&format!(",1,{language_uuid}}}"), ",0}");
+        assert_ne!(expected, staged);
+        assert_eq!(grafted, expected.as_bytes());
+    }
+
+    #[test]
+    fn a_roster_edit_preserves_the_properties_and_footer_of_other_stored_shapes() {
+        let fixtures = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../tests/fixtures/file-infobase");
+        for (dir, dialect, shape) in [
+            ("empty-xml-8.3.27", "2.20", ConfigurationShape::V67),
+            ("empty-xml-8.5.1", "2.21", ConfigurationShape::V76),
+        ] {
+            let root = fixtures.join(dir);
+            let path = root.join("Configuration.xml");
+            let context = DescriptorContext::new(&root, dialect).unwrap();
+            let xml = fs::read_to_string(&path).unwrap();
+            let xml = if shape == ConfigurationShape::V67 {
+                xml.replace("Version8_3_27", "Version8_3_24")
+            } else {
+                xml
+            };
+            let without_language = xml.replace("<Language>Русский</Language>", "");
+            assert_ne!(without_language, xml);
+            let compile = |xml: &str| {
+                let bytes =
+                    compile_descriptor("Configuration", &path, xml.as_bytes(), &context).unwrap();
+                assert_eq!(stored_shape(&parse_row(&bytes).unwrap()).unwrap(), shape);
+                bytes
+            };
+            let with_cf_footer = |bytes| {
+                let text = String::from_utf8(bytes).unwrap();
+                let text_with_footer = text.replace("{0,\"\",\"\"}", "{1,\"\",\"\"},\r\n{42}");
+                assert_ne!(text_with_footer, text);
+                text_with_footer.into_bytes()
+            };
+            let original = with_cf_footer(compile(&xml));
+            let compiled = compile(&without_language);
+            let grafted = replace_child_roster(&original, &compiled).unwrap();
+            assert_eq!(grafted, with_cf_footer(compiled), "{shape:?}");
+        }
     }
 }

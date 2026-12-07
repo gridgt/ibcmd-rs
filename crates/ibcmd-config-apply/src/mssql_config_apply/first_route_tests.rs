@@ -57,24 +57,47 @@ pub(super) fn stage() -> ConfigurationSnapshot {
     stage_profile(false)
 }
 
+#[path = "../../../../tests/support/accumulation_register_source.rs"]
+mod accumulation_register_source;
 #[path = "../../../../tests/common/initial_constants.rs"]
 mod initial_constants;
 #[path = "../../../../tests/common/initial_enums.rs"]
 mod initial_enums;
+#[path = "../../../../tests/common/selected_scalar_templates.rs"]
+mod selected_scalar_templates;
 
 fn stage_profile(is85: bool) -> ConfigurationSnapshot {
-    stage_profile_with_cohort(is85, false, false)
+    stage_profile_with_cohort(is85, false, false, None)
 }
 
-pub(super) fn enum_stage_profile(is85: bool) -> ConfigurationSnapshot {
-    stage_profile_with_cohort(is85, true, false)
+pub(crate) fn repair_stage(is85: bool) -> ConfigurationSnapshot {
+    stage_profile_with_objects(is85, false, false, None, true)
 }
 
-fn constant_stage_profile(is85: bool) -> ConfigurationSnapshot {
-    stage_profile_with_cohort(is85, false, true)
+pub(crate) fn enum_stage_profile(is85: bool) -> ConfigurationSnapshot {
+    stage_profile_with_cohort(is85, true, false, None)
 }
 
-fn stage_profile_with_cohort(is85: bool, enums: bool, constants: bool) -> ConfigurationSnapshot {
+pub(crate) fn constant_stage_profile(is85: bool) -> ConfigurationSnapshot {
+    stage_profile_with_cohort(is85, false, true, None)
+}
+
+fn stage_profile_with_cohort(
+    is85: bool,
+    enums: bool,
+    constants: bool,
+    accumulation: Option<accumulation_register_source::Case>,
+) -> ConfigurationSnapshot {
+    stage_profile_with_objects(is85, enums, constants, accumulation, false)
+}
+
+fn stage_profile_with_objects(
+    is85: bool,
+    enums: bool,
+    constants: bool,
+    accumulation: Option<accumulation_register_source::Case>,
+    repair: bool,
+) -> ConfigurationSnapshot {
     let fixtures =
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/file-infobase");
     let source = fixtures.join(if is85 {
@@ -102,6 +125,40 @@ fn stage_profile_with_cohort(is85: bool, enums: bool, constants: bool) -> Config
     }
     if constants {
         initial_constants::append(&fixtures, &source, is85, false, &mut config, &mut files);
+    }
+    if let Some(case) = accumulation {
+        accumulation_register_source::append(
+            &source,
+            &fixtures.join("../1c-fixtures/coverage"),
+            is85,
+            &mut config,
+            &mut files,
+            case,
+        );
+        files[0].1 = Arc::new(config.clone());
+    }
+    if repair {
+        config = String::from_utf8(config)
+            .unwrap()
+            .replace(
+                "</ChildObjects>",
+                "<Catalog>CovTemplate</Catalog><Document>CovTemplate</Document></ChildObjects>",
+            )
+            .into_bytes();
+        files[0].1 = Arc::new(config.clone());
+        let coverage = fixtures.join("../1c-fixtures/coverage");
+        for (family, folder) in [("Catalogs", "catalogs"), ("Documents", "documents")] {
+            let native = if is85 {
+                coverage.join("8.5.1.1529/combined")
+            } else {
+                coverage.join("8.3.27.2342").join(folder)
+            };
+            let relative = format!("{family}/CovTemplate.xml");
+            files.push((
+                source.join(&relative),
+                Arc::new(std::fs::read(native.join("native").join(relative)).unwrap()),
+            ));
+        }
     }
     let context =
         DescriptorContext::with_files(&source, if is85 { "2.21" } else { "2.20" }, &files).unwrap();
@@ -158,6 +215,71 @@ fn stage_profile_with_cohort(is85: bool, enums: bool, constants: bool) -> Config
     }
 }
 
+fn scalar_body(extension: &str, bytes: &[u8]) -> Vec<u8> {
+    use ibcmd_compiler_families::compiler::families::template_payload;
+    if extension == "txt" {
+        template_payload::encode_text_source(bytes).unwrap()
+    } else {
+        template_payload::encode_binary_source(bytes).unwrap()
+    }
+}
+
+fn scalar_first_stage_85() -> ConfigurationSnapshot {
+    let mut blank = stage_profile(true);
+    let fixtures =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/file-infobase");
+    let source = fixtures.join("tiny-source");
+    let path = source.join("Configuration.xml");
+    let mut configuration = std::fs::read(&path).unwrap();
+    let mut files = vec![(path, Arc::new(configuration.clone()))];
+    for folder in ["Languages", "CommonModules"] {
+        for item in std::fs::read_dir(source.join(folder)).unwrap() {
+            let path = item.unwrap().path();
+            if path.extension().is_some_and(|ext| ext == "xml") {
+                files.push((path.clone(), Arc::new(std::fs::read(path).unwrap())));
+            }
+        }
+    }
+    selected_scalar_templates::append(&fixtures, &source, true, &mut configuration, &mut files);
+    let facts = root::configuration_facts(&configuration).unwrap();
+    let context = DescriptorContext::with_files(&source, "2.21", &files).unwrap();
+    blank
+        .staged
+        .retain(|row| row.name != facts.uuid && row.name != "versions");
+    for entry in context
+        .index
+        .objects
+        .values()
+        .filter(|entry| entry.uuid == facts.uuid || entry.kind == "CommonTemplate")
+    {
+        let xml = &files
+            .iter()
+            .find(|(path, _)| path == &entry.path)
+            .unwrap()
+            .1;
+        blank.staged.push(stored(
+            &entry.uuid,
+            deflate(&compile_descriptor(&entry.kind, &entry.path, xml, &context).unwrap()).unwrap(),
+        ));
+    }
+    for (i, (_, _, extension, id)) in selected_scalar_templates::TEMPLATES.iter().enumerate() {
+        blank.staged.push(stored(
+            &format!("{}.0", Uuid::from_u128(*id)),
+            scalar_body(extension, selected_scalar_templates::INITIAL[i]),
+        ));
+    }
+    let names = blank
+        .staged
+        .iter()
+        .map(|row| row.name.clone())
+        .collect::<Vec<_>>();
+    blank.staged.push(stored(
+        "versions",
+        deflate(&root::versions_row(&names, || Uuid::new_v4().to_string())).unwrap(),
+    ));
+    blank
+}
+
 fn text(s: impl Into<String>) -> SqlValue {
     SqlValue::Text(s.into())
 }
@@ -210,9 +332,15 @@ impl SqlClient for Mock {
     }
     fn run_script(&self, script: &str, _: ScriptVariables) -> Result<()> {
         if self.fail_seed_receipt {
-            assert!(
-                script.contains("_RecordKey=0x31") && script.contains("IF @seed_count<>1 THROW")
-            );
+            assert!(script.contains("IF @seed_count<>1 THROW"));
+            if script.contains("INSERT INTO dbo._AccumRgOpt") {
+                assert!(
+                    script
+                        .contains("_MinPeriod=CONVERT(datetime2(0),N''5999-11-01T00:00:00'',126)")
+                );
+            } else {
+                assert!(script.contains("_RecordKey=0x31"));
+            }
             assert!(script.contains("IF @@TRANCOUNT>0 ROLLBACK TRANSACTION;"));
             bail!("synthetic SQL Server initial records postcondition receipt failed");
         }
@@ -277,6 +405,12 @@ impl SqlClient for Mock {
         }
         if query.starts_with("SELECT COUNT_BIG(*) FROM ") && query.ends_with(".dbo.Config") {
             return emit(vec![integer(self.source.active.len() as i64)]);
+        }
+        if query.contains("OBJECT_ID")
+            && query.contains("_ConfigChngR_ExtProps")
+            && query.contains("_ConfigChngR")
+        {
+            return emit(vec![integer(1)]);
         }
         if query.contains(".dbo.Params WHERE FileName LIKE")
             || query.contains(".dbo.SchemaStorage WHERE Status <> 100")
@@ -640,6 +774,141 @@ fn first_constant_route_renders_exact_typed_singletons_and_held_postimage() {
 }
 
 #[test]
+fn first_accumulation_option_renders_typed_seed_and_failed_receipt_preserves_recovery() {
+    use crate::test_scratch::TestScratch;
+    use accumulation_register_source::Case;
+    use ibcmd_restructure::initial::InitialValue;
+    use ibcmd_restructure_engine::restructure::bootstrap::{BootstrapOptions, BootstrapProfile};
+    for (is85, profile) in [
+        (false, MssqlNativePlatformProfile::Platform8_3_27_2214),
+        (true, MssqlNativePlatformProfile::Platform8_5_1_1529),
+    ] {
+        let bootstrap = BootstrapOptions {
+            profile: if is85 {
+                BootstrapProfile::Platform85
+            } else {
+                BootstrapProfile::Platform83
+            },
+            ..Default::default()
+        };
+        for case in accumulation_register_source::CONTROL_CASES
+            .iter()
+            .copied()
+            .filter(|case| {
+                matches!(
+                    case,
+                    Case::SplitMembers | Case::LobDimension | Case::MissingRecorder
+                )
+            })
+        {
+            let source = stage_profile_with_cohort(is85, false, false, Some(case));
+            let mut options = ConfigApplyOptions::new(
+                "synthetic",
+                profile,
+                |_, _| bail!("unused adoption reader"),
+                &UnusedActivation,
+            );
+            options.dry_run = true;
+            if case != Case::SplitMembers {
+                assert!(plan_with_gate(&mock(source), &options, &NeverGate).is_err());
+                continue;
+            }
+            let publication = crate::portable::plan_first(
+                &source,
+                &bootstrap,
+                &StoredTimestamp::SqlServer(CLOCK.into()),
+            )
+            .unwrap();
+            let [seed] = publication.initial_rows() else {
+                panic!("one split option seed")
+            };
+            let InitialValue::Binary16(id) = &seed.rows()[0][0] else {
+                panic!("expected GUID")
+            };
+            let guid = id
+                .iter()
+                .map(|byte| format!("{byte:02X}"))
+                .collect::<String>();
+            let name = seed.table();
+            for rehearse in [false, true] {
+                options.rehearse = rehearse;
+                let plan = plan_with_gate(&mock(source.clone()), &options, &NeverGate).unwrap();
+                let script = plan.script.unwrap();
+                let insert = format!(
+                    "INSERT INTO dbo.{name} (_RegID,_Period,_ActualPeriod,_Periodicity,_RepetitionFactor,_UseTotals,_MinPeriod,_UseSplitter,_MinCalculatedPeriod) VALUES(0x{guid},CONVERT(datetime2(0),N'2001-01-01T00:00:00',126),0x01,9,1,0,CONVERT(datetime2(0),N'5999-11-01T00:00:00',126),0x01,CONVERT(datetime2(0),N'2001-01-01T00:00:00',126));"
+                );
+                let insert = script
+                    .find(&insert)
+                    .expect("exact typed split option INSERT");
+                let verify=script.find(&format!("SELECT @seed_count=COUNT_BIG(*) FROM dbo.{name} WITH(TABLOCKX,HOLDLOCK) OPTION (EXPAND VIEWS)")).unwrap();
+                let end = script
+                    .find(if rehearse {
+                        "ROLLBACK TRANSACTION;\nEND TRY"
+                    } else {
+                        "COMMIT TRANSACTION;\nEND TRY"
+                    })
+                    .unwrap();
+                assert!(insert < verify && verify < end);
+                assert!(script[verify..end].contains("IF @seed_count<>1 THROW"));
+                for predicate in [
+                    format!("_RegID=0x{guid}"),
+                    "_MinPeriod=CONVERT(datetime2(0),N''5999-11-01T00:00:00'',126)".into(),
+                    "_UseSplitter=0x01".into(),
+                ] {
+                    assert!(script[verify..end].contains(&predicate), "{predicate}");
+                }
+                assert!(
+                    script.contains("IF @@TRANCOUNT>0 ROLLBACK TRANSACTION;")
+                        && script.contains("_YearOffset changed since the plan was made")
+                );
+            }
+            options.rehearse = false;
+            let repeat =
+                plan_with_gate(&mock(publication.output().clone()), &options, &NeverGate).unwrap();
+            assert!(repeat.report.nothing_to_apply && repeat.script.is_none());
+            let fingerprint = model::hex_lower(&source.fingerprint().unwrap());
+            let client = SqlExec::with_client(
+                SqlTarget {
+                    server: "synthetic".into(),
+                    database: Some("synthetic".into()),
+                    login: SqlLogin::Integrated,
+                    trust_server_certificate: false,
+                },
+                Box::new(Mock {
+                    source,
+                    stage_drift: false,
+                    fail_seed_receipt: true,
+                }),
+            );
+            let scratch = TestScratch::adopt(std::env::temp_dir().join(format!(
+                "ibcmd-first-accumulation-receipt-{}",
+                Uuid::new_v4().simple()
+            )));
+            let artifact = scratch.join("recovery");
+            options.dry_run = false;
+            options.exclusivity = Exclusivity::Assumed;
+            options.backup = BackupPolicy::Acknowledged;
+            options.recovery_dir = Some(artifact.clone());
+            let err = apply_with_gate(&client, &options, &NeverGate).unwrap_err();
+            assert!(
+                format!("{err:#}")
+                    .contains("synthetic SQL Server initial records postcondition receipt failed")
+            );
+            let manifest: serde_json::Value =
+                serde_json::from_slice(&std::fs::read(artifact.join("manifest.json")).unwrap())
+                    .unwrap();
+            assert_eq!(manifest["source_sha256"], fingerprint);
+            assert_eq!(
+                manifest["initial_rows"],
+                serde_json::to_value(publication.initial_rows()).unwrap()
+            );
+            assert!(artifact.join("changed-preimages.json").is_file());
+            assert!(!artifact.join("restore.sql").exists());
+        }
+    }
+}
+
+#[test]
 fn first_constant_route_propagates_failed_seed_receipt_and_retains_preimages() {
     use crate::test_scratch::TestScratch;
     for (is85, profile) in [
@@ -711,6 +980,280 @@ fn exact_851529_allows_first_and_repeat_but_not_a_later_stage() {
     let repeat = plan_with_gate(&mock(source), &options, &NeverGate).unwrap();
     assert!(repeat.report.nothing_to_apply);
     assert!(repeat.script.is_none());
+}
+
+fn ordinary_existing_module_stage_85() -> ConfigurationSnapshot {
+    use ibcmd_restructure_engine::restructure::bootstrap::{BootstrapOptions, BootstrapProfile};
+    let mut source = crate::portable::plan_first(
+        &stage_profile(true),
+        &BootstrapOptions {
+            profile: BootstrapProfile::Platform85,
+            ..Default::default()
+        },
+        &StoredTimestamp::SqlServer(CLOCK.into()),
+    )
+    .unwrap()
+    .output()
+    .clone();
+    let body_name = "6d1c2a0e-1cd0-4f00-9a00-000000000001.0";
+    let active = |name: &str| {
+        source
+            .active
+            .iter()
+            .find(|r| r.name == name)
+            .unwrap()
+            .clone()
+    };
+    let mut body = active(body_name);
+    let old = String::from_utf8(ibcmd_module_blob::unpack_module_blob_text(&body.bytes).unwrap())
+        .unwrap();
+    let edited = old.replace("Возврат 42;", "Возврат 43;");
+    assert_ne!(old, edited);
+    body.bytes =
+        ibcmd_module_blob::pack_module_blob_bytes(edited.as_bytes(), Some(&body.bytes), None)
+            .unwrap()
+            .blob;
+    body.data_size = body.bytes.len() as u64;
+    let mut versions = active("versions");
+    versions.bytes =
+        ibcmd_module_blob::patch_versions_blob_bytes(&versions.bytes, &[body_name.into()], false)
+            .unwrap()
+            .blob;
+    versions.data_size = versions.bytes.len() as u64;
+    source.staged = vec![active("root"), active("version"), body, versions];
+    source
+}
+
+#[test]
+fn exact_851529_scalar_template_uses_portable_copy_and_retains_exact_preimages() {
+    use ibcmd_restructure_engine::restructure::bootstrap::{BootstrapOptions, BootstrapProfile};
+    let mut source = crate::portable::plan_first(
+        &scalar_first_stage_85(),
+        &BootstrapOptions {
+            profile: BootstrapProfile::Platform85,
+            ..Default::default()
+        },
+        &StoredTimestamp::SqlServer(CLOCK.into()),
+    )
+    .unwrap()
+    .output()
+    .clone();
+    let active = |name: &str| {
+        source
+            .active
+            .iter()
+            .find(|r| r.name == name)
+            .unwrap()
+            .clone()
+    };
+    let mut staged = vec![active("root"), active("version")];
+    let mut changed = Vec::new();
+    for (i, (_, _, extension, id)) in selected_scalar_templates::TEMPLATES.iter().enumerate() {
+        let owner = Uuid::from_u128(*id).to_string();
+        let body = format!("{owner}.0");
+        let mut descriptor = active(&owner);
+        descriptor.modified = StoredTimestamp::SqlServer("4026-12-02T00:00:00".into());
+        staged.push(descriptor);
+        staged.push(stored(
+            &body,
+            scalar_body(extension, selected_scalar_templates::CHANGED[i]),
+        ));
+        changed.extend([owner, body]);
+    }
+    staged.push(stored(
+        "versions",
+        ibcmd_module_blob::patch_versions_blob_bytes(&active("versions").bytes, &changed, true)
+            .unwrap()
+            .blob,
+    ));
+    source.staged = staged;
+    let mut options = ConfigApplyOptions::new(
+        "synthetic",
+        MssqlNativePlatformProfile::Platform8_5_1_1529,
+        |_, _| bail!("unused adoption reader"),
+        &UnusedActivation,
+    );
+    options.dry_run = true;
+    let plan = plan_with_gate(&mock(source.clone()), &options, &NeverGate).unwrap();
+    let script = plan.script.as_deref().unwrap();
+    assert_eq!(
+        script
+            .matches("snapshot guard requires a transaction")
+            .count(),
+        2
+    );
+    assert!(script.contains("INSERT INTO dbo.Config (FileName,Creation,Modified,Attributes,DataSize,BinaryData,PartNo) SELECT FileName,Creation,Modified,Attributes,DataSize,BinaryData,PartNo FROM dbo.ConfigSave"));
+    assert!(
+        script.contains("DELETE FROM dbo.ConfigSave;") && script.contains("COMMIT TRANSACTION;")
+    );
+    assert!(
+        !script.contains("INSERT INTO dbo.Params (")
+            && !script.contains("UPDATE dbo.SchemaStorage SET")
+            && !script.to_ascii_lowercase().contains("create table dbo.")
+    );
+    let scratch = crate::test_scratch::TestScratch::adopt(std::env::temp_dir().join(format!(
+        "ibcmd-scalar-template-preimages-{}",
+        Uuid::new_v4().simple()
+    )));
+    let recovery = scratch.join("receipt");
+    plan.portable
+        .as_ref()
+        .unwrap()
+        .write_recovery(&options, &recovery, "ordinary-scalar")
+        .unwrap();
+    let manifest: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(recovery.join("manifest.json")).unwrap()).unwrap();
+    for name in &changed {
+        assert!(
+            manifest["changed_active_config"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|value| value == name)
+        );
+    }
+    let mut bad = source.clone();
+    let name = format!(
+        "{}.0",
+        Uuid::from_u128(selected_scalar_templates::TEMPLATES[0].3)
+    );
+    let mut bytes = bad
+        .active
+        .iter()
+        .find(|r| r.name == name)
+        .unwrap()
+        .bytes
+        .clone();
+    bytes.push(0);
+    for record in bad
+        .active
+        .iter_mut()
+        .chain(&mut bad.staged)
+        .filter(|r| r.name == name)
+    {
+        record.bytes = bytes.clone();
+        record.data_size = bytes.len() as u64;
+    }
+    assert!(plan_with_gate(&mock(bad), &options, &NeverGate).is_err());
+}
+
+#[test]
+fn exact_851529_existing_module_uses_complete_portable_transaction_not_generic_admission() {
+    let source = ordinary_existing_module_stage_85();
+    let mut options = ConfigApplyOptions::new(
+        "synthetic",
+        MssqlNativePlatformProfile::Platform8_5_1_1529,
+        |_, _| bail!("unused adoption reader"),
+        &UnusedActivation,
+    );
+    options.dry_run = true;
+    assert!(
+        options
+            .platform_profile
+            .require_config_apply_supported()
+            .is_err()
+    );
+    assert!(
+        options
+            .platform_profile
+            .require_config_apply_dynamic_supported()
+            .is_err()
+    );
+    let plan = plan_with_gate(&mock(source.clone()), &options, &NeverGate)
+        .expect("exact ordinary 1529 module stage should use the portable executor");
+    let script = plan
+        .script
+        .as_deref()
+        .expect("verified ordinary-module transaction");
+    assert_eq!(
+        script
+            .matches("snapshot guard requires a transaction")
+            .count(),
+        2
+    );
+    assert!(script.contains("INSERT INTO dbo.Config (FileName,Creation,Modified,Attributes,DataSize,BinaryData,PartNo) SELECT FileName,Creation,Modified,Attributes,DataSize,BinaryData,PartNo FROM dbo.ConfigSave"));
+    assert!(script.contains("DELETE FROM dbo.ConfigSave;"));
+    assert!(script.contains("COMMIT TRANSACTION;\nEND TRY"));
+    assert!(!script.contains("INSERT INTO dbo.Params ("));
+    assert!(!script.contains("UPDATE dbo.SchemaStorage SET"));
+    assert!(!script.contains("create table dbo._"));
+    let first_write = script.find("DELETE FROM dbo.Config WHERE").unwrap();
+    let registration_guard = script
+        .find("portable existing module has registration relations")
+        .unwrap();
+    assert!(registration_guard < first_write);
+    let post_registration = script
+        .find("portable existing module registration preimage changed")
+        .unwrap();
+    assert!(
+        first_write < post_registration
+            && post_registration < script.find("COMMIT TRANSACTION;").unwrap()
+    );
+    let scratch = crate::test_scratch::TestScratch::adopt(std::env::temp_dir().join(format!(
+        "ibcmd-portable-existing-module-recovery-{}",
+        Uuid::new_v4().simple()
+    )));
+    let recovery = scratch.join("receipt");
+    plan.portable
+        .as_ref()
+        .unwrap()
+        .write_recovery(&options, &recovery, "ordinary-module")
+        .unwrap();
+    let manifest: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(recovery.join("manifest.json")).unwrap()).unwrap();
+    assert_eq!(
+        manifest["kind"],
+        "sqlserver_portable_existing_module_preimage"
+    );
+    assert!(
+        manifest["changed_active_config"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|name| name == "6d1c2a0e-1cd0-4f00-9a00-000000000001.0")
+    );
+    let preimages: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(recovery.join("changed-preimages.json")).unwrap())
+            .unwrap();
+    assert!(
+        preimages["active_config"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|row| row["name"] == "6d1c2a0e-1cd0-4f00-9a00-000000000001.0")
+    );
+    for case in ["opaque", "metadata", "unclassified"] {
+        let mut bad = source.clone();
+        match case {
+            "opaque" => {
+                let row = bad
+                    .staged
+                    .iter_mut()
+                    .find(|row| row.name.ends_with(".0"))
+                    .unwrap();
+                row.bytes = vec![42];
+                row.data_size = 1;
+            }
+            "metadata" => {
+                let mut row = bad
+                    .active
+                    .iter()
+                    .find(|row| row.name == "6d1c2a0e-1cd0-4f00-9a00-000000000001")
+                    .unwrap()
+                    .clone();
+                row.bytes = deflate(b"{0}").unwrap();
+                row.data_size = row.bytes.len() as u64;
+                bad.staged.push(row);
+            }
+            _ => {
+                bad.staged.push(stored("unclassified-stage", vec![1]));
+            }
+        }
+        assert!(
+            plan_with_gate(&mock(bad), &options, &NeverGate).is_err(),
+            "unclassified {case} was admitted"
+        );
+    }
 }
 
 #[test]

@@ -24,11 +24,11 @@
 | `infobase` · версия формата и RAS | — | — | `--platform`, `--source-version` · `--rac`, `--ras-endpoint`, `--cluster-id`, `--infobase-id` для операций с расширениями |
 | `infobase create` | — | `--locale`, `-l` · `--date-offset` · `--create-database` · `--load` · `--import` · `--force`, `-F` | `--source-format`, `--source-profile` для `--import` · `--verify`, `--no-verify` |
 | `infobase config` · авторизация 1С | — | `--user`, `-u` · `--password`, `-P` | — |
-| `infobase config export` | `<каталог>` | `--extension`, `-e` · `--threads`, `-T` · `--force` · `--ignore-unresolved-refs` · `--base`, `-b` · `--sync` | `--chart-series-names` |
+| `infobase config export` | `<каталог>` | `--file`, `-f` (обычный CF) · `--extension`, `-e` · `--threads`, `-T` · `--force` · `--ignore-unresolved-refs` · `--base`, `-b` · `--sync` | `--chart-series-names` |
 | `infobase config export info` | — | `--out`, `-o` | — |
 | `infobase config export status` | — | `--base`, `-b` · `--out`, `-o` · `--short`, `-s` | — |
 | `infobase config export objects` | `<объекты...>` | `--out`, `-o` · `--recursive`, `-r` · `--threads`, `-T` | — |
-| `infobase config import` | `<каталог>` | `--extension`, `-e` | `--source-format`, `--source-profile`, `--base-free`, `--verify`, `--no-verify` |
+| `infobase config import` | `<каталог>` / `<корневой.xml>` | `--extension`, `-e` · `--out`, `-o` (обычный CF, самостоятельный CFE/EPF/ERF из XML) | `--source-format`, `--source-profile`, `--base-free`, `--verify`, `--no-verify` |
 | `infobase config import files` | `<файлы...>` | `--base-dir`, `--partial`, `--no-check` | `--verify`, `--no-verify` |
 | `infobase config apply` | — | `--extension`, `-e` · `--force`, `-F` · `--dynamic` · `--session-terminate`, `--session-terminate-message` | `--exclusivity`, `--recovery-backup`, `--i-have-a-backup` |
 | `infobase config save` | `<файл.cf>` | `--db` | — |
@@ -38,9 +38,9 @@
 |---|---|
 | `infobase` | `--pid`, `-p` · `--remote`, `-r` |
 | `infobase create` | `--restore`, `--apply` |
-| `infobase config export` | `--file`, `-f` · `--archive`, `-A` · `--base` и `--sync` одновременно или любой из них вместе с `--extension` |
+| `infobase config export` | `--file`, `-f` для CFE вне допущенной локальной области, EPF/ERF и сочетаний с SQL/поименованным расширением · `--archive`, `-A` · `--base` и `--sync` одновременно или любой из них вместе с `--extension` |
 | `infobase config export info`, `status`, `objects` | `--extension`, `-e` · `--archive`, `-A` и `--ignore-unresolved-refs` для `objects` |
-| `infobase config import` | `--out`, `-o` · `--threads`, `-T` |
+| `infobase config import` | `--out`, `-o` для CFE с необходимым контекстом основной конфигурации, SQL-контекста, поименованного расширения и EDT · `--threads`, `-T` |
 | `infobase config import files` | `--extension`, `-e` · `--archive` |
 | `infobase config save` | `--extension`, `-e` |
 | `infobase config load` | `--extension`, `-e` · `--force`, `-F` |
@@ -81,7 +81,7 @@ MSSQL ограничены точными сборками и измеренны
 | Команда | Позиционные аргументы | Параметры ibcmd-rs |
 |---|---|---|
 | `convert` | `<INPUT>`, `<OUTPUT>` | `--source-format <SOURCE_FORMAT>`, `--target-format <TARGET_FORMAT>`, `--source-profile <SOURCE_PROFILE>`, `--target-profile <TARGET_PROFILE>`, `--loss <LOSS>`, `--dry-run`, `--report <REPORT>`, `--profile-dir <PROFILE_DIR>`, `--source-compression <SOURCE_COMPRESSION>`, `--target-revision <TARGET_REVISION>`, `--target-storage-version <TARGET_STORAGE_VERSION>`, `--target-page-size <TARGET_PAGE_SIZE>`, `--target-reserved <TARGET_RESERVED>` |
-| `translate` | `<INPUT>` при запуске без `--translation-profile` | `--translation-profile <ID>`, `--interface-parts <LANG=PART[,PART]>`, `--source-format <SOURCE_FORMAT>`, `--source-profile <SOURCE_PROFILE>`, `--mode <MODE>`, `--source-language <SOURCE_LANGUAGE>`, `--target-language <TARGET_LANGUAGES>`, `--dictionary-project <DICTIONARY_PROJECTS>`, `--owner <OWNER>`, `--base <BASE>`, `--base-owner <BASE_OWNER>`, `--scope <SCOPES>`, `--folded-keys`, `--dry-run`, `--output <OUTPUT>`, `--build <BUILD>`, `--platform <PLATFORM>`, `--strict`, `--json` |
+| `translate` | `<INPUT>` при запуске без `--translation-profile` | `--translation-profile <ID>`, `--interface-parts <LANG=PART[,PART]>`, `--source-format <SOURCE_FORMAT>`, `--source-profile <SOURCE_PROFILE>`, `--mode <MODE>`, `--source-language <SOURCE_LANGUAGE>`, `--target-language <TARGET_LANGUAGES>`, `--dictionary-project <DICTIONARY_PROJECTS>`, `--owner <OWNER>`, `--base <BASE>`, `--base-owner <BASE_OWNER>`, `--scope <SCOPES>`, `--folded-keys`, `--dry-run`, `--output <OUTPUT>`, `--build <BUILD>`, `--platform <PLATFORM>`, `--build-base-source <BUILD_BASE_SOURCE>`, `--build-extension-source <BUILD_EXTENSION_SOURCE>`, `--strict`, `--language-tool-placeholders`, `--json` |
 | `cf` | — | — |
 | `compatibility` | — | `-o, --output <OUTPUT>` |
 | `cf inspect` | `<INPUT>` | `--profile <PROFILE>`, `--compression <COMPRESSION>`, `--element <ELEMENTS>` |

@@ -634,6 +634,10 @@ fn run() -> Result<()> {
                 }
             }
         }
+        Commands::ExtensionFirstInstallCheck(args) => {
+            let report = ibcmd_rs::dropin::extension_first_install::check(&args)?;
+            println!("{}", serde_json::to_string_pretty(&report)?);
+        }
         Commands::MssqlDumpExtension(mut args) => {
             ibcmd_rs::settings::commands::prepare_dump_extension(&mut args, subcommand)?;
             let report = ibcmd_rs::mssql_extension_export::dump_extensions(&args)?;
@@ -716,6 +720,12 @@ fn run() -> Result<()> {
         Commands::ConfigCompare(args) => ibcmd_rs::commands::config_compare::run(&args)?,
         Commands::MssqlConfigApply(args) => {
             ibcmd_rs::mssql_config_apply::run_command(&args)?;
+        }
+        Commands::PostgresConfigRecover(args) => {
+            ibcmd_rs::postgres_config_recover::run(&args, false)?;
+        }
+        Commands::PostgresConfigFinalize(args) => {
+            ibcmd_rs::postgres_config_recover::run(&args, true)?;
         }
         Commands::MssqlApplySourceChange(mut args) => {
             ibcmd_rs::settings::commands::prepare_apply_source_change(&mut args, subcommand)?;

@@ -4,7 +4,11 @@
 //! previous generation. The executor must publish these rows, the schema and
 //! configuration promotion together under its own snapshot/transaction guard.
 
+mod accumulation_registers;
+mod command_groups;
+mod common_commands;
 mod constants;
+mod declared_separation;
 mod enumerations;
 mod functional_options;
 mod generated_types;
@@ -14,6 +18,8 @@ mod registry_only;
 mod resources;
 mod seeds;
 mod type_dependencies;
+
+pub use declared_separation::{DeclaredSeparator, MissingSeparationPhysicalLifecycle};
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -29,7 +35,8 @@ use ibcmd_metadata_model::metadata_model::{
 };
 use ibcmd_restructure::service_cache::{
     self as protocol, CATALOG_KIND, COMMON_MODULE_KIND, COMMON_PICTURE_KIND, COMMON_TEMPLATE_KIND,
-    DOCUMENT_KIND, ENUM_KIND, ENUM_VALUE_KIND, LANGUAGE_KIND, configuration_rows,
+    DOCUMENT_KIND, ENUM_KIND, ENUM_VALUE_KIND, LANGUAGE_KIND,
+    command_service_cache::COMMON_COMMAND_KIND, configuration_rows,
 };
 use uuid::Uuid;
 
@@ -71,6 +78,45 @@ impl BootstrapProfile {
             compat,
         })
     }
+}
+
+/// The shared measured decoder for an already retained ordinary scalar
+/// CommonTemplate descriptor. Callers must independently bind the root's
+/// owner graph and the exact old/effective descriptor preimages.
+pub fn retained_scalar_template_kind(
+    profile: BootstrapProfile,
+    compatibility: u32,
+    owner: &str,
+    descriptor: &[u8],
+) -> Result<protocol::ScalarTemplateKind> {
+    let (header, body) = resources::decode(
+        COMMON_TEMPLATE_KIND,
+        descriptor,
+        &profile.context(compatibility)?,
+    )?;
+    ensure!(
+        header.uuid == owner && !Uuid::parse_str(owner)?.is_nil(),
+        "retained CommonTemplate descriptor identity differs"
+    );
+    let resources::Body::Template(kind) = body else {
+        bail!("retained descriptor is not a scalar template");
+    };
+    Ok(kind)
+}
+
+/// Verify the complete prior/new measured scalar wire, using exactly the
+/// first-publication codec (including the zero-byte binary envelope).
+pub fn validate_retained_scalar_template_body(
+    kind: protocol::ScalarTemplateKind,
+    suffix: &str,
+    blob: &[u8],
+) -> Result<()> {
+    resources::validate(
+        COMMON_TEMPLATE_KIND,
+        resources::Body::Template(kind),
+        suffix,
+        blob,
+    )
 }
 
 #[derive(Clone, Debug)]
@@ -232,6 +278,24 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
     );
     let mut context = options.profile.context(root_facts.compatibility)?;
     context.names.add(&object_names("Configuration", &root)?);
+    let version =
+        inflate_complete_row(staged[configuration_rows::VERSION]).context("ConfigSave.version")?;
+    ibcmd_metadata_model::metadata_model::root::validate_service_version_plain(
+        &version,
+        root_facts.compatibility,
+        &context.version,
+    )?;
+    let versions = inflate_complete_row(staged[configuration_rows::VERSIONS])
+        .context("ConfigSave.versions")?;
+    parse_versions_plain(&versions)?
+        .validate_initial_inventory(&staged.keys().cloned().collect())?;
+    let declared = declared_separation::inspect(&root_facts, &staged)?;
+    if !declared.is_empty() {
+        return Err(MissingSeparationPhysicalLifecycle {
+            declarations: declared,
+        }
+        .into());
+    }
     let mut identities =
         BTreeSet::from([wire_uuid(&uuid)?, wire_uuid(&root_facts.module_group_uuid)?]);
     let mut qualified_names = BTreeSet::new();
@@ -349,7 +413,7 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
                         "duplicate qualified metadata name {name}"
                     );
                 }
-            } else if kind == information_registers::KIND {
+            } else if kind == information_registers::KIND || kind == accumulation_registers::KIND {
                 // The closed register decoder independently verifies the exact
                 // member census; bind every member in the global identity graph.
                 for (name, id) in &names.children {
@@ -382,17 +446,6 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
     context.names.validate_unique_logical_names()?;
     decode_object("Configuration", &root, &context)
         .context("invalid initial configuration descriptor")?;
-    let version =
-        inflate_complete_row(staged[configuration_rows::VERSION]).context("ConfigSave.version")?;
-    ibcmd_metadata_model::metadata_model::root::validate_service_version_plain(
-        &version,
-        root_facts.compatibility,
-        &context.version,
-    )?;
-    let versions = inflate_complete_row(staged[configuration_rows::VERSIONS])
-        .context("ConfigSave.versions")?;
-    parse_versions_plain(&versions)?
-        .validate_initial_inventory(&staged.keys().cloned().collect())?;
     let mut records = vec![NewRecord {
         uuid: uuid.clone(),
         parent: NIL_UUID.to_owned(),
@@ -411,6 +464,9 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
     let mut common_resources = BTreeMap::new();
     let mut enumerations = Vec::new();
     let mut information_registers = Vec::new();
+    let mut accumulation_registers = Vec::new();
+    let mut command_groups = Vec::new();
+    let mut common_commands = Vec::new();
     let mut descriptors = BTreeSet::from([uuid.clone()]);
     let mut kinds = BTreeMap::from([(
         root_facts.module_group_uuid.clone(),
@@ -460,6 +516,13 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
                     if let Some(option) = verified.functional_option {
                         functional_options.push(option);
                     }
+                    if let Some(group) = verified.command_group {
+                        command_groups.push(group);
+                    }
+                    if let Some(command) = verified.common_command {
+                        flags.0 = u8::from(command.include_help_in_contents);
+                        common_commands.push(command);
+                    }
                     if let Some(register) = verified.information_register {
                         ensure!(
                             register.header.uuid == object,
@@ -468,6 +531,16 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
                         records.extend(register.records(&mut classes, &uuid)?);
                         information_registers.try_reserve(1)?;
                         information_registers.push(register);
+                        continue;
+                    }
+                    if let Some(register) = verified.accumulation_register {
+                        ensure!(
+                            register.header.uuid == object,
+                            "accumulation register identity differs from staged owner"
+                        );
+                        records.extend(register.records(&mut classes, &uuid)?);
+                        accumulation_registers.try_reserve(1)?;
+                        accumulation_registers.push(register);
                         continue;
                     }
                     verified.header
@@ -586,7 +659,8 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
                     | SourceAssetRole::ExternalConnectionModule
                     | SourceAssetRole::ManagedApplicationModule
                     | SourceAssetRole::SessionModule
-            );
+            ) || kind == COMMON_COMMAND_KIND
+                && route.role() == SourceAssetRole::CommandModule;
             ensure!(
                 admitted,
                 "first-application service generation for asset {name} ({:?}) is not implemented",
@@ -599,8 +673,16 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
     }
     let mut service = seeds::cache_rows();
     for record in &records {
+        let registry_name = if kinds
+            .get(&record.uuid)
+            .is_some_and(|kind| kind == ibcmd_restructure::schema::common_attribute_layout::KIND)
+        {
+            ibcmd_restructure::schema::common_attribute_layout::KIND
+        } else {
+            &record.name
+        };
         ibcmd_metadata_model::metadata_model::common::validate_registry_identity(
-            &record.name,
+            registry_name,
             &record.synonyms,
         )?;
     }
@@ -608,6 +690,7 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
     parse_row_strict(&registry).context("generated initial registry has invalid framing")?;
     crate::si::parse(&registry).context("generated initial registry has invalid record framing")?;
     service.insert(seeds::REGISTRY, registry);
+    let command_group_help = command_groups::add(&mut service, &command_groups, &common_commands)?;
     if !functional_options.is_empty() {
         let registered = records
             .iter()
@@ -645,6 +728,8 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
             functional_options: &functional_options,
             configuration_uuid: &uuid,
             information_registers: &information_registers,
+            accumulation_registers: &accumulation_registers,
+            command_group_help: &command_group_help,
         },
         names,
         schema,

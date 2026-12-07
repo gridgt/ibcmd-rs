@@ -24,6 +24,12 @@
 //! property of another object that changes its table (a register's dimension order, ...). Run this only on
 //! an image the check has passed.
 
+mod exact_name_allocation;
+pub mod value;
+
+use exact_name_allocation::ReusableNames;
+use value::{ColumnValue, FolderCondition, FolderMarker};
+
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
@@ -51,7 +57,7 @@ use crate::restructure::schema::{
 use crate::restructure::storage::EMPTY_GENERATION;
 use crate::restructure::xdto;
 
-const PREDEFINED_STATE_TABLE_KIND: &str = "RefSInf";
+pub const PREDEFINED_STATE_TABLE_KIND: &str = "RefSInf";
 const PREDEFINED_INITIALIZED_COLUMN: &str = "_PDInitialized";
 const COMPOSITE_DISCRIMINATOR_COLUMN_SUFFIX: &str = "_TYPE";
 const COMPOSITE_DISCRIMINATOR_TAG: &str = "E";
@@ -79,6 +85,8 @@ pub struct StagedImage {
 pub struct Inputs {
     /// `SchemaStorage.CurrentSchema` of `SchemaID 0`.
     pub schema: Vec<u8>,
+    /// The companion SQL schema, used to verify the restored short index format.
+    pub serialized_schema: Option<Vec<u8>>,
     /// `Params.DBNames`, as stored.
     pub main_names: Vec<u8>,
     /// `Params.DBNames-Ext-*`, as stored, by row name.
@@ -113,6 +121,14 @@ pub struct PlanOptions {
     pub skip_xdto: bool,
     /// Leave the object registry (`Params` `1a621f0f-....si`) as it is, stale.
     pub skip_registry: bool,
+    pub name_allocation: NameAllocation,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NameAllocation {
+    #[default]
+    AppendOnly,
+    Platform85_1529,
 }
 
 /// How the changed table gets its new column.
@@ -133,8 +149,11 @@ pub struct AlterColumn {
     pub column: Column,
     /// The value of the existing rows (a SQL literal or expression).
     pub value: String,
+    /// Backend-independent value of the existing rows.
+    pub value_model: ColumnValue,
     /// For a nullable column: the `_Folder` value of the rows that get the value (the others stay NULL).
     pub marker: Option<String>,
+    pub predicate: Option<FolderCondition>,
 }
 
 /// One new attribute and the field it becomes.
@@ -160,9 +179,13 @@ impl Addition {
     /// The `_Folder` value of the rows that get the default when the field is nullable: items for an
     /// attribute `ForItem`, folders for one `ForFolder`; the other rows get NULL.
     pub fn folder_marker(&self) -> Option<&'static str> {
+        self.folder_selector().map(FolderMarker::mssql)
+    }
+
+    pub fn folder_selector(&self) -> Option<FolderMarker> {
         match self.usage {
-            Some(0) => Some("0x01"),
-            Some(1) => Some("0x00"),
+            Some(0) => Some(FolderMarker::Item),
+            Some(1) => Some(FolderMarker::Folder),
             _ => None,
         }
     }
@@ -256,6 +279,8 @@ pub struct TablePlan {
     /// The column list and the select list of the copy.
     pub insert_columns: Vec<String>,
     pub insert_values: Vec<String>,
+    /// Typed values aligned with insert_columns; strings are the MSSQL rendering.
+    pub copy_values: Vec<ColumnValue>,
     /// The table has no old table: it is created empty in the new generation (a new sub-table, the tables of a
     /// new object), never copied and never dropped. `old_columns` and the copy lists are empty.
     pub create: bool,
@@ -269,6 +294,7 @@ impl TablePlan {
             table,
             insert_columns: Vec::new(),
             insert_values: Vec::new(),
+            copy_values: Vec::new(),
             create: true,
         }
     }
@@ -331,10 +357,12 @@ pub struct Plan {
     /// The new `DBNamesVersion-DBNames` row.
     pub names_version_row: Vec<u8>,
     pub old_schema_sha256: String,
+    pub old_serialized_schema_sha256: Option<String>,
     /// Size and SHA-256 (hex) of the stored `DBNames` row the plan was made from.
     pub old_names_size: usize,
     pub old_names_sha256: String,
     pub method: Method,
+    pub name_allocation: NameAllocation,
     /// The derived caches rewritten with the plan.
     pub caches: Vec<CacheUpdate>,
 }
@@ -452,6 +480,16 @@ impl ObjectPlan {
 }
 
 impl Plan {
+    pub(super) fn serialized_schema_drift(&self) -> Option<String> {
+        let hash = self.old_serialized_schema_sha256.as_ref()?;
+        Some(format!(
+            "(SELECT COUNT_BIG(*) FROM dbo.DBSchema WITH (UPDLOCK, HOLDLOCK) \
+             WHERE CONVERT(varchar(64), HASHBYTES('SHA2_256', SerializedData), 2) = '{}') <> 1 \
+             OR (SELECT COUNT_BIG(*) FROM dbo.DBSchema WITH (UPDLOCK, HOLDLOCK)) <> 1",
+            hash.to_ascii_uppercase()
+        ))
+    }
+
     /// Every physical table of every rebuilt object.
     pub fn tables(&self) -> impl Iterator<Item = &TablePlan> {
         self.objects.iter().flat_map(|object| object.tables.iter())
@@ -878,14 +916,15 @@ fn widened_field(
 /// The select-list expression of a column of the new table: the old column of the same name (a widened
 /// string is read as it is, the new column is longer), or the default of a column the old table did not
 /// have.
-fn select_expr(
+fn select_value(
     column: &Column,
-    alias: &str,
+    table: &str,
+    owner: &str,
     old: &HashMap<&str, &Column>,
     widened: bool,
-    folder_marker: Option<&str>,
+    folder_marker: Option<FolderMarker>,
     entry: Option<&TypeEntry>,
-) -> Result<String> {
+) -> Result<ColumnValue> {
     if let Some(before) = old.get(column.name.as_str()) {
         let widening = widened
             && before.nullable == column.nullable
@@ -901,83 +940,12 @@ fn select_expr(
                 column.sql_type
             );
         }
-        return Ok(format!("{alias}.{}", column.name));
+        return Ok(ColumnValue::Source {
+            table: table.into(),
+            column: column.name.clone(),
+        });
     }
-    default_expr(column, folder_marker, entry)
-}
-
-/// The type in a `CAST(... AS <type>)`.
-fn cast_type(sql_type: &SqlType) -> Result<String> {
-    Ok(match sql_type {
-        SqlType::Boolean => "BINARY(1)".to_owned(),
-        SqlType::Reference => "BINARY(16)".to_owned(),
-        SqlType::TableKey => "BINARY(4)".to_owned(),
-        SqlType::Binary(n) => format!("BINARY({n})"),
-        SqlType::VarBinary(n) => format!("VARBINARY({n})"),
-        SqlType::VarBinaryMax => "VARBINARY(MAX)".to_owned(),
-        SqlType::Numeric(p, s) => format!("NUMERIC({p}, {s})"),
-        SqlType::Int => "INT".to_owned(),
-        SqlType::BigInt => "BIGINT".to_owned(),
-        SqlType::DateTime2 => "DATETIME2(0)".to_owned(),
-        SqlType::NVarChar(n) => format!("NVARCHAR({n})"),
-        SqlType::NVarCharMax => "NVARCHAR(MAX)".to_owned(),
-        SqlType::NChar(n) => format!("NCHAR({n})"),
-        SqlType::Timestamp => bail!("a timestamp column has no default"),
-    })
-}
-
-/// The value of a column the old table did not have (measured in cases a2, h and the types case).
-/// `folder_marker` is the value of `_Folder` of the rows that get the default when the column is
-/// nullable (`0x01` items for an attribute `ForItem`, `0x00` folders for one `ForFolder`); the other
-/// rows get NULL.
-fn default_expr(
-    column: &Column,
-    folder_marker: Option<&str>,
-    entry: Option<&TypeEntry>,
-) -> Result<String> {
-    if column.nullable && folder_marker.is_none() {
-        bail!(
-            "no default is verified for the nullable column {}",
-            column.name
-        );
-    }
-    let value = match &column.sql_type {
-        SqlType::Binary(1)
-            if entry.is_some_and(|entry| entry.tag == COMPOSITE_DISCRIMINATOR_TAG)
-                && column.name.ends_with(COMPOSITE_DISCRIMINATOR_COLUMN_SUFFIX) =>
-        {
-            "0x01".to_owned()
-        }
-        SqlType::Boolean => "0x00".to_owned(),
-        SqlType::Reference => format!("0x{}", "00".repeat(16)),
-        SqlType::TableKey => format!("0x{}", "00".repeat(4)),
-        SqlType::Binary(1) => "0x00".to_owned(),
-        SqlType::Binary(n) => format!("0x{}", "00".repeat(*n as usize)),
-        SqlType::VarBinaryMax => match entry {
-            Some(entry) if entry.tag == "B" && entry.a == 0x8000_0000 => {
-                "0x01010800000000000000EFBBBF7B2255227D".to_owned()
-            }
-            _ => bail!(
-                "no default is verified for the binary column {}",
-                column.name
-            ),
-        },
-        SqlType::Numeric(p, s) => format!("CAST(0 AS NUMERIC({p}, {s}))"),
-        SqlType::Int | SqlType::BigInt => "0".to_owned(),
-        SqlType::DateTime2 => "CAST('2001-01-01T00:00:00' AS DATETIME2(0))".to_owned(),
-        SqlType::NVarChar(_) | SqlType::NVarCharMax => "N''".to_owned(),
-        SqlType::NChar(n) => format!("CAST(N'{}' AS NCHAR({n}))", " ".repeat(*n as usize)),
-        other => bail!("no default is known for {other:?} ({})", column.name),
-    };
-    if let (true, Some(marker)) = (column.nullable, folder_marker) {
-        // A field of a hierarchical catalog that only items (or only folders) have: the default for
-        // them, NULL for the others (`_Folder = 0x01` marks an item, `0x00` a folder).
-        return Ok(format!(
-            "CAST(CASE WHEN T1._Folder = {marker} THEN {value} END AS {})",
-            cast_type(&column.sql_type)?
-        ));
-    }
-    Ok(value)
+    ColumnValue::default_for(column, owner, folder_marker, entry)
 }
 
 /// The columns of the copy, in the order the platform lists them: the fields first, then, for a
@@ -1112,7 +1080,8 @@ pub fn plan(inputs: &Inputs, options: &PlanOptions) -> Result<Plan> {
         .collect();
     check_deleted(&inputs.staged, &removed_everywhere)?;
 
-    let schema = DbSchema::parse(&inputs.schema).context("the stored DBSchema")?;
+    let schema = DbSchema::for_apply(&inputs.schema, inputs.serialized_schema.as_deref())
+        .context("the stored main schema")?;
     let main_names = DbNames::parse_row(&inputs.main_names).context("the stored DBNames")?;
     let extension_names = inputs
         .extension_names
@@ -1186,6 +1155,16 @@ pub fn plan(inputs: &Inputs, options: &PlanOptions) -> Result<Plan> {
     // Numbers come from the counter shared with the extensions.
     let mut counter_sources: Vec<&DbNames> = extension_names.iter().collect();
     counter_sources.push(&main_names);
+    let mut reusable = match options.name_allocation {
+        NameAllocation::AppendOnly => None,
+        NameAllocation::Platform85_1529 => Some(ReusableNames::measured_catalog_scope(
+            inputs,
+            &schema,
+            &main_names,
+            &prepared,
+            !created.is_empty(),
+        )?),
+    };
     let mut running = Running {
         next: next_number(counter_sources.iter().copied()),
         names_after: main_names.clone(),
@@ -1194,8 +1173,15 @@ pub fn plan(inputs: &Inputs, options: &PlanOptions) -> Result<Plan> {
         .cache_rows
         .iter()
         .find(|(name, _)| name == cache_rows::NAMES_TABLES)
-        .and_then(|(_, row)| inflate(row).ok())
-        .and_then(|row| NamesTables::parse(&row).ok());
+        .map(|(_, row)| {
+            inflate(row)
+                .context("inflate the stored NamesTables cache")
+                .and_then(|text| {
+                    NamesTables::parse(&text).context("parse the stored NamesTables cache")
+                })
+                .or_else(|error| NamesTables::parse(row).map_err(|_| error))
+        })
+        .transpose()?;
     let stored = Stored {
         schema: &schema,
         main_names: &main_names,
@@ -1253,7 +1239,8 @@ pub fn plan(inputs: &Inputs, options: &PlanOptions) -> Result<Plan> {
             reserves.remove(0);
             running.reserve();
         }
-        let (object, entry, companion) = plan_object(&stored, &mut running, item, options.method)?;
+        let (object, entry, companion) =
+            plan_object(&stored, &mut running, &mut reusable, item, options.method)?;
         entries.push((object.object.clone(), entry));
         if let Some(companion) = companion {
             let name = TableView::new(&companion)?.name().to_owned();
@@ -1393,9 +1380,11 @@ pub fn plan(inputs: &Inputs, options: &PlanOptions) -> Result<Plan> {
         new_names_row,
         names_version_row: version_row(&version),
         old_schema_sha256: sha256_hex(&inputs.schema),
+        old_serialized_schema_sha256: inputs.serialized_schema.as_deref().map(sha256_hex),
         old_names_size: inputs.main_names.len(),
         old_names_sha256: sha256_hex(&inputs.main_names),
         method: options.method,
+        name_allocation: options.name_allocation,
         caches,
     })
 }
@@ -1404,6 +1393,7 @@ pub fn plan(inputs: &Inputs, options: &PlanOptions) -> Result<Plan> {
 fn plan_object(
     stored: &Stored<'_>,
     running: &mut Running,
+    reusable: &mut Option<ReusableNames>,
     item: &Prepared,
     method: Method,
 ) -> Result<(ObjectPlan, Brace, Option<Brace>)> {
@@ -1598,7 +1588,13 @@ fn plan_object(
             })
             .with_context(|| format!("attribute {}", attribute.name))?;
         let nullable = new_facts.nullable(attribute, has_folder);
-        let number = running.allocate(&attribute.uuid, "Fld")?;
+        let number = match reusable {
+            Some(reusable) => reusable.allocate(running, &attribute.uuid)?,
+            None => running.allocate(
+                &attribute.uuid,
+                ibcmd_restructure::names::ATTRIBUTE_FIELD_KIND,
+            )?,
+        };
         let field = FieldEntry::new(&format!("Fld{number}"), nullable, entries);
         // After the field of the attribute before it; the first attribute goes after the
         // standard fields.
@@ -1738,6 +1734,10 @@ fn plan_object(
     let new_view = TableView::new(&entry)?;
     let old_tables = physical_tables(&old_view)?;
     let new_tables = physical_tables(&new_view)?;
+    let sources: Vec<_> = old_tables.iter().map(|table| table.name.as_str()).collect();
+    let owner = sources
+        .first()
+        .context("an object has no physical source table")?;
     let created: Vec<String> = sections
         .iter()
         .filter(|section| section.created.is_some())
@@ -1771,7 +1771,6 @@ fn plan_object(
         if before.name != after.name {
             bail!("table {} became {}", before.name, after.name);
         }
-        let alias = format!("T{}", index + 1);
         let old_columns: HashMap<&str, &Column> = before
             .columns
             .iter()
@@ -1779,6 +1778,7 @@ fn plan_object(
             .collect();
         let mut insert_columns = Vec::new();
         let mut insert_values = Vec::new();
+        let mut copy_values = Vec::new();
         for column in insert_order(&after) {
             if column.sql_type == SqlType::Timestamp {
                 continue;
@@ -1796,20 +1796,24 @@ fn plan_object(
                 .iter()
                 .any(|widening| column.name == format!("_{}", widening.after.name));
             insert_columns.push(column.name.clone());
-            insert_values.push(select_expr(
+            let value = select_value(
                 column,
-                &alias,
+                &before.name,
+                owner,
                 &old_columns,
                 widened,
-                new_field.and_then(|addition| addition.folder_marker()),
+                new_field.and_then(|addition| addition.folder_selector()),
                 new_field.and_then(|addition| addition.field.types.first()),
-            )?);
+            )?;
+            insert_values.push(value.mssql(&sources)?);
+            copy_values.push(value);
         }
         tables.push(TablePlan {
             old_columns: before.columns.clone(),
             table: after,
             insert_columns,
             insert_values,
+            copy_values,
             create: false,
         });
     }
@@ -1849,6 +1853,14 @@ fn plan_object(
                 .iter()
                 .map(|column| format!("T{alias}.{}", column.name))
                 .collect(),
+            copy_values: table
+                .columns
+                .iter()
+                .map(|column| ColumnValue::Source {
+                    table: table.name.clone(),
+                    column: column.name.clone(),
+                })
+                .collect(),
             table,
             create: false,
         });
@@ -1867,10 +1879,20 @@ fn plan_object(
             };
             let mut plain = column.clone();
             plain.nullable = false;
+            let value_model =
+                ColumnValue::default_for(&plain, owner, None, addition.field.types.first())?;
+            let predicate = addition.folder_selector().map(|marker| FolderCondition {
+                table: (*owner).into(),
+                marker,
+            });
             alter.push(AlterColumn {
                 table: format!("_{object}"),
-                value: default_expr(&plain, None, addition.field.types.first())?,
-                marker: addition.folder_marker().map(str::to_owned),
+                value: value_model.mssql(&sources)?,
+                value_model,
+                marker: predicate
+                    .as_ref()
+                    .map(|predicate| predicate.marker.mssql().to_owned()),
+                predicate,
                 column: column.clone(),
             });
         }
@@ -2675,6 +2697,15 @@ impl Plan {
             Vec::new(),
             None,
         );
+        if let Some(predicate) = self.serialized_schema_drift() {
+            push(
+                Phase::Guard,
+                "DBSchema has not changed".to_owned(),
+                format!("IF {predicate} THROW 51000, 'DBSchema has changed', 1;"),
+                Vec::new(),
+                None,
+            );
+        }
         for table in self
             .tables()
             .filter(|table| table.copies_predefined_state())

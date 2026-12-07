@@ -16,7 +16,11 @@ pub(crate) fn normalize(text: &str) -> Cow<'_, str> {
     }
 }
 
-pub(crate) fn parse(path: &Path, text: &str) -> Result<Vec<Property>, DictionaryError> {
+pub(crate) fn parse(
+    path: &Path,
+    text: &str,
+    language_tool_lstr: bool,
+) -> Result<Vec<Property>, DictionaryError> {
     let mut properties = Vec::new();
     let mut lines = text.lines().enumerate();
     while let Some((number, raw)) = lines.next() {
@@ -30,6 +34,11 @@ pub(crate) fn parse(path: &Path, text: &str) -> Result<Vec<Property>, Dictionary
         while has_continuation(natural_line) {
             logical_line.push_str(&natural_line[..natural_line.len() - 1]);
             let Some((_, next)) = lines.next() else {
+                if language_tool_lstr {
+                    // LineReader drops the pending backslash when it reaches EOF.
+                    natural_line = "";
+                    break;
+                }
                 return Err(DictionaryError::at(
                     path,
                     number,
@@ -40,8 +49,10 @@ pub(crate) fn parse(path: &Path, text: &str) -> Result<Vec<Property>, Dictionary
         }
         logical_line.push_str(natural_line);
         let (key, value) = split_property(&logical_line);
-        let key = unescape(key).map_err(|reason| DictionaryError::at(path, number, reason))?;
-        let value = unescape(value).map_err(|reason| DictionaryError::at(path, number, reason))?;
+        let key = unescape(key, language_tool_lstr)
+            .map_err(|reason| DictionaryError::at(path, number, reason))?;
+        let value = unescape(value, language_tool_lstr)
+            .map_err(|reason| DictionaryError::at(path, number, reason))?;
         if key.is_empty() {
             return Err(DictionaryError::at(path, number, "empty translation key"));
         }
@@ -83,7 +94,7 @@ fn split_property(line: &str) -> (&str, &str) {
     (line, "")
 }
 
-fn unescape(text: &str) -> Result<String, &'static str> {
+fn unescape(text: &str, language_tool_lstr: bool) -> Result<String, &'static str> {
     let mut output = String::with_capacity(text.len());
     let mut chars = text.chars();
     while let Some(c) = chars.next() {
@@ -96,7 +107,7 @@ fn unescape(text: &str) -> Result<String, &'static str> {
             Some('r') => '\r',
             Some('t') => '\t',
             Some('f') => '\u{c}',
-            Some('u') => decode_unicode(&mut chars)?,
+            Some('u') if !language_tool_lstr => decode_unicode(&mut chars)?,
             Some(escaped) => escaped,
             None => return Err("unterminated escape"),
         };

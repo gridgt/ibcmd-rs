@@ -48,8 +48,10 @@ use std::path::{Path, PathBuf};
 pub use config::ConfigRow;
 pub use descr::{Field, FieldKind, IndexDefinition, IndexField, Table, TableDefinition};
 pub use error::{Error, Result};
-pub use extensions::ExtensionRegistryRow;
-pub use general::{Cell, Row};
+pub use extensions::{
+    ExtensionRegistryRow, ExtensionRegistryWriteEntry, ExtensionRegistryWriteSnapshot,
+};
+pub use general::{Cell, Row, regenerated_row_version};
 pub use index::Collation;
 pub use read_limits::ReadLimits;
 pub use record::Timestamp;
@@ -195,6 +197,9 @@ impl FileDb {
         let mut pager = Pager::new(file)?;
         pager.set_read_budget(budget);
         let (locale, tables) = descr::read_tables(&mut pager)?;
+        for name in CONFIG_TABLES {
+            find_table(&tables, name)?;
+        }
         Ok(FileDb {
             pager,
             locale,
@@ -242,22 +247,18 @@ impl FileDb {
     }
 
     pub fn table(&self, name: &str) -> Option<&Table> {
-        self.tables.get(name)
+        find_table(&self.tables, name).ok().flatten()
     }
 
     /// Typed native records, in live physical record order and schema field order.
     pub fn rows(&mut self, table: &str) -> Result<Vec<Row>> {
-        let table = self
-            .tables
-            .get(table)
+        let table = find_table(&self.tables, table)?
             .ok_or_else(|| Error::Refused(format!("В базе нет таблицы {table}")))?;
         general::read(&mut self.pager, table)
     }
 
     pub fn verify_table_indexes(&mut self, table: &str) -> Result<usize> {
-        let table = self
-            .tables
-            .get(table)
+        let table = find_table(&self.tables, table)?
             .ok_or_else(|| Error::Refused(format!("В базе нет таблицы {table}")))?;
         general::verify(&mut self.pager, table, known_collation(&self.locale)?)
     }
@@ -330,9 +331,33 @@ impl FileDb {
     }
 }
 
+fn is_config_table_name(name: &str) -> bool {
+    CONFIG_TABLES
+        .iter()
+        .any(|reserved| reserved.eq_ignore_ascii_case(name))
+}
+
+fn find_table<'a>(tables: &'a BTreeMap<String, Table>, name: &str) -> Result<Option<&'a Table>> {
+    if !is_config_table_name(name) {
+        return Ok(tables.get(name));
+    }
+    let mut matches = tables
+        .iter()
+        .filter(|(key, _)| key.eq_ignore_ascii_case(name))
+        .map(|(_, table)| table);
+    let Some(first) = matches.next() else {
+        return Ok(None);
+    };
+    if matches.next().is_some() {
+        return Err(Error::Corrupt(format!(
+            "В базе несколько таблиц с именем {name} в разном регистре"
+        )));
+    }
+    Ok(Some(first))
+}
+
 fn config_table(tables: &BTreeMap<String, Table>, name: &str) -> Result<Table> {
-    let table = tables
-        .get(name)
+    let table = find_table(tables, name)?
         .ok_or_else(|| Error::Refused(format!("В базе нет таблицы {name}")))?;
     config::check_layout(table)?;
     Ok(table.clone())
@@ -377,13 +402,14 @@ fn verify_index(
     collation: Collation,
 ) -> Result<usize> {
     let t = config_table(tables, table)?;
+    let layout = config::detect_layout(&t)?;
     let records = config::read_records(pager, &t, false)?;
     let mut expected: Vec<(u32, Vec<u8>)> = records
         .iter()
         .map(|r| {
             Ok((
                 r.number,
-                index::config_key(collation, &r.row.file_name, r.row.part_no)?,
+                config::key_for_row(layout, collation, &r.row.file_name, r.row.part_no)?,
             ))
         })
         .collect::<Result<_>>()?;
@@ -476,6 +502,20 @@ pub fn open_for_write(db_path: &Path) -> Result<WriteSession> {
     open_for_write_budget(db_path, None, &mut |_| Ok(()))
 }
 
+/// Source operation with the same guarded writer and checked representable
+/// read accounting. No legacy compatibility byte quota is added.
+pub fn open_for_write_source(
+    db_path: &Path,
+    check: impl Fn() -> Result<()> + Send + Sync + 'static,
+) -> Result<WriteSession> {
+    check()?;
+    open_for_write_budget(
+        db_path,
+        Some(read_limits::ReadBudget::source(check)),
+        &mut |_| Ok(()),
+    )
+}
+
 /// Bounded write-session preflight. The identity guard receives the actual
 /// locked descriptor BEFORE parsing any database descriptors. The budget is
 /// cumulative across metadata, indexes, repeated row reads and copy verification.
@@ -511,7 +551,7 @@ fn open_for_write_budget(
         let (locale, tables) = descr::read_tables(&mut pager)?;
         let collation = known_collation(&locale)?;
         for table in CONFIG_TABLES {
-            if tables.contains_key(table) {
+            if find_table(&tables, table)?.is_some() {
                 verify_index(&mut pager, &tables, table, collation).map_err(|err| match err {
                     // A name whose key is not measured: e.g. the `*_dynupdate_*`
                     // rows of an unfinished dynamic update (83 characters).
@@ -580,7 +620,7 @@ impl WriteSession {
 
     /// Physical descriptions captured under this session's unchanged writer lock.
     pub fn table(&self, name: &str) -> Option<&Table> {
-        self.tables.get(name)
+        find_table(&self.tables, name).ok().flatten()
     }
 
     pub fn tables(&self) -> impl Iterator<Item = &Table> {
@@ -590,14 +630,14 @@ impl WriteSession {
     /// Validate the raw layout of selected general preimages before planning.
     /// The existing permissive read-only descriptor parser remains unchanged.
     pub fn validate_table_layouts(&self, names: &[&str]) -> Result<()> {
-        let names = names.iter().copied().collect::<BTreeSet<_>>();
-        for name in &names {
-            if !self.tables.contains_key(*name) {
-                return Err(Error::Refused(format!("В базе нет таблицы {name}")));
-            }
+        let mut resolved = BTreeSet::new();
+        for name in names {
+            let table = find_table(&self.tables, name)?
+                .ok_or_else(|| Error::Refused(format!("В базе нет таблицы {name}")))?;
+            resolved.insert(table.name.as_str());
         }
         let (locale, tables) =
-            descr::check_mutation_definitions(&mut self.pager(&self.file)?, &names)?;
+            descr::check_mutation_definitions(&mut self.pager(&self.file)?, &resolved)?;
         if locale != self.locale || tables != self.tables {
             return Err(Error::Refused(
                 "The current table descriptions differ from the write session".into(),
@@ -612,19 +652,56 @@ impl WriteSession {
         read_rows(&mut pager, &self.tables, table, true)
     }
 
+    /// Exact selected CONFIG-family parts from the same locked descriptor.
+    pub fn config_rows_named(
+        &mut self,
+        table: &str,
+        names: &BTreeSet<String>,
+    ) -> Result<Vec<ConfigRow>> {
+        let table = config_table(&self.tables, table)?;
+        let mut pager = self.pager(&self.file)?;
+        Ok(config::read_records_named(&mut pager, &table, names)?
+            .into_iter()
+            .map(|record| record.row)
+            .collect())
+    }
+
+    /// Existing local stage inventory; no registry write or epoch allocation.
+    pub fn extension_registry_stage_inventory(&mut self) -> Result<Vec<ExtensionRegistryRow>> {
+        let mut pager = self.pager(&self.file)?;
+        for name in ["_EXTENSIONSINFO", "_EXTENSIONSINFONGS"] {
+            let table = self
+                .tables
+                .get(name)
+                .ok_or_else(|| Error::Refused(format!("missing existing registry table {name}")))?;
+            general::verify(&mut pager, table, self.collation)?;
+        }
+        extensions::read_registry(&mut pager, &self.tables, false, false)
+    }
+
     /// General records read through the same descriptor that owns the write lock.
     pub fn rows(&mut self, table: &str) -> Result<Vec<Row>> {
-        let table = self
-            .tables
-            .get(table)
+        let table = find_table(&self.tables, table)?
             .ok_or_else(|| Error::Refused(format!("В базе нет таблицы {table}")))?;
         general::read(&mut self.pager(&self.file)?, table)
+    }
+
+    /// Verify the native indexes while holding the same descriptor as publication.
+    pub fn verify_table_indexes(&mut self, table: &str) -> Result<usize> {
+        let table = find_table(&self.tables, table)?
+            .ok_or_else(|| Error::Refused(format!("В базе нет таблицы {table}")))?;
+        general::verify(&mut self.pager(&self.file)?, table, self.collation)
     }
 
     /// Row headers of a configuration table, without the binary data.
     pub fn config_headers(&mut self, table: &str) -> Result<Vec<ConfigRow>> {
         let mut pager = self.pager(&self.file)?;
         read_rows(&mut pager, &self.tables, table, false)
+    }
+
+    /// Complete ordinary registry preimage and generation from this write session.
+    pub fn extension_registry_write_snapshot(&mut self) -> Result<ExtensionRegistryWriteSnapshot> {
+        extensions::read_write_snapshot(&mut self.pager(&self.file)?, &self.tables, self.collation)
     }
 
     /// Digest of the locked data file including its filesystem identity.
@@ -755,7 +832,7 @@ impl WriteSession {
         mutations: &[Mutation<'_>],
         check: impl FnMut(&fs::Metadata) -> Result<()>,
     ) -> Result<Vec<ReplaceReport>> {
-        self.mutate_with_snapshot(None, mutations, check)
+        self.mutate_with_snapshot(None, mutations, None, check)
     }
 
     /// Publish only if the same complete physical source still owns this session.
@@ -775,7 +852,64 @@ impl WriteSession {
         mutations: &[Mutation<'_>],
         check: impl FnMut(&fs::Metadata) -> Result<()>,
     ) -> Result<Vec<ReplaceReport>> {
-        self.mutate_with_snapshot(Some(source_identity), mutations, check)
+        self.mutate_with_snapshot(Some(source_identity), mutations, None, check)
+    }
+
+    /// Publish the measured registry-only postimage. In addition to the
+    /// normal exact row/index check, verify the native records-object epoch
+    /// in the private candidate before replacing the original data file.
+    pub fn mutate_registry_at_snapshot_guarded(
+        self,
+        source_identity: &str,
+        rows: &[Row],
+        expected_counter: u32,
+        check: impl FnMut(&fs::Metadata) -> Result<()>,
+    ) -> Result<Vec<ReplaceReport>> {
+        self.mutate_with_snapshot(
+            Some(source_identity),
+            &[Mutation::Rows {
+                table: "_EXTENSIONSINFO",
+                rows,
+            }],
+            Some(expected_counter),
+            check,
+        )
+    }
+
+    /// Atomic, bounded existing-extension publication. The caller owns the
+    /// verified graph; the File writer checks all three physical postimages,
+    /// indexes, page boundaries and exact registry records-object epoch
+    /// before replacing the original file. No table definition changes.
+    pub fn mutate_existing_extension_at_snapshot_guarded(
+        self,
+        source_identity: &str,
+        cas: Option<&[ConfigRow]>,
+        prepared: &[ConfigRow],
+        registry: &[Row],
+        expected_counter: u32,
+        check: impl FnMut(&fs::Metadata) -> Result<()>,
+    ) -> Result<Vec<ReplaceReport>> {
+        let mut mutations = Vec::with_capacity(3);
+        if let Some(rows) = cas {
+            mutations.push(Mutation::Config {
+                table: "CONFIGCAS",
+                rows,
+            });
+        }
+        mutations.push(Mutation::Config {
+            table: "CONFIGCASSAVE",
+            rows: prepared,
+        });
+        mutations.push(Mutation::Rows {
+            table: "_EXTENSIONSINFO",
+            rows: registry,
+        });
+        self.mutate_with_snapshot(
+            Some(source_identity),
+            &mutations,
+            Some(expected_counter),
+            check,
+        )
     }
 
     fn require_snapshot(&self, expected: Option<&str>) -> Result<()> {
@@ -791,6 +925,7 @@ impl WriteSession {
         self,
         source_identity: Option<&str>,
         mutations: &[Mutation<'_>],
+        registry_epoch: Option<u32>,
         mut check: impl FnMut(&fs::Metadata) -> Result<()>,
     ) -> Result<Vec<ReplaceReport>> {
         check(&self.file.metadata()?)?;
@@ -873,7 +1008,7 @@ impl WriteSession {
             }
             Err(err) => return Err(Error::Io(err)),
         };
-        let result = self.write_mutation_copy(mutations, &mut copy, &backup);
+        let result = self.write_mutation_copy(mutations, &mut copy, &backup, registry_epoch);
         let report = match result {
             Ok(report) => report,
             Err(err) => {
@@ -950,6 +1085,7 @@ impl WriteSession {
         mutations: &[Mutation<'_>],
         copy: &mut File,
         backup: &Path,
+        registry_epoch: Option<u32>,
     ) -> Result<Vec<ReplaceReport>> {
         let mut original = &self.file;
         original.seek(SeekFrom::Start(0))?;
@@ -980,11 +1116,13 @@ impl WriteSession {
             for table in self.tables.values() {
                 let owner = names.len() as u32;
                 names.push(format!("таблице {}", table.name));
-                if mutations
-                    .iter()
-                    .any(|mutation| mutation.name() == table.name)
-                {
-                    target_owners.insert(table.name.clone(), owner);
+                if let Some(mutation) = mutations.iter().find(|mutation| match mutation {
+                    Mutation::Config { table: target, .. } => {
+                        target.eq_ignore_ascii_case(&table.name)
+                    }
+                    _ => mutation.name() == table.name,
+                }) {
+                    target_owners.insert(mutation.name().to_owned(), owner);
                 }
                 for page in config::table_pages(&mut pager, table)? {
                     claim(page, owner, &names)?;
@@ -992,10 +1130,12 @@ impl WriteSession {
             }
             let rows_before = mutations
                 .iter()
-                .map(|mutation| match self.tables.get(mutation.name()) {
-                    Some(table) => general::count(&mut pager, table),
-                    None => Ok(0),
-                })
+                .map(
+                    |mutation| match find_table(&self.tables, mutation.name())? {
+                        Some(table) => general::count(&mut pager, table),
+                        None => Ok(0),
+                    },
+                )
                 .collect::<Result<Vec<_>>>()?;
             (pager.page_count(), rows_before, owners, target_owners)
         };
@@ -1013,10 +1153,13 @@ impl WriteSession {
             let name = mutation.name();
             let owner = target_owners[name];
             let (pages, definition) = match mutation {
-                Mutation::Config { rows, .. } => (
-                    config::replace(&mut pager, &self.tables[name], rows, self.collation)?,
-                    None,
-                ),
+                Mutation::Config { rows, .. } => {
+                    let target = config_table(&self.tables, name)?;
+                    (
+                        config::replace(&mut pager, &target, rows, self.collation)?,
+                        None,
+                    )
+                }
                 Mutation::Rows { rows, .. } => (
                     general::replace(&mut pager, &self.tables[name], rows, self.collation)?,
                     None,
@@ -1123,6 +1266,14 @@ impl WriteSession {
                 pages_after,
                 backup: backup.to_path_buf(),
             });
+        }
+        if let Some(expected) = registry_epoch {
+            let actual = extensions::read_write_snapshot(&mut pager, &tables, self.collation)?;
+            if actual.record_counter != expected {
+                return Err(Error::Corrupt(
+                    "extension registry records-object epoch differs after write".into(),
+                ));
+            }
         }
         Ok(reports)
     }
@@ -1377,5 +1528,49 @@ mod publication_tests {
                 // cannot erase recovery A or the previous generation B.
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod config_table_lookup_tests {
+    use super::*;
+
+    #[test]
+    fn find_table_matches_config_tables_case_insensitively_and_refuses_collisions() {
+        let make = |name: &str| Table {
+            name: name.to_owned(),
+            fields: Vec::new(),
+            index_names: Vec::new(),
+            indexes: Vec::new(),
+            records_page: 0,
+            blob_page: 0,
+            index_page: 0,
+        };
+        let mut tables = BTreeMap::new();
+        tables.insert("Config".into(), make("Config"));
+        tables.insert("Params".into(), make("Params"));
+        tables.insert("CustomTable".into(), make("CustomTable"));
+
+        assert_eq!(
+            find_table(&tables, "CONFIG")
+                .unwrap()
+                .map(|t| t.name.as_str()),
+            Some("Config")
+        );
+        assert_eq!(
+            find_table(&tables, "PARAMS")
+                .unwrap()
+                .map(|t| t.name.as_str()),
+            Some("Params")
+        );
+        assert_eq!(
+            find_table(&tables, "CUSTOMTABLE").unwrap(),
+            None,
+            "non-CONFIG tables stay exact-case"
+        );
+
+        tables.insert("CONFIG".into(), make("CONFIG"));
+        let err = find_table(&tables, "CONFIG").unwrap_err();
+        assert!(matches!(err, Error::Corrupt(_)), "{err}");
     }
 }

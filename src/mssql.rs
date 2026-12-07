@@ -67,12 +67,11 @@ use crate::module_blob::{
     pack_common_module_metadata_blob_from_xml, pack_exchange_plan_content_blob_from_xml,
     pack_ext_picture_blob_from_xml_and_bytes, pack_form_body_blob_from_form_xml_base_free,
     pack_form_body_blob_from_form_xml_with_source_and_assets, pack_help_blob_from_parts,
-    pack_interface_asset_blob, pack_module_blob_container_bytes, pack_native_form_body_blob,
-    pack_role_rights_blob_base_free, pack_role_rights_blob_from_xml_with_source,
-    pack_schedule_blob_from_xml, pack_simple_metadata_blob_from_xml_with_source,
-    pack_style_body_blob_from_xml, parse_common_module_xml_properties,
-    parse_ext_picture_file_name_from_xml, parse_help_pages_from_xml,
-    parse_simple_metadata_xml_properties, parse_template_type_from_xml,
+    pack_interface_asset_blob, pack_module_blob_container_bytes, pack_role_rights_blob_base_free,
+    pack_role_rights_blob_from_xml_with_source, pack_schedule_blob_from_xml,
+    pack_simple_metadata_blob_from_xml_with_source, pack_style_body_blob_from_xml,
+    parse_common_module_xml_properties, parse_ext_picture_file_name_from_xml,
+    parse_help_pages_from_xml, parse_simple_metadata_xml_properties, parse_template_type_from_xml,
     patch_predefined_data_blob_from_xml, patch_versions_blob_bytes,
     patch_versions_blob_bytes_allowing_additions, predefined_data_base_free_blockers,
     raw_deflated_first_base64_payload_sha256, raw_deflated_help_content_sha256,
@@ -111,8 +110,8 @@ mod stage_guard;
 // For the import into a file infobase (`crate::file_infobase`).
 pub(crate) use override_stage::deleted_row as stage_deleted_row;
 pub(crate) use stage_guard::{
-    GuardRequest, StageKind, TreeFiles, verify_staged_state, verify_staged_state_locked,
-    wanted as stage_guard_wanted,
+    GuardRequest, StageKind, TreeFiles, strict_source_content_equal, verify_staged_state,
+    verify_staged_state_locked, wanted as stage_guard_wanted,
 };
 mod stage_timing;
 
@@ -6840,6 +6839,12 @@ fn prepare_form_body_row(
     // restores the older order, in which a form with item assets first tries
     // to keep the target's own row unchanged.
     let native_items_root = form_path.with_file_name("Form").join("Items");
+    let base = if form_xml.is_empty() || base_free(sql) {
+        None
+    } else {
+        read_config_blob(sql, database, &body_id)
+            .with_context(|| format!("failed to read the base body of {}", form_path.display()))?
+    };
     let inherited_form = if let Some(source) =
         source.filter(|source| source.has_external_form_sources())
         && !form_xml.is_empty()
@@ -6862,29 +6867,41 @@ fn prepare_form_body_row(
                 inherited,
             )
         } else {
-            pack_native_form_body_blob(
+            ibcmd_form_writer::pack_native_form_body_blob_for_patch(
                 &form_xml,
                 module_text.as_deref(),
-                source,
+                source.map(|source| source as &dyn MetadataSource),
                 Some(native_items_root.as_path()),
+                base.as_deref(),
             )
         }
     };
-    let native = || {
-        (!form_xml.is_empty())
-            .then(|| {
-                pack_from_source()
-                    .inspect_err(|error| {
-                        if std::env::var_os("IBCMD_RS_NATIVE_FORM_DEBUG").is_some() {
-                            eprintln!(
-                                "native form writer refused {}: {error:#}",
-                                form_path.display()
-                            );
-                        }
-                    })
-                    .ok()
-            })
-            .flatten()
+    let mut admission_refusal = None;
+    let mut native = || {
+        if form_xml.is_empty() || admission_refusal.is_some() {
+            return None;
+        }
+        match pack_from_source() {
+            Ok(packed) => Some(packed),
+            Err(error) => {
+                if std::env::var_os("IBCMD_RS_NATIVE_FORM_DEBUG").is_some() {
+                    eprintln!(
+                        "native form writer refused {}: {error:#}",
+                        form_path.display()
+                    );
+                }
+                if error
+                    .downcast_ref::<ibcmd_form_writer::StoredFormRootAdmissionError>()
+                    .is_some()
+                {
+                    // A known stored root cannot be rewritten by another
+                    // writer. The exact unchanged-row proof below may still
+                    // retain its original bytes.
+                    admission_refusal = Some(error);
+                }
+                None
+            }
+        }
     };
     let force_native =
         std::env::var("IBCMD_RS_NATIVE_FORM_WRITER").map_or(true, |value| value != "never");
@@ -6911,7 +6928,8 @@ fn prepare_form_body_row(
             0,
             source.is_some(),
         )?;
-        if blockers.is_empty() {
+        // A stored body may have settings the source cannot express.
+        if blockers.is_empty() && base.is_none() {
             let packed = pack_form_body_blob_from_form_xml_base_free(
                 &form_xml,
                 module_text.as_deref(),
@@ -6996,6 +7014,14 @@ fn prepare_form_body_row(
             blob: packed.blob,
             blob_sha256: packed.output_sha256,
         }]);
+    }
+    if let Some(error) = admission_refusal {
+        return Err(error).with_context(|| {
+            format!(
+                "cannot safely patch stored Form body {}",
+                form_path.display()
+            )
+        });
     }
     let packed = pack_form_body_blob_from_form_xml_with_source_and_assets(
         &base_body,
@@ -7686,7 +7712,11 @@ pub(crate) fn source_xml_version_from_bytes(xml: &[u8]) -> Result<Option<String>
             Ok(Event::Start(event)) | Ok(Event::Empty(event)) => {
                 let local = xml_local_name_for_stage(event.local_name().as_ref());
                 if local == "MetaDataObject" {
-                    return Ok(xml_attr_value_for_stage(&event, "version"));
+                    let version = xml_attr_value_for_stage(&event, "version");
+                    if let Some(version @ ("2.17" | "2.18" | "2.19")) = version.as_deref() {
+                        bail!("SQL staging does not support XML dialect {version}");
+                    }
+                    return Ok(version);
                 }
                 return Ok(None);
             }
@@ -8686,6 +8716,12 @@ fn fetch_config_blob(sql: &SqlExec, database: &str, file_name: &str) -> Result<V
     if base_free(sql) {
         bail!("{BASE_FREE_MISSING_ROW} {file_name}");
     }
+    read_config_blob(sql, database, file_name)?
+        .ok_or_else(|| anyhow!("Config row not found: {file_name}"))
+}
+
+/// A missing row is allowed when compiling a new object; read failures still abort the stage.
+fn read_config_blob(sql: &SqlExec, database: &str, file_name: &str) -> Result<Option<Vec<u8>>> {
     if let Some((prefetched_database, rows)) = PREFETCHED_BASE_ROWS.get()
         && prefetched_database == database
     {
@@ -8696,10 +8732,7 @@ fn fetch_config_blob(sql: &SqlExec, database: &str, file_name: &str) -> Result<V
             .filter(|(aliased_database, _)| aliased_database == database)
             .and_then(|(_, aliases)| aliases.get(file_name))
             .map_or(file_name, String::as_str);
-        return rows
-            .get(stored)
-            .map(|bytes| bytes.as_ref().clone())
-            .ok_or_else(|| anyhow!("Config row not found: {file_name}"));
+        return Ok(rows.get(stored).map(|bytes| bytes.as_ref().clone()));
     }
     // A dry run over a large tree fetches thousands of base rows one query
     // at a time (ERP УХ: over an hour through sqlcmd).
@@ -8708,19 +8741,20 @@ fn fetch_config_blob(sql: &SqlExec, database: &str, file_name: &str) -> Result<V
     // in place of the query.
     if let Some(dir) = std::env::var_os("IBCMD_RS_BASE_ROWS_DIR") {
         let path = PathBuf::from(dir).join(format!("{file_name}__part0.bin"));
-        if let Ok(bytes) = fs::read(&path) {
-            return Ok(bytes);
-        }
-        // Offline, the directory is the whole table: what it lacks, the
-        // database lacks.
-        if OFFLINE_STAGE.load(std::sync::atomic::Ordering::Relaxed) {
-            bail!("Config row not found: {file_name}");
+        match fs::read(&path) {
+            Ok(bytes) => return Ok(Some(bytes)),
+            // Offline, the directory is the whole table.
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                if OFFLINE_STAGE.load(std::sync::atomic::Ordering::Relaxed) {
+                    return Ok(None);
+                }
+            }
+            Err(error) => return Err(error).with_context(|| format!("read {}", path.display())),
         }
     }
     let history = active_generation_history(sql, database)?;
     if !history.is_empty() {
-        return fetch_effective_row(sql, database, file_name, &history)?
-            .ok_or_else(|| anyhow!("Config row not found: {file_name}"));
+        return fetch_effective_row(sql, database, file_name, &history);
     }
     if let SqlBackend::Client(client) = sql.backend() {
         ensure_online("run a query")?;
@@ -8735,14 +8769,16 @@ fn fetch_config_blob(sql: &SqlExec, database: &str, file_name: &str) -> Result<V
             }
             Ok(())
         })?;
-        let (data_size, bytes) = row.ok_or_else(|| anyhow!("Config row not found: {file_name}"))?;
+        let Some((data_size, bytes)) = row else {
+            return Ok(None);
+        };
         if bytes.len() as i64 != data_size {
             bail!(
                 "Config row {file_name} DataSize {data_size} does not match BinaryData length {}",
                 bytes.len()
             );
         }
-        return Ok(bytes);
+        return Ok(Some(bytes));
     }
     let query = format!(
         "SET NOCOUNT ON; USE {db};\n\
@@ -8760,9 +8796,9 @@ fn fetch_config_blob(sql: &SqlExec, database: &str, file_name: &str) -> Result<V
     let json = query_json_required(sql, &query, &format!("fetch_config_blob({file_name})"))?;
     let mut rows: Vec<BinaryBlobRow> = serde_json::from_str(&json)
         .with_context(|| format!("failed to parse Config blob JSON for {file_name}"))?;
-    let row = rows
-        .pop()
-        .ok_or_else(|| anyhow!("Config row not found: {file_name}"))?;
+    let Some(row) = rows.pop() else {
+        return Ok(None);
+    };
     let bytes = decode_hex(&row.binary_hex)?;
     if bytes.len() != row.data_size as usize {
         return Err(anyhow!(
@@ -8772,7 +8808,7 @@ fn fetch_config_blob(sql: &SqlExec, database: &str, file_name: &str) -> Result<V
             bytes.len()
         ));
     }
-    Ok(bytes)
+    Ok(Some(bytes))
 }
 
 fn database_exists(sql: &SqlExec, database: &str) -> Result<bool> {
@@ -9864,11 +9900,14 @@ fn bulk_stage_table_name(database: &str) -> String {
 }
 
 fn build_bulk_stage_prepare_sql(table: &str) -> String {
+    // Native storage file names are exact identifiers. tempdb can have a
+    // different collation from the actual infobase; keep the stage's grouping
+    // and both Config joins independent of either database's default.
     format!(
         "SET NOCOUNT ON;\n\
          USE tempdb;\n\
          IF OBJECT_ID(N'tempdb.dbo.{name}', N'U') IS NOT NULL DROP TABLE dbo.{table};\n\
-         CREATE TABLE dbo.{table} (FileName nvarchar(128) NOT NULL, Kind tinyint NOT NULL, DataSize bigint NOT NULL, PartNo int NOT NULL, BinaryData varbinary(max) NOT NULL);\n",
+         CREATE TABLE dbo.{table} (FileName nvarchar(128) COLLATE Latin1_General_100_BIN2 NOT NULL, Kind tinyint NOT NULL, DataSize bigint NOT NULL, PartNo int NOT NULL, BinaryData varbinary(max) NOT NULL);\n",
         name = quote_string(&quote_ident(table)),
         table = quote_ident(table),
     )
@@ -9877,7 +9916,8 @@ fn build_bulk_stage_prepare_sql(table: &str) -> String {
 /// The per-row batches' semantics in one statement: `root` and `version`
 /// copied from Config, every staged row taking its Attributes from the Config
 /// row of the same name (required for Kind 1, else 0), PartNo 0, and the
-/// same final row count.
+/// same final row count. SQL Server also pads text equality with spaces, even
+/// under BIN2; compare the actual UTF-16 byte lengths as part of the identity.
 fn build_bulk_stage_apply_sql(
     database: &str,
     table: &str,
@@ -9908,6 +9948,7 @@ fn build_bulk_stage_apply_body(
     } else {
         ""
     };
+    let timestamps = crate::mssql_config_apply::sqlgen::timestamp_declarations();
     let sql = format!(
         "SET NOCOUNT ON;\n\
          SET XACT_ABORT ON;\n\
@@ -9917,19 +9958,19 @@ fn build_bulk_stage_apply_body(
          IF EXISTS (SELECT 1 FROM {stage} GROUP BY FileName, DataSize HAVING SUM(DATALENGTH(BinaryData)) <> DataSize)\n\
              THROW 55003, 'A staged row lost bytes on its way in', 1;\n\
          IF EXISTS (SELECT 1 FROM {stage} s WHERE s.Kind = 1 AND NOT EXISTS\n\
-                    (SELECT 1 FROM dbo.Config c WHERE c.FileName = s.FileName AND c.PartNo = 0))\n\
+                    (SELECT 1 FROM dbo.Config c WHERE c.FileName COLLATE Latin1_General_100_BIN2 = s.FileName AND DATALENGTH(c.FileName) = DATALENGTH(s.FileName) AND c.PartNo = 0))\n\
              THROW 55001, 'A staged metadata row has no Config row to take its attributes from', 1;\n\
          BEGIN TRAN;\n\
-         {empty_stage_guard}DELETE FROM dbo.ConfigSave;\n\
+         {timestamps}{empty_stage_guard}DELETE FROM dbo.ConfigSave;\n\
          INSERT INTO dbo.ConfigSave (FileName, Creation, Modified, Attributes, DataSize, BinaryData, PartNo)\n\
-         SELECT FileName, DATEADD(year, 2000, SYSUTCDATETIME()), DATEADD(year, 2000, SYSUTCDATETIME()), Attributes, DataSize, BinaryData, PartNo\n\
+         SELECT FileName, @now, @now, Attributes, DataSize, BinaryData, PartNo\n\
          FROM dbo.Config\n\
          WHERE FileName IN (N'root', N'version') AND PartNo = 0;\n\
          IF @@ROWCOUNT <> 2 THROW 55000, 'Unexpected number of stable Config rows copied into ConfigSave', 1;\n\
          INSERT INTO dbo.ConfigSave (FileName, Creation, Modified, Attributes, DataSize, BinaryData, PartNo)\n\
-         SELECT s.FileName, DATEADD(year, 2000, SYSUTCDATETIME()), DATEADD(year, 2000, SYSUTCDATETIME()), ISNULL(c.Attributes, 0), s.DataSize, s.BinaryData, s.PartNo\n\
+         SELECT s.FileName, @now, @now, ISNULL(c.Attributes, 0), s.DataSize, s.BinaryData, s.PartNo\n\
          FROM {stage} s\n\
-         LEFT JOIN dbo.Config c ON c.FileName = s.FileName AND c.PartNo = 0;\n\
+         LEFT JOIN dbo.Config c ON c.FileName COLLATE Latin1_General_100_BIN2 = s.FileName AND DATALENGTH(c.FileName) = DATALENGTH(s.FileName) AND c.PartNo = 0;\n\
          IF (SELECT COUNT_BIG(*) FROM dbo.ConfigSave) <> {expected_total_rows}\n\
              THROW 56999, 'Unexpected ConfigSave row count after source tree staging', 1;\n\
          COMMIT;\n\
@@ -11731,9 +11772,9 @@ mod tests {
     }
 
     #[test]
-    fn prepares_evidenced_marker_50_form_without_fetching_base_blob() {
+    fn prepares_evidenced_marker_50_form_in_base_free_import() {
         let root = std::env::temp_dir().join(format!(
-            "ibcmd-rs-form-no-fetch-{}",
+            "ibcmd-rs-form-base-free-{}",
             uuid::Uuid::new_v4().hyphenated()
         ));
         let _scratch = crate::test_scratch::TestScratch::adopt(&root);
@@ -11756,7 +11797,7 @@ mod tests {
         );
 
         let rows = super::prepare_form_body_row(
-            &test_sql(),
+            &crate::sql::SqlExec::detached(super::BASE_FREE_MISSING_ROW),
             "missing-database",
             &metadata_xml,
             &properties,
@@ -11954,6 +11995,11 @@ mod tests {
     fn bulk_stage_apply_sql_keeps_the_per_row_guards() {
         let sql = build_bulk_stage_apply_sql("Db", "ibcmd_rs_stage_Db_1", 10, 12, false);
         assert!(sql.contains("USE [Db];"));
+        assert!(sql.contains(&crate::mssql_config_apply::sqlgen::timestamp_declarations()));
+        assert!(
+            sql.contains("SELECT FileName, @now, @now, Attributes, DataSize, BinaryData, PartNo")
+        );
+        assert!(sql.contains("SELECT s.FileName, @now, @now, ISNULL(c.Attributes, 0)"));
         assert!(sql.contains("FROM tempdb.dbo.[ibcmd_rs_stage_Db_1]) <> 10"));
         assert!(sql.contains("WHERE FileName IN (N'root', N'version') AND PartNo = 0;"));
         assert!(sql.contains("ISNULL(c.Attributes, 0)"));
@@ -11965,6 +12011,32 @@ mod tests {
         assert!(sql.find("COMMIT;").unwrap() < drop);
         assert!(drop < sql.find("sp_releaseapplock").unwrap());
         assert!(sql.find("THROW 57269").unwrap() < sql.find("DELETE FROM dbo.ConfigSave").unwrap());
+    }
+
+    #[test]
+    fn bulk_stage_uses_exact_file_name_identity_across_database_collations() {
+        // An actual local SQL Server uses Latin1_General_CI_AS in tempdb
+        // and Cyrillic_General_CI_AS in the newly created infobase. Neither
+        // setting may dictate the identity of a staged native file name.
+        let prepare = super::build_bulk_stage_prepare_sql("ibcmd_rs_stage_Db_1");
+        assert!(
+            prepare.contains("FileName nvarchar(128) COLLATE Latin1_General_100_BIN2 NOT NULL")
+        );
+        let apply = build_bulk_stage_apply_sql("Db", "ibcmd_rs_stage_Db_1", 10, 12, true);
+        assert_eq!(
+            apply
+                .matches("c.FileName COLLATE Latin1_General_100_BIN2 = s.FileName")
+                .count(),
+            2,
+            "both existence and attribute joins must use the same exact identity"
+        );
+        assert!(!apply.contains("c.FileName = s.FileName"));
+        assert_eq!(
+            apply
+                .matches("DATALENGTH(c.FileName) = DATALENGTH(s.FileName)")
+                .count(),
+            2
+        );
     }
 
     #[test]
@@ -12010,6 +12082,18 @@ mod tests {
             source_xml_version_from_bytes(xml).unwrap(),
             Some("2.21".to_string())
         );
+    }
+
+    #[test]
+    fn staging_rejects_observed_legacy_xml_dialects() {
+        for version in ["2.17", "2.18", "2.19"] {
+            let xml = format!(r#"<MetaDataObject version="{version}"/>"#);
+            let error = super::mssql_compile_axes_from_metadata_xml(xml.as_bytes()).unwrap_err();
+            assert_eq!(
+                error.to_string(),
+                format!("SQL staging does not support XML dialect {version}")
+            );
+        }
     }
 
     #[test]

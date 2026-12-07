@@ -756,27 +756,18 @@ fn enum_of(
         .ok_or_else(|| anyhow!("Configuration <{name}> {text:?} has no known stored code"))
 }
 
-/// Selects the tuple layout the target platform writes when it builds a
-/// configuration from XML.
-///
-/// Measured over every compatibility value on both platforms: 8.3.27 writes
-/// `{68,...}` and 8.5.1 writes `{76,...}` regardless of the compatibility
-/// mode, the XML dialect (2.20 or 2.21) and the presence of forms. The 67
-/// tuple is a layout of configurations carried over from 8.3.24 and older,
-/// not of a fresh XML build, so it is never selected here.
+/// Selects the same declared native layout for lexical admission and encoding.
+/// The XML edition alone does not select a 76 tuple.
 pub(super) fn configuration_shape(
     object: &ObjectXml<'_>,
     context: &DescriptorContext,
 ) -> Result<ConfigurationShape> {
-    // Still validate the property itself (an unknown token is an error).
-    compatibility_of(object.properties()?)?;
-    Ok(
-        if context.platform().form_layout() >= ibcmd_platform::FormLayout::V8_5_1 {
-            ConfigurationShape::V76
-        } else {
-            ConfigurationShape::V68
-        },
-    )
+    let compatibility = compatibility_of(object.properties()?)?;
+    Ok(if super::common::stores_layout_8_5_1(context) {
+        ConfigurationShape::V76
+    } else {
+        ConfigurationShape::for_compatibility(compatibility)
+    })
 }
 
 fn properties_tuple(

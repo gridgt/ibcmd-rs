@@ -57,31 +57,40 @@ pub(super) fn require_unmanaged_main(common: &Common) -> Result<()> {
     Ok(())
 }
 
+pub(super) fn require_supported_options(request: &ApplyRequest) -> Result<()> {
+    ensure!(
+        request.session_terminate == SessionTerminate::Disable
+            && request.session_terminate_message.is_none(),
+        "PostgreSQL apply использует собственные монопольные блокировки; завершение чужих сеансов не поддерживается"
+    );
+    ensure!(
+        !matches!(request.backup, BackupPolicy::File(_)),
+        "PostgreSQL --recovery-backup не создаёт SQL Server BACKUP; точные исходные данные собственного apply сохраняются в --data/config-apply-recovery"
+    );
+    Ok(())
+}
+
 pub(super) fn run(mut request: ApplyRequest) -> i32 {
     APPLY.start();
     let report = request.common.report.clone();
     if let Err(message) = read_requested_password(&mut request.common) {
         return APPLY.fail_with(&message, report.as_deref());
     }
+    if let Err(error) = require_supported_options(&request) {
+        return APPLY.refuse_with(&format!("{error:#}"), report.as_deref());
+    }
     if request.common.extension.is_some() {
-        return APPLY.refuse_with(
-            "PostgreSQL apply расширения ещё не реализован",
-            report.as_deref(),
-        );
+        use super::extension_bundle_import::activation;
+        if let Err(error) = activation::require_direct_postgres(&request.common) {
+            return APPLY.refuse_with(&format!("{error:#}"), report.as_deref());
+        }
+        return activation::run_cli(&request, true);
     }
     if let Err(error) = require_unmanaged_main(&request.common) {
         return APPLY.refuse_with(&format!("{error:#}"), report.as_deref());
     }
     if request.dynamic == DynamicMode::Force {
         return APPLY.refuse_with("PostgreSQL --dynamic=force ещё не реализован; для монопольного применения используйте --dynamic=disable", report.as_deref());
-    }
-    if request.session_terminate != SessionTerminate::Disable
-        || request.session_terminate_message.is_some()
-    {
-        return APPLY.refuse_with("PostgreSQL apply использует собственные монопольные блокировки; завершение чужих сеансов не поддерживается", report.as_deref());
-    }
-    if matches!(request.backup, BackupPolicy::File(_)) {
-        return APPLY.refuse_with("PostgreSQL --recovery-backup не создаёт SQL Server BACKUP; точные исходные данные собственного apply сохраняются в --data/config-apply-recovery", report.as_deref());
     }
     match execute(&request) {
         Ok(applied) => {
@@ -132,7 +141,8 @@ fn execute_common(
     let target = config
         .postgres()?
         .ok_or_else(|| anyhow::anyhow!("PostgreSQL backend required"))?;
-    let named_profile = super::first_profile::for_existing(common, &config)?;
+    let (named_profile, structural_build) =
+        super::first_profile::for_existing_file(common, &config)?;
     if let Some(created) = created_profile {
         ensure!(
             named_profile.is_none_or(|named| named == created),
@@ -146,7 +156,7 @@ fn execute_common(
         .data
         .clone()
         .unwrap_or_else(|| std::env::temp_dir().join("ibcmd-rs"));
-    postgres_apply::apply_with_expected_stage(
+    postgres_apply::apply_with_structural_build(
         &PgClient::new(target),
         &Options {
             bootstrap: profile.map(|profile| BootstrapOptions {
@@ -157,5 +167,6 @@ fn execute_common(
             rehearse: false,
         },
         expected_stage,
+        structural_build,
     )
 }

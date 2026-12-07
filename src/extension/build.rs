@@ -41,6 +41,16 @@ pub(crate) fn patch_with_context(
     base_source: Option<&Path>,
     extension_source: Option<&Path>,
 ) -> Result<Compilation> {
+    patch_with_context_in(root, version, base_source, extension_source, None)
+}
+
+pub(crate) fn patch_with_context_in(
+    root: &Path,
+    version: InfobaseConfigSourceVersion,
+    base_source: Option<&Path>,
+    extension_source: Option<&Path>,
+    scratch_parent: Option<&Path>,
+) -> Result<Compilation> {
     let base = base_source
         .map(|root| super::base_context::read(root, version))
         .transpose()?;
@@ -106,6 +116,7 @@ pub(crate) fn patch_with_context(
         &stage.context.descriptors,
         &overrides,
         &stage.projected_forms,
+        scratch_parent,
     )?;
     let retained: usize = entries.values().map(Vec::len).sum();
     let patch = entries
@@ -439,16 +450,39 @@ fn replace_headers(row: &mut Brace, headers: &BTreeMap<String, Vec<Brace>>) -> R
     Ok(())
 }
 
+pub(crate) fn is_adopted(object: &Element) -> bool {
+    object
+        .path(&["Properties", "ObjectBelonging"])
+        .is_some_and(|property| property.text.trim() == "Adopted")
+}
+
 /// The absent fields of an adopted object are not checks on its base object.
 /// Fill those private encoder inputs from the kind's typed slot definitions;
 /// only the original XML determines which properties the header controls.
 fn fill_uncontrolled(e: &mut Element) {
-    if e.path(&["Properties", "ObjectBelonging"])
-        .map(|p| p.text.as_str())
-        == Some("Adopted")
-    {
+    if is_adopted(e) {
         if let Some(p) = e.children.iter_mut().find(|p| p.name == "Properties") {
+            // The native XML importer writes initial numbering values for
+            // these unchecked slots. They are independent of the values in
+            // the main configuration and must stay out of the adoption header.
             let defaults: &[(&str, &str)] = match e.name.as_str() {
+                "Catalog" => &[
+                    ("CodeLength", "9"),
+                    ("DescriptionLength", "25"),
+                    ("CodeType", "String"),
+                    ("CodeAllowedLength", "Variable"),
+                ],
+                "Document" => &[
+                    ("NumberType", "String"),
+                    ("NumberLength", "9"),
+                    ("NumberAllowedLength", "Variable"),
+                    ("CheckUnique", "true"),
+                ],
+                "ExchangePlan" => &[
+                    ("CodeLength", "9"),
+                    ("DescriptionLength", "25"),
+                    ("CodeAllowedLength", "Variable"),
+                ],
                 "CommonModule" => &[("ReturnValuesReuse", "DontUse")],
                 "CommandGroup" => &[("Representation", "Auto")],
                 "CommonAttribute" => &[
@@ -568,7 +602,7 @@ impl Drop for ExportScratch {
         }
     }
 }
-fn verify_source(
+pub(crate) fn verify_source(
     root: &Path,
     entries: &BTreeMap<String, Vec<u8>>,
     version: InfobaseConfigSourceVersion,
@@ -576,12 +610,18 @@ fn verify_source(
     descriptors: &DescriptorContext,
     expected_overrides: &DescriptorOverrides,
     projected_forms: &ProjectedForms,
+    scratch_parent: Option<&Path>,
 ) -> Result<()> {
-    let out = ExportScratch(std::env::temp_dir().join(format!(
-        "ibcmd-cfe-build-{}-{}",
-        std::process::id(),
-        uuid::Uuid::new_v4()
-    )));
+    let out = ExportScratch(
+        scratch_parent
+            .map(Path::to_owned)
+            .unwrap_or_else(std::env::temp_dir)
+            .join(format!(
+                "ibcmd-cfe-build-{}-{}",
+                std::process::id(),
+                uuid::Uuid::new_v4()
+            )),
+    );
     let report = super::export_entries_with_base_to_source(
         "storage:cfe-bootstrap",
         entries
