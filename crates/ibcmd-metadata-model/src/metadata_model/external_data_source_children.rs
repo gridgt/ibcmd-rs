@@ -1046,7 +1046,7 @@ pub fn verify_staged_child(
     export: &ExportContext,
     context: &super::DescriptorContext,
 ) -> Result<()> {
-    use super::external_data_source_children_inverse as inverse;
+    use super::external_data_source_children_compile as inverse;
     if export.version != context.version
         || export.compat != super::objects::parts::compatibility(context)
     {

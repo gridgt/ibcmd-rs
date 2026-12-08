@@ -1,441 +1,348 @@
-//! ExternalDataSource child descriptors (`Cube`, `Table`, `DimensionTable`):
-//! Designer XML -> native descriptor row, the inverse of
-//! [`super::external_data_source_children::decode_row`].
-//!
-//! The slot map and the generated-type categories are the schema's
-//! (`ibcmd_schema::external_data_source_children`), measured on the matrix
-//! corpus; this module only fills them from the XML. A dimension table also
-//! carries two internal field records (`[MEMBER_UNIQUE_NAME]`,
-//! `[PARENT_UNIQUE_NAME]`) whose uuids the platform does not publish in the
-//! XML and regenerates on every save, so they are generated here as well: the
-//! exported XML does not depend on their values.
+//! Inverse of the measured external-source child descriptors for checking a
+//! retained stage. Reuses the typed encoder from the compact graph reference.
+//! Dimension identities are supplied by the held descriptor.
 
-use anyhow::{Context, Result, anyhow, bail};
+use std::collections::{BTreeMap, BTreeSet};
+
+use anyhow::{Result, anyhow, bail, ensure};
 use ibcmd_restructure::brace_list;
-use ibcmd_restructure::descriptor::CommandWrapper;
 use ibcmd_schema::external_data_source_children as schema;
+use ibcmd_xml::{AttributeKind, QName, XmlElement, XmlNode, XmlReader};
 
-use super::attribute::{
-    attribute_body, bool_prop, choice_history_on_input, create_on_input, localized_prop,
-    string_prop,
-};
-use super::brace::Brace;
-use super::common::Header;
-use super::objects::parts::{Obj, compatibility};
+use super::attribute::{attribute_body, bool_prop, string_prop};
+use super::brace::{Brace, parse_row};
+use super::export::{ExportContext, NameIndex, write_document};
+use super::external_data_source_children::{decode_row, owned_names};
+use super::objects::parts::{Obj, collection, compatibility};
+use super::types::{metadata_ref, typed_value};
 use super::xml::Element;
-use super::{DescriptorContext, ObjectXml};
+use super::{DescriptorContext, ObjectXml, native_text};
 
-/// Compiles one EDS child descriptor into its stored row tree.
-pub(crate) fn compile(object: &ObjectXml<'_>, context: &DescriptorContext) -> Result<Brace> {
-    let full = full_name(object, context)?;
-    let properties = object.properties()?;
-    let mut payload = vec![Brace::num(0); schema::body_arity(object.kind)];
-    payload[0] = Brace::atom(schema::record_code(object.kind));
-    payload[1] = brace_list![Brace::num(0), Header::of(object)?.to_brace()];
-    fill_generated(&mut payload, object)?;
-    match object.kind {
-        schema::CUBE_KIND => cube_payload(&mut payload, properties, context)?,
-        schema::TABLE_KIND => table_payload(&mut payload, properties, context)?,
-        schema::DIMENSION_TABLE_KIND => {
-            dimension_payload(&mut payload, properties, &full, context)?
-        }
-        other => bail!("unknown EDS child kind {other}"),
-    }
-    let collections = collections(object, &full, context)?;
-    let mut root = Vec::with_capacity(3 + collections.len());
-    root.push(Brace::num(1));
-    root.push(Brace::List(payload));
-    root.push(Brace::num(collections.len() as i64));
-    root.extend(collections);
-    Ok(Brace::List(root))
+fn identity(raw: &str) -> Result<String> {
+    let id = uuid::Uuid::parse_str(raw)?;
+    ensure!(!id.is_nil(), "nil EDS child identity");
+    Ok(id.to_string())
 }
 
-/// The full name the tree indexes the object by
-/// (`ExternalDataSource.X.Cube.Y.DimensionTable.Z`).
-fn full_name(object: &ObjectXml<'_>, context: &DescriptorContext) -> Result<String> {
-    context
+fn complete_body(obj: &Obj<'_>, kind: &str) -> Result<Vec<Brace>> {
+    let mut body = vec![Brace::List(vec![]); schema::body_arity(kind)];
+    body[schema::BODY_RECORD_CODE_SLOT] = Brace::atom(schema::record_code(kind));
+    body[schema::BODY_HEADER_SLOT] = obj.wrapped_header();
+    let mut ids = BTreeSet::from([identity(&obj.xml.uuid)?]);
+    for category in schema::categories(kind) {
+        let [type_id, value_id] = obj.generated(category.category)?;
+        for id in [&type_id, &value_id] {
+            ensure!(
+                ids.insert(identity(
+                    id.as_atom()
+                        .ok_or_else(|| anyhow!("invalid generated EDS identity"))?
+                )?),
+                "duplicate generated EDS identity"
+            );
+        }
+        body[category.body_slot] = type_id;
+        body[category.body_slot + 1] = value_id;
+    }
+    Ok(body)
+}
+
+fn logical_name<'a>(object: &ObjectXml<'_>, context: &'a DescriptorContext) -> Result<&'a str> {
+    let full = context
         .index
         .objects_by_uuid
         .get(&object.uuid)
-        .cloned()
-        .ok_or_else(|| anyhow!("{} {} is not in the source index", object.kind, object.uuid))
+        .ok_or_else(|| anyhow!("EDS child missing from source graph"))?;
+    let entry = context
+        .index
+        .objects
+        .get(full)
+        .ok_or_else(|| anyhow!("EDS child name has no bound source"))?;
+    ensure!(
+        entry.kind == object.kind && entry.name == object.name && entry.path == object.path,
+        "EDS child path/identity differs from source graph"
+    );
+    Ok(full)
 }
 
-/// Every generated-type category of the kind, from `<InternalInfo>`.
-fn fill_generated(payload: &mut [Brace], object: &ObjectXml<'_>) -> Result<()> {
-    let info = object
-        .element
-        .child("InternalInfo")
-        .ok_or_else(|| anyhow!("{}: no <InternalInfo>", object.kind))?;
-    for category in schema::categories(object.kind) {
-        let generated = info
-            .children
-            .iter()
-            .find(|child| {
-                child.name == "GeneratedType" && child.attr("category") == Some(category.category)
-            })
-            .ok_or_else(|| {
-                anyhow!(
-                    "{}: no <GeneratedType category=\"{}\">",
-                    object.kind,
-                    category.category
-                )
-            })?;
-        payload[category.body_slot] = Brace::uuid(&child_text(generated, "TypeId")?);
-        payload[category.body_slot + 1] = Brace::uuid(&child_text(generated, "ValueId")?);
-    }
-    Ok(())
+fn named_member(context: &DescriptorContext, full: &str, kind: &str, name: &str) -> Result<Brace> {
+    let member = format!("{full}.{kind}.{name}");
+    let entry = context
+        .index
+        .objects
+        .get(&member)
+        .ok_or_else(|| anyhow!("missing EDS child {member}"))?;
+    ensure!(
+        entry.kind == kind && entry.name == name,
+        "invalid EDS child {member}"
+    );
+    Ok(Brace::uuid(&identity(&entry.uuid)?))
 }
 
-fn child_text(element: &Element, name: &str) -> Result<String> {
-    element
-        .children
-        .iter()
-        .find(|child| child.name == name)
-        .map(|child| child.text.trim().to_string())
-        .filter(|text| !text.is_empty())
-        .ok_or_else(|| anyhow!("<{}> has no <{name}>", element.name))
-}
-
-/// A reference property as a uuid, empty as the nil uuid.
-fn reference(properties: &Element, name: &str, context: &DescriptorContext) -> Result<Brace> {
-    reference_name(properties.child_text(name).unwrap_or_default(), context)
-        .with_context(|| format!("<{name}>"))
-}
-
-fn reference_name(full: &str, context: &DescriptorContext) -> Result<Brace> {
-    let full = full.trim();
-    if full.is_empty() {
+/// A form slot cannot name an arbitrary object or an inline field. Choice
+/// forms may also refer to a common form; default owner-form slots name Form.
+fn form_reference(context: &DescriptorContext, text: &str, allow_common: bool) -> Result<Brace> {
+    if text.is_empty() {
         return Ok(Brace::nil_uuid());
     }
-    context
+    let object = context
         .index
-        .uuid_of(full)
-        .map(Brace::uuid)
-        .ok_or_else(|| anyhow!("unknown metadata reference {full}"))
+        .objects
+        .get(text)
+        .ok_or_else(|| anyhow!("missing EDS form {text}"))?;
+    ensure!(
+        object.kind == schema::FORM_KIND
+            || (allow_common && object.kind == ibcmd_schema::configuration_root::COMMON_FORM_KIND),
+        "EDS form slot names a non-form object: {text}"
+    );
+    Ok(Brace::uuid(&identity(&object.uuid)?))
 }
 
-fn cube_payload(
-    payload: &mut [Brace],
-    properties: &Element,
-    context: &DescriptorContext,
-) -> Result<()> {
-    payload[schema::CUBE_NAME_IN_DATA_SOURCE_SLOT] = string_prop(properties, "NameInDataSource");
-    payload[schema::CUBE_USE_STANDARD_COMMANDS_SLOT] =
-        bool_prop(properties, "UseStandardCommands")?;
-    payload[schema::CUBE_INCLUDE_HELP_IN_CONTENTS_SLOT] =
-        bool_prop(properties, "IncludeHelpInContents")?;
-    payload[schema::CUBE_DEFAULT_LIST_FORM_SLOT] =
-        reference(properties, "DefaultListForm", context)?;
-    payload[schema::CUBE_DEFAULT_RECORD_FORM_SLOT] =
-        reference(properties, "DefaultRecordForm", context)?;
-    payload[schema::CUBE_RECORD_PRESENTATION_SLOT] =
-        localized_prop(properties, "RecordPresentation");
-    payload[schema::CUBE_EXTENDED_RECORD_PRESENTATION_SLOT] =
-        localized_prop(properties, "ExtendedRecordPresentation");
-    payload[schema::CUBE_LIST_PRESENTATION_SLOT] = localized_prop(properties, "ListPresentation");
-    payload[schema::CUBE_EXTENDED_LIST_PRESENTATION_SLOT] =
-        localized_prop(properties, "ExtendedListPresentation");
-    payload[schema::CUBE_EXPLANATION_SLOT] = localized_prop(properties, "Explanation");
-    payload[schema::CUBE_CHARACTERISTICS_SLOT] = characteristics(properties, context)?;
-    Ok(())
+fn field_id(context: &DescriptorContext, full: &str, text: &str) -> Result<String> {
+    let prefix = format!("{full}.Field.");
+    let name = text
+        .strip_prefix(&prefix)
+        .filter(|name| !name.is_empty())
+        .ok_or_else(|| anyhow!("EDS field reference is not owned by {full}: {text}"))?;
+    ensure!(
+        !name.contains('.'),
+        "EDS field reference contains an unexpected descendant"
+    );
+    let uuid = context
+        .index
+        .children
+        .get(text)
+        .ok_or_else(|| anyhow!("missing EDS field {text}"))?;
+    identity(uuid)
 }
 
-/// `{0,{0}}` or `{0,{N,{"#",<characteristic>,{4,...}}...}}`: the cube's or
-/// table's characteristic list. The matrix stores every field reference as
-/// `-1` and the filter value unset; anything else is refused rather than
-/// written into the wrong slot.
-fn characteristics(properties: &Element, context: &DescriptorContext) -> Result<Brace> {
-    let members = properties
-        .child("Characteristics")
-        .map(|element| {
-            element
-                .children
-                .iter()
-                .filter(|child| child.name == "Characteristic")
-                .collect::<Vec<_>>()
-        })
-        .unwrap_or_default();
-    if members.is_empty() {
-        return Ok(brace_list![Brace::num(0), brace_list![Brace::num(0)]]);
+fn field_reference(obj: &Obj<'_>, full: &str, name: &str) -> Result<Brace> {
+    let text = obj.text(name);
+    if text.is_empty() {
+        Ok(Brace::nil_uuid())
+    } else {
+        Ok(Brace::uuid(&field_id(obj.cx, full, text)?))
     }
-    let mut items = vec![Brace::num(members.len() as i64)];
-    for member in members {
-        let types = member
-            .child("CharacteristicTypes")
-            .ok_or_else(|| anyhow!("Characteristic has no <CharacteristicTypes>"))?;
-        let values = member
-            .child("CharacteristicValues")
-            .ok_or_else(|| anyhow!("Characteristic has no <CharacteristicValues>"))?;
-        let reference = |element: &Element, _name: &str| -> Result<Brace> {
-            let from = element.attr("from").unwrap_or_default();
-            Ok(brace_list![Brace::num(1), reference_name(from, context)?])
-        };
-        let number = |element: &Element, name: &str| -> Result<Brace> {
-            let text = element
-                .child_text(name)
-                .ok_or_else(|| anyhow!("Characteristic has no <{name}>"))?;
-            let value = text
-                .trim()
-                .parse::<i64>()
-                .with_context(|| format!("<{name}> is not a field reference: {text:?}"))?;
-            Ok(brace_list![
-                Brace::num(1),
-                brace_list![Brace::num(value)],
-                Brace::num(0)
-            ])
-        };
-        let filter_value = match types.child("TypesFilterValue") {
-            Some(value) if value.attr("nil") == Some("true") => brace_list![Brace::str("U")],
-            Some(_) => bail!("Characteristics: assigned types filter value is not measured"),
-            None => bail!("Characteristics: no <TypesFilterValue>"),
-        };
-        items.push(brace_list![
+}
+
+fn field_refs(obj: &Obj<'_>, full: &str, name: &str, key: bool) -> Result<Brace> {
+    let children = obj
+        .props
+        .child(name)
+        .map(|container| container.children.as_slice())
+        .unwrap_or_default();
+    let mut seen = BTreeSet::new();
+    let mut refs = vec![Brace::num(0), Brace::atom(children.len())];
+    for child in children {
+        ensure!(
+            child.name == schema::FIELD_KIND,
+            "unexpected EDS field reference member"
+        );
+        let id = field_id(obj.cx, full, &child.text)?;
+        ensure!(seen.insert(id.clone()), "duplicate EDS field reference");
+        refs.push(brace_list![
             Brace::str("#"),
-            Brace::uuid("fe839d42-d094-40ba-b903-75bccc21ba30"),
-            brace_list![
-                Brace::num(4),
-                reference(types, "CharacteristicTypes")?,
-                reference(values, "CharacteristicValues")?,
-                number(types, "KeyField")?,
-                number(types, "TypesFilterField")?,
-                number(types, "DataPathField")?,
-                number(types, "MultipleValuesUseField")?,
-                filter_value,
-                number(values, "ObjectField")?,
-                number(values, "TypeField")?,
-                number(values, "ValueField")?,
-                number(values, "MultipleValuesKeyField")?,
-                number(values, "MultipleValuesOrderField")?
-            ]
+            Brace::uuid(if key {
+                schema::KEY_FIELD_REF_TYPE
+            } else {
+                schema::INPUT_BY_STRING_REF_TYPE
+            }),
+            brace_list![Brace::flag(key), Brace::uuid(&id)]
         ]);
     }
-    Ok(brace_list![Brace::num(0), Brace::List(items)])
+    let refs = Brace::List(refs);
+    Ok(if key {
+        refs
+    } else {
+        brace_list![Brace::num(1), refs]
+    })
 }
 
-fn dimension_payload(
-    payload: &mut [Brace],
-    properties: &Element,
-    _full: &str,
-    context: &DescriptorContext,
-) -> Result<()> {
-    // The two internal fields are not published in the XML; their uuids are
-    // the platform's own regenerated identities, so fresh ones work.
-    let ref_type = generated_uuid(payload, schema::DIMENSION_TABLE_KIND, "Ref")?;
-    let member = field_uuid();
-    let parent = field_uuid();
-    payload[schema::DIMENSION_DEFAULT_CHOICE_FORM_SLOT] =
-        reference(properties, "DefaultChoiceForm", context)?;
-    payload[schema::DIMENSION_DEFAULT_LIST_FORM_SLOT] =
-        reference(properties, "DefaultListForm", context)?;
-    payload[schema::DIMENSION_DEFAULT_OBJECT_FORM_SLOT] =
-        reference(properties, "DefaultObjectForm", context)?;
-    payload[schema::DIMENSION_NAME_IN_DATA_SOURCE_SLOT] =
-        string_prop(properties, "NameInDataSource");
-    payload[15] = reference(properties, "PresentationField", context)?;
-    payload[14] = brace_list![
-        Brace::num(0),
-        Brace::num(1),
-        brace_list![
-            Brace::str("#"),
-            Brace::uuid(schema::KEY_FIELD_REF_TYPE),
-            brace_list![Brace::num(1), Brace::uuid(&member)]
-        ]
-    ];
-    payload[schema::DIMENSION_QUICK_CHOICE_SLOT] = bool_prop(properties, "QuickChoice")?;
-    payload[schema::DIMENSION_USE_STANDARD_COMMANDS_SLOT] =
-        bool_prop(properties, "UseStandardCommands")?;
-    payload[schema::DIMENSION_LIST_PRESENTATION_SLOT] =
-        localized_prop(properties, "ListPresentation");
-    payload[schema::DIMENSION_EXTENDED_LIST_PRESENTATION_SLOT] =
-        localized_prop(properties, "ExtendedListPresentation");
-    payload[schema::DIMENSION_OBJECT_PRESENTATION_SLOT] =
-        localized_prop(properties, "ObjectPresentation");
-    payload[schema::DIMENSION_EXTENDED_OBJECT_PRESENTATION_SLOT] =
-        localized_prop(properties, "ExtendedObjectPresentation");
-    payload[schema::DIMENSION_EXPLANATION_SLOT] = localized_prop(properties, "Explanation");
-    payload[schema::DIMENSION_INCLUDE_HELP_IN_CONTENTS_SLOT] =
-        bool_prop(properties, "IncludeHelpInContents")?;
-    payload[schema::DIMENSION_HIERARCHY_NAME_IN_DATA_SOURCE_SLOT] =
-        string_prop(properties, "HierarchyNameInDataSource");
-    payload[schema::DIMENSION_LEVEL_NUMBER_SLOT] = number_prop(properties, "LevelNumber", 0)?;
-    // Slot 28 is the parent field's uuid; the record itself is slot 32.
-    payload[28] = Brace::uuid(&parent);
-    payload[schema::DIMENSION_UNFILLED_PARENT_VALUE_SLOT] =
-        unfilled_parent_value(properties.child("UnfilledParentValue"))?;
-    payload[schema::DIMENSION_HIERARCHICAL_SLOT] = bool_prop(properties, "Hierarchical")?;
-    // Two slots the decoder only admits at the measured `{0,{0}}` default.
-    for slot in [22, 25] {
-        payload[slot] = brace_list![Brace::num(0), brace_list![Brace::num(0)]];
-    }
-    payload[schema::DIMENSION_MEMBER_FIELD_SLOT] = brace_list![
-        internal_field_record(
-            &member,
-            "MEMBER_UNIQUE_NAME",
-            "[MEMBER_UNIQUE_NAME]",
-            brace_list![Brace::str("S"), Brace::num(1000), Brace::num(1)],
-        ),
-        Brace::num(0)
-    ];
-    payload[schema::DIMENSION_PARENT_FIELD_SLOT] = brace_list![
-        internal_field_record(
-            &parent,
-            "PARENT_UNIQUE_NAME",
-            "[PARENT_UNIQUE_NAME]",
-            brace_list![Brace::str("#"), Brace::uuid(&ref_type)],
-        ),
-        Brace::num(0)
-    ];
-    Ok(())
-}
-
-fn generated_uuid(payload: &[Brace], kind: &str, category: &str) -> Result<String> {
-    let slot = schema::categories(kind)
-        .iter()
-        .find(|entry| entry.category == category)
-        .map(|entry| entry.body_slot)
-        .ok_or_else(|| anyhow!("{kind} has no generated category {category}"))?;
-    payload
-        .get(slot)
-        .and_then(Brace::as_atom)
-        .map(str::to_string)
-        .ok_or_else(|| anyhow!("{kind} has no generated type at slot {slot}"))
-}
-
-fn field_uuid() -> String {
-    uuid::Uuid::new_v4().to_string()
-}
-
-/// `{1,{27,...},"[NAME]",0,1}`: an internal field of a dimension table with
-/// the measured attribute body of a plain field.
-fn internal_field_record(uuid: &str, name: &str, presentation: &str, pattern: Brace) -> Brace {
-    brace_list![
-        Brace::num(1),
-        brace_list![
-            Brace::num(27),
-            brace_list![
-                Brace::num(2),
-                brace_list![
-                    Brace::num(3),
-                    brace_list![Brace::num(1), Brace::num(0), Brace::uuid(uuid)],
-                    Brace::str(name),
-                    brace_list![Brace::num(0)],
-                    Brace::str(""),
-                    Brace::num(0),
-                    Brace::num(0),
-                    Brace::nil_uuid(),
-                    Brace::num(0)
-                ],
-                brace_list![Brace::str("Pattern"), pattern]
-            ],
-            Brace::num(0),
-            brace_list![Brace::num(0)],
-            brace_list![Brace::num(0)],
-            Brace::num(0),
-            Brace::str(""),
-            Brace::num(0),
-            brace_list![Brace::str("U")],
-            brace_list![Brace::str("U")],
-            Brace::num(0),
-            Brace::nil_uuid(),
-            Brace::num(2),
-            Brace::num(0),
-            brace_list![Brace::num(5006), Brace::num(0)],
-            brace_list![Brace::num(3), Brace::num(0), Brace::num(0)],
-            brace_list![Brace::num(0), Brace::num(0)],
-            Brace::num(0),
-            brace_list![Brace::num(0)],
-            brace_list![Brace::str("S"), Brace::str("")],
-            Brace::num(0),
-            Brace::num(0),
-            Brace::num(0)
-        ],
-        Brace::str(presentation),
-        Brace::num(0),
-        Brace::num(1)
-    ]
-}
-
-fn table_payload(
-    payload: &mut [Brace],
-    properties: &Element,
-    context: &DescriptorContext,
-) -> Result<()> {
-    payload[schema::TABLE_TYPE_SLOT] = enumerated(
-        properties.child_text("TableType"),
-        &[("Table", 0), ("Expression", 1)],
+fn inline_field(context: &DescriptorContext, field: &Element) -> Result<Brace> {
+    let id = identity(
+        field
+            .attr("uuid")
+            .ok_or_else(|| anyhow!("EDS Field has no identity"))?,
     )?;
-    payload[schema::TABLE_NAME_IN_DATA_SOURCE_SLOT] = string_prop(properties, "NameInDataSource");
-    payload[schema::TABLE_EXPRESSION_IN_DATA_SOURCE_SLOT] =
-        expression_in_data_source(properties.child_text("ExpressionInDataSource"))?;
-    payload[schema::TABLE_TABLE_DATA_TYPE_SLOT] = enumerated(
-        properties.child_text("TableDataType"),
-        &[("NonobjectData", 1), ("ObjectData", 0)],
-    )?;
-    payload[schema::TABLE_KEY_FIELDS_SLOT] = typed_field_items(
-        properties.child("KeyFields"),
-        schema::KEY_FIELD_REF_TYPE,
-        1,
+    let props = field
+        .child("Properties")
+        .ok_or_else(|| anyhow!("EDS Field has no Properties"))?;
+    form_reference(
         context,
+        props.child_text("ChoiceForm").unwrap_or_default(),
+        true,
     )?;
-    payload[schema::TABLE_PRESENTATION_FIELD_SLOT] =
-        reference(properties, "PresentationField", context)?;
-    payload[schema::TABLE_PARENT_FIELD_SLOT] = reference(properties, "ParentField", context)?;
-    payload[schema::TABLE_UNFILLED_PARENT_VALUE_SLOT] =
-        unfilled_parent_value(properties.child("UnfilledParentValue"))?;
-    payload[schema::TABLE_USE_STANDARD_COMMANDS_SLOT] =
-        bool_prop(properties, "UseStandardCommands")?;
-    payload[schema::TABLE_QUICK_CHOICE_SLOT] = bool_prop(properties, "QuickChoice")?;
-    payload[schema::TABLE_CHARACTERISTICS_SLOT] = characteristics(properties, context)?;
-    payload[schema::TABLE_INPUT_BY_STRING_SLOT] = brace_list![
-        Brace::num(1),
-        typed_field_items(
-            properties.child("InputByString"),
-            schema::INPUT_BY_STRING_REF_TYPE,
-            0,
-            context
-        )?
+    Ok(brace_list![
+        brace_list![
+            Brace::num(schema::INLINE_FIELD_RECORD_CODE),
+            attribute_body(&id, props, context)?,
+            string_prop(props, "NameInDataSource"),
+            bool_prop(props, "ReadOnly")?,
+            bool_prop(props, "AllowNull")?
+        ],
+        Brace::num(0)
+    ])
+}
+
+fn owner_collections(obj: &Obj<'_>, full: &str, kind: &str) -> Result<Vec<Brace>> {
+    let mut forms = Vec::new();
+    let mut templates = Vec::new();
+    let mut fields = Vec::new();
+    let mut seen = BTreeSet::new();
+    for child in obj
+        .xml
+        .child_objects()
+        .ok_or_else(|| anyhow!("EDS child graph has no ChildObjects"))?
+        .children
+        .iter()
+    {
+        match child.name.as_str() {
+            schema::FORM_KIND | schema::TEMPLATE_KIND => {
+                let id = named_member(obj.cx, full, &child.name, &child.text)?;
+                ensure!(
+                    seen.insert(id.as_atom().expect("named member identity").to_owned()),
+                    "duplicate EDS named child identity"
+                );
+                if child.name == schema::FORM_KIND {
+                    forms.push(id);
+                } else {
+                    templates.push(id);
+                }
+            }
+            schema::FIELD_KIND => {
+                let id = identity(
+                    child
+                        .attr("uuid")
+                        .ok_or_else(|| anyhow!("missing EDS Field identity"))?,
+                )?;
+                ensure!(seen.insert(id.clone()), "duplicate EDS field identity");
+                let name = child
+                    .path(&["Properties", "Name"])
+                    .ok_or_else(|| anyhow!("EDS Field has no Name"))?;
+                ensure!(
+                    field_id(obj.cx, full, &format!("{full}.Field.{}", name.text))? == id,
+                    "EDS Field identity differs from source graph"
+                );
+                fields.push(inline_field(obj.cx, child)?);
+            }
+            other => bail!("unrepresented EDS {kind} child {other}"),
+        }
+    }
+    Ok(vec![
+        collection(schema::forms_collection(kind), forms),
+        collection(schema::TEMPLATES_COLLECTION, templates),
+        collection(schema::commands_collection(kind), vec![]),
+        collection(schema::FIELDS_COLLECTION, fields),
+    ])
+}
+
+fn compile_table_impl(
+    object: &ObjectXml<'_>,
+    original: &[u8],
+    context: &DescriptorContext,
+    export: &ExportContext,
+    verify: bool,
+) -> Result<Brace> {
+    let full = logical_name(object, context)?;
+    ensure!(
+        full.starts_with(ibcmd_schema::external_data_source::FULL_NAME_PREFIX)
+            && full.split('.').count() == 4,
+        "invalid external-source Table owner"
+    );
+    let obj = Obj::new(object, context)?;
+    let mut body = complete_body(&obj, schema::TABLE_KIND)?;
+    body[schema::TABLE_TYPE_SLOT] = obj.code("TableType", &[("Table", 0), ("Expression", 1)])?;
+    let data_type = obj.text(schema::TABLE_DATA_TYPE_PROPERTY);
+    let normalized = schema::normalize_table_data_type(
+        data_type,
+        obj.props
+            .child("KeyFields")
+            .map_or(0, |keys| keys.children.len()),
+    );
+    let data_type_normalized = data_type != normalized;
+    let code = schema::TABLE_DATA_TYPE_CODES
+        .iter()
+        .find_map(|(name, code)| (*name == normalized).then_some(*code))
+        .ok_or_else(|| anyhow!("unknown external-source TableDataType {data_type}"))?;
+    body[schema::TABLE_TABLE_DATA_TYPE_SLOT] = Brace::num(code);
+    body[schema::TABLE_NAME_IN_DATA_SOURCE_SLOT] = string_prop(obj.props, "NameInDataSource");
+    body[schema::TABLE_EXPRESSION_IN_DATA_SOURCE_SLOT] = brace_list![
+        Brace::num(0),
+        string_prop(obj.props, "ExpressionInDataSource"),
+        string_prop(obj.props, "ExpressionInDataSource"),
+        brace_list![Brace::num(0), Brace::num(0), Brace::num(0)]
     ];
-    payload[schema::TABLE_CREATE_ON_INPUT_SLOT] =
-        create_on_input(properties.child_text("CreateOnInput"))?;
-    payload[schema::TABLE_SEARCH_MODES_SLOT] = brace_list![
-        enumerated(
-            properties.child_text("SearchStringModeOnInputByString"),
-            &[("Begin", 1), ("AnyPart", 2)],
+    body[schema::TABLE_KEY_FIELDS_SLOT] = field_refs(&obj, full, "KeyFields", true)?;
+    body[schema::TABLE_INPUT_BY_STRING_SLOT] = field_refs(&obj, full, "InputByString", false)?;
+    body[schema::TABLE_DATA_LOCK_FIELDS_SLOT] = field_refs(&obj, full, "DataLockFields", false)?;
+    for (slot, name) in [
+        (schema::TABLE_PRESENTATION_FIELD_SLOT, "PresentationField"),
+        (schema::TABLE_PARENT_FIELD_SLOT, "ParentField"),
+        (schema::TABLE_DATA_VERSION_FIELD_SLOT, "DataVersionField"),
+    ] {
+        body[slot] = field_reference(&obj, full, name)?;
+    }
+    body[schema::TABLE_UNFILLED_PARENT_VALUE_SLOT] =
+        typed_value(obj.props.child("UnfilledParentValue"), context)?;
+    body[schema::TABLE_CHARACTERISTICS_SLOT] = obj.characteristics()?;
+    for (slot, name) in [
+        (
+            schema::TABLE_USE_STANDARD_COMMANDS_SLOT,
+            "UseStandardCommands",
+        ),
+        (schema::TABLE_QUICK_CHOICE_SLOT, "QuickChoice"),
+        (
+            schema::TABLE_INCLUDE_HELP_IN_CONTENTS_SLOT,
+            "IncludeHelpInContents",
+        ),
+        (schema::TABLE_READ_ONLY_SLOT, "ReadOnly"),
+    ] {
+        body[slot] = obj.flag(name)?;
+    }
+    for (slot, name) in [
+        (schema::TABLE_DEFAULT_OBJECT_FORM_SLOT, "DefaultObjectForm"),
+        (schema::TABLE_DEFAULT_RECORD_FORM_SLOT, "DefaultRecordForm"),
+        (schema::TABLE_DEFAULT_LIST_FORM_SLOT, "DefaultListForm"),
+        (schema::TABLE_DEFAULT_CHOICE_FORM_SLOT, "DefaultChoiceForm"),
+    ] {
+        body[slot] = form_reference(context, obj.text(name), false)?;
+    }
+    for (slot, name) in [
+        (schema::TABLE_OBJECT_PRESENTATION_SLOT, "ObjectPresentation"),
+        (
+            schema::TABLE_EXTENDED_OBJECT_PRESENTATION_SLOT,
+            "ExtendedObjectPresentation",
+        ),
+        (schema::TABLE_RECORD_PRESENTATION_SLOT, "RecordPresentation"),
+        (
+            schema::TABLE_EXTENDED_RECORD_PRESENTATION_SLOT,
+            "ExtendedRecordPresentation",
+        ),
+        (schema::TABLE_LIST_PRESENTATION_SLOT, "ListPresentation"),
+        (
+            schema::TABLE_EXTENDED_LIST_PRESENTATION_SLOT,
+            "ExtendedListPresentation",
+        ),
+        (schema::TABLE_EXPLANATION_SLOT, "Explanation"),
+    ] {
+        body[slot] = obj.loc(name);
+    }
+    body[schema::TABLE_CREATE_ON_INPUT_SLOT] =
+        obj.code("CreateOnInput", &[("Auto", 0), ("DontUse", 1), ("Use", 2)])?;
+    body[schema::TABLE_SEARCH_MODES_SLOT] = brace_list![
+        obj.code(
+            "SearchStringModeOnInputByString",
+            &[("Begin", 1), ("AnyPart", 2)]
         )?,
         Brace::num(2),
-        enumerated(
-            properties.child_text("ChoiceDataGetModeOnInputByString"),
-            &[("Directly", 0), ("Background", 1)],
+        obj.code(
+            "ChoiceDataGetModeOnInputByString",
+            &[("Directly", 0), ("Background", 1)]
         )?
     ];
-    payload[schema::TABLE_CHOICE_HISTORY_ON_INPUT_SLOT] =
-        choice_history_on_input(properties.child_text("ChoiceHistoryOnInput"))?;
-    payload[schema::TABLE_DEFAULT_OBJECT_FORM_SLOT] =
-        reference(properties, "DefaultObjectForm", context)?;
-    payload[schema::TABLE_DEFAULT_RECORD_FORM_SLOT] =
-        reference(properties, "DefaultRecordForm", context)?;
-    payload[schema::TABLE_DEFAULT_LIST_FORM_SLOT] =
-        reference(properties, "DefaultListForm", context)?;
-    payload[schema::TABLE_DEFAULT_CHOICE_FORM_SLOT] =
-        reference(properties, "DefaultChoiceForm", context)?;
-    payload[schema::TABLE_OBJECT_PRESENTATION_SLOT] =
-        localized_prop(properties, "ObjectPresentation");
-    payload[schema::TABLE_EXTENDED_OBJECT_PRESENTATION_SLOT] =
-        localized_prop(properties, "ExtendedObjectPresentation");
-    payload[schema::TABLE_RECORD_PRESENTATION_SLOT] =
-        localized_prop(properties, "RecordPresentation");
-    payload[schema::TABLE_EXTENDED_RECORD_PRESENTATION_SLOT] =
-        localized_prop(properties, "ExtendedRecordPresentation");
-    payload[schema::TABLE_LIST_PRESENTATION_SLOT] = localized_prop(properties, "ListPresentation");
-    payload[schema::TABLE_EXTENDED_LIST_PRESENTATION_SLOT] =
-        localized_prop(properties, "ExtendedListPresentation");
-    payload[schema::TABLE_EXPLANATION_SLOT] = localized_prop(properties, "Explanation");
-    payload[schema::TABLE_INCLUDE_HELP_IN_CONTENTS_SLOT] =
-        bool_prop(properties, "IncludeHelpInContents")?;
-    payload[schema::TABLE_READ_ONLY_SLOT] = bool_prop(properties, "ReadOnly")?;
-    payload[schema::TABLE_TRANSACTIONS_ISOLATION_LEVEL_SLOT] = enumerated(
-        properties.child_text("TransactionsIsolationLevel"),
+    body[schema::TABLE_CHOICE_HISTORY_ON_INPUT_SLOT] =
+        obj.code("ChoiceHistoryOnInput", &[("Auto", 0), ("DontUse", 1)])?;
+    body[schema::TABLE_TRANSACTIONS_ISOLATION_LEVEL_SLOT] = obj.code(
+        "TransactionsIsolationLevel",
         &[
             ("Auto", 0),
             ("ReadUncommitted", 1),
@@ -444,276 +351,679 @@ fn table_payload(
             ("Serializable", 4),
         ],
     )?;
-    payload[schema::TABLE_DATA_VERSION_FIELD_SLOT] =
-        reference(properties, "DataVersionField", context)?;
-    payload[schema::TABLE_EDIT_TYPE_SLOT] = enumerated(
-        properties.child_text("EditType"),
+    body[schema::TABLE_EDIT_TYPE_SLOT] = obj.code(
+        "EditType",
         &[("InList", 0), ("InDialog", 1), ("BothWays", 2)],
     )?;
-    payload[schema::TABLE_BASED_ON_SLOT] = based_on(properties.child("BasedOn"), context)?;
-    payload[schema::TABLE_DATA_LOCK_FIELDS_SLOT] = brace_list![
-        Brace::num(1),
-        typed_field_items(
-            properties.child("DataLockFields"),
-            schema::INPUT_BY_STRING_REF_TYPE,
-            0,
-            context
-        )?
-    ];
-    payload[schema::TABLE_DATA_LOCK_CONTROL_MODE_SLOT] = enumerated(
-        properties.child_text("DataLockControlMode"),
+    body[schema::TABLE_DATA_LOCK_CONTROL_MODE_SLOT] = obj.code(
+        "DataLockControlMode",
         &[("Automatic", 0), ("Managed", 1), ("AutomaticAndManaged", 2)],
     )?;
-    Ok(())
-}
-
-fn number_prop(properties: &Element, name: &str, absent: i64) -> Result<Brace> {
-    match properties.child_text(name) {
-        None => Ok(Brace::num(absent)),
-        Some(text) => text
-            .trim()
-            .parse::<i64>()
-            .map(Brace::num)
-            .with_context(|| format!("<{name}> is not a number: {text:?}")),
+    let based_on = obj
+        .props
+        .child("BasedOn")
+        .map(|el| el.children.as_slice())
+        .unwrap_or_default();
+    let mut refs = vec![Brace::num(0), Brace::atom(based_on.len())];
+    for entry in based_on {
+        refs.push(metadata_ref(&entry.text, context)?);
     }
+    body[schema::TABLE_BASED_ON_SLOT] = Brace::List(refs);
+    finish_descriptor(
+        &obj,
+        schema::TABLE_KIND,
+        body,
+        owner_collections(&obj, full, schema::TABLE_KIND)?,
+        original,
+        data_type_normalized,
+        export,
+        verify,
+    )
 }
 
-fn enumerated(value: Option<&str>, table: &[(&str, i64)]) -> Result<Brace> {
-    let Some(value) = value else {
-        return Ok(Brace::num(
-            table.first().map(|(_, code)| *code).unwrap_or(0),
-        ));
-    };
-    table
-        .iter()
-        .find(|(candidate, _)| *candidate == value.trim())
-        .map(|(_, code)| Brace::num(*code))
-        .ok_or_else(|| anyhow!("unknown value {value:?}"))
+/// Retained-stage verifier: compile the decoded XML and require the row to
+/// reproduce `original` exactly (identity graph + AST round-trip).
+pub(super) fn compile_table(
+    object: &ObjectXml<'_>,
+    original: &[u8],
+    context: &DescriptorContext,
+    export: &ExportContext,
+) -> Result<Brace> {
+    compile_table_impl(object, original, context, export, true)
 }
 
-fn unfilled_parent_value(element: Option<&Element>) -> Result<Brace> {
-    match element {
-        Some(element) if element.attr("nil") == Some("true") => Ok(brace_list![Brace::str("U")]),
-        Some(element) => Ok(brace_list![
-            Brace::str("S"),
-            Brace::str(element.text.clone())
-        ]),
-        None => Ok(brace_list![Brace::str("U")]),
+fn inline_identity(obj: &Obj<'_>, full: &str, child: &Element) -> Result<String> {
+    let id = identity(
+        child
+            .attr("uuid")
+            .ok_or_else(|| anyhow!("EDS member has no identity"))?,
+    )?;
+    let name = child
+        .path(&[schema::XML_PROPERTIES, "Name"])
+        .ok_or_else(|| anyhow!("EDS member has no name"))?;
+    let nested = format!("{full}.{}.{}", child.name, name.text);
+    ensure!(
+        obj.cx.index.children.get(&nested).map(String::as_str) == Some(id.as_str()),
+        "EDS inline member identity differs from source graph: {nested}"
+    );
+    Ok(id)
+}
+
+fn cube_collections(obj: &Obj<'_>, full: &str) -> Result<Vec<Brace>> {
+    let mut forms = Vec::new();
+    let mut templates = Vec::new();
+    let mut tables = Vec::new();
+    let mut dimensions = Vec::new();
+    let mut resources = Vec::new();
+    let mut seen = BTreeSet::new();
+    for child in &obj
+        .xml
+        .child_objects()
+        .ok_or_else(|| anyhow!("EDS Cube has no ChildObjects"))?
+        .children
+    {
+        match child.name.as_str() {
+            schema::FORM_KIND | schema::TEMPLATE_KIND | schema::DIMENSION_TABLE_KIND => {
+                let id = named_member(obj.cx, full, &child.name, &child.text)?;
+                ensure!(
+                    seen.insert(id.as_atom().expect("named member UUID").to_owned()),
+                    "duplicate EDS named child identity"
+                );
+                match child.name.as_str() {
+                    schema::FORM_KIND => forms.push(id),
+                    schema::TEMPLATE_KIND => templates.push(id),
+                    _ => tables.push(id),
+                }
+            }
+            schema::DIMENSION_KIND | schema::RESOURCE_KIND => {
+                let id = inline_identity(obj, full, child)?;
+                ensure!(seen.insert(id.clone()), "duplicate EDS inline identity");
+                let props = child
+                    .child(schema::XML_PROPERTIES)
+                    .ok_or_else(|| anyhow!("EDS inline member has no Properties"))?;
+                form_reference(
+                    obj.cx,
+                    props.child_text("ChoiceForm").unwrap_or_default(),
+                    true,
+                )?;
+                let body = attribute_body(&id, props, obj.cx)?;
+                if child.name == schema::DIMENSION_KIND {
+                    dimensions.push(brace_list![
+                        brace_list![Brace::num(schema::INLINE_DIMENSION_RECORD_CODE), body],
+                        Brace::num(0)
+                    ]);
+                } else {
+                    resources.push(brace_list![
+                        brace_list![
+                            Brace::num(schema::INLINE_RESOURCE_RECORD_CODE),
+                            body,
+                            string_prop(props, "NameInDataSource")
+                        ],
+                        Brace::num(0)
+                    ]);
+                }
+            }
+            other => bail!("unrepresented EDS Cube child {other}"),
+        }
     }
-}
-
-fn expression_in_data_source(text: Option<&str>) -> Result<Brace> {
-    Ok(brace_list![
-        Brace::num(0),
-        Brace::str(text.unwrap_or_default()),
-        Brace::str(""),
-        brace_list![Brace::num(0), Brace::num(0), Brace::num(0)]
+    Ok(vec![
+        collection(schema::CUBE_FORMS_COLLECTION, forms),
+        collection(schema::TEMPLATES_COLLECTION, templates),
+        collection(schema::CUBE_COMMANDS_COLLECTION, vec![]),
+        collection(schema::CUBE_DIMENSION_TABLES_COLLECTION, tables),
+        collection(schema::CUBE_INLINE_DIMENSIONS_COLLECTION, dimensions),
+        collection(schema::CUBE_INLINE_RESOURCES_COLLECTION, resources),
     ])
 }
 
-/// `{0,<count>,{"#",<metadata-object ref>,{1,<uuid>}}...}`.
-fn based_on(element: Option<&Element>, context: &DescriptorContext) -> Result<Brace> {
-    let mut members = Vec::new();
-    if let Some(element) = element {
-        for member in &element.children {
-            members.push(brace_list![
-                Brace::str("#"),
-                Brace::uuid("157fa490-4ce9-11d4-9415-008048da11f9"),
-                brace_list![Brace::num(1), reference_name(&member.text, context)?]
-            ]);
-        }
-    }
-    let mut list = vec![Brace::num(0), Brace::num(members.len() as i64)];
-    list.extend(members);
-    Ok(Brace::List(list))
-}
-
-/// `{0,<count>,{"#",<type>,{<kind>,<uuid>}}...}` for `KeyFields`,
-/// `InputByString` and `DataLockFields` (the callers wrap it where needed).
-fn typed_field_items(
-    element: Option<&Element>,
-    type_id: &str,
-    reference_kind: i64,
-    context: &DescriptorContext,
-) -> Result<Brace> {
-    let mut members = Vec::new();
-    if let Some(element) = element {
-        for member in &element.children {
-            members.push(brace_list![
-                Brace::str("#"),
-                Brace::uuid(type_id),
-                brace_list![
-                    Brace::num(reference_kind),
-                    reference_name(&member.text, context)?
-                ]
-            ]);
-        }
-    }
-    let mut list = vec![Brace::num(0), Brace::num(members.len() as i64)];
-    list.extend(members);
-    Ok(Brace::List(list))
-}
-
-fn collections(
+fn compile_cube_impl(
     object: &ObjectXml<'_>,
-    full: &str,
+    original: &[u8],
     context: &DescriptorContext,
-) -> Result<Vec<Brace>> {
-    let mut out = vec![
-        member_collection(
-            object,
-            full,
-            "Form",
-            schema::forms_collection(object.kind),
-            context,
-        )?,
-        member_collection(
-            object,
-            full,
-            "Template",
-            schema::TEMPLATES_COLLECTION,
-            context,
-        )?,
-        commands(object, full, context)?,
+    export: &ExportContext,
+    verify: bool,
+) -> Result<Brace> {
+    let full = logical_name(object, context)?;
+    ensure!(
+        full.starts_with(ibcmd_schema::external_data_source::FULL_NAME_PREFIX)
+            && full.split('.').count() == 4,
+        "invalid external-source Cube owner"
+    );
+    let obj = Obj::new(object, context)?;
+    let mut body = complete_body(&obj, schema::CUBE_KIND)?;
+    body[schema::CUBE_NAME_IN_DATA_SOURCE_SLOT] = string_prop(obj.props, "NameInDataSource");
+    body[schema::CUBE_USE_STANDARD_COMMANDS_SLOT] = obj.flag("UseStandardCommands")?;
+    body[schema::CUBE_INCLUDE_HELP_IN_CONTENTS_SLOT] = obj.flag("IncludeHelpInContents")?;
+    body[schema::CUBE_DEFAULT_RECORD_FORM_SLOT] =
+        form_reference(context, obj.text("DefaultRecordForm"), false)?;
+    body[schema::CUBE_DEFAULT_LIST_FORM_SLOT] =
+        form_reference(context, obj.text("DefaultListForm"), false)?;
+    for (slot, name) in [
+        (schema::CUBE_RECORD_PRESENTATION_SLOT, "RecordPresentation"),
+        (
+            schema::CUBE_EXTENDED_RECORD_PRESENTATION_SLOT,
+            "ExtendedRecordPresentation",
+        ),
+        (schema::CUBE_LIST_PRESENTATION_SLOT, "ListPresentation"),
+        (
+            schema::CUBE_EXTENDED_LIST_PRESENTATION_SLOT,
+            "ExtendedListPresentation",
+        ),
+        (schema::CUBE_EXPLANATION_SLOT, "Explanation"),
+    ] {
+        body[slot] = obj.loc(name);
+    }
+    body[schema::CUBE_CHARACTERISTICS_SLOT] = obj.characteristics()?;
+    finish_descriptor(
+        &obj,
+        schema::CUBE_KIND,
+        body,
+        cube_collections(&obj, full)?,
+        original,
+        false,
+        export,
+        verify,
+    )
+}
+
+/// Retained-stage verifier for a Cube.
+pub(super) fn compile_cube(
+    object: &ObjectXml<'_>,
+    original: &[u8],
+    context: &DescriptorContext,
+    export: &ExportContext,
+) -> Result<Brace> {
+    compile_cube_impl(object, original, context, export, true)
+}
+
+fn source_uuid_bound(context: &DescriptorContext, id: &str) -> bool {
+    context.index.objects_by_uuid.contains_key(id)
+        || context.index.children.values().any(|value| value == id)
+        || context
+            .index
+            .generated_types
+            .values()
+            .any(|entry| entry.type_id == id || entry.value_id == id)
+        || context.index.configuration_uuid.as_deref() == Some(id)
+}
+
+fn hidden_dimension_ids(context: &DescriptorContext, ids: [String; 2]) -> Result<[String; 2]> {
+    ensure!(
+        ids[0] != ids[1],
+        "duplicate hidden EDS dimension field identities"
+    );
+    for id in &ids {
+        let parsed = uuid::Uuid::parse_str(id)?;
+        ensure!(
+            parsed.get_version_num() == 4
+                && parsed.get_variant() == uuid::Variant::RFC4122
+                && parsed.to_string() == *id,
+            "invalid hidden EDS dimension field identity"
+        );
+        ensure!(
+            !source_uuid_bound(context, id),
+            "hidden EDS dimension field collides with source graph"
+        );
+    }
+    Ok(ids)
+}
+
+fn scalar(name: &str, value: impl ToString) -> Element {
+    Element {
+        name: name.to_owned(),
+        text: value.to_string(),
+        ..Element::default()
+    }
+}
+
+fn container(name: &str, children: Vec<Element>) -> Element {
+    Element {
+        name: name.to_owned(),
+        children,
+        ..Element::default()
+    }
+}
+
+/// Reuse the common attribute encoder for the two hidden Field records.
+/// Their exact shape is measured native data, not a new XML-side identity.
+fn hidden_dimension_field(
+    context: &DescriptorContext,
+    id: &str,
+    name: &str,
+    pattern: Element,
+) -> Result<Brace> {
+    let props = container(
+        schema::XML_PROPERTIES,
+        vec![
+            scalar("Name", name),
+            pattern,
+            scalar("NameInDataSource", format!("[{name}]")),
+            scalar("AllowNull", "true"),
+        ],
+    );
+    let field = Element {
+        name: schema::FIELD_KIND.to_owned(),
+        attrs: vec![("uuid".to_owned(), id.to_owned())],
+        children: vec![props],
+        ..Element::default()
+    };
+    inline_field(context, &field)
+}
+
+fn compile_dimension_table_impl(
+    object: &ObjectXml<'_>,
+    original: &[u8],
+    context: &DescriptorContext,
+    export: &ExportContext,
+    stored_ids: [String; 2],
+    verify: bool,
+) -> Result<Brace> {
+    let full = logical_name(object, context)?;
+    ensure!(
+        full.starts_with(ibcmd_schema::external_data_source::FULL_NAME_PREFIX)
+            && full.split('.').count() == 6,
+        "invalid external-source DimensionTable owner"
+    );
+    let obj = Obj::new(object, context)?;
+    let mut body = complete_body(&obj, schema::DIMENSION_TABLE_KIND)?;
+    body[schema::DIMENSION_NAME_IN_DATA_SOURCE_SLOT] = string_prop(obj.props, "NameInDataSource");
+    body[schema::DIMENSION_HIERARCHY_NAME_IN_DATA_SOURCE_SLOT] =
+        string_prop(obj.props, "HierarchyNameInDataSource");
+    body[schema::DIMENSION_PRESENTATION_FIELD_SLOT] =
+        field_reference(&obj, full, "PresentationField")?;
+    body[schema::DIMENSION_LEVEL_NUMBER_SLOT] =
+        Brace::atom(obj.text("LevelNumber").parse::<u64>()?);
+    body[schema::DIMENSION_UNFILLED_PARENT_VALUE_SLOT] =
+        typed_value(obj.props.child("UnfilledParentValue"), context)?;
+    for (slot, name) in [
+        (schema::DIMENSION_HIERARCHICAL_SLOT, "Hierarchical"),
+        (
+            schema::DIMENSION_USE_STANDARD_COMMANDS_SLOT,
+            "UseStandardCommands",
+        ),
+        (schema::DIMENSION_QUICK_CHOICE_SLOT, "QuickChoice"),
+        (
+            schema::DIMENSION_INCLUDE_HELP_IN_CONTENTS_SLOT,
+            "IncludeHelpInContents",
+        ),
+    ] {
+        body[slot] = obj.flag(name)?;
+    }
+    for (slot, name) in [
+        (
+            schema::DIMENSION_DEFAULT_OBJECT_FORM_SLOT,
+            "DefaultObjectForm",
+        ),
+        (schema::DIMENSION_DEFAULT_LIST_FORM_SLOT, "DefaultListForm"),
+        (
+            schema::DIMENSION_DEFAULT_CHOICE_FORM_SLOT,
+            "DefaultChoiceForm",
+        ),
+    ] {
+        body[slot] = form_reference(context, obj.text(name), false)?;
+    }
+    for (slot, name) in [
+        (
+            schema::DIMENSION_OBJECT_PRESENTATION_SLOT,
+            "ObjectPresentation",
+        ),
+        (
+            schema::DIMENSION_EXTENDED_OBJECT_PRESENTATION_SLOT,
+            "ExtendedObjectPresentation",
+        ),
+        (schema::DIMENSION_LIST_PRESENTATION_SLOT, "ListPresentation"),
+        (
+            schema::DIMENSION_EXTENDED_LIST_PRESENTATION_SLOT,
+            "ExtendedListPresentation",
+        ),
+        (schema::DIMENSION_EXPLANATION_SLOT, "Explanation"),
+    ] {
+        body[slot] = obj.loc(name);
+    }
+    for default in schema::DIMENSION_TABLE_UNMODELED_DEFAULTS {
+        let wrapped = parse_row(default.wrapped_value.as_bytes())?;
+        let [value] = wrapped
+            .as_list()
+            .ok_or_else(|| anyhow!("invalid EDS schema default"))?
+        else {
+            bail!("invalid EDS schema default arity")
+        };
+        body[default.body_slot] = value.clone();
+    }
+    let [member, parent] = hidden_dimension_ids(context, stored_ids)?;
+    let reference_type = body[schema::DIMENSION_REFERENCE_TYPE_SLOT]
+        .as_atom()
+        .ok_or_else(|| anyhow!("missing generated DimensionTable Ref TypeId"))?
+        .to_owned();
+    let member_pattern = container(
+        "Type",
+        vec![
+            scalar("Type", "xs:string"),
+            container(
+                "StringQualifiers",
+                vec![
+                    scalar("Length", schema::DIMENSION_MEMBER_BUILTIN_LENGTH),
+                    scalar("AllowedLength", "Variable"),
+                ],
+            ),
+        ],
+    );
+    let parent_pattern = container("Type", vec![scalar("TypeId", reference_type)]);
+    body[schema::DIMENSION_MEMBER_FIELD_SLOT] = hidden_dimension_field(
+        context,
+        &member,
+        schema::DIMENSION_MEMBER_BUILTIN_NAME,
+        member_pattern,
+    )?;
+    body[schema::DIMENSION_PARENT_FIELD_SLOT] = hidden_dimension_field(
+        context,
+        &parent,
+        schema::DIMENSION_PARENT_BUILTIN_NAME,
+        parent_pattern,
+    )?;
+    body[schema::DIMENSION_MEMBER_TYPED_REF_SLOT] = brace_list![
+        Brace::num(0),
+        Brace::num(1),
+        super::types::metadata_ref_uuid(&member)
     ];
+    body[schema::DIMENSION_PARENT_FIELD_REF_SLOT] = Brace::uuid(&parent);
+    finish_descriptor(
+        &obj,
+        schema::DIMENSION_TABLE_KIND,
+        body,
+        owner_collections(&obj, full, schema::DIMENSION_TABLE_KIND)?,
+        original,
+        false,
+        export,
+        verify,
+    )
+}
+
+/// Retained-stage verifier for a DimensionTable; the held descriptor supplies
+/// the two hidden field identities.
+pub(super) fn compile_dimension_table(
+    object: &ObjectXml<'_>,
+    original: &[u8],
+    context: &DescriptorContext,
+    export: &ExportContext,
+    stored_ids: [String; 2],
+) -> Result<Brace> {
+    compile_dimension_table_impl(object, original, context, export, stored_ids, true)
+}
+
+fn finish_descriptor(
+    obj: &Obj<'_>,
+    kind: &str,
+    body: Vec<Brace>,
+    collections: Vec<Brace>,
+    original: &[u8],
+    data_type_normalized: bool,
+    export: &ExportContext,
+    verify: bool,
+) -> Result<Brace> {
+    let mut row = vec![
+        Brace::num(1),
+        Brace::List(body),
+        Brace::atom(collections.len()),
+    ];
+    row.extend(collections);
+    let row = Brace::List(row);
+    if verify {
+        validate_identity_graph(obj, kind, &row)?;
+
+        let rendered = write_document(&decode_row(kind, &row, export)?, &export.version);
+        verify_roundtrip(original, rendered.as_bytes(), data_type_normalized)?;
+    }
+    Ok(row)
+}
+
+/// Cross-check the exact descriptor identity graph against the captured
+/// source index, before the decoder resolves any reference. A second logical
+/// source binding must not reuse a local object, field, type or value ID.
+fn validate_identity_graph(obj: &Obj<'_>, kind: &str, row: &Brace) -> Result<()> {
+    #[derive(Clone, Copy, PartialEq, Eq)]
+    enum Binding {
+        Object,
+        Child,
+        Type,
+        Value,
+    }
+    let context = obj.cx;
+    let full = logical_name(obj.xml, context)?;
+    let owner = full
+        .rsplit_once('.')
+        .and_then(|(stem, _)| stem.rsplit_once('.'))
+        .map(|(owner, _)| owner)
+        .ok_or_else(|| anyhow!("invalid EDS logical owner"))?;
+    let names = owned_names(kind, row, owner)?;
+    ensure!(
+        names.full_name == full && names.uuid == obj.xml.uuid,
+        "EDS descriptor identity disagrees with source graph"
+    );
+    let mut expected = BTreeMap::new();
+    let mut add = |id: &str, binding: Binding, name: &str| -> Result<()> {
+        ensure!(
+            expected
+                .insert(identity(id)?, (binding, name.to_owned()))
+                .is_none(),
+            "duplicate EDS object, field or generated identity"
+        );
+        Ok(())
+    };
+    add(&names.uuid, Binding::Object, &names.full_name)?;
+    for (name, id) in &names.children {
+        ensure!(
+            context.index.children.get(name) == Some(id),
+            "EDS inline child identity differs from captured graph: {name}"
+        );
+        add(id, Binding::Child, name)?;
+    }
+    for generated in &names.types {
+        let captured = context
+            .index
+            .generated_types
+            .get(&generated.name)
+            .ok_or_else(|| anyhow!("missing captured EDS generated type {}", generated.name))?;
+        ensure!(
+            captured.category == generated.category
+                && captured.type_id == generated.type_id
+                && captured.value_id == generated.value_id,
+            "EDS generated type differs from captured graph: {}",
+            generated.name
+        );
+        add(&generated.type_id, Binding::Type, &generated.name)?;
+        add(&generated.value_id, Binding::Value, &generated.name)?;
+    }
+    let same_binding = |id: &str, binding: Binding, name: &str| -> Result<()> {
+        if let Some((expected_kind, expected_name)) = expected.get(id) {
+            ensure!(
+                *expected_kind == binding && expected_name == name,
+                "EDS identity is also bound by another source object: {name}"
+            );
+        }
+        Ok(())
+    };
+    for (name, entry) in &context.index.objects {
+        same_binding(&entry.uuid, Binding::Object, name)?;
+    }
+    for (name, id) in &context.index.children {
+        same_binding(id, Binding::Child, name)?;
+    }
+    for (name, entry) in &context.index.generated_types {
+        same_binding(&entry.type_id, Binding::Type, name)?;
+        same_binding(&entry.value_id, Binding::Value, name)?;
+    }
+    Ok(())
+}
+
+/// Namespace-aware structural comparison against the row decoder. Ignore
+/// only document formatting, unused namespace declarations and ordering of
+/// named property/generated-type fields. Collection item order is retained.
+#[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct Signature {
+    name: (String, String),
+    attrs: BTreeMap<(String, String), String>,
+    text: String,
+    children: Vec<Signature>,
+}
+
+type Namespaces = BTreeMap<String, String>;
+fn expanded(name: &QName, namespaces: &Namespaces, attribute: bool) -> Result<(String, String)> {
+    let uri = match name.prefix() {
+        Some(prefix) => namespaces
+            .get(prefix)
+            .ok_or_else(|| anyhow!("undeclared XML prefix {prefix}"))?
+            .clone(),
+        None if !attribute => namespaces.get("").cloned().unwrap_or_default(),
+        None => String::new(),
+    };
+    Ok((uri, name.local().to_owned()))
+}
+
+fn qname_value(text: &str, namespaces: &Namespaces) -> String {
+    if let Some((prefix, local)) = text.split_once(':')
+        && let Some(uri) = namespaces.get(prefix)
+    {
+        format!("{{{uri}}}{local}")
+    } else {
+        text.to_owned()
+    }
+}
+
+fn signature(element: &XmlElement, inherited: &Namespaces) -> Result<Signature> {
+    let mut namespaces = inherited.clone();
+    for attribute in element.attributes() {
+        if let AttributeKind::Namespace(prefix) = attribute.kind() {
+            namespaces.insert(
+                prefix.clone().unwrap_or_default(),
+                attribute.value().to_owned(),
+            );
+        }
+    }
+    let name = expanded(element.name(), &namespaces, false)?;
+    let mut attrs = BTreeMap::new();
+    for attribute in element.attributes() {
+        if let AttributeKind::Ordinary(key) = attribute.kind() {
+            let key = expanded(key, &namespaces, true)?;
+            let value = if key.0 == schema::XML_SCHEMA_INSTANCE_NAMESPACE
+                && key.1 == schema::XML_TYPE_ATTRIBUTE
+            {
+                qname_value(attribute.value(), &namespaces)
+            } else {
+                attribute.value().to_owned()
+            };
+            ensure!(
+                attrs.insert(key, value).is_none(),
+                "duplicate EDS XML attribute"
+            );
+        }
+    }
+    let mut text = String::new();
+    let mut children = Vec::new();
+    for child in element.children() {
+        match child {
+            XmlNode::Element(child) => children.push(signature(child, &namespaces)?),
+            XmlNode::Text(value) => text.push_str(value.value()),
+            XmlNode::CData(value) => text.push_str(value.value()),
+            XmlNode::Comment(_) => {}
+            _ => bail!("unsupported EDS XML node"),
+        }
+    }
+    if !children.is_empty() && text.trim().is_empty() {
+        text.clear();
+    }
+    if matches!(
+        name.1.as_str(),
+        schema::XML_PROPERTIES | schema::XML_INTERNAL_INFO
+    ) {
+        children.sort();
+    }
+    let text = if name.0 == schema::XML_CORE_NAMESPACE && name.1 == schema::XML_TYPE_NAME {
+        qname_value(&text, &namespaces)
+    } else {
+        native_text(&text)
+    };
+    Ok(Signature {
+        name,
+        attrs,
+        text,
+        children,
+    })
+}
+
+fn verify_roundtrip(original: &[u8], rendered: &[u8], data_type_normalized: bool) -> Result<()> {
+    let source = XmlReader::from_slice(original)?;
+    let result = XmlReader::from_slice(rendered)?;
+    let mut source = signature(source.root(), &Namespaces::new())?;
+    let result = signature(result.root(), &Namespaces::new())?;
+    if data_type_normalized {
+        // Exactly one namespace-bound property may differ when the measured
+        // native multi/zero-key normalization is selected by the compiler.
+        let [table] = source.children.as_mut_slice() else {
+            bail!("invalid EDS Table source envelope")
+        };
+        ensure!(
+            table.name.0 == schema::XML_METADATA_NAMESPACE && table.name.1 == schema::TABLE_KIND,
+            "invalid EDS Table source namespace"
+        );
+        let properties = table
+            .children
+            .iter_mut()
+            .find(|node| {
+                node.name.0 == schema::XML_METADATA_NAMESPACE
+                    && node.name.1 == schema::XML_PROPERTIES
+            })
+            .ok_or_else(|| anyhow!("missing EDS Table properties"))?;
+        let mut matching = properties.children.iter_mut().filter(|node| {
+            node.name.0 == schema::XML_METADATA_NAMESPACE
+                && node.name.1 == schema::TABLE_DATA_TYPE_PROPERTY
+        });
+        let prop = matching
+            .next()
+            .ok_or_else(|| anyhow!("missing EDS TableDataType"))?;
+        ensure!(
+            matching.next().is_none()
+                && prop.attrs.is_empty()
+                && prop.children.is_empty()
+                && prop.text == schema::TABLE_DATA_TYPE_OBJECT,
+            "invalid native EDS TableDataType normalization"
+        );
+        prop.text = schema::TABLE_DATA_TYPE_RECORD.to_owned();
+    }
+    ensure!(
+        source == result,
+        "EDS child source contains a property, identity, or child not represented by the native descriptor"
+    );
+    Ok(())
+}
+
+/// Production XML -> stored-row compiler used by `cf bootstrap` and the
+/// descriptor writers. Generated identities come from the XML; the two hidden
+/// DimensionTable field identities are freshly generated, as the platform
+/// regenerates them on every save. The retained-stage entries above verify
+/// the same core against a held row and keep its identities.
+pub(crate) fn compile(object: &ObjectXml<'_>, context: &DescriptorContext) -> Result<Brace> {
+    let export = ExportContext {
+        names: NameIndex::from_config_index(&context.index),
+        version: context.version.clone(),
+        compat: compatibility(context),
+    };
     match object.kind {
-        schema::CUBE_KIND => {
-            out.push(member_collection(
-                object,
-                full,
-                "DimensionTable",
-                schema::CUBE_DIMENSION_TABLES_COLLECTION,
-                context,
-            )?);
-            out.push(record_collection(
-                schema::CUBE_INLINE_DIMENSIONS_COLLECTION,
-                children_named(object.element, "Dimension"),
-                context,
-                |_properties, body| brace_list![Brace::num(27), body],
-            )?);
-            out.push(record_collection(
-                schema::CUBE_INLINE_RESOURCES_COLLECTION,
-                children_named(object.element, "Resource"),
-                context,
-                |properties, body| {
-                    brace_list![
-                        Brace::num(0),
-                        body,
-                        string_prop(properties, "NameInDataSource")
-                    ]
-                },
-            )?);
-        }
-        schema::TABLE_KIND | schema::DIMENSION_TABLE_KIND => {
-            out.push(field_collection(object.element, context)?);
-        }
+        schema::TABLE_KIND => compile_table_impl(object, &[], context, &export, false),
+        schema::CUBE_KIND => compile_cube_impl(object, &[], context, &export, false),
+        schema::DIMENSION_TABLE_KIND => compile_dimension_table_impl(
+            object,
+            &[],
+            context,
+            &export,
+            [
+                uuid::Uuid::new_v4().to_string(),
+                uuid::Uuid::new_v4().to_string(),
+            ],
+            false,
+        ),
         other => bail!("unknown EDS child kind {other}"),
     }
-    Ok(out)
-}
-
-fn children_named<'a>(element: &'a Element, name: &str) -> Vec<&'a Element> {
-    element
-        .child("ChildObjects")
-        .map(|children| {
-            children
-                .children
-                .iter()
-                .filter(|child| child.name == name)
-                .collect()
-        })
-        .unwrap_or_default()
-}
-
-/// A collection of separate-row members: names in `<ChildObjects>`, uuids in
-/// the row.
-fn member_collection(
-    object: &ObjectXml<'_>,
-    full: &str,
-    kind: &str,
-    class: &str,
-    context: &DescriptorContext,
-) -> Result<Brace> {
-    let items = children_named(object.element, kind)
-        .into_iter()
-        .map(|member| reference_name(&format!("{full}.{kind}.{}", member.text.trim()), context))
-        .collect::<Result<Vec<_>>>()?;
-    Ok(uuid_collection(class, items))
-}
-
-/// `{<class>,<count>,<uuid>...}`.
-fn uuid_collection(class: &str, items: Vec<Brace>) -> Brace {
-    let mut list = Vec::with_capacity(items.len() + 2);
-    list.push(Brace::uuid(class));
-    list.push(Brace::num(items.len() as i64));
-    list.extend(items);
-    Brace::List(list)
-}
-
-fn commands(object: &ObjectXml<'_>, full: &str, context: &DescriptorContext) -> Result<Brace> {
-    let obj = Obj {
-        xml: object,
-        cx: context,
-        props: object.properties()?,
-        compat: compatibility(context),
-        full: full.to_owned(),
-    };
-    let records = obj
-        .commands(CommandWrapper::Owner)
-        .context("external data source child commands")?;
-    Ok(uuid_collection(
-        schema::commands_collection(object.kind),
-        records,
-    ))
-}
-
-/// A collection of inline attribute records: `{<class>,<count>,{{<code>,<body>},0}...}`.
-fn record_collection(
-    class: &str,
-    members: Vec<&Element>,
-    context: &DescriptorContext,
-    record: impl Fn(&Element, Brace) -> Brace,
-) -> Result<Brace> {
-    let mut items = Vec::with_capacity(members.len());
-    for member in members {
-        let uuid = member
-            .attr("uuid")
-            .ok_or_else(|| anyhow!("<{}> has no uuid", member.name))?;
-        let properties = member
-            .child("Properties")
-            .ok_or_else(|| anyhow!("<{}> has no <Properties>", member.name))?;
-        let body = attribute_body(uuid, properties, context)?;
-        items.push(brace_list![record(properties, body), Brace::num(0)]);
-    }
-    Ok(uuid_collection(class, items))
-}
-
-fn field_collection(element: &Element, context: &DescriptorContext) -> Result<Brace> {
-    let mut items = Vec::with_capacity(children_named(element, "Field").len());
-    for member in children_named(element, "Field") {
-        let uuid = member
-            .attr("uuid")
-            .ok_or_else(|| anyhow!("<Field> has no uuid"))?;
-        let properties = member
-            .child("Properties")
-            .ok_or_else(|| anyhow!("<Field> has no <Properties>"))?;
-        let body = attribute_body(uuid, properties, context)?;
-        let allow_null = match properties.child_text("AllowNull") {
-            None => Brace::flag(true),
-            Some(_) => bool_prop(properties, "AllowNull")?,
-        };
-        items.push(brace_list![
-            brace_list![
-                Brace::num(1),
-                body,
-                string_prop(properties, "NameInDataSource"),
-                bool_prop(properties, "ReadOnly")?,
-                allow_null
-            ],
-            Brace::num(0)
-        ]);
-    }
-    Ok(uuid_collection(schema::FIELDS_COLLECTION, items))
 }
 
 #[cfg(test)]
