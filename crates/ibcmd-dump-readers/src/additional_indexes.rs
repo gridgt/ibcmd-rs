@@ -138,7 +138,7 @@ fn resolve_field(
                     "additional-index catalog standard-field code {} is not known",
                     code.trim()
                 ),
-                AdditionalIndexStandardFieldFamily::RegisterOrTabularSection => anyhow!(
+                _ => anyhow!(
                     "additional-index standard-field code {} is not in the evidenced table",
                     code.trim()
                 ),

@@ -387,12 +387,9 @@ fn failed_row_name(
             .help_suffix(kind)?
             .trim_start_matches('.'),
         MetadataBodyFamily::CommandInterface => command_interface_body_suffix(kind)?,
-        MetadataBodyFamily::AdditionalIndexes => match kind {
-            "Document" => "3",
-            "AccumulationRegister" => "4",
-            "Catalog" => "1d",
-            _ => return None,
-        },
+        MetadataBodyFamily::AdditionalIndexes => {
+            ibcmd_schema::metadata_child_storage_facts::additional_indexes_body_suffix(kind)?
+        }
         MetadataBodyFamily::ObjectModules | MetadataBodyFamily::NestedCommandModules => {
             return None;
         }

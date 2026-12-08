@@ -744,15 +744,10 @@ pub enum SourceAssetRelationError {
 
 impl SourceAssetRegistry {
     /// Owner-relative rows containing `Ext/AdditionalIndexes.xml` values.
-    /// Catalogs use their root standard fields; document and register bodies
-    /// retain their existing suffixes. Unknown families have no admitted route.
+    /// The suffix table lives with the metadata facts, so the CF reader and the
+    /// XML writer share one list.
     pub fn additional_indexes_suffix(self, owner_family: &str) -> Option<&'static str> {
-        match owner_family {
-            "Document" => Some("3"),
-            "AccumulationRegister" => Some("4"),
-            "Catalog" => Some("1d"),
-            _ => None,
-        }
+        ibcmd_schema::metadata_child_storage_facts::additional_indexes_body_suffix(owner_family)
     }
 
     pub fn owner_bound_route(self, owner_family: &FamilyId) -> Option<&'static SourceAssetRoute> {
@@ -2140,6 +2135,28 @@ mod tests {
         );
         assert_eq!(
             SourceAssetRegistry.additional_indexes_suffix("InformationRegister"),
+            Some("3")
+        );
+        for (kind, suffix) in [
+            ("AccountingRegister", "8"),
+            ("CalculationRegister", "3"),
+            ("ChartOfAccounts", "16"),
+            ("ChartOfCalculationTypes", "4"),
+            ("ChartOfCharacteristicTypes", "17"),
+            ("DocumentJournal", "2"),
+            ("ExchangePlan", "4"),
+            ("Sequence", "1"),
+            ("BusinessProcess", "9"),
+            ("Task", "8"),
+        ] {
+            assert_eq!(
+                SourceAssetRegistry.additional_indexes_suffix(kind),
+                Some(suffix),
+                "{kind}"
+            );
+        }
+        assert_eq!(
+            SourceAssetRegistry.additional_indexes_suffix("Report"),
             None
         );
     }

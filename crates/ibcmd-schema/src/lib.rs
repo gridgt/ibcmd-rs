@@ -19400,11 +19400,26 @@ pub mod metadata_storage_facts {
 /// The SQL adapter owns byte parsing; these facts also serve metadata writers.
 pub mod metadata_child_storage_facts {
     /// Exact owner-family storage elements measured in native CF archives.
+    ///
+    /// One suffix per kind, measured on the platform-built `all21` pair: the
+    /// same list serves the CF reader and the XML writer, so a body that one
+    /// direction emits is the row the other direction looks for.
     pub fn additional_indexes_body_suffix(owner_kind: &str) -> Option<&'static str> {
         match owner_kind {
             "Catalog" => Some("1d"),
             "Document" => Some("3"),
             "AccumulationRegister" => Some("4"),
+            "InformationRegister" => Some("3"),
+            "AccountingRegister" => Some("8"),
+            "CalculationRegister" => Some("3"),
+            "ChartOfAccounts" => Some("16"),
+            "ChartOfCalculationTypes" => Some("4"),
+            "ChartOfCharacteristicTypes" => Some("17"),
+            "DocumentJournal" => Some("2"),
+            "ExchangePlan" => Some("4"),
+            "Sequence" => Some("1"),
+            "BusinessProcess" => Some("9"),
+            "Task" => Some("8"),
             _ => None,
         }
     }
@@ -19445,12 +19460,22 @@ pub mod metadata_child_storage_facts {
         ("Code", -2),
     ];
 
-    /// Index references to a catalog root use catalog standard-attribute markers.
-    /// Register and tabular-section references retain their evidenced shared codes.
+    /// Index references to a kind's own table use that kind's standard-attribute
+    /// markers; register and tabular-section references retain their evidenced
+    /// shared codes. The per-kind tables below are measured on the platform's
+    /// stored `Ext/AdditionalIndexes.xml` blobs (field names from the source XML
+    /// against the codes the CF keeps): a journal's `Date` is `-100`, a chart of
+    /// accounts' `Code` is `-7`, a document's `Date` is `-3`.
     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
     pub enum AdditionalIndexStandardFieldFamily {
         Catalog,
         RegisterOrTabularSection,
+        DocumentDate,
+        CodeMinusTwo,
+        ChartOfAccountsCode,
+        ChartOfCharacteristicTypesCode,
+        DocumentJournalDate,
+        SequencePeriod,
     }
 
     impl AdditionalIndexStandardFieldFamily {
@@ -19458,11 +19483,20 @@ pub mod metadata_child_storage_facts {
             Self::for_table(kind, true)
         }
 
-        /// Only the catalog's own table uses catalog standard-attribute codes.
-        /// Its tabular sections retain the shared index field code family.
+        /// Only the owner's own table uses its standard-attribute codes; its
+        /// tabular sections retain the shared index field code family.
         pub fn for_table(owner_kind: &str, is_owner_table: bool) -> Self {
-            match (owner_kind, is_owner_table) {
-                ("Catalog", true) => Self::Catalog,
+            if !is_owner_table {
+                return Self::RegisterOrTabularSection;
+            }
+            match owner_kind {
+                "Catalog" => Self::Catalog,
+                "Document" | "BusinessProcess" | "Task" => Self::DocumentDate,
+                "ExchangePlan" | "ChartOfCalculationTypes" => Self::CodeMinusTwo,
+                "ChartOfAccounts" => Self::ChartOfAccountsCode,
+                "ChartOfCharacteristicTypes" => Self::ChartOfCharacteristicTypesCode,
+                "DocumentJournal" => Self::DocumentJournalDate,
+                "Sequence" => Self::SequencePeriod,
                 _ => Self::RegisterOrTabularSection,
             }
         }
@@ -19476,6 +19510,12 @@ pub mod metadata_child_storage_facts {
                     ("LineNumber", -4),
                     ("Ref", -5),
                 ],
+                Self::DocumentDate => &[("Date", -3)],
+                Self::CodeMinusTwo => &[("Code", -2)],
+                Self::ChartOfAccountsCode => &[("Code", -7)],
+                Self::ChartOfCharacteristicTypesCode => &[("Code", -8)],
+                Self::DocumentJournalDate => &[("Date", -100)],
+                Self::SequencePeriod => &[("Period", -3)],
             }
         }
 
@@ -19608,6 +19648,39 @@ pub mod metadata_child_storage_facts {
             assert_eq!(section.field_code("LineNumber"), Some(-4));
             assert_eq!(section.field_code("Ref"), Some(-5));
             assert_eq!(catalog.field_code("Period"), None);
+            // A document's own table names `-3` a Date, a register's the
+            // Recorder: the code space is per kind, not global.
+            for kind in ["Document", "BusinessProcess", "Task"] {
+                assert_eq!(
+                    AdditionalIndexStandardFieldFamily::for_owner(kind).field_name("-3"),
+                    Some("Date"),
+                    "{kind}"
+                );
+            }
+            for kind in ["ExchangePlan", "ChartOfCalculationTypes"] {
+                assert_eq!(
+                    AdditionalIndexStandardFieldFamily::for_owner(kind).field_name("-2"),
+                    Some("Code"),
+                    "{kind}"
+                );
+            }
+            assert_eq!(
+                AdditionalIndexStandardFieldFamily::for_owner("ChartOfAccounts").field_name("-7"),
+                Some("Code")
+            );
+            assert_eq!(
+                AdditionalIndexStandardFieldFamily::for_owner("ChartOfCharacteristicTypes")
+                    .field_name("-8"),
+                Some("Code")
+            );
+            assert_eq!(
+                AdditionalIndexStandardFieldFamily::for_owner("DocumentJournal").field_name("-100"),
+                Some("Date")
+            );
+            assert_eq!(
+                AdditionalIndexStandardFieldFamily::for_owner("Sequence").field_name("-3"),
+                Some("Period")
+            );
             for family in [catalog, register, section] {
                 assert_eq!(family.field_name("-02"), None);
                 assert_eq!(family.field_name("999"), None);
