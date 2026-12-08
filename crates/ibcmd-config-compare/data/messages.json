@@ -1,0 +1,307 @@
+{
+ "schema_version": 1,
+ "messages": {
+  "configuration": {
+   "ru": "Конфигурация",
+   "en": "Configuration"
+  },
+  "object_changed": {
+   "ru": "Объект изменен",
+   "en": "Object changed"
+  },
+  "order_changed": {
+   "ru": "Порядок объекта изменен",
+   "en": "Object order changed"
+  },
+  "values_differ": {
+   "ru": "Различаются значения",
+   "en": "Values differ"
+  },
+  "set_values_differ": {
+   "ru": "Различается набор значений",
+   "en": "Values set differs"
+  },
+  "values_prefix": {
+   "ru": "Значения",
+   "en": "Values"
+  },
+  "changed": {
+   "ru": "Изменено",
+   "en": "Changed"
+  },
+  "value": {
+   "ru": "Значение",
+   "en": "Value"
+  },
+  "yes": {
+   "ru": "Истина",
+   "en": "True"
+  },
+  "no": {
+   "ru": "Ложь",
+   "en": "False"
+  },
+  "only_first_prefix": {
+   "ru": "Объект присутствует только ",
+   "en": "Object available only "
+  },
+  "only_second_prefix": {
+   "ru": "Объект присутствует только ",
+   "en": "Object available only "
+  },
+  "object_module": {
+   "ru": "Модуль объекта",
+   "en": "Object module"
+  },
+  "manager_module": {
+   "ru": "Модуль менеджера",
+   "en": "Manager module"
+  },
+  "record_set_module": {
+   "ru": "Модуль набора записей",
+   "en": "Record set module"
+  },
+  "value_manager_module": {
+   "ru": "Модуль менеджера значения",
+   "en": "Value manager module"
+  },
+  "command_module": {
+   "ru": "Модуль команды",
+   "en": "Command module"
+  },
+  "ordinary_application_module": {
+   "ru": "Модуль обычного приложения",
+   "en": "Ordinary application module"
+  },
+  "managed_application_module": {
+   "ru": "Модуль приложения",
+   "en": "Application module"
+  },
+  "external_connection_module": {
+   "ru": "Модуль внешнего соединения",
+   "en": "External connection module"
+  },
+  "session_module": {
+   "ru": "Модуль сеанса",
+   "en": "Session module"
+  },
+  "module": {
+   "ru": "Модуль",
+   "en": "Module"
+  },
+  "schedule": {
+   "ru": "Расписание",
+   "en": "Schedule"
+  },
+  "logo": {
+   "ru": "Логотип",
+   "en": "Logo"
+  },
+  "form": {
+   "ru": "Форма",
+   "en": "Form"
+  },
+  "additional_indexes": {
+   "ru": "Дополнительные индексы",
+   "en": "Additional indexes"
+  },
+  "picture": {
+   "ru": "Картинка",
+   "en": "Picture"
+  },
+  "help_topic": {
+   "ru": "Справочная информация",
+   "en": "Help topic"
+  },
+  "template": {
+   "ru": "Макет",
+   "en": "Template"
+  },
+  "style": {
+   "ru": "Стиль",
+   "en": "Style"
+  },
+  "rights": {
+   "ru": "Права",
+   "en": "Rights"
+  },
+  "interface": {
+   "ru": "Интерфейс",
+   "en": "Interface"
+  },
+  "client_application_interface": {
+   "ru": "Интерфейс клиентского приложения",
+   "en": "Client application interface"
+  },
+  "home_page_work_area": {
+   "ru": "Рабочая область начальной страницы",
+   "en": "Home page work area"
+  },
+  "home_page_template": {
+   "ru": "Шаблон начальной страницы",
+   "en": "Home page template"
+  },
+  "home_page_column": {
+   "ru": "Колонка",
+   "en": "Column"
+  },
+  "interface_top": {
+   "ru": "Верх",
+   "en": "Top"
+  },
+  "interface_left": {
+   "ru": "Лево",
+   "en": "Left"
+  },
+  "standard_panel": {
+   "ru": "Стандартная панель",
+   "en": "Standard panel"
+  },
+  "standalone_configuration_content": {
+   "ru": "Состав автономной конфигурации",
+   "en": "Standalone configuration content"
+  },
+  "table": {
+   "ru": "Таблица",
+   "en": "Table"
+  },
+  "row_formats": {
+   "ru": "Форматы строк",
+   "en": "Row formats"
+  },
+  "row_format_default": {
+   "ru": "Формат строк (Основной)",
+   "en": "Row format (Default)"
+  },
+  "column": {
+   "ru": "Колонка",
+   "en": "Column"
+  },
+  "width": {
+   "ru": "Ширина",
+   "en": "Width"
+  },
+  "graphical_schema_field": {
+   "ru": "Поле графической схемы",
+   "en": "Graphical schema field"
+  },
+  "properties": {
+   "ru": "Свойства",
+   "en": "Properties"
+  },
+  "use_grid": {
+   "ru": "Использовать сетку",
+   "en": "Use grid"
+  },
+  "business_process_flowchart_points": {
+   "ru": "Точки карты маршрута бизнес-процесса",
+   "en": "Business process flowchart points"
+  },
+  "package": {
+   "ru": "Пакет",
+   "en": "Package"
+  },
+  "ws_definition": {
+   "ru": "WS-ссылка",
+   "en": "WS reference"
+  },
+  "command_interface": {
+   "ru": "Командный интерфейс",
+   "en": "Command interface"
+  },
+  "commands_visibility": {
+   "ru": "Видимость команд",
+   "en": "Command visibility"
+  },
+  "aggregates": {
+   "ru": "Агрегаты",
+   "en": "Aggregates"
+  },
+  "aggregate_elements": {
+   "ru": "Агрегаты регистра накопления",
+   "en": "Accumulation register aggregates"
+  },
+  "elements_differ": {
+   "ru": "Элементы различаются",
+   "en": "Elements differ"
+  },
+  "by_default": {
+   "ru": "По умолчанию",
+   "en": "By default"
+  },
+  "command": {
+   "ru": "Команда",
+   "en": "Command"
+  },
+  "invalid_value": {
+   "ru": "Ошибочное значение",
+   "en": "Erroneous value"
+  },
+  "no_picture": {
+   "ru": "Нет картинки",
+   "en": "No picture"
+  },
+  "empty_value": {
+   "ru": "Пустое значение",
+   "en": "Empty value"
+  },
+  "not_used": {
+   "ru": "Не используется",
+   "en": "None"
+  },
+  "version_prefix": {
+   "ru": "Версия",
+   "en": "Version"
+  },
+  "template_types_differ": {
+   "ru": "Тип макетов различается",
+   "en": "Template types differ"
+  },
+  "platform_application": {
+   "ru": "Приложение для платформы",
+   "en": "PC application"
+  },
+  "mobile_platform_application": {
+   "ru": "Приложение для мобильной платформы",
+   "en": "Mobile platform application"
+  },
+  "choice_form": {
+   "ru": "Форма выбора",
+   "en": "Choice form"
+  },
+  "functionality": {
+   "ru": "Функциональность:",
+   "en": "Functionality:"
+  }
+ },
+ "sides": {
+  "first-second": {
+   "ru": {
+    "second_side_legend": "во второй конфигурации",
+    "first_side": "Первая конфигурация",
+    "first_side_legend": "в первой конфигурации",
+    "second_side": "Вторая конфигурация"
+   },
+   "en": {
+    "second_side_legend": "in the second configuration",
+    "first_side": "First configuration",
+    "first_side_legend": "in the first configuration",
+    "second_side": "Second configuration"
+   }
+  },
+  "main-file": {
+   "ru": {
+    "second_side_legend": "в файле",
+    "first_side": "Основная конфигурация",
+    "first_side_legend": "в основной конфигурации",
+    "second_side": "Файл"
+   },
+   "en": {
+    "second_side_legend": "in the file",
+    "first_side": "Main configuration",
+    "first_side_legend": "in the main configuration",
+    "second_side": "File"
+   }
+  }
+ }
+}

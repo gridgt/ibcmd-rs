@@ -1,43 +1,162 @@
 {
-  "defaults": ["Biometrics", "OSBackup"],
-  "entries": [
-    ["Biometrics", "Биометрия"],
-    ["Location", "Геопозиционирование"],
-    ["BackgroundLocation", "ГеопозиционированиеВФоновомРежиме"],
-    ["BluetoothPrinters", "BluetoothПринтеры"],
-    ["WiFiPrinters", "WiFiПринтеры"],
-    ["Contacts", "Контакты"],
-    ["Calendars", "Календари"],
-    ["PushNotifications", "PushУведомления"],
-    ["LocalNotifications", "ЛокальныеУведомления"],
-    ["InAppPurchases", "ВстроенныеПокупки"],
-    ["PersonalComputerFileExchange", "ОбменФайламиСПерсональнымКомпьютером"],
-    ["Ads", "Реклама"],
-    ["NumberDialing", "НаборНомера"],
-    ["CallProcessing", "ОбработкаЗвонков"],
-    ["CallLog", "ЖурналЗвонков"],
-    ["AutoSendSMS", "АвтоматическаяОтправкаSMS"],
-    ["ReceiveSMS", "ПолучениеSMS"],
-    ["SMSLog", "ЖурналSMS"],
-    ["Camera", "Камера"],
-    ["Microphone", "Микрофон"],
-    ["MusicLibrary", "БиблиотекаМузыки"],
-    ["PictureAndVideoLibraries", "БиблиотекиКартинокИВидео"],
-    ["AudioPlaybackAndVibration", "ВоспроизведениеАудиоИВибрация"],
-    ["BackgroundAudioPlaybackAndVibration", "ВоспроизведениеАудиоИВибрацияВФоновомРежиме"],
-    ["InstallPackages", "УстановкаПриложений"],
-    ["OSBackup", "РезервноеКопированиеСредствамиОС"],
-    ["ApplicationUsageStatistics", "СтатистикаИспользованияПриложения"],
-    ["BarcodeScanning", "СканированиеШтрихКодов"],
-    ["BackgroundAudioRecording", "ЗаписьАудиоВФоновомРежиме"],
-    ["AllFilesAccess", "ДоступКоВсемФайлам"],
-    ["Videoconferences", "Видеоконференции"],
-    ["NFC", "NFC"],
-    ["DocumentScanning", "СканированиеДокументов"],
-    ["SpeechToText", "РаспознаваниеРечи"],
-    ["Geofences", "Геозоны"],
-    ["IncomingShareRequests", "ВходящиеЗапросыПоделиться"],
-    ["AllIncomingShareRequestsTypesProcessing", "ОбработкаВсехТиповВходящихЗапросовПоделиться"],
-    ["TextToSpeech", "СинтезРечи"]
-  ]
+ "schema_version": 1,
+ "source": "platform mobile-application functionalities: the report prints the Russian name and the internal token",
+ "defaults": [
+  "Biometrics",
+  "OSBackup"
+ ],
+ "entries": {
+  "Biometrics": {
+   "ru": "Биометрия",
+   "en": "Biometrics"
+  },
+  "Location": {
+   "ru": "Геопозиционирование",
+   "en": "Location"
+  },
+  "BackgroundLocation": {
+   "ru": "ГеопозиционированиеВФоновомРежиме",
+   "en": "BackgroundLocation"
+  },
+  "BluetoothPrinters": {
+   "ru": "BluetoothПринтеры",
+   "en": "BluetoothPrinters"
+  },
+  "WiFiPrinters": {
+   "ru": "WiFiПринтеры",
+   "en": "WiFiPrinters"
+  },
+  "Contacts": {
+   "ru": "Контакты",
+   "en": "Contacts"
+  },
+  "Calendars": {
+   "ru": "Календари",
+   "en": "Calendars"
+  },
+  "PushNotifications": {
+   "ru": "PushУведомления",
+   "en": "PushNotifications"
+  },
+  "LocalNotifications": {
+   "ru": "ЛокальныеУведомления",
+   "en": "LocalNotifications"
+  },
+  "InAppPurchases": {
+   "ru": "ВстроенныеПокупки",
+   "en": "InAppPurchases"
+  },
+  "PersonalComputerFileExchange": {
+   "ru": "ОбменФайламиСПерсональнымКомпьютером",
+   "en": "PersonalComputerFileExchange"
+  },
+  "Ads": {
+   "ru": "Реклама",
+   "en": "Ads"
+  },
+  "NumberDialing": {
+   "ru": "НаборНомера",
+   "en": "NumberDialing"
+  },
+  "CallProcessing": {
+   "ru": "ОбработкаЗвонков",
+   "en": "CallProcessing"
+  },
+  "CallLog": {
+   "ru": "ЖурналЗвонков",
+   "en": "CallLog"
+  },
+  "AutoSendSMS": {
+   "ru": "АвтоматическаяОтправкаSMS",
+   "en": "AutoSendSMS"
+  },
+  "ReceiveSMS": {
+   "ru": "ПолучениеSMS",
+   "en": "ReceiveSMS"
+  },
+  "SMSLog": {
+   "ru": "ЖурналSMS",
+   "en": "SMSLog"
+  },
+  "Camera": {
+   "ru": "Камера",
+   "en": "Camera"
+  },
+  "Microphone": {
+   "ru": "Микрофон",
+   "en": "Microphone"
+  },
+  "MusicLibrary": {
+   "ru": "БиблиотекаМузыки",
+   "en": "MusicLibrary"
+  },
+  "PictureAndVideoLibraries": {
+   "ru": "БиблиотекиКартинокИВидео",
+   "en": "PictureAndVideoLibraries"
+  },
+  "AudioPlaybackAndVibration": {
+   "ru": "ВоспроизведениеАудиоИВибрация",
+   "en": "AudioPlaybackAndVibration"
+  },
+  "BackgroundAudioPlaybackAndVibration": {
+   "ru": "ВоспроизведениеАудиоИВибрацияВФоновомРежиме",
+   "en": "BackgroundAudioPlaybackAndVibration"
+  },
+  "InstallPackages": {
+   "ru": "УстановкаПриложений",
+   "en": "InstallPackages"
+  },
+  "OSBackup": {
+   "ru": "РезервноеКопированиеСредствамиОС",
+   "en": "OSBackup"
+  },
+  "ApplicationUsageStatistics": {
+   "ru": "СтатистикаИспользованияПриложения",
+   "en": "ApplicationUsageStatistics"
+  },
+  "BarcodeScanning": {
+   "ru": "СканированиеШтрихКодов",
+   "en": "BarcodeScanning"
+  },
+  "BackgroundAudioRecording": {
+   "ru": "ЗаписьАудиоВФоновомРежиме",
+   "en": "BackgroundAudioRecording"
+  },
+  "AllFilesAccess": {
+   "ru": "ДоступКоВсемФайлам",
+   "en": "AllFilesAccess"
+  },
+  "Videoconferences": {
+   "ru": "Видеоконференции",
+   "en": "Videoconferences"
+  },
+  "NFC": {
+   "ru": "NFC",
+   "en": "NFC"
+  },
+  "DocumentScanning": {
+   "ru": "СканированиеДокументов",
+   "en": "DocumentScanning"
+  },
+  "SpeechToText": {
+   "ru": "РаспознаваниеРечи",
+   "en": "SpeechToText"
+  },
+  "Geofences": {
+   "ru": "Геозоны",
+   "en": "Geofences"
+  },
+  "IncomingShareRequests": {
+   "ru": "ВходящиеЗапросыПоделиться",
+   "en": "IncomingShareRequests"
+  },
+  "AllIncomingShareRequestsTypesProcessing": {
+   "ru": "ОбработкаВсехТиповВходящихЗапросовПоделиться",
+   "en": "AllIncomingShareRequestsTypesProcessing"
+  },
+  "TextToSpeech": {
+   "ru": "СинтезРечи",
+   "en": "TextToSpeech"
+  }
+ }
 }

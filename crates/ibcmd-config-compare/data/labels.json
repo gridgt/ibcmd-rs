@@ -1,0 +1,5698 @@
+{
+ "schema_version": 1,
+ "kinds": {
+  "Configuration": {
+   "ru": "Конфигурация",
+   "en": "Configuration"
+  },
+  "Language": {
+   "ru": "Язык",
+   "en": "Language"
+  },
+  "Subsystem": {
+   "ru": "Подсистема",
+   "en": "Subsystem"
+  },
+  "StyleItem": {
+   "ru": "ЭлементСтиля",
+   "en": "StyleItem"
+  },
+  "Style": {
+   "ru": "Стиль",
+   "en": "Style"
+  },
+  "Interface": {
+   "ru": "Интерфейс",
+   "en": "Interface"
+  },
+  "CommonPicture": {
+   "ru": "ОбщаяКартинка",
+   "en": "CommonPicture"
+  },
+  "SessionParameter": {
+   "ru": "ПараметрСеанса",
+   "en": "SessionParameter"
+  },
+  "Role": {
+   "ru": "Роль",
+   "en": "Role"
+  },
+  "CommonTemplate": {
+   "ru": "ОбщийМакет",
+   "en": "CommonTemplate"
+  },
+  "FilterCriterion": {
+   "ru": "КритерийОтбора",
+   "en": "FilterCriterion"
+  },
+  "CommonModule": {
+   "ru": "ОбщийМодуль",
+   "en": "CommonModule"
+  },
+  "CommonAttribute": {
+   "ru": "ОбщийРеквизит",
+   "en": "CommonAttribute"
+  },
+  "ExchangePlan": {
+   "ru": "ПланОбмена",
+   "en": "ExchangePlan"
+  },
+  "XDTOPackage": {
+   "ru": "ПакетXDTO",
+   "en": "XDTOPackage"
+  },
+  "WebService": {
+   "ru": "WebСервис",
+   "en": "WebService"
+  },
+  "HTTPService": {
+   "ru": "HTTPСервис",
+   "en": "HTTPService"
+  },
+  "WSReference": {
+   "ru": "WSСсылка",
+   "en": "WSReference"
+  },
+  "WebSocketClient": {
+   "ru": "WebSocketКлиент",
+   "en": "WebSocketClient"
+  },
+  "EventSubscription": {
+   "ru": "ПодпискаНаСобытие",
+   "en": "EventSubscription"
+  },
+  "ScheduledJob": {
+   "ru": "РегламентноеЗадание",
+   "en": "ScheduledJob"
+  },
+  "SettingsStorage": {
+   "ru": "ХранилищеНастроек",
+   "en": "SettingsStorage"
+  },
+  "FunctionalOption": {
+   "ru": "ФункциональнаяОпция",
+   "en": "FunctionalOption"
+  },
+  "FunctionalOptionsParameter": {
+   "ru": "ПараметрФункциональныхОпций",
+   "en": "FunctionalOptionsParameter"
+  },
+  "DefinedType": {
+   "ru": "ОпределяемыйТип",
+   "en": "DefinedType"
+  },
+  "Bot": {
+   "ru": "Бот",
+   "en": "Bot"
+  },
+  "CommonCommand": {
+   "ru": "ОбщаяКоманда",
+   "en": "CommonCommand"
+  },
+  "CommandGroup": {
+   "ru": "ГруппаКоманд",
+   "en": "CommandGroup"
+  },
+  "Constant": {
+   "ru": "Константа",
+   "en": "Constant"
+  },
+  "CommonForm": {
+   "ru": "ОбщаяФорма",
+   "en": "CommonForm"
+  },
+  "Catalog": {
+   "ru": "Справочник",
+   "en": "Catalog"
+  },
+  "Document": {
+   "ru": "Документ",
+   "en": "Document"
+  },
+  "DocumentNumerator": {
+   "ru": "НумераторДокументов",
+   "en": "DocumentNumerator"
+  },
+  "Sequence": {
+   "ru": "Последовательность",
+   "en": "Sequence"
+  },
+  "DocumentJournal": {
+   "ru": "ЖурналДокументов",
+   "en": "DocumentJournal"
+  },
+  "Enum": {
+   "ru": "Перечисление",
+   "en": "Enum"
+  },
+  "Report": {
+   "ru": "Отчет",
+   "en": "Report"
+  },
+  "DataProcessor": {
+   "ru": "Обработка",
+   "en": "DataProcessor"
+  },
+  "InformationRegister": {
+   "ru": "РегистрСведений",
+   "en": "InformationRegister"
+  },
+  "AccumulationRegister": {
+   "ru": "РегистрНакопления",
+   "en": "AccumulationRegister"
+  },
+  "ChartOfCharacteristicTypes": {
+   "ru": "ПланВидовХарактеристик",
+   "en": "ChartOfCharacteristicTypes"
+  },
+  "ChartOfAccounts": {
+   "ru": "ПланСчетов",
+   "en": "ChartOfAccounts"
+  },
+  "AccountingRegister": {
+   "ru": "РегистрБухгалтерии",
+   "en": "AccountingRegister"
+  },
+  "ChartOfCalculationTypes": {
+   "ru": "ПланВидовРасчета",
+   "en": "ChartOfCalculationTypes"
+  },
+  "CalculationRegister": {
+   "ru": "РегистрРасчета",
+   "en": "CalculationRegister"
+  },
+  "BusinessProcess": {
+   "ru": "БизнесПроцесс",
+   "en": "BusinessProcess"
+  },
+  "Task": {
+   "ru": "Задача",
+   "en": "Task"
+  },
+  "ExternalDataSource": {
+   "ru": "ВнешнийИсточникДанных",
+   "en": "ExternalDataSource"
+  },
+  "ExternalDataSourceTable": {
+   "ru": "Таблица",
+   "en": "ExternalDataSourceTable"
+  },
+  "ExternalDataSourceCube": {
+   "ru": "Куб",
+   "en": "ExternalDataSourceCube"
+  },
+  "ExternalDataSourceCubeDimensionTable": {
+   "ru": "ТаблицаИзмерения",
+   "en": "ExternalDataSourceCubeDimensionTable"
+  },
+  "ExternalDataSourceFunction": {
+   "ru": "Функция",
+   "en": "ExternalDataSourceFunction"
+  },
+  "Table": {
+   "ru": "Таблица",
+   "en": "Table"
+  },
+  "Cube": {
+   "ru": "Куб",
+   "en": "Cube"
+  },
+  "DimensionTable": {
+   "ru": "ТаблицаИзмерения",
+   "en": "DimensionTable"
+  },
+  "Function": {
+   "ru": "Функция",
+   "en": "Function"
+  },
+  "Field": {
+   "ru": "Поле",
+   "en": "Field"
+  },
+  "EnumValue": {
+   "ru": "ЗначениеПеречисления",
+   "en": "EnumValue"
+  },
+  "AccountingFlag": {
+   "ru": "ПризнакУчета",
+   "en": "AccountingFlag"
+  },
+  "ExtDimensionAccountingFlag": {
+   "ru": "ПризнакУчетаСубконто",
+   "en": "ExtDimensionAccountingFlag"
+  },
+  "AddressingAttribute": {
+   "ru": "РеквизитАдресации",
+   "en": "AddressingAttribute"
+  },
+  "IntegrationService": {
+   "ru": "СервисИнтеграции",
+   "en": "IntegrationService"
+  },
+  "Attribute": {
+   "ru": "Реквизит",
+   "en": "Attribute"
+  },
+  "TabularSection": {
+   "ru": "ТабличнаяЧасть",
+   "en": "TabularSection"
+  },
+  "Operation": {
+   "ru": "Операция",
+   "en": "Operation"
+  },
+  "Parameter": {
+   "ru": "Параметр",
+   "en": "Parameter"
+  },
+  "URLTemplate": {
+   "ru": "ШаблонURL",
+   "en": "URLTemplate"
+  },
+  "Method": {
+   "ru": "Метод",
+   "en": "Method"
+  },
+  "IntegrationServiceChannel": {
+   "ru": "КаналСервисаИнтеграции",
+   "en": "IntegrationServiceChannel"
+  },
+  "Form": {
+   "ru": "Форма",
+   "en": "Form"
+  },
+  "Template": {
+   "ru": "Макет",
+   "en": "Template"
+  },
+  "Command": {
+   "ru": "Команда",
+   "en": "Command"
+  },
+  "Dimension": {
+   "ru": "Измерение",
+   "en": "Dimension"
+  },
+  "Resource": {
+   "ru": "Ресурс",
+   "en": "Resource"
+  },
+  "Recalculation": {
+   "ru": "Перерасчет",
+   "en": "Recalculation"
+  },
+  "Column": {
+   "ru": "Графа",
+   "en": "Column"
+  }
+ },
+ "owners": {
+  "AccountingRegister": {
+   "AccountingFlag": {
+    "ru": "Признак учета"
+   },
+   "Balance": {
+    "ru": "Балансовый",
+    "en": "Balance"
+   },
+   "ChartOfAccounts": {
+    "ru": "План счетов"
+   },
+   "Correspondence": {
+    "ru": "Корреспонденция",
+    "en": "Correspondence"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "EnableTotalsSplitting": {
+    "ru": "Разрешить разделение итогов",
+    "en": "Allow totals split"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtDimensionAccountingFlag": {
+    "ru": "Признак учета субконто"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "PeriodAdjustmentLength": {
+    "ru": "Длина уточнения периода",
+    "en": "Period adjustment length"
+   },
+   "RegisterType": {
+    "ru": "Вид регистра"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "AccumulationRegister": {
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "EnableTotalsSplitting": {
+    "ru": "Разрешить разделение итогов",
+    "en": "Allow totals split"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "RegisterType": {
+    "ru": "Вид регистра"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "Bot": {
+   "Picture": {
+    "ru": "Картинка",
+    "en": "Picture"
+   },
+   "Predefined": {
+    "ru": "Предопределенный",
+    "en": "Predefined"
+   }
+  },
+  "BusinessProcess": {
+   "Autonumbering": {
+    "ru": "Автонумерация",
+    "en": "Autonumbering"
+   },
+   "CheckUnique": {
+    "ru": "Контроль уникальности",
+    "en": "Check for uniqueness"
+   },
+   "ChoiceDataGetModeOnInputByString": {
+    "ru": "Режим получения данных выбора при вводе по строке",
+    "en": "Suggestion display mode"
+   },
+   "ChoiceHistoryOnInput": {
+    "ru": "История выбора при вводе",
+    "en": "Show choice history"
+   },
+   "CreateOnInput": {
+    "ru": "Создание при вводе",
+    "en": "Create items from drop-down list"
+   },
+   "CreateTaskInPrivilegedMode": {
+    "ru": "Прив. режим при создании задач",
+    "en": "Create tasks in privileged mode"
+   },
+   "DataHistory": {
+    "ru": "История данных",
+    "en": "Track versions"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "EditType": {
+    "ru": "Способ редактирования",
+    "en": "Editing method"
+   },
+   "ExecuteAfterWriteDataHistoryVersionProcessing": {
+    "ru": "Выполнять обработку после записи версии истории данных",
+    "en": "Post-process object versions after write"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "ExtendedObjectPresentation": {
+    "ru": "Расширенное представление объекта",
+    "en": "Extended object presentation"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "FullTextSearchOnInputByString": {
+    "ru": "Полнотекстовый поиск при вводе по строке",
+    "en": "Full-text search for autocomplete"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "NumberAllowedLength": {
+    "ru": "Допустимая длина номера",
+    "en": "Number string type"
+   },
+   "NumberLength": {
+    "ru": "Длина номера",
+    "en": "Number length"
+   },
+   "NumberPeriodicity": {
+    "ru": "Периодичность",
+    "en": "Periodicity"
+   },
+   "NumberType": {
+    "ru": "Тип номера",
+    "en": "Number type"
+   },
+   "ObjectPresentation": {
+    "ru": "Представление объекта",
+    "en": "Object presentation"
+   },
+   "SearchStringModeOnInputByString": {
+    "ru": "Способ поиска строки при вводе по строке",
+    "en": "Search mode"
+   },
+   "Task": {
+    "ru": "Задачи"
+   },
+   "UpdateDataHistoryImmediatelyAfterWrite": {
+    "ru": "Обновлять историю данных сразу после записи",
+    "en": "Update version history after write"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "CalculationRegister": {
+   "ActionPeriod": {
+    "ru": "ПериодДействия",
+    "en": "Action Period"
+   },
+   "BaseDimension": {
+    "ru": "Базовое",
+    "en": "Base"
+   },
+   "BasePeriod": {
+    "ru": "Базовый период",
+    "en": "Base period"
+   },
+   "BegOfActionPeriod": {
+    "ru": "ПериодДействияНачало",
+    "en": "Beg Of Action Period"
+   },
+   "BegOfBasePeriod": {
+    "ru": "БазовыйПериодНачало",
+    "en": "Beg Of Base Period"
+   },
+   "ChartOfCalculationTypes": {
+    "ru": "План видов расчета"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "EndOfActionPeriod": {
+    "ru": "ПериодДействияКонец",
+    "en": "End Of Action Period"
+   },
+   "EndOfBasePeriod": {
+    "ru": "БазовыйПериодКонец",
+    "en": "End Of Base Period"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "Periodicity": {
+    "ru": "Периодичность",
+    "en": "Period"
+   },
+   "ReversingEntry": {
+    "ru": "Сторно",
+    "en": "Reversing Entry"
+   },
+   "ScheduleDate": {
+    "ru": "Дата графика"
+   },
+   "ScheduleLink": {
+    "ru": "Связь с графиком"
+   },
+   "ScheduleValue": {
+    "ru": "Значение графика"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "Catalog": {
+   "Autonumbering": {
+    "ru": "Автонумерация",
+    "en": "Autonumbering"
+   },
+   "CheckUnique": {
+    "ru": "Контроль уникальности",
+    "en": "Check for uniqueness"
+   },
+   "ChoiceDataGetModeOnInputByString": {
+    "ru": "Режим получения данных выбора при вводе по строке",
+    "en": "Suggestion display mode"
+   },
+   "ChoiceHistoryOnInput": {
+    "ru": "История выбора при вводе",
+    "en": "Show choice history"
+   },
+   "ChoiceMode": {
+    "ru": "Способ выбора",
+    "en": "Choice method"
+   },
+   "CodeAllowedLength": {
+    "ru": "Допустимая длина кода",
+    "en": "Code string type"
+   },
+   "CodeLength": {
+    "ru": "Длина кода",
+    "en": "Code length"
+   },
+   "CodeSeries": {
+    "ru": "Серии кодов",
+    "en": "Code series"
+   },
+   "CodeType": {
+    "ru": "Тип кода",
+    "en": "Code type"
+   },
+   "CreateOnInput": {
+    "ru": "Создание при вводе",
+    "en": "Create items from drop-down list"
+   },
+   "DataHistory": {
+    "ru": "История данных",
+    "en": "Track versions"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "DefaultPresentation": {
+    "ru": "Основное представление",
+    "en": "Default presentation"
+   },
+   "DescriptionLength": {
+    "ru": "Длина наименования",
+    "en": "Description length"
+   },
+   "EditType": {
+    "ru": "Способ редактирования",
+    "en": "Editing method"
+   },
+   "ExecuteAfterWriteDataHistoryVersionProcessing": {
+    "ru": "Выполнять обработку после записи версии истории данных",
+    "en": "Post-process object versions after write"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "ExtendedObjectPresentation": {
+    "ru": "Расширенное представление объекта",
+    "en": "Extended object presentation"
+   },
+   "FoldersOnTop": {
+    "ru": "Размещать группы сверху",
+    "en": "Keep groups on top"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "FullTextSearchOnInputByString": {
+    "ru": "Полнотекстовый поиск при вводе по строке",
+    "en": "Full-text search for autocomplete"
+   },
+   "Hierarchical": {
+    "ru": "Иерархический",
+    "en": "Hierarchical order"
+   },
+   "HierarchyType": {
+    "ru": "Вид иерархии",
+    "en": "Hierarchy type"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "LevelCount": {
+    "ru": "Количество уровней",
+    "en": "Max levels"
+   },
+   "LimitLevelCount": {
+    "ru": "Ограничивать кол-во уровней",
+    "en": "Limit number of levels"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "ObjectPresentation": {
+    "ru": "Представление объекта",
+    "en": "Object presentation"
+   },
+   "Owners": {
+    "ru": "Владельцы"
+   },
+   "PredefinedDataUpdate": {
+    "ru": "Обновление предопределенных данных",
+    "en": "Update predefined data"
+   },
+   "QuickChoice": {
+    "ru": "Быстрый выбор",
+    "en": "Show in drop-down list"
+   },
+   "SearchStringModeOnInputByString": {
+    "ru": "Способ поиска строки при вводе по строке",
+    "en": "Search mode"
+   },
+   "SubordinationUse": {
+    "ru": "Использование подчинения",
+    "en": "Subordination"
+   },
+   "UpdateDataHistoryImmediatelyAfterWrite": {
+    "ru": "Обновлять историю данных сразу после записи",
+    "en": "Update version history after write"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "ChartOfAccounts": {
+   "AutoOrderByCode": {
+    "ru": "Автопорядок по коду",
+    "en": "Autoorder by code"
+   },
+   "CheckUnique": {
+    "ru": "Контроль уникальности",
+    "en": "Check for uniqueness"
+   },
+   "ChoiceDataGetModeOnInputByString": {
+    "ru": "Режим получения данных выбора при вводе по строке",
+    "en": "Suggestion display mode"
+   },
+   "ChoiceHistoryOnInput": {
+    "ru": "История выбора при вводе",
+    "en": "Show choice history"
+   },
+   "ChoiceMode": {
+    "ru": "Способ выбора",
+    "en": "Choice method"
+   },
+   "CodeLength": {
+    "ru": "Длина кода",
+    "en": "Code length"
+   },
+   "CodeMask": {
+    "ru": "Маска кода",
+    "en": "Code mask"
+   },
+   "CodeSeries": {
+    "ru": "Серии кодов",
+    "en": "Code series"
+   },
+   "CreateOnInput": {
+    "ru": "Создание при вводе",
+    "en": "Create items from drop-down list"
+   },
+   "DataHistory": {
+    "ru": "История данных",
+    "en": "Track versions"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "DefaultPresentation": {
+    "ru": "Основное представление",
+    "en": "Default presentation"
+   },
+   "DescriptionLength": {
+    "ru": "Длина наименования",
+    "en": "Description length"
+   },
+   "EditType": {
+    "ru": "Способ редактирования",
+    "en": "Editing method"
+   },
+   "ExecuteAfterWriteDataHistoryVersionProcessing": {
+    "ru": "Выполнять обработку после записи версии истории данных",
+    "en": "Post-process object versions after write"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtDimensionTypes": {
+    "ru": "ВидыСубконто",
+    "en": "Ext Dimension Types"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "ExtendedObjectPresentation": {
+    "ru": "Расширенное представление объекта",
+    "en": "Extended object presentation"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "FullTextSearchOnInputByString": {
+    "ru": "Полнотекстовый поиск при вводе по строке",
+    "en": "Full-text search for autocomplete"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "MaxExtDimensionCount": {
+    "ru": "Макс. количество субконто",
+    "en": "Max. No. of extra dimensions"
+   },
+   "ObjectPresentation": {
+    "ru": "Представление объекта",
+    "en": "Object presentation"
+   },
+   "OrderLength": {
+    "ru": "Длина порядка",
+    "en": "Order Length"
+   },
+   "PredefinedDataUpdate": {
+    "ru": "Обновление предопределенных данных",
+    "en": "Update predefined data"
+   },
+   "QuickChoice": {
+    "ru": "Быстрый выбор",
+    "en": "Show in drop-down list"
+   },
+   "SearchStringModeOnInputByString": {
+    "ru": "Способ поиска строки при вводе по строке",
+    "en": "Search mode"
+   },
+   "StandardTabularSections": {
+    "ru": "Стандартные табличные части",
+    "en": "Standard tabular sections"
+   },
+   "Type": {
+    "ru": "Вид",
+    "en": "Type"
+   },
+   "UpdateDataHistoryImmediatelyAfterWrite": {
+    "ru": "Обновлять историю данных сразу после записи",
+    "en": "Update version history after write"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "ChartOfCalculationTypes": {
+   "ActionPeriodIsBasic": {
+    "ru": "ПериодДействияБазовый",
+    "en": "Action Period Is Basic"
+   },
+   "ActionPeriodUse": {
+    "ru": "Использует период действия",
+    "en": "Use action period"
+   },
+   "BaseCalculationTypes": {
+    "ru": "БазовыеВидыРасчета",
+    "en": "Base Calculation Types"
+   },
+   "ChoiceDataGetModeOnInputByString": {
+    "ru": "Режим получения данных выбора при вводе по строке",
+    "en": "Suggestion display mode"
+   },
+   "ChoiceHistoryOnInput": {
+    "ru": "История выбора при вводе",
+    "en": "Show choice history"
+   },
+   "ChoiceMode": {
+    "ru": "Способ выбора",
+    "en": "Choice method"
+   },
+   "CodeAllowedLength": {
+    "ru": "Допустимая длина кода",
+    "en": "Code string type"
+   },
+   "CodeLength": {
+    "ru": "Длина кода",
+    "en": "Code length"
+   },
+   "CodeType": {
+    "ru": "Тип кода",
+    "en": "Code type"
+   },
+   "CreateOnInput": {
+    "ru": "Создание при вводе",
+    "en": "Create items from drop-down list"
+   },
+   "DataHistory": {
+    "ru": "История данных",
+    "en": "Track versions"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "DefaultPresentation": {
+    "ru": "Основное представление",
+    "en": "Default presentation"
+   },
+   "DependenceOnCalculationTypes": {
+    "ru": "Зависимость от базы",
+    "en": "Dependence on base"
+   },
+   "DescriptionLength": {
+    "ru": "Длина наименования",
+    "en": "Description length"
+   },
+   "DisplacingCalculationTypes": {
+    "ru": "ВытесняющиеВидыРасчета",
+    "en": "Displacing Calculation Types"
+   },
+   "EditType": {
+    "ru": "Способ редактирования",
+    "en": "Editing method"
+   },
+   "ExecuteAfterWriteDataHistoryVersionProcessing": {
+    "ru": "Выполнять обработку после записи версии истории данных",
+    "en": "Post-process object versions after write"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "ExtendedObjectPresentation": {
+    "ru": "Расширенное представление объекта",
+    "en": "Extended object presentation"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "FullTextSearchOnInputByString": {
+    "ru": "Полнотекстовый поиск при вводе по строке",
+    "en": "Full-text search for autocomplete"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "LeadingCalculationTypes": {
+    "ru": "ВедущиеВидыРасчета",
+    "en": "Leading Calculation Types"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "ObjectPresentation": {
+    "ru": "Представление объекта",
+    "en": "Object presentation"
+   },
+   "Predefined": {
+    "ru": "Предопределенный",
+    "en": "Predefined"
+   },
+   "PredefinedDataUpdate": {
+    "ru": "Обновление предопределенных данных",
+    "en": "Update predefined data"
+   },
+   "QuickChoice": {
+    "ru": "Быстрый выбор",
+    "en": "Show in drop-down list"
+   },
+   "SearchStringModeOnInputByString": {
+    "ru": "Способ поиска строки при вводе по строке",
+    "en": "Search mode"
+   },
+   "StandardTabularSections": {
+    "ru": "Стандартные табличные части",
+    "en": "Standard tabular sections"
+   },
+   "UpdateDataHistoryImmediatelyAfterWrite": {
+    "ru": "Обновлять историю данных сразу после записи",
+    "en": "Update version history after write"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "ChartOfCharacteristicTypes": {
+   "Autonumbering": {
+    "ru": "Автонумерация",
+    "en": "Autonumbering"
+   },
+   "CharacteristicExtValues": {
+    "ru": "Дополнительные значения характеристик"
+   },
+   "CheckUnique": {
+    "ru": "Контроль уникальности",
+    "en": "Check for uniqueness"
+   },
+   "ChoiceDataGetModeOnInputByString": {
+    "ru": "Режим получения данных выбора при вводе по строке",
+    "en": "Suggestion display mode"
+   },
+   "ChoiceHistoryOnInput": {
+    "ru": "История выбора при вводе",
+    "en": "Show choice history"
+   },
+   "ChoiceMode": {
+    "ru": "Способ выбора",
+    "en": "Choice method"
+   },
+   "CodeAllowedLength": {
+    "ru": "Допустимая длина кода",
+    "en": "Code string type"
+   },
+   "CodeLength": {
+    "ru": "Длина кода",
+    "en": "Code length"
+   },
+   "CodeSeries": {
+    "ru": "Серии кодов",
+    "en": "Code series"
+   },
+   "CreateOnInput": {
+    "ru": "Создание при вводе",
+    "en": "Create items from drop-down list"
+   },
+   "DataHistory": {
+    "ru": "История данных",
+    "en": "Track versions"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "DefaultPresentation": {
+    "ru": "Основное представление",
+    "en": "Default presentation"
+   },
+   "DescriptionLength": {
+    "ru": "Длина наименования",
+    "en": "Description length"
+   },
+   "EditType": {
+    "ru": "Способ редактирования",
+    "en": "Editing method"
+   },
+   "ExecuteAfterWriteDataHistoryVersionProcessing": {
+    "ru": "Выполнять обработку после записи версии истории данных",
+    "en": "Post-process object versions after write"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "ExtendedObjectPresentation": {
+    "ru": "Расширенное представление объекта",
+    "en": "Extended object presentation"
+   },
+   "FoldersOnTop": {
+    "ru": "Размещать группы сверху",
+    "en": "Keep groups on top"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "FullTextSearchOnInputByString": {
+    "ru": "Полнотекстовый поиск при вводе по строке",
+    "en": "Full-text search for autocomplete"
+   },
+   "Hierarchical": {
+    "ru": "Иерархический",
+    "en": "Hierarchical order"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "ObjectPresentation": {
+    "ru": "Представление объекта",
+    "en": "Object presentation"
+   },
+   "PredefinedDataUpdate": {
+    "ru": "Обновление предопределенных данных",
+    "en": "Update predefined data"
+   },
+   "QuickChoice": {
+    "ru": "Быстрый выбор",
+    "en": "Show in drop-down list"
+   },
+   "SearchStringModeOnInputByString": {
+    "ru": "Способ поиска строки при вводе по строке",
+    "en": "Search mode"
+   },
+   "UpdateDataHistoryImmediatelyAfterWrite": {
+    "ru": "Обновлять историю данных сразу после записи",
+    "en": "Update version history after write"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   },
+   "ValueType": {
+    "ru": "ТипЗначения",
+    "en": "Value Type"
+   }
+  },
+  "Column": {
+   "References": {
+    "ru": "Ссылки"
+   }
+  },
+  "Command": {
+   "CommandParameterType": {
+    "ru": "Тип параметра команды",
+    "en": "Command parameter type"
+   },
+   "Group": {
+    "ru": "Группа",
+    "en": "Group"
+   },
+   "ModifiesData": {
+    "ru": "Изменяет данные",
+    "en": "Modifies data"
+   },
+   "OnMainServerUnavalableBehavior": {
+    "ru": "Поведение при недоступности основного сервера",
+    "en": "Main server unavailability behavior"
+   },
+   "ParameterUseMode": {
+    "ru": "Режим использования параметра",
+    "en": "Parameter usage mode"
+   },
+   "Picture": {
+    "ru": "Картинка",
+    "en": "Picture"
+   },
+   "Representation": {
+    "ru": "Отображение",
+    "en": "View"
+   },
+   "Shortcut": {
+    "ru": "Сочетание клавиш",
+    "en": "Keyboard shortcut"
+   },
+   "ToolTip": {
+    "ru": "Подсказка",
+    "en": "Tooltip"
+   }
+  },
+  "CommandGroup": {
+   "Category": {
+    "ru": "Категория",
+    "en": "Category"
+   },
+   "Picture": {
+    "ru": "Картинка",
+    "en": "Picture"
+   },
+   "Representation": {
+    "ru": "Отображение",
+    "en": "View"
+   },
+   "ToolTip": {
+    "ru": "Подсказка",
+    "en": "Tooltip"
+   }
+  },
+  "CommonAttribute": {
+   "AuthenticationSeparation": {
+    "ru": "Разделение аутентификации",
+    "en": "Authentication separation"
+   },
+   "AutoUse": {
+    "ru": "Автоиспользование",
+    "en": "Auto-use"
+   },
+   "ChoiceFoldersAndItems": {
+    "ru": "Выбор групп и элементов",
+    "en": "Group/item selection"
+   },
+   "ChoiceHistoryOnInput": {
+    "ru": "История выбора при вводе",
+    "en": "Show choice history"
+   },
+   "ChoiceParameters": {
+    "ru": "Параметры выбора",
+    "en": "Filter by value"
+   },
+   "ConditionalSeparation": {
+    "ru": "Условное разделение"
+   },
+   "ConfigurationExtensionsSeparation": {
+    "ru": "Разделение расширений конфигурации",
+    "en": "Configuration extension separation"
+   },
+   "Content": {
+    "ru": "Состав",
+    "en": "Content"
+   },
+   "CreateOnInput": {
+    "ru": "Создание при вводе",
+    "en": "Create items from drop-down list"
+   },
+   "DataHistory": {
+    "ru": "История данных",
+    "en": "Track versions"
+   },
+   "DataSeparation": {
+    "ru": "Разделение данных"
+   },
+   "DataSeparationUse": {
+    "ru": "Использование разделения данных"
+   },
+   "DataSeparationValue": {
+    "ru": "Значение разделения данных"
+   },
+   "EditFormat": {
+    "ru": "Формат редактирования",
+    "en": "Editing format"
+   },
+   "ExtendedEdit": {
+    "ru": "Расширенное редактирование",
+    "en": "Advanced edit"
+   },
+   "FillChecking": {
+    "ru": "Проверка заполнения",
+    "en": "Required field"
+   },
+   "FillFromFillingValue": {
+    "ru": "Заполнять из данных заполнения",
+    "en": "Autofill"
+   },
+   "FillValue": {
+    "ru": "Значение заполнения",
+    "en": "Default value"
+   },
+   "Format": {
+    "ru": "Формат",
+    "en": "Format"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "Indexing": {
+    "ru": "Индексировать",
+    "en": "Index"
+   },
+   "MarkNegatives": {
+    "ru": "Выделять отрицательные",
+    "en": "Highlight negative values"
+   },
+   "Mask": {
+    "ru": "Маска",
+    "en": "Mask"
+   },
+   "MaxValue": {
+    "ru": "Максимальное значение",
+    "en": "Maximum value"
+   },
+   "MinValue": {
+    "ru": "Минимальное значение",
+    "en": "Minimum value"
+   },
+   "MultiLine": {
+    "ru": "Многострочный режим",
+    "en": "Multiline mode"
+   },
+   "PasswordMode": {
+    "ru": "Режим пароля",
+    "en": "Conceal value"
+   },
+   "QuickChoice": {
+    "ru": "Быстрый выбор",
+    "en": "Show in drop-down list"
+   },
+   "SeparatedDataUse": {
+    "ru": "Использование разделяемых данных",
+    "en": "Usage of split data"
+   },
+   "ToolTip": {
+    "ru": "Подсказка",
+    "en": "Tooltip"
+   },
+   "Type": {
+    "ru": "Тип",
+    "en": "Type"
+   },
+   "UsersSeparation": {
+    "ru": "Разделение пользователей",
+    "en": "User separation"
+   }
+  },
+  "CommonCommand": {
+   "CommandParameterType": {
+    "ru": "Тип параметра команды",
+    "en": "Command parameter type"
+   },
+   "Group": {
+    "ru": "Группа",
+    "en": "Group"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "ModifiesData": {
+    "ru": "Изменяет данные",
+    "en": "Modifies data"
+   },
+   "OnMainServerUnavalableBehavior": {
+    "ru": "Поведение при недоступности основного сервера",
+    "en": "Main server unavailability behavior"
+   },
+   "ParameterUseMode": {
+    "ru": "Режим использования параметра",
+    "en": "Parameter usage mode"
+   },
+   "Picture": {
+    "ru": "Картинка",
+    "en": "Picture"
+   },
+   "Representation": {
+    "ru": "Отображение",
+    "en": "View"
+   },
+   "Shortcut": {
+    "ru": "Сочетание клавиш",
+    "en": "Keyboard shortcut"
+   },
+   "ToolTip": {
+    "ru": "Подсказка",
+    "en": "Tooltip"
+   },
+   "Type": {
+    "ru": "Тип параметра команды",
+    "en": "Command parameter type"
+   }
+  },
+  "CommonForm": {
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedPresentation": {
+    "ru": "Расширенное представление",
+    "en": "Extended presentation"
+   },
+   "FormType": {
+    "ru": "Форма",
+    "en": "Form"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "UsePurposes": {
+    "ru": "Назначения использования",
+    "en": "Use purposes"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   },
+   "Value": {
+    "ru": "Назначения использования",
+    "en": "Use purposes"
+   }
+  },
+  "CommonModule": {
+   "ClientManagedApplication": {
+    "ru": "Клиент",
+    "en": "Client"
+   },
+   "ClientOrdinaryApplication": {
+    "ru": "Клиент (обычное приложение)",
+    "en": "Client (ordinary application)"
+   },
+   "ExternalConnection": {
+    "ru": "Внешнее соединение",
+    "en": "External connection"
+   },
+   "Global": {
+    "ru": "Глобальный",
+    "en": "Global"
+   },
+   "Privileged": {
+    "ru": "Привилегированный",
+    "en": "Privileged"
+   },
+   "ReturnValuesReuse": {
+    "ru": "Повторное использование возвращаемых значений",
+    "en": "Memoization"
+   },
+   "Server": {
+    "ru": "Сервер",
+    "en": "Server"
+   },
+   "ServerCall": {
+    "ru": "Вызов сервера",
+    "en": "Server call"
+   }
+  },
+  "CommonPicture": {
+   "AvailabilityForAppearance": {
+    "ru": "Доступность для оформления",
+    "en": "Available for appearance"
+   },
+   "AvailabilityForChoice": {
+    "ru": "Доступность для выбора",
+    "en": "Available for selection"
+   }
+  },
+  "Configuration": {
+   "AdditionalFullTextSearchDictionaries": {
+    "ru": "Дополнительные словари полнотекстового поиска",
+    "en": "Additional full-text search dictionaries"
+   },
+   "AllowedIncomingShareRequestTypes": {
+    "ru": "AllowedIncomingShareRequestTypes",
+    "en": "Allowed types of incoming \"Share\" requests",
+    "en_only": true
+   },
+   "BinaryDataBlockStorageUseMode": {
+    "ru": "Режим использования хранилища блокировки двоичных данных",
+    "en": "Block binary data storage mode"
+   },
+   "BinaryDataStorageMode": {
+    "ru": "Режим хранилища двоичных данных",
+    "en": "Binary data storage mode"
+   },
+   "BriefInformation": {
+    "ru": "Краткая информация",
+    "en": "Brief Information"
+   },
+   "Caption": {
+    "ru": "Заголовок",
+    "en": "Title"
+   },
+   "ClientApplicationInterface": {
+    "ru": "Интерфейс клиентского приложения",
+    "en": "Client application interface"
+   },
+   "CommonSettingsStorage": {
+    "ru": "Хранилище общих настроек",
+    "en": "Common settings storage"
+   },
+   "CompatibilityMode": {
+    "ru": "Режим совместимости",
+    "en": "Compatibility mode"
+   },
+   "ConfigurationExtensionCompatibilityMode": {
+    "ru": "Режим совместимости расширения конфигурации",
+    "en": "Configuration extension compatibility mode"
+   },
+   "ConfigurationExtensionPurpose": {
+    "ru": "Назначение расширения конфигурации",
+    "en": "Configuration extension purpose"
+   },
+   "ConfigurationInformationAddress": {
+    "ru": "Адрес информации о конфигурации",
+    "en": "Configuration information address"
+   },
+   "Content": {
+    "ru": "Состав",
+    "en": "Content"
+   },
+   "Copyright": {
+    "ru": "Авторские права",
+    "en": "Copyright"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "DatabaseTablespacesUseMode": {
+    "ru": "Режим использования табличных пространств",
+    "en": "Tablespaces usage mode"
+   },
+   "DefaultCollaborationSystemUsersChoiceForm": {
+    "ru": "Основная форма выбора пользователей системы взаимодействия",
+    "en": "Main form of selection of collaboration system users"
+   },
+   "DefaultConstantForm": {
+    "ru": "Основная форма константы",
+    "en": "Default Constant Form"
+   },
+   "DefaultConstantsForm": {
+    "ru": "Основная форма констант",
+    "en": "Default constants form"
+   },
+   "DefaultDataHistoryChangeHistoryForm": {
+    "ru": "Основная форма истории изменений истории данных",
+    "en": "Data history change history default form"
+   },
+   "DefaultDataHistoryVersionDataForm": {
+    "ru": "Основная форма данных версии истории данных",
+    "en": "Data history version default form"
+   },
+   "DefaultDataHistoryVersionDifferencesForm": {
+    "ru": "Основная форма различий версий истории данных",
+    "en": "Data history version difference default form"
+   },
+   "DefaultDynamicListSettingsForm": {
+    "ru": "Основная форма настроек динамического списка",
+    "en": "Default dynamic list settings form"
+   },
+   "DefaultInterface": {
+    "ru": "Интерфейс по умолчанию",
+    "en": "Default interface"
+   },
+   "DefaultLanguage": {
+    "ru": "Основной язык",
+    "en": "Default language"
+   },
+   "DefaultReportAppearanceTemplate": {
+    "ru": "Основной макет оформления отчета",
+    "en": "Main report appearance template"
+   },
+   "DefaultReportForm": {
+    "ru": "Основная форма отчета",
+    "en": "Default report form"
+   },
+   "DefaultReportSettingsForm": {
+    "ru": "Основная форма настроек отчета",
+    "en": "Default report settings form"
+   },
+   "DefaultReportVariantForm": {
+    "ru": "Основная форма варианта отчета",
+    "en": "Default report option form"
+   },
+   "DefaultRoles": {
+    "ru": "Основные роли",
+    "en": "Default roles"
+   },
+   "DefaultRunMode": {
+    "ru": "Основной режим запуска",
+    "en": "Default run mode"
+   },
+   "DefaultSearchForm": {
+    "ru": "Основная форма поиска",
+    "en": "Default search form"
+   },
+   "DefaultStyle": {
+    "ru": "Основной стиль",
+    "en": "Default style"
+   },
+   "DetailedInformation": {
+    "ru": "Подробная информация",
+    "en": "Detailed Information"
+   },
+   "DynamicListsUserSettingsStorage": {
+    "ru": "Хранилище пользовательских настроек динамических списков",
+    "en": "User-defined dynamic list settings storage"
+   },
+   "FormDataSettingsStorage": {
+    "ru": "Хранилище настроек данных форм",
+    "en": "Form data settings storage"
+   },
+   "HomePageWorkArea": {
+    "ru": "Рабочая область начальной страницы",
+    "en": "Home page work area"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "InterfaceCompatibilityMode": {
+    "ru": "Режим совместимости интерфейса",
+    "en": "Interface compatibility mode"
+   },
+   "KeepMappingToExtendedConfigurationObjectsByIDs": {
+    "ru": "Поддерживать соответствие объектам расширяемой конфигурации по внутренним идентификаторам",
+    "en": "Support mapping to extended configuration objects by internal IDs"
+   },
+   "MainClientApplicationWindowMode": {
+    "ru": "Режим основного окна клиентского приложения",
+    "en": "Main client application window mode"
+   },
+   "MobileApplicationURLs": {
+    "ru": "Навигационные ссылки мобильного приложения",
+    "en": "Mobile application URLs"
+   },
+   "ModalityUseMode": {
+    "ru": "Режим использования модальности",
+    "en": "Modality usage mode"
+   },
+   "NamePrefix": {
+    "ru": "Префикс имен",
+    "en": "Name prefix"
+   },
+   "ObjectAutonumerationMode": {
+    "ru": "Режим автонумерации объектов",
+    "en": "Objects autonumbering mode"
+   },
+   "ReportsUserSettingsStorage": {
+    "ru": "Хранилище пользовательских настроек отчетов",
+    "en": "Report settings storage"
+   },
+   "ReportsVariantsStorage": {
+    "ru": "Хранилище вариантов отчетов",
+    "en": "Report options settings storage"
+   },
+   "RequiredMobileApplicationPermissions": {
+    "ru": "Требуемые разрешения мобильного приложения",
+    "en": "Required mobile application permissions"
+   },
+   "ScriptVariant": {
+    "ru": "Вариант встроенного языка",
+    "en": "Script variant"
+   },
+   "ShortCaption": {
+    "ru": "Краткий заголовок",
+    "en": "Short title"
+   },
+   "StandaloneConfigurationContent": {
+    "ru": "Состав автономной конфигурации",
+    "en": "Standalone configuration content"
+   },
+   "StandaloneConfigurationRestrictionRoles": {
+    "ru": "Роли ограничения автономной конфигурации",
+    "en": "Restrictive roles for offline mobile application"
+   },
+   "SynchronousExtensionAndAddInCallUseMode": {
+    "ru": "Режим использования синхронных вызовов расширений и внешних компонент",
+    "en": "Synchronous Extension And Add In Call Use Mode"
+   },
+   "SynchronousPlatformExtensionAndAddInCallUseMode": {
+    "ru": "Режим использования синхронных вызовов расширений платформы и внешних компонент",
+    "en": "Synchronous call usage mode for platform extensions and add-ins"
+   },
+   "URLExternalDataStorage": {
+    "ru": "Хранилище внешних данных навигационных ссылок",
+    "en": "Storage of external URL data"
+   },
+   "UpdateCatalogAddress": {
+    "ru": "Адрес каталога обновлений",
+    "en": "Update directory address"
+   },
+   "UseManagedFormInOrdinaryApplication": {
+    "ru": "Использовать управляемые формы в обычном приложении",
+    "en": "Use managed forms in ordinary application"
+   },
+   "UseOrdinaryFormInManagedApplication": {
+    "ru": "Использовать обычные формы в управляемом приложении",
+    "en": "Use ordinary forms in managed application"
+   },
+   "UsePurposes": {
+    "ru": "Назначения использования",
+    "en": "Use purposes"
+   },
+   "UsedMobileApplicationFunctionalities": {
+    "ru": "Используемая функциональность мобильного приложения",
+    "en": "Used mobile application functionality"
+   },
+   "Vendor": {
+    "ru": "Поставщик",
+    "en": "Vendor"
+   },
+   "VendorInformationAddress": {
+    "ru": "Адрес информации о поставщике",
+    "en": "Vendor information address"
+   },
+   "Version": {
+    "ru": "Версия",
+    "en": "Version"
+   }
+  },
+  "Constant": {
+   "ChoiceFoldersAndItems": {
+    "ru": "Выбор групп и элементов",
+    "en": "Group/item selection"
+   },
+   "ChoiceHistoryOnInput": {
+    "ru": "История выбора при вводе",
+    "en": "Show choice history"
+   },
+   "ChoiceParameters": {
+    "ru": "Параметры выбора",
+    "en": "Filter by value"
+   },
+   "DataHistory": {
+    "ru": "История данных",
+    "en": "Track versions"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "EditFormat": {
+    "ru": "Формат редактирования",
+    "en": "Editing format"
+   },
+   "ExecuteAfterWriteDataHistoryVersionProcessing": {
+    "ru": "Выполнять обработку после записи версии истории данных",
+    "en": "Post-process object versions after write"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedEdit": {
+    "ru": "Расширенное редактирование",
+    "en": "Advanced edit"
+   },
+   "ExtendedPresentation": {
+    "ru": "Расширенное представление",
+    "en": "Extended presentation"
+   },
+   "FillChecking": {
+    "ru": "Проверка заполнения",
+    "en": "Required field"
+   },
+   "Format": {
+    "ru": "Формат",
+    "en": "Format"
+   },
+   "MarkNegatives": {
+    "ru": "Выделять отрицательные",
+    "en": "Highlight negative values"
+   },
+   "Mask": {
+    "ru": "Маска",
+    "en": "Mask"
+   },
+   "MaxValue": {
+    "ru": "Максимальное значение",
+    "en": "Maximum value"
+   },
+   "MinValue": {
+    "ru": "Минимальное значение",
+    "en": "Minimum value"
+   },
+   "MultiLine": {
+    "ru": "Многострочный режим",
+    "en": "Multiline mode"
+   },
+   "PasswordMode": {
+    "ru": "Режим пароля",
+    "en": "Conceal value"
+   },
+   "QuickChoice": {
+    "ru": "Быстрый выбор",
+    "en": "Show in drop-down list"
+   },
+   "ToolTip": {
+    "ru": "Подсказка",
+    "en": "Tooltip"
+   },
+   "Type": {
+    "ru": "Тип",
+    "en": "Type"
+   },
+   "UpdateDataHistoryImmediatelyAfterWrite": {
+    "ru": "Обновлять историю данных сразу после записи",
+    "en": "Update version history after write"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "Cube": {
+   "DefaultChoiceForm": {
+    "ru": "Основная форма выбора"
+   },
+   "DefaultListForm": {
+    "ru": "Основная форма списка"
+   },
+   "DefaultObjectForm": {
+    "ru": "Основная форма объекта"
+   },
+   "DefaultRecordAddForm": {
+    "ru": "Дополнительная форма записи"
+   },
+   "DefaultRecordForm": {
+    "ru": "Основная форма записи"
+   },
+   "Explanation": {
+    "ru": "Пояснение"
+   },
+   "ExpressionInDataSource": {
+    "ru": "Выражение в источнике данных"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка"
+   },
+   "ExtendedObjectPresentation": {
+    "ru": "Расширенное представление объекта"
+   },
+   "ExtendedRecordPresentation": {
+    "ru": "Расширенное представление записи"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка"
+   },
+   "NameInDataSource": {
+    "ru": "Имя в источнике данных"
+   },
+   "ObjectPresentation": {
+    "ru": "Представление объекта"
+   },
+   "RecordPresentation": {
+    "ru": "Представление записи"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды"
+   }
+  },
+  "DataProcessor": {
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedPresentation": {
+    "ru": "Расширенное представление",
+    "en": "Extended presentation"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "DefinedType": {
+   "Type": {
+    "ru": "Тип",
+    "en": "Type"
+   }
+  },
+  "Dimension": {
+   "Balance": {
+    "ru": "Балансовый",
+    "en": "Balance"
+   },
+   "BaseDimension": {
+    "ru": "Базовое",
+    "en": "Base"
+   },
+   "DocumentMap": {
+    "ru": "Соответствие реквизитам документов"
+   },
+   "RegisterRecordsMap": {
+    "ru": "Соответствие реквизитам движений"
+   },
+   "UseInTotals": {
+    "ru": "Использование в итогах"
+   }
+  },
+  "DimensionTable": {
+   "BasedOn": {
+    "ru": "Вводится на основании"
+   },
+   "DataLockFields": {
+    "ru": "Поля блокировки данных"
+   },
+   "DataVersionField": {
+    "ru": "Поле версии данных"
+   },
+   "DefaultChoiceForm": {
+    "ru": "Основная форма выбора"
+   },
+   "DefaultListForm": {
+    "ru": "Основная форма списка"
+   },
+   "DefaultObjectForm": {
+    "ru": "Основная форма объекта"
+   },
+   "EditType": {
+    "ru": "Способ редактирования"
+   },
+   "Explanation": {
+    "ru": "Пояснение"
+   },
+   "ExpressionInDataSource": {
+    "ru": "Выражение в источнике данных"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка"
+   },
+   "ExtendedObjectPresentation": {
+    "ru": "Расширенное представление объекта"
+   },
+   "Hierarchical": {
+    "ru": "Иерархическая"
+   },
+   "HierarchyNameInDataSource": {
+    "ru": "Имя иерархии в источнике данных"
+   },
+   "InputByString": {
+    "ru": "Ввод по строке"
+   },
+   "KeyFields": {
+    "ru": "Поля ключа"
+   },
+   "LevelNumber": {
+    "ru": "Номер уровня"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка"
+   },
+   "NameInDataSource": {
+    "ru": "Имя в источнике данных"
+   },
+   "ObjectPresentation": {
+    "ru": "Представление объекта"
+   },
+   "PresentationField": {
+    "ru": "Поле представления"
+   },
+   "UnfilledParentValue": {
+    "ru": "Значение незаполненного родителя",
+    "en": "Value of unfilled parent"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды"
+   }
+  },
+  "Document": {
+   "Autonumbering": {
+    "ru": "Автонумерация",
+    "en": "Autonumbering"
+   },
+   "CheckUnique": {
+    "ru": "Контроль уникальности",
+    "en": "Check for uniqueness"
+   },
+   "ChoiceDataGetModeOnInputByString": {
+    "ru": "Режим получения данных выбора при вводе по строке",
+    "en": "Suggestion display mode"
+   },
+   "ChoiceHistoryOnInput": {
+    "ru": "История выбора при вводе",
+    "en": "Show choice history"
+   },
+   "CreateOnInput": {
+    "ru": "Создание при вводе",
+    "en": "Create items from drop-down list"
+   },
+   "DataHistory": {
+    "ru": "История данных",
+    "en": "Track versions"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "ExecuteAfterWriteDataHistoryVersionProcessing": {
+    "ru": "Выполнять обработку после записи версии истории данных",
+    "en": "Post-process object versions after write"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "ExtendedObjectPresentation": {
+    "ru": "Расширенное представление объекта",
+    "en": "Extended object presentation"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "FullTextSearchOnInputByString": {
+    "ru": "Полнотекстовый поиск при вводе по строке",
+    "en": "Full-text search for autocomplete"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "NumberAllowedLength": {
+    "ru": "Допустимая длина номера",
+    "en": "Number string type"
+   },
+   "NumberLength": {
+    "ru": "Длина номера",
+    "en": "Number length"
+   },
+   "NumberPeriodicity": {
+    "ru": "Периодичность",
+    "en": "Periodicity"
+   },
+   "NumberType": {
+    "ru": "Тип номера",
+    "en": "Number type"
+   },
+   "Numerator": {
+    "ru": "Нумератор"
+   },
+   "ObjectPresentation": {
+    "ru": "Представление объекта",
+    "en": "Object presentation"
+   },
+   "PostInPrivilegedMode": {
+    "ru": "Прив. режим при проведении",
+    "en": "Post in privileged mode"
+   },
+   "Posting": {
+    "ru": "Проведение",
+    "en": "Posting"
+   },
+   "RealTimePosting": {
+    "ru": "Оперативное проведение",
+    "en": "Real-time posting"
+   },
+   "RegisterRecords": {
+    "ru": "Движения",
+    "en": "Register records"
+   },
+   "RegisterRecordsDeletion": {
+    "ru": "Удаление движений",
+    "en": "Delete register records"
+   },
+   "RegisterRecordsWritingOnPost": {
+    "ru": "Запись движений при проведении",
+    "en": "Write register records on post"
+   },
+   "SearchStringModeOnInputByString": {
+    "ru": "Способ поиска строки при вводе по строке",
+    "en": "Search mode"
+   },
+   "SequenceFilling": {
+    "ru": "Заполнение последовательностей",
+    "en": "Sequence filling"
+   },
+   "UnpostInPrivilegedMode": {
+    "ru": "Прив. режим при отмене проведения",
+    "en": "Unpost in privileged mode"
+   },
+   "UpdateDataHistoryImmediatelyAfterWrite": {
+    "ru": "Обновлять историю данных сразу после записи",
+    "en": "Update version history after write"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "DocumentJournal": {
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "RegisteredDocuments": {
+    "ru": "Регистрируемые документы"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "DocumentNumerator": {
+   "CheckUnique": {
+    "ru": "Контроль уникальности",
+    "en": "Check for uniqueness"
+   },
+   "NumberAllowedLength": {
+    "ru": "Допустимая длина номера",
+    "en": "Number string type"
+   },
+   "NumberLength": {
+    "ru": "Длина номера",
+    "en": "Number length"
+   },
+   "NumberPeriodicity": {
+    "ru": "Периодичность",
+    "en": "Periodicity"
+   },
+   "NumberType": {
+    "ru": "Тип номера",
+    "en": "Number type"
+   }
+  },
+  "Enum": {
+   "ChoiceHistoryOnInput": {
+    "ru": "История выбора при вводе",
+    "en": "Show choice history"
+   },
+   "ChoiceMode": {
+    "ru": "Способ выбора",
+    "en": "Choice method"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "QuickChoice": {
+    "ru": "Быстрый выбор",
+    "en": "Show in drop-down list"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "EventSubscription": {
+   "Event": {
+    "ru": "Событие",
+    "en": "Event"
+   },
+   "Handler": {
+    "ru": "Обработчик",
+    "en": "Handler"
+   },
+   "Source": {
+    "ru": "Источник",
+    "en": "Source"
+   }
+  },
+  "ExchangePlan": {
+   "ChoiceDataGetModeOnInputByString": {
+    "ru": "Режим получения данных выбора при вводе по строке",
+    "en": "Suggestion display mode"
+   },
+   "ChoiceHistoryOnInput": {
+    "ru": "История выбора при вводе",
+    "en": "Show choice history"
+   },
+   "ChoiceMode": {
+    "ru": "Способ выбора",
+    "en": "Choice method"
+   },
+   "CodeAllowedLength": {
+    "ru": "Допустимая длина кода",
+    "en": "Code string type"
+   },
+   "CodeLength": {
+    "ru": "Длина кода",
+    "en": "Code length"
+   },
+   "CreateOnInput": {
+    "ru": "Создание при вводе",
+    "en": "Create items from drop-down list"
+   },
+   "DataHistory": {
+    "ru": "История данных",
+    "en": "Track versions"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "DefaultPresentation": {
+    "ru": "Основное представление плана обмена",
+    "en": "Default presentation of exchange plan"
+   },
+   "DescriptionLength": {
+    "ru": "Длина наименования",
+    "en": "Description length"
+   },
+   "DistributedInfoBase": {
+    "ru": "Распределенная ИБ",
+    "en": "Distributed Infobase"
+   },
+   "EditType": {
+    "ru": "Способ редактирования",
+    "en": "Editing method"
+   },
+   "ExchangeDate": {
+    "ru": "ДатаОбмена",
+    "en": "Exchange Date"
+   },
+   "ExecuteAfterWriteDataHistoryVersionProcessing": {
+    "ru": "Выполнять обработку после записи версии истории данных",
+    "en": "Post-process object versions after write"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "ExtendedObjectPresentation": {
+    "ru": "Расширенное представление объекта",
+    "en": "Extended object presentation"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "FullTextSearchOnInputByString": {
+    "ru": "Полнотекстовый поиск при вводе по строке",
+    "en": "Full-text search for autocomplete"
+   },
+   "IncludeConfigurationExtensions": {
+    "ru": "Включать расширения конфигурации"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "ObjectPresentation": {
+    "ru": "Представление объекта",
+    "en": "Object presentation"
+   },
+   "QuickChoice": {
+    "ru": "Быстрый выбор",
+    "en": "Show in drop-down list"
+   },
+   "ReceivedNo": {
+    "ru": "НомерПринятого",
+    "en": "Received No"
+   },
+   "SearchStringModeOnInputByString": {
+    "ru": "Способ поиска строки при вводе по строке",
+    "en": "Search mode"
+   },
+   "UpdateDataHistoryImmediatelyAfterWrite": {
+    "ru": "Обновлять историю данных сразу после записи",
+    "en": "Update version history after write"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "ExternalDataSource": {
+   "AuxiliaryRecordForm": {
+    "ru": "Дополнительная форма записи"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "DefaultRecordForm": {
+    "ru": "Основная форма записи"
+   }
+  },
+  "Field": {
+   "AllowNull": {
+    "ru": "Разрешить Null"
+   },
+   "NameInDataSource": {
+    "ru": "Имя в источнике данных"
+   },
+   "ReadOnly": {
+    "ru": "Только чтение"
+   }
+  },
+  "FilterCriterion": {
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "Type": {
+    "ru": "Тип",
+    "en": "Type"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "Form": {
+   "ExtendedPresentation": {
+    "ru": "Расширенное представление",
+    "en": "Extended presentation"
+   }
+  },
+  "Function": {
+   "ExpressionInDataSource": {
+    "ru": "Выражение в источнике данных"
+   },
+   "NameInDataSource": {
+    "ru": "Имя в источнике данных"
+   },
+   "ReturnValue": {
+    "ru": "Возвращает значение"
+   }
+  },
+  "FunctionalOption": {
+   "Content": {
+    "ru": "Состав",
+    "en": "Content"
+   },
+   "Location": {
+    "ru": "Хранение"
+   },
+   "PrivilegedGetMode": {
+    "ru": "Привилегированный режим при получении",
+    "en": "Privileged mode for obtaining"
+   }
+  },
+  "FunctionalOptionsParameter": {
+   "Use": {
+    "ru": "Использование"
+   }
+  },
+  "HTTPService": {
+   "HTTPMethod": {
+    "ru": "HTTP-метод",
+    "en": "HTTP method"
+   },
+   "Handler": {
+    "ru": "Обработчик",
+    "en": "Handler"
+   },
+   "ReuseSessions": {
+    "ru": "Повторное использование сеансов",
+    "en": "Session reuse"
+   },
+   "RootURL": {
+    "ru": "Корневой URL",
+    "en": "Root URL"
+   },
+   "SessionMaxAge": {
+    "ru": "Время жизни сеанса",
+    "en": "Session lifetime"
+   },
+   "Template": {
+    "ru": "Шаблон",
+    "en": "Template"
+   }
+  },
+  "InformationRegister": {
+   "AuxiliaryRecordForm": {
+    "ru": "Доп. форма редакт. записи"
+   },
+   "DataHistory": {
+    "ru": "История данных",
+    "en": "Track versions"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "DefaultRecordForm": {
+    "ru": "Форма редакт. записи"
+   },
+   "EditType": {
+    "ru": "Способ редактирования",
+    "en": "Editing method"
+   },
+   "EnableTotalsSliceFirst": {
+    "ru": "Разрешить итоги: срез первых",
+    "en": "Enable totals by first slice"
+   },
+   "EnableTotalsSliceLast": {
+    "ru": "Разрешить итоги: срез последних",
+    "en": "Enable totals by last slice"
+   },
+   "ExecuteAfterWriteDataHistoryVersionProcessing": {
+    "ru": "Выполнять обработку после записи версии истории данных",
+    "en": "Post-process object versions after write"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "ExtendedRecordPresentation": {
+    "ru": "Расширенное представление записи",
+    "en": "Extended record presentation"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "InformationRegisterPeriodicity": {
+    "ru": "Периодичность",
+    "en": "Periodicity"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "MainFilterOnPeriod": {
+    "ru": "Основной отбор по периоду"
+   },
+   "RecordPresentation": {
+    "ru": "Представление записи",
+    "en": "Record presentation"
+   },
+   "UpdateDataHistoryImmediatelyAfterWrite": {
+    "ru": "Обновлять историю данных сразу после записи",
+    "en": "Update version history after write"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   },
+   "WriteMode": {
+    "ru": "Режим записи"
+   }
+  },
+  "IntegrationService": {
+   "ExternalIntegrationServiceAddress": {
+    "ru": "Адрес внешнего сервиса интеграции",
+    "en": "External integration service address"
+   },
+   "ExternalIntegrationServiceChannelName": {
+    "ru": "Имя канала внешнего сервиса интеграции",
+    "en": "Name of the channel of external integration service"
+   },
+   "MessageDirection": {
+    "ru": "Направление сообщения",
+    "en": "Message direction"
+   },
+   "ReceiveMessageProcessing": {
+    "ru": "Обработчик получения сообщения",
+    "en": "Message receive handler"
+   },
+   "Transactioned": {
+    "ru": "В транзакции",
+    "en": "In transaction"
+   }
+  },
+  "IntegrationServiceChannel": {
+   "ExternalIntegrationServiceChannelName": {
+    "ru": "Имя канала внешнего сервиса интеграции",
+    "en": "Name of the channel of external integration service"
+   },
+   "MessageDirection": {
+    "ru": "Направление сообщения",
+    "en": "Message direction"
+   },
+   "ReceiveMessageProcessing": {
+    "ru": "Обработчик получения сообщения",
+    "en": "Message receive handler"
+   },
+   "Transactioned": {
+    "ru": "В транзакции",
+    "en": "In transaction"
+   }
+  },
+  "Interface": {
+   "Switchable": {
+    "ru": "Переключаемый",
+    "en": "Switchable"
+   }
+  },
+  "Language": {
+   "LanguageCode": {
+    "ru": "Код языка",
+    "en": "Language code"
+   }
+  },
+  "Method": {
+   "HTTPMethod": {
+    "ru": "HTTP-метод",
+    "en": "HTTP method"
+   },
+   "Handler": {
+    "ru": "Обработчик",
+    "en": "Handler"
+   }
+  },
+  "Operation": {
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "Nillable": {
+    "ru": "Возможно пустое значение",
+    "en": "Value can be blank"
+   },
+   "ProcedureName": {
+    "ru": "Имя процедуры",
+    "en": "Procedure name"
+   },
+   "Transactioned": {
+    "ru": "В транзакции",
+    "en": "In transaction"
+   },
+   "TransferDirection": {
+    "ru": "Направление передачи",
+    "en": "Transfer direction"
+   },
+   "XDTOValueType": {
+    "ru": "Тип значения",
+    "en": "Value type"
+   }
+  },
+  "Parameter": {
+   "Nillable": {
+    "ru": "Возможно пустое значение",
+    "en": "Value can be blank"
+   },
+   "TransferDirection": {
+    "ru": "Направление передачи",
+    "en": "Transfer direction"
+   },
+   "XDTOValueType": {
+    "ru": "Тип значения",
+    "en": "Value type"
+   }
+  },
+  "Report": {
+   "AuxiliarySettingsForm": {
+    "ru": "Дополнительная форма настроек"
+   },
+   "DefaultSettingsForm": {
+    "ru": "Основная форма настроек"
+   },
+   "DefaultVariantForm": {
+    "ru": "Основная форма варианта"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedPresentation": {
+    "ru": "Расширенное представление",
+    "en": "Extended presentation"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "MainDataCompositionSchema": {
+    "ru": "Основная схема компоновки данных"
+   },
+   "SettingsStorage": {
+    "ru": "Хранилище настроек"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   },
+   "VariantsStorage": {
+    "ru": "Хранилище вариантов"
+   }
+  },
+  "Resource": {
+   "Balance": {
+    "ru": "Балансовый",
+    "en": "Balance"
+   },
+   "BinaryDataStorageLocationUse": {
+    "ru": "Использование хранения в хранилище двоичных данных"
+   },
+   "BinaryDataStorageLocationUseField": {
+    "ru": "Поле использования хранения в хранилище двоичных данных"
+   }
+  },
+  "ScheduledJob": {
+   "Description": {
+    "ru": "Наименование",
+    "en": "Name"
+   },
+   "Key": {
+    "ru": "Ключ",
+    "en": "Key"
+   },
+   "MethodName": {
+    "ru": "Имя метода",
+    "en": "Method name"
+   },
+   "Predefined": {
+    "ru": "Предопределенное",
+    "en": "Predefined"
+   },
+   "RestartCountOnFailure": {
+    "ru": "Количество повторов при аварийном завершении",
+    "en": "Restart count on failure"
+   },
+   "RestartIntervalOnFailure": {
+    "ru": "Интервал повтора при аварийном завершении",
+    "en": "Repeat interval on failure"
+   },
+   "Use": {
+    "ru": "Использование",
+    "en": "Use"
+   }
+  },
+  "Sequence": {
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "Documents": {
+    "ru": "Документы, входящие в последовательность"
+   },
+   "MoveBoundaryOnPosting": {
+    "ru": "Перемещение границы при проведении",
+    "en": "Border movement while posting"
+   },
+   "RegisterRecords": {
+    "ru": "Движения, влияющие на последовательность"
+   }
+  },
+  "SessionParameter": {
+   "Type": {
+    "ru": "Тип",
+    "en": "Type"
+   }
+  },
+  "StandardTabularSection": {
+   "Predefined": {
+    "ru": "Предопределенное",
+    "en": "Predefined"
+   }
+  },
+  "StyleItem": {
+   "Type": {
+    "ru": "Вид",
+    "en": "Type"
+   }
+  },
+  "Subsystem": {
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "IncludeInCommandInterface": {
+    "ru": "Включать в командный интерфейс",
+    "en": "Include in command interface"
+   },
+   "Picture": {
+    "ru": "Картинка",
+    "en": "Picture"
+   },
+   "UseOneCommand": {
+    "ru": "Подсистема с одной командой",
+    "en": "Subsystem with one command"
+   }
+  },
+  "Table": {
+   "AuxiliaryChoiceForm": {
+    "ru": "Дополнительная форма выбора"
+   },
+   "AuxiliaryFolderChoiceForm": {
+    "ru": "Дополнительная форма выб. группы"
+   },
+   "AuxiliaryFolderForm": {
+    "ru": "Дополнительная форма группы"
+   },
+   "AuxiliaryForm": {
+    "ru": "Дополнительная форма"
+   },
+   "AuxiliaryListForm": {
+    "ru": "Дополнительная форма списка"
+   },
+   "AuxiliaryLoadForm": {
+    "ru": "Дополнительная форма загрузки"
+   },
+   "AuxiliaryObjectForm": {
+    "ru": "Дополнительная форма объекта"
+   },
+   "AuxiliaryRecordForm": {
+    "ru": "Дополнительная форма записи"
+   },
+   "AuxiliarySaveForm": {
+    "ru": "Дополнительная форма сохранения"
+   },
+   "BasedOn": {
+    "ru": "Вводится на основании"
+   },
+   "ChoiceDataGetModeOnInputByString": {
+    "ru": "Режим получения данных выбора при вводе по строке"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных"
+   },
+   "DataLockFields": {
+    "ru": "Поля блокировки данных"
+   },
+   "DataVersionField": {
+    "ru": "Поле версии данных"
+   },
+   "DefaultChoiceForm": {
+    "ru": "Основная форма выбора"
+   },
+   "DefaultFolderChoiceForm": {
+    "ru": "Основная форма выб. группы"
+   },
+   "DefaultFolderForm": {
+    "ru": "Основная форма группы"
+   },
+   "DefaultForm": {
+    "ru": "Основная форма"
+   },
+   "DefaultListForm": {
+    "ru": "Основная форма списка"
+   },
+   "DefaultLoadForm": {
+    "ru": "Основная форма загрузки"
+   },
+   "DefaultObjectForm": {
+    "ru": "Основная форма объекта"
+   },
+   "DefaultRecordAddForm": {
+    "ru": "Дополнительная форма записи"
+   },
+   "DefaultRecordForm": {
+    "ru": "Основная форма записи"
+   },
+   "DefaultSaveForm": {
+    "ru": "Основная форма сохранения"
+   },
+   "EditType": {
+    "ru": "Способ редактирования"
+   },
+   "Explanation": {
+    "ru": "Пояснение"
+   },
+   "ExpressionInDataSource": {
+    "ru": "Выражение в источнике данных"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка"
+   },
+   "ExtendedObjectPresentation": {
+    "ru": "Расширенное представление объекта"
+   },
+   "ExtendedRecordPresentation": {
+    "ru": "Расширенное представление записи"
+   },
+   "InputByString": {
+    "ru": "Ввод по строке"
+   },
+   "KeyFields": {
+    "ru": "Поля ключа"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка"
+   },
+   "NameInDataSource": {
+    "ru": "Имя в источнике данных"
+   },
+   "ObjectPresentation": {
+    "ru": "Представление объекта"
+   },
+   "ParentField": {
+    "ru": "Поле родителя"
+   },
+   "PresentationField": {
+    "ru": "Поле представления"
+   },
+   "ReadOnly": {
+    "ru": "Только чтение"
+   },
+   "RecordPresentation": {
+    "ru": "Представление записи"
+   },
+   "SearchStringModeOnInputByString": {
+    "ru": "Способ поиска строки при вводе по строке"
+   },
+   "TableDataType": {
+    "ru": "Тип данных таблицы внешнего источника данных"
+   },
+   "TableType": {
+    "ru": "Вид таблицы"
+   },
+   "TransactionsIsolationLevel": {
+    "ru": "Уровень изоляции транзакций"
+   },
+   "UnfilledParentValue": {
+    "ru": "Значение незаполненного родителя",
+    "en": "Value of unfilled parent"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды"
+   }
+  },
+  "Task": {
+   "Addressing": {
+    "ru": "Адресация"
+   },
+   "AddressingDimension": {
+    "ru": "Измерение адресации"
+   },
+   "Autonumbering": {
+    "ru": "Автонумерация",
+    "en": "Autonumbering"
+   },
+   "CheckUnique": {
+    "ru": "Контроль уникальности",
+    "en": "Check for uniqueness"
+   },
+   "ChoiceDataGetModeOnInputByString": {
+    "ru": "Режим получения данных выбора при вводе по строке",
+    "en": "Suggestion display mode"
+   },
+   "ChoiceHistoryOnInput": {
+    "ru": "История выбора при вводе",
+    "en": "Show choice history"
+   },
+   "CreateOnInput": {
+    "ru": "Создание при вводе",
+    "en": "Create items from drop-down list"
+   },
+   "CurrentPerformer": {
+    "ru": "Текущий исполнитель"
+   },
+   "DataHistory": {
+    "ru": "История данных",
+    "en": "Track versions"
+   },
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "DefaultPresentation": {
+    "ru": "Основное представление",
+    "en": "Default presentation"
+   },
+   "DescriptionLength": {
+    "ru": "Длина наименования",
+    "en": "Description length"
+   },
+   "EditType": {
+    "ru": "Способ редактирования",
+    "en": "Editing method"
+   },
+   "ExecuteAfterWriteDataHistoryVersionProcessing": {
+    "ru": "Выполнять обработку после записи версии истории данных",
+    "en": "Post-process object versions after write"
+   },
+   "Executed": {
+    "ru": "Выполнена",
+    "en": "Executed"
+   },
+   "Explanation": {
+    "ru": "Пояснение",
+    "en": "Note"
+   },
+   "ExtendedListPresentation": {
+    "ru": "Расширенное представление списка",
+    "en": "Extended list presentation"
+   },
+   "ExtendedObjectPresentation": {
+    "ru": "Расширенное представление объекта",
+    "en": "Extended object presentation"
+   },
+   "FullTextSearch": {
+    "ru": "Полнотекстовый поиск",
+    "en": "Full-text search"
+   },
+   "FullTextSearchOnInputByString": {
+    "ru": "Полнотекстовый поиск при вводе по строке",
+    "en": "Full-text search for autocomplete"
+   },
+   "IncludeHelpInContents": {
+    "ru": "Включать в содержание справки",
+    "en": "Include in help contents"
+   },
+   "ListPresentation": {
+    "ru": "Представление списка",
+    "en": "List presentation"
+   },
+   "MainAddressingAttribute": {
+    "ru": "Основной реквизит адресации"
+   },
+   "NumberAllowedLength": {
+    "ru": "Допустимая длина номера",
+    "en": "Number string type"
+   },
+   "NumberLength": {
+    "ru": "Длина номера",
+    "en": "Number length"
+   },
+   "NumberType": {
+    "ru": "Тип номера",
+    "en": "Number type"
+   },
+   "ObjectPresentation": {
+    "ru": "Представление объекта",
+    "en": "Object presentation"
+   },
+   "SearchStringModeOnInputByString": {
+    "ru": "Способ поиска строки при вводе по строке",
+    "en": "Search mode"
+   },
+   "TaskNumberAutoPrefix": {
+    "ru": "Авто префикс",
+    "en": "Autoprefix"
+   },
+   "UpdateDataHistoryImmediatelyAfterWrite": {
+    "ru": "Обновлять историю данных сразу после записи",
+    "en": "Update version history after write"
+   },
+   "UseStandardCommands": {
+    "ru": "Использовать стандартные команды",
+    "en": "Use standard commands"
+   }
+  },
+  "URLTemplate": {
+   "Template": {
+    "ru": "Шаблон",
+    "en": "Template"
+   }
+  },
+  "WSReference": {
+   "LocationURL": {
+    "ru": "URL источника",
+    "en": "Source URL"
+   }
+  },
+  "WebService": {
+   "DataLockControlMode": {
+    "ru": "Режим управления блокировкой данных",
+    "en": "Data lock control mode"
+   },
+   "DescriptorFileName": {
+    "ru": "Имя файла публикации",
+    "en": "Publication file name"
+   },
+   "Namespace": {
+    "ru": "URI пространства имен",
+    "en": "Namespace URI"
+   },
+   "Nillable": {
+    "ru": "Возможно пустое значение",
+    "en": "Value can be blank"
+   },
+   "ProcedureName": {
+    "ru": "Имя процедуры",
+    "en": "Procedure name"
+   },
+   "ReuseSessions": {
+    "ru": "Повторное использование сеансов",
+    "en": "Session reuse"
+   },
+   "SessionMaxAge": {
+    "ru": "Время жизни сеанса",
+    "en": "Session lifetime"
+   },
+   "Transactioned": {
+    "ru": "В транзакции",
+    "en": "In transaction"
+   },
+   "TransferDirection": {
+    "ru": "Направление передачи",
+    "en": "Transfer direction"
+   },
+   "XDTOPackages": {
+    "ru": "Пакеты XDTO",
+    "en": "XDTO packages"
+   },
+   "XDTOReturningValueType": {
+    "ru": "Тип возвращаемого значения"
+   },
+   "XDTOValueType": {
+    "ru": "Тип значения",
+    "en": "Value type"
+   }
+  },
+  "WebSocketClient": {
+   "AutoConnect": {
+    "ru": "Подключать автоматически",
+    "en": "Connect automatically"
+   },
+   "Headers": {
+    "ru": "Заголовки"
+   },
+   "Password": {
+    "ru": "Пароль",
+    "en": "Password"
+   },
+   "Predefined": {
+    "ru": "Предопределенный",
+    "en": "Predefined"
+   },
+   "ServerURL": {
+    "ru": "URL сервера",
+    "en": "Server URL"
+   },
+   "Timeout": {
+    "ru": "Таймаут (секунд)",
+    "en": "Timeout (sec.)"
+   },
+   "UseOSAuthentication": {
+    "ru": "Использовать аутентификацию ОС",
+    "en": "Use OS authentication"
+   },
+   "UseOSProxy": {
+    "ru": "Использовать прокси ОС",
+    "en": "Use OS proxy"
+   },
+   "User": {
+    "ru": "Пользователь",
+    "en": "User"
+   }
+  },
+  "XDTOPackage": {
+   "Namespace": {
+    "ru": "URI пространства имен",
+    "en": "Namespace URI"
+   }
+  }
+ },
+ "shared": {
+  "Characteristic": {
+   "ru": "Характеристики",
+   "en": "Characteristics"
+  },
+  "Characteristics": {
+   "ru": "Характеристики",
+   "en": "Characteristics"
+  },
+  "Comment": {
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  "Link": {
+   "ru": "СвязиПараметровВыбора",
+   "en": "Link"
+  },
+  "LinkItem": {
+   "ru": "LinkItem",
+   "en": "Link Item"
+  },
+  "Name": {
+   "ru": "Имя",
+   "en": "Name"
+  },
+  "Owner": {
+   "ru": "Владелец",
+   "en": "Owner"
+  },
+  "PredefinedDataName": {
+   "ru": "ИмяПредопределенныхДанных",
+   "en": "Predefined Data Name"
+  },
+  "StandardAttributes": {
+   "ru": "Стандартные реквизиты",
+   "en": "Standard attributes"
+  },
+  "ChoiceFoldersAndItems": {
+   "ru": "Выбор групп и элементов"
+  },
+  "ChoiceHistoryOnInput": {
+   "ru": "История выбора при вводе"
+  },
+  "ChoiceParameters": {
+   "ru": "Параметры выбора"
+  },
+  "CreateOnInput": {
+   "ru": "Создание при вводе"
+  },
+  "DataHistory": {
+   "ru": "История данных"
+  },
+  "EditFormat": {
+   "ru": "Формат редактирования"
+  },
+  "ExtendedEdit": {
+   "ru": "Расширенное редактирование"
+  },
+  "FillChecking": {
+   "ru": "Проверка заполнения"
+  },
+  "FillFromFillingValue": {
+   "ru": "Заполнять из данных заполнения"
+  },
+  "FillValue": {
+   "ru": "Значение заполнения"
+  },
+  "Format": {
+   "ru": "Формат"
+  },
+  "FullTextSearch": {
+   "ru": "Полнотекстовый поиск"
+  },
+  "Indexing": {
+   "ru": "Индексировать"
+  },
+  "MarkNegatives": {
+   "ru": "Выделять отрицательные"
+  },
+  "Mask": {
+   "ru": "Маска"
+  },
+  "MaxValue": {
+   "ru": "Максимальное значение"
+  },
+  "MinValue": {
+   "ru": "Минимальное значение"
+  },
+  "MultiLine": {
+   "ru": "Многострочный режим"
+  },
+  "PasswordMode": {
+   "ru": "Режим пароля"
+  },
+  "QuickChoice": {
+   "ru": "Быстрый выбор"
+  },
+  "ToolTip": {
+   "ru": "Подсказка"
+  },
+  "IncludeHelpInContents": {
+   "ru": "Включать в содержание справки",
+   "en": "Include in help contents"
+  },
+  "Lead": {
+   "ru": "Ведущее",
+   "en": "Lead"
+  },
+  "UsePurposes": {
+   "ru": "Назначения использования",
+   "en": "Use purposes"
+  },
+  "Synonym": {
+   "ru": "Синоним",
+   "en": "Synonym"
+  },
+  "item": {
+   "ru": "item",
+   "en": "Item"
+  },
+  "value": {
+   "ru": "value",
+   "en": "Value"
+  },
+  "StandardTabularSections": {
+   "ru": "Стандартные табличные части",
+   "en": "Standard tabular sections"
+  },
+  "Code": {
+   "ru": "Код",
+   "en": "Code"
+  },
+  "DeletionMark": {
+   "ru": "ПометкаУдаления",
+   "en": "Deletion Mark"
+  },
+  "IsFolder": {
+   "ru": "ЭтоГруппа",
+   "en": "Is Folder"
+  },
+  "Parent": {
+   "ru": "Родитель",
+   "en": "Parent"
+  },
+  "Ref": {
+   "ru": "Ссылка",
+   "en": "Ref"
+  },
+  "Type": {
+   "ru": "Тип",
+   "en": "Type"
+  }
+ },
+ "standard": {
+  "ChoiceFoldersAndItems": {
+   "ru": "Выбор групп и элементов",
+   "en": "Group/item selection"
+  },
+  "ChoiceForm": {
+   "ru": "Форма выбора",
+   "en": "Choice form"
+  },
+  "ChoiceHistoryOnInput": {
+   "ru": "История выбора при вводе",
+   "en": "Show choice history"
+  },
+  "ChoiceParameterLinks": {
+   "ru": "Связи параметров выбора",
+   "en": "Filter by reference"
+  },
+  "ChoiceParameters": {
+   "ru": "Параметры выбора",
+   "en": "Filter by value"
+  },
+  "CreateOnInput": {
+   "ru": "Создание при вводе",
+   "en": "Create items from drop-down list"
+  },
+  "DataHistory": {
+   "ru": "История данных",
+   "en": "Track versions"
+  },
+  "DefaultPresentation": {
+   "ru": "Основное представление",
+   "en": "Default presentation"
+  },
+  "DenyIncompleteValues": {
+   "ru": "Запрет незаполненных значений",
+   "en": "No empty values"
+  },
+  "EditFormat": {
+   "ru": "Формат редактирования",
+   "en": "Editing format"
+  },
+  "ExtendedEdit": {
+   "ru": "Расширенное редактирование",
+   "en": "Advanced edit"
+  },
+  "ExtendedRecordPresentation": {
+   "ru": "Расширенное представление записи",
+   "en": "Extended record presentation"
+  },
+  "FillChecking": {
+   "ru": "Проверка заполнения",
+   "en": "Required field"
+  },
+  "FillFromFillingValue": {
+   "ru": "Заполнять из данных заполнения",
+   "en": "Autofill"
+  },
+  "FillValue": {
+   "ru": "Значение заполнения",
+   "en": "Default value"
+  },
+  "Format": {
+   "ru": "Формат",
+   "en": "Format"
+  },
+  "FullTextSearch": {
+   "ru": "Полнотекстовый поиск",
+   "en": "Full-text search"
+  },
+  "Group": {
+   "ru": "Группа",
+   "en": "Group"
+  },
+  "IncludeHelpInContents": {
+   "ru": "Включать в содержание справки",
+   "en": "Include in help contents"
+  },
+  "Indexing": {
+   "ru": "Индексировать",
+   "en": "Index"
+  },
+  "Lead": {
+   "ru": "Ведущее",
+   "en": "Master"
+  },
+  "LineNumberLength": {
+   "ru": "Длина номера строки",
+   "en": "Line number length"
+  },
+  "LinkByType": {
+   "ru": "Связь по типу",
+   "en": "Link by type"
+  },
+  "MainFilter": {
+   "ru": "Основной отбор",
+   "en": "Main filter"
+  },
+  "MarkNegatives": {
+   "ru": "Выделять отрицательные",
+   "en": "Highlight negative values"
+  },
+  "Mask": {
+   "ru": "Маска",
+   "en": "Mask"
+  },
+  "Master": {
+   "ru": "Ведущее",
+   "en": "Master"
+  },
+  "MaxValue": {
+   "ru": "Максимальное значение",
+   "en": "Maximum value"
+  },
+  "MinValue": {
+   "ru": "Минимальное значение",
+   "en": "Minimum value"
+  },
+  "MultiLine": {
+   "ru": "Многострочный режим",
+   "en": "Multiline mode"
+  },
+  "PasswordMode": {
+   "ru": "Режим пароля",
+   "en": "Conceal value"
+  },
+  "ProhibitIncompleteValues": {
+   "ru": "Запрет незаполненных значений",
+   "en": "No empty values"
+  },
+  "QuickChoice": {
+   "ru": "Быстрый выбор",
+   "en": "Show in drop-down list"
+  },
+  "RecordPresentation": {
+   "ru": "Представление записи",
+   "en": "Record presentation"
+  },
+  "Shortcut": {
+   "ru": "Сочетание клавиш",
+   "en": "Keyboard shortcut"
+  },
+  "ToolTip": {
+   "ru": "Подсказка",
+   "en": "Tooltip"
+  },
+  "Type": {
+   "ru": "Тип",
+   "en": "Type"
+  },
+  "TypeReductionMode": {
+   "ru": "Режим сокращения типа",
+   "en": "Type shrinking mode"
+  },
+  "Use": {
+   "ru": "Использование",
+   "en": "Use"
+  },
+  "UsePurposes": {
+   "ru": "Назначения использования",
+   "en": "Use purposes"
+  }
+ },
+ "class_overrides": [
+  {
+   "class": "AddressingAttribute",
+   "ru": "Быстрый выбор",
+   "en": "Show in drop-down list"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Выбор групп и элементов",
+   "en": "Group/item selection"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Выделять отрицательные",
+   "en": "Highlight negative values"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Заполнять из данных заполнения",
+   "en": "Autofill"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Значение заполнения",
+   "en": "Default value"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Индексировать",
+   "en": "Index"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "История выбора при вводе",
+   "en": "Show choice history"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "История данных",
+   "en": "Track versions"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Максимальное значение",
+   "en": "Maximum value"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Маска",
+   "en": "Mask"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Минимальное значение",
+   "en": "Minimum value"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Многострочный режим",
+   "en": "Multiline mode"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "ОбщиеФормы",
+   "en": "ОбщиеФормы"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Параметры выбора",
+   "en": "Filter by value"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Подсказка",
+   "en": "Tooltip"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Полнотекстовый поиск",
+   "en": "Full-text search"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Проверка заполнения",
+   "en": "Required field"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Расширенное редактирование",
+   "en": "Advanced edit"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Режим пароля",
+   "en": "Conceal value"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Связи параметров выбора",
+   "en": "Filter by reference"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Связь по типу",
+   "en": "Link by type"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Создание при вводе",
+   "en": "Create items from drop-down list"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Строка",
+   "en": "Строка"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Тип",
+   "en": "Type"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Форма выбора",
+   "en": "Choice form"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Формат",
+   "en": "Format"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Формат редактирования",
+   "en": "Editing format"
+  },
+  {
+   "class": "AddressingAttribute",
+   "ru": "Число(10, 0)",
+   "en": "Число(10, 0)"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Быстрый выбор",
+   "en": "Show in drop-down list"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Выбор групп и элементов",
+   "en": "Group/item selection"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Выделять отрицательные",
+   "en": "Highlight negative values"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Заполнять из данных заполнения",
+   "en": "Autofill"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Значение заполнения",
+   "en": "Default value"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Индексировать",
+   "en": "Index"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Использование",
+   "en": "Use"
+  },
+  {
+   "class": "Attribute",
+   "ru": "История выбора при вводе",
+   "en": "Show choice history"
+  },
+  {
+   "class": "Attribute",
+   "ru": "История данных",
+   "en": "Track versions"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Максимальное значение",
+   "en": "Maximum value"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Маска",
+   "en": "Mask"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Минимальное значение",
+   "en": "Minimum value"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Многострочный режим",
+   "en": "Multiline mode"
+  },
+  {
+   "class": "Attribute",
+   "ru": "ОбщиеФормы",
+   "en": "ОбщиеФормы"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Параметры выбора",
+   "en": "Filter by value"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Подсказка",
+   "en": "Tooltip"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Полнотекстовый поиск",
+   "en": "Full-text search"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Проверка заполнения",
+   "en": "Required field"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Расширенное редактирование",
+   "en": "Advanced edit"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Режим пароля",
+   "en": "Conceal value"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Связи параметров выбора",
+   "en": "Filter by reference"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Связь по типу",
+   "en": "Link by type"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Создание при вводе",
+   "en": "Create items from drop-down list"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Строка",
+   "en": "Строка"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Тип",
+   "en": "Type"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Форма выбора",
+   "en": "Choice form"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Формат",
+   "en": "Format"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Формат редактирования",
+   "en": "Editing format"
+  },
+  {
+   "class": "Attribute",
+   "ru": "Число(10, 0)",
+   "en": "Число(10, 0)"
+  },
+  {
+   "class": "Column",
+   "ru": "Индексировать",
+   "en": "Index"
+  },
+  {
+   "class": "Column",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Command",
+   "ru": "Группа",
+   "en": "Group"
+  },
+  {
+   "class": "Command",
+   "ru": "Изменяет данные",
+   "en": "Modifies data"
+  },
+  {
+   "class": "Command",
+   "ru": "Картинка",
+   "en": "Picture"
+  },
+  {
+   "class": "Command",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Command",
+   "ru": "Отображение",
+   "en": "View"
+  },
+  {
+   "class": "Command",
+   "ru": "Поведение при недоступности основного сервера",
+   "en": "Main server unavailability behavior"
+  },
+  {
+   "class": "Command",
+   "ru": "Подсказка",
+   "en": "Tooltip"
+  },
+  {
+   "class": "Command",
+   "ru": "Режим использования параметра",
+   "en": "Parameter usage mode"
+  },
+  {
+   "class": "Command",
+   "ru": "Сочетание клавиш",
+   "en": "Keyboard shortcut"
+  },
+  {
+   "class": "Command",
+   "ru": "Строка",
+   "en": "Строка"
+  },
+  {
+   "class": "Command",
+   "ru": "Тип параметра команды",
+   "en": "Command parameter type"
+  },
+  {
+   "class": "Command",
+   "ru": "Число(10, 0)",
+   "en": "Число(10, 0)"
+  },
+  {
+   "class": "Cube",
+   "ru": "Включать в содержание справки",
+   "en": "Include in help contents"
+  },
+  {
+   "class": "Cube",
+   "ru": "Имя в источнике данных",
+   "en": "Name in the data source"
+  },
+  {
+   "class": "Cube",
+   "ru": "Использовать стандартные команды",
+   "en": "Use standard commands"
+  },
+  {
+   "class": "Cube",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Cube",
+   "ru": "ОбщиеФормы",
+   "en": "ОбщиеФормы"
+  },
+  {
+   "class": "Cube",
+   "ru": "Основная форма записи",
+   "en": "Default record form"
+  },
+  {
+   "class": "Cube",
+   "ru": "Основная форма списка",
+   "en": "Default list form"
+  },
+  {
+   "class": "Cube",
+   "ru": "Пояснение",
+   "en": "Note"
+  },
+  {
+   "class": "Cube",
+   "ru": "Представление записи",
+   "en": "Record presentation"
+  },
+  {
+   "class": "Cube",
+   "ru": "Представление списка",
+   "en": "List presentation"
+  },
+  {
+   "class": "Cube",
+   "ru": "Расширенное представление записи",
+   "en": "Extended record presentation"
+  },
+  {
+   "class": "Cube",
+   "ru": "Расширенное представление списка",
+   "en": "Extended list presentation"
+  },
+  {
+   "class": "Cube",
+   "ru": "Характеристики",
+   "en": "Characteristics"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Быстрый выбор",
+   "en": "Show in drop-down list"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Включать в содержание справки",
+   "en": "Include in help contents"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "ВнешниеИсточникиДанных",
+   "en": "ВнешниеИсточникиДанных"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Иерархическая",
+   "en": "Hierarchical"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Имя в источнике данных",
+   "en": "Name in the data source"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Имя иерархии в источнике данных",
+   "en": "Hierarchy name in the data source"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Использовать стандартные команды",
+   "en": "Use standard commands"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Номер уровня",
+   "en": "Level number"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "ОбщиеФормы",
+   "en": "ОбщиеФормы"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Основная форма выбора",
+   "en": "Default choice form"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Основная форма объекта",
+   "en": "Default object form"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Основная форма списка",
+   "en": "Default list form"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Поле представления",
+   "en": "Presentation field"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Пояснение",
+   "en": "Note"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Представление объекта",
+   "en": "Object presentation"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Представление списка",
+   "en": "List presentation"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Расширенное представление объекта",
+   "en": "Extended object presentation"
+  },
+  {
+   "class": "DimensionTable",
+   "ru": "Расширенное представление списка",
+   "en": "Extended list presentation"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Базовое",
+   "en": "Base"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Балансовый",
+   "en": "Balance"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Быстрый выбор",
+   "en": "Show in drop-down list"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Ведущее",
+   "en": "Master"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Выбор групп и элементов",
+   "en": "Group/item selection"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Выделять отрицательные",
+   "en": "Highlight negative values"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Заполнять из данных заполнения",
+   "en": "Autofill"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Запрет незаполненных значений",
+   "en": "No empty values"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Значение заполнения",
+   "en": "Default value"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Индексировать",
+   "en": "Index"
+  },
+  {
+   "class": "Dimension",
+   "ru": "История выбора при вводе",
+   "en": "Show choice history"
+  },
+  {
+   "class": "Dimension",
+   "ru": "История данных",
+   "en": "Track versions"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Максимальное значение",
+   "en": "Maximum value"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Маска",
+   "en": "Mask"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Минимальное значение",
+   "en": "Minimum value"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Многострочный режим",
+   "en": "Multiline mode"
+  },
+  {
+   "class": "Dimension",
+   "ru": "ОбщиеФормы",
+   "en": "ОбщиеФормы"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Основной отбор",
+   "en": "Main filter"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Параметры выбора",
+   "en": "Filter by value"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Подсказка",
+   "en": "Tooltip"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Полнотекстовый поиск",
+   "en": "Full-text search"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Проверка заполнения",
+   "en": "Required field"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Расширенное редактирование",
+   "en": "Advanced edit"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Режим пароля",
+   "en": "Conceal value"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Режим сокращения типа",
+   "en": "Type shrinking mode"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Создание при вводе",
+   "en": "Create items from drop-down list"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Строка",
+   "en": "Строка"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Тип",
+   "en": "Type"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Форма выбора",
+   "en": "Choice form"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Формат",
+   "en": "Format"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Формат редактирования",
+   "en": "Editing format"
+  },
+  {
+   "class": "Dimension",
+   "ru": "Число(10, 0)",
+   "en": "Число(10, 0)"
+  },
+  {
+   "class": "EnumValue",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Field",
+   "ru": "Быстрый выбор",
+   "en": "Show in drop-down list"
+  },
+  {
+   "class": "Field",
+   "ru": "Выделять отрицательные",
+   "en": "Highlight negative values"
+  },
+  {
+   "class": "Field",
+   "ru": "Заполнять из данных заполнения",
+   "en": "Autofill"
+  },
+  {
+   "class": "Field",
+   "ru": "Значение заполнения",
+   "en": "Default value"
+  },
+  {
+   "class": "Field",
+   "ru": "Имя в источнике данных",
+   "en": "Name in data source"
+  },
+  {
+   "class": "Field",
+   "ru": "История выбора при вводе",
+   "en": "Show choice history"
+  },
+  {
+   "class": "Field",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Field",
+   "ru": "Максимальное значение",
+   "en": "Maximum value"
+  },
+  {
+   "class": "Field",
+   "ru": "Маска",
+   "en": "Mask"
+  },
+  {
+   "class": "Field",
+   "ru": "Минимальное значение",
+   "en": "Minimum value"
+  },
+  {
+   "class": "Field",
+   "ru": "Многострочный режим",
+   "en": "Multiline mode"
+  },
+  {
+   "class": "Field",
+   "ru": "ОбщиеФормы",
+   "en": "ОбщиеФормы"
+  },
+  {
+   "class": "Field",
+   "ru": "Параметры выбора",
+   "en": "Filter by value"
+  },
+  {
+   "class": "Field",
+   "ru": "Подсказка",
+   "en": "Tooltip"
+  },
+  {
+   "class": "Field",
+   "ru": "Проверка заполнения",
+   "en": "Required field"
+  },
+  {
+   "class": "Field",
+   "ru": "Расширенное редактирование",
+   "en": "Advanced edit"
+  },
+  {
+   "class": "Field",
+   "ru": "Режим пароля",
+   "en": "Conceal value"
+  },
+  {
+   "class": "Field",
+   "ru": "Создание при вводе",
+   "en": "Create items from drop-down list"
+  },
+  {
+   "class": "Field",
+   "ru": "Строка",
+   "en": "Строка"
+  },
+  {
+   "class": "Field",
+   "ru": "Тип",
+   "en": "Type"
+  },
+  {
+   "class": "Field",
+   "ru": "Только чтение",
+   "en": "Read-only"
+  },
+  {
+   "class": "Field",
+   "ru": "Форма выбора",
+   "en": "Choice form"
+  },
+  {
+   "class": "Field",
+   "ru": "Формат",
+   "en": "Format"
+  },
+  {
+   "class": "Field",
+   "ru": "Формат редактирования",
+   "en": "Editing format"
+  },
+  {
+   "class": "Field",
+   "ru": "Число(10, 0)",
+   "en": "Число(10, 0)"
+  },
+  {
+   "class": "Form",
+   "ru": "Включать в содержание справки",
+   "en": "Include in help contents"
+  },
+  {
+   "class": "Form",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Form",
+   "ru": "Назначения использования",
+   "en": "Use purposes"
+  },
+  {
+   "class": "Form",
+   "ru": "Расширенное представление",
+   "en": "Extended presentation"
+  },
+  {
+   "class": "Form",
+   "ru": "Форма",
+   "en": "Form"
+  },
+  {
+   "class": "Function",
+   "ru": "Возвращает значение",
+   "en": "Returns a value"
+  },
+  {
+   "class": "Function",
+   "ru": "Выражение в источнике данных",
+   "en": "Expression in the data source"
+  },
+  {
+   "class": "Function",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Function",
+   "ru": "Строка",
+   "en": "Строка"
+  },
+  {
+   "class": "Function",
+   "ru": "Тип",
+   "en": "Type"
+  },
+  {
+   "class": "Function",
+   "ru": "Число(10, 0)",
+   "en": "Число(10, 0)"
+  },
+  {
+   "class": "IntegrationServiceChannel",
+   "ru": "В транзакции",
+   "en": "In transaction"
+  },
+  {
+   "class": "IntegrationServiceChannel",
+   "ru": "Имя канала внешнего сервиса интеграции",
+   "en": "Name of the channel of external integration service"
+  },
+  {
+   "class": "IntegrationServiceChannel",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "IntegrationServiceChannel",
+   "ru": "Направление сообщения",
+   "en": "Message direction"
+  },
+  {
+   "class": "IntegrationServiceChannel",
+   "ru": "Обработчик получения сообщения",
+   "en": "Message receive handler"
+  },
+  {
+   "class": "Method",
+   "ru": "HTTP-метод",
+   "en": "HTTP method"
+  },
+  {
+   "class": "Method",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Method",
+   "ru": "Обработчик",
+   "en": "Handler"
+  },
+  {
+   "class": "Object",
+   "ru": "URI пространства имен",
+   "en": "Namespace URI"
+  },
+  {
+   "class": "Object",
+   "ru": "URL источника",
+   "en": "Source URL"
+  },
+  {
+   "class": "Object",
+   "ru": "URL сервера",
+   "en": "Server URL"
+  },
+  {
+   "class": "Object",
+   "ru": "Авто префикс",
+   "en": "Autoprefix"
+  },
+  {
+   "class": "Object",
+   "ru": "Автоиспользование",
+   "en": "Auto-use"
+  },
+  {
+   "class": "Object",
+   "ru": "Автонумерация",
+   "en": "Autonumbering"
+  },
+  {
+   "class": "Object",
+   "ru": "Автопорядок по коду",
+   "en": "Autoorder by code"
+  },
+  {
+   "class": "Object",
+   "ru": "Адрес внешнего сервиса интеграции",
+   "en": "External integration service address"
+  },
+  {
+   "class": "Object",
+   "ru": "Базовый период",
+   "en": "Base period"
+  },
+  {
+   "class": "Object",
+   "ru": "Быстрый выбор",
+   "en": "Show in drop-down list"
+  },
+  {
+   "class": "Object",
+   "ru": "Вид",
+   "en": "Type"
+  },
+  {
+   "class": "Object",
+   "ru": "Вид иерархии",
+   "en": "Hierarchy type"
+  },
+  {
+   "class": "Object",
+   "ru": "Включать в командный интерфейс",
+   "en": "Include in command interface"
+  },
+  {
+   "class": "Object",
+   "ru": "Включать в содержание справки",
+   "en": "Include in help contents"
+  },
+  {
+   "class": "Object",
+   "ru": "Внешнее соединение",
+   "en": "External connection"
+  },
+  {
+   "class": "Object",
+   "ru": "Время жизни сеанса",
+   "en": "Session lifetime"
+  },
+  {
+   "class": "Object",
+   "ru": "Выбор групп и элементов",
+   "en": "Group/item selection"
+  },
+  {
+   "class": "Object",
+   "ru": "Выделять отрицательные",
+   "en": "Highlight negative values"
+  },
+  {
+   "class": "Object",
+   "ru": "Вызов сервера",
+   "en": "Server call"
+  },
+  {
+   "class": "Object",
+   "ru": "Выполнять обработку после записи версии истории данных",
+   "en": "Post-process object versions after write"
+  },
+  {
+   "class": "Object",
+   "ru": "Глобальный",
+   "en": "Global"
+  },
+  {
+   "class": "Object",
+   "ru": "Группа",
+   "en": "Group"
+  },
+  {
+   "class": "Object",
+   "ru": "Длина кода",
+   "en": "Code length"
+  },
+  {
+   "class": "Object",
+   "ru": "Длина наименования",
+   "en": "Description length"
+  },
+  {
+   "class": "Object",
+   "ru": "Длина номера",
+   "en": "Number length"
+  },
+  {
+   "class": "Object",
+   "ru": "Длина порядка",
+   "en": "Order Length"
+  },
+  {
+   "class": "Object",
+   "ru": "Документы",
+   "en": "Документы"
+  },
+  {
+   "class": "Object",
+   "ru": "Допустимая длина кода",
+   "en": "Code string type"
+  },
+  {
+   "class": "Object",
+   "ru": "Допустимая длина номера",
+   "en": "Number string type"
+  },
+  {
+   "class": "Object",
+   "ru": "Доступность для выбора",
+   "en": "Available for selection"
+  },
+  {
+   "class": "Object",
+   "ru": "Доступность для оформления",
+   "en": "Available for appearance"
+  },
+  {
+   "class": "Object",
+   "ru": "Запись движений при проведении",
+   "en": "Write register records on post"
+  },
+  {
+   "class": "Object",
+   "ru": "Заполнение последовательностей",
+   "en": "Sequence filling"
+  },
+  {
+   "class": "Object",
+   "ru": "Заполнять из данных заполнения",
+   "en": "Autofill"
+  },
+  {
+   "class": "Object",
+   "ru": "Значение заполнения",
+   "en": "Default value"
+  },
+  {
+   "class": "Object",
+   "ru": "Иерархический",
+   "en": "Hierarchical order"
+  },
+  {
+   "class": "Object",
+   "ru": "Изменяет данные",
+   "en": "Modifies data"
+  },
+  {
+   "class": "Object",
+   "ru": "Имя метода",
+   "en": "Method name"
+  },
+  {
+   "class": "Object",
+   "ru": "Имя файла публикации",
+   "en": "Publication file name"
+  },
+  {
+   "class": "Object",
+   "ru": "Индексировать",
+   "en": "Index"
+  },
+  {
+   "class": "Object",
+   "ru": "Интервал повтора при аварийном завершении",
+   "en": "Repeat interval on failure"
+  },
+  {
+   "class": "Object",
+   "ru": "Использование",
+   "en": "Use"
+  },
+  {
+   "class": "Object",
+   "ru": "Использование подчинения",
+   "en": "Subordination"
+  },
+  {
+   "class": "Object",
+   "ru": "Использование разделяемых данных",
+   "en": "Usage of split data"
+  },
+  {
+   "class": "Object",
+   "ru": "Использовать аутентификацию ОС",
+   "en": "Use OS authentication"
+  },
+  {
+   "class": "Object",
+   "ru": "Использовать прокси ОС",
+   "en": "Use OS proxy"
+  },
+  {
+   "class": "Object",
+   "ru": "Использовать стандартные команды",
+   "en": "Use standard commands"
+  },
+  {
+   "class": "Object",
+   "ru": "Использует период действия",
+   "en": "Use action period"
+  },
+  {
+   "class": "Object",
+   "ru": "История выбора при вводе",
+   "en": "Show choice history"
+  },
+  {
+   "class": "Object",
+   "ru": "История данных",
+   "en": "Track versions"
+  },
+  {
+   "class": "Object",
+   "ru": "Источник",
+   "en": "Source"
+  },
+  {
+   "class": "Object",
+   "ru": "Картинка",
+   "en": "Picture"
+  },
+  {
+   "class": "Object",
+   "ru": "Категория",
+   "en": "Category"
+  },
+  {
+   "class": "Object",
+   "ru": "Клиент",
+   "en": "Client"
+  },
+  {
+   "class": "Object",
+   "ru": "Клиент (обычное приложение)",
+   "en": "Client (ordinary application)"
+  },
+  {
+   "class": "Object",
+   "ru": "Ключ",
+   "en": "Key"
+  },
+  {
+   "class": "Object",
+   "ru": "Код языка",
+   "en": "Language code"
+  },
+  {
+   "class": "Object",
+   "ru": "Количество повторов при аварийном завершении",
+   "en": "Restart count on failure"
+  },
+  {
+   "class": "Object",
+   "ru": "Количество уровней",
+   "en": "Max levels"
+  },
+  {
+   "class": "Object",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Object",
+   "ru": "Контроль уникальности",
+   "en": "Check for uniqueness"
+  },
+  {
+   "class": "Object",
+   "ru": "Корневой URL",
+   "en": "Root URL"
+  },
+  {
+   "class": "Object",
+   "ru": "Корреспонденция",
+   "en": "Correspondence"
+  },
+  {
+   "class": "Object",
+   "ru": "Максимальное значение",
+   "en": "Maximum value"
+  },
+  {
+   "class": "Object",
+   "ru": "Маска",
+   "en": "Mask"
+  },
+  {
+   "class": "Object",
+   "ru": "Маска кода",
+   "en": "Code mask"
+  },
+  {
+   "class": "Object",
+   "ru": "Минимальное значение",
+   "en": "Minimum value"
+  },
+  {
+   "class": "Object",
+   "ru": "Многострочный режим",
+   "en": "Multiline mode"
+  },
+  {
+   "class": "Object",
+   "ru": "Назначения использования",
+   "en": "Use purposes"
+  },
+  {
+   "class": "Object",
+   "ru": "Наименование",
+   "en": "Name"
+  },
+  {
+   "class": "Object",
+   "ru": "Обновление предопределенных данных",
+   "en": "Update predefined data"
+  },
+  {
+   "class": "Object",
+   "ru": "Обновлять историю данных сразу после записи",
+   "en": "Update version history after write"
+  },
+  {
+   "class": "Object",
+   "ru": "Обработчик",
+   "en": "Handler"
+  },
+  {
+   "class": "Object",
+   "ru": "Ограничивать кол-во уровней",
+   "en": "Limit number of levels"
+  },
+  {
+   "class": "Object",
+   "ru": "Оперативное проведение",
+   "en": "Real-time posting"
+  },
+  {
+   "class": "Object",
+   "ru": "Основное представление",
+   "en": "Default presentation"
+  },
+  {
+   "class": "Object",
+   "ru": "Основное представление плана обмена",
+   "en": "Default presentation of exchange plan"
+  },
+  {
+   "class": "Object",
+   "ru": "Отображение",
+   "en": "View"
+  },
+  {
+   "class": "Object",
+   "ru": "Пакеты XDTO",
+   "en": "XDTO packages"
+  },
+  {
+   "class": "Object",
+   "ru": "Параметры выбора",
+   "en": "Filter by value"
+  },
+  {
+   "class": "Object",
+   "ru": "Пароль",
+   "en": "Password"
+  },
+  {
+   "class": "Object",
+   "ru": "Переключаемый",
+   "en": "Switchable"
+  },
+  {
+   "class": "Object",
+   "ru": "Перемещение границы при проведении",
+   "en": "Border movement while posting"
+  },
+  {
+   "class": "Object",
+   "ru": "Периодичность",
+   "en": "Periodicity"
+  },
+  {
+   "class": "Object",
+   "ru": "Поведение при недоступности основного сервера",
+   "en": "Main server unavailability behavior"
+  },
+  {
+   "class": "Object",
+   "ru": "Повторное использование возвращаемых значений",
+   "en": "Memoization"
+  },
+  {
+   "class": "Object",
+   "ru": "Повторное использование сеансов",
+   "en": "Session reuse"
+  },
+  {
+   "class": "Object",
+   "ru": "Подключать автоматически",
+   "en": "Connect automatically"
+  },
+  {
+   "class": "Object",
+   "ru": "Подсистема с одной командой",
+   "en": "Subsystem with one command"
+  },
+  {
+   "class": "Object",
+   "ru": "Подсказка",
+   "en": "Tooltip"
+  },
+  {
+   "class": "Object",
+   "ru": "Полнотекстовый поиск",
+   "en": "Full-text search"
+  },
+  {
+   "class": "Object",
+   "ru": "Полнотекстовый поиск при вводе по строке",
+   "en": "Full-text search for autocomplete"
+  },
+  {
+   "class": "Object",
+   "ru": "Пользователь",
+   "en": "User"
+  },
+  {
+   "class": "Object",
+   "ru": "Пояснение",
+   "en": "Note"
+  },
+  {
+   "class": "Object",
+   "ru": "Предопределенное",
+   "en": "Predefined"
+  },
+  {
+   "class": "Object",
+   "ru": "Предопределенный",
+   "en": "Predefined"
+  },
+  {
+   "class": "Object",
+   "ru": "Представление записи",
+   "en": "Record presentation"
+  },
+  {
+   "class": "Object",
+   "ru": "Представление объекта",
+   "en": "Object presentation"
+  },
+  {
+   "class": "Object",
+   "ru": "Представление списка",
+   "en": "List presentation"
+  },
+  {
+   "class": "Object",
+   "ru": "Прив. режим при отмене проведения",
+   "en": "Unpost in privileged mode"
+  },
+  {
+   "class": "Object",
+   "ru": "Прив. режим при проведении",
+   "en": "Post in privileged mode"
+  },
+  {
+   "class": "Object",
+   "ru": "Прив. режим при создании задач",
+   "en": "Create tasks in privileged mode"
+  },
+  {
+   "class": "Object",
+   "ru": "Привилегированный",
+   "en": "Privileged"
+  },
+  {
+   "class": "Object",
+   "ru": "Привилегированный режим при получении",
+   "en": "Privileged mode for obtaining"
+  },
+  {
+   "class": "Object",
+   "ru": "Проведение",
+   "en": "Posting"
+  },
+  {
+   "class": "Object",
+   "ru": "Проверка заполнения",
+   "en": "Required field"
+  },
+  {
+   "class": "Object",
+   "ru": "Разделение аутентификации",
+   "en": "Authentication separation"
+  },
+  {
+   "class": "Object",
+   "ru": "Разделение пользователей",
+   "en": "User separation"
+  },
+  {
+   "class": "Object",
+   "ru": "Разделение расширений конфигурации",
+   "en": "Configuration extension separation"
+  },
+  {
+   "class": "Object",
+   "ru": "Размещать группы сверху",
+   "en": "Keep groups on top"
+  },
+  {
+   "class": "Object",
+   "ru": "Разрешить итоги: срез первых",
+   "en": "Enable totals by first slice"
+  },
+  {
+   "class": "Object",
+   "ru": "Разрешить итоги: срез последних",
+   "en": "Enable totals by last slice"
+  },
+  {
+   "class": "Object",
+   "ru": "Разрешить разделение итогов",
+   "en": "Allow totals split"
+  },
+  {
+   "class": "Object",
+   "ru": "Распределенная ИБ",
+   "en": "Distributed Infobase"
+  },
+  {
+   "class": "Object",
+   "ru": "Расширенное представление",
+   "en": "Extended presentation"
+  },
+  {
+   "class": "Object",
+   "ru": "Расширенное представление записи",
+   "en": "Extended record presentation"
+  },
+  {
+   "class": "Object",
+   "ru": "Расширенное представление объекта",
+   "en": "Extended object presentation"
+  },
+  {
+   "class": "Object",
+   "ru": "Расширенное представление списка",
+   "en": "Extended list presentation"
+  },
+  {
+   "class": "Object",
+   "ru": "Расширенное редактирование",
+   "en": "Advanced edit"
+  },
+  {
+   "class": "Object",
+   "ru": "Режим использования параметра",
+   "en": "Parameter usage mode"
+  },
+  {
+   "class": "Object",
+   "ru": "Режим пароля",
+   "en": "Conceal value"
+  },
+  {
+   "class": "Object",
+   "ru": "Режим получения данных выбора при вводе по строке",
+   "en": "Suggestion display mode"
+  },
+  {
+   "class": "Object",
+   "ru": "Режим управления блокировкой данных",
+   "en": "Data lock control mode"
+  },
+  {
+   "class": "Object",
+   "ru": "Сервер",
+   "en": "Server"
+  },
+  {
+   "class": "Object",
+   "ru": "Серии кодов",
+   "en": "Code series"
+  },
+  {
+   "class": "Object",
+   "ru": "Событие",
+   "en": "Event"
+  },
+  {
+   "class": "Object",
+   "ru": "Создание при вводе",
+   "en": "Create items from drop-down list"
+  },
+  {
+   "class": "Object",
+   "ru": "Состав",
+   "en": "Content"
+  },
+  {
+   "class": "Object",
+   "ru": "Сочетание клавиш",
+   "en": "Keyboard shortcut"
+  },
+  {
+   "class": "Object",
+   "ru": "Способ выбора",
+   "en": "Choice method"
+  },
+  {
+   "class": "Object",
+   "ru": "Способ поиска строки при вводе по строке",
+   "en": "Search mode"
+  },
+  {
+   "class": "Object",
+   "ru": "Способ редактирования",
+   "en": "Editing method"
+  },
+  {
+   "class": "Object",
+   "ru": "Строка",
+   "en": "Строка"
+  },
+  {
+   "class": "Object",
+   "ru": "Таймаут (секунд)",
+   "en": "Timeout (sec.)"
+  },
+  {
+   "class": "Object",
+   "ru": "Тип",
+   "en": "Type"
+  },
+  {
+   "class": "Object",
+   "ru": "Тип кода",
+   "en": "Code type"
+  },
+  {
+   "class": "Object",
+   "ru": "Тип номера",
+   "en": "Number type"
+  },
+  {
+   "class": "Object",
+   "ru": "Тип параметра команды",
+   "en": "Command parameter type"
+  },
+  {
+   "class": "Object",
+   "ru": "Удаление движений",
+   "en": "Delete register records"
+  },
+  {
+   "class": "Object",
+   "ru": "Форма",
+   "en": "Form"
+  },
+  {
+   "class": "Object",
+   "ru": "Формат",
+   "en": "Format"
+  },
+  {
+   "class": "Object",
+   "ru": "Формат редактирования",
+   "en": "Editing format"
+  },
+  {
+   "class": "Object",
+   "ru": "Характеристики",
+   "en": "Characteristics"
+  },
+  {
+   "class": "Object",
+   "ru": "Число(10, 0)",
+   "en": "Число(10, 0)"
+  },
+  {
+   "class": "Operation",
+   "ru": "В транзакции",
+   "en": "In transaction"
+  },
+  {
+   "class": "Operation",
+   "ru": "Возможно пустое значение",
+   "en": "Value can be blank"
+  },
+  {
+   "class": "Operation",
+   "ru": "Имя процедуры",
+   "en": "Procedure name"
+  },
+  {
+   "class": "Operation",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Operation",
+   "ru": "Режим управления блокировкой данных",
+   "en": "Data lock control mode"
+  },
+  {
+   "class": "Parameter",
+   "ru": "Возможно пустое значение",
+   "en": "Value can be blank"
+  },
+  {
+   "class": "Parameter",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Parameter",
+   "ru": "Направление передачи",
+   "en": "Transfer direction"
+  },
+  {
+   "class": "Parameter",
+   "ru": "Тип значения",
+   "en": "Value type"
+  },
+  {
+   "class": "Resource",
+   "ru": "Балансовый",
+   "en": "Balance"
+  },
+  {
+   "class": "Resource",
+   "ru": "Быстрый выбор",
+   "en": "Show in drop-down list"
+  },
+  {
+   "class": "Resource",
+   "ru": "Выбор групп и элементов",
+   "en": "Group/item selection"
+  },
+  {
+   "class": "Resource",
+   "ru": "Выделять отрицательные",
+   "en": "Highlight negative values"
+  },
+  {
+   "class": "Resource",
+   "ru": "Заполнять из данных заполнения",
+   "en": "Autofill"
+  },
+  {
+   "class": "Resource",
+   "ru": "Значение заполнения",
+   "en": "Default value"
+  },
+  {
+   "class": "Resource",
+   "ru": "Индексировать",
+   "en": "Index"
+  },
+  {
+   "class": "Resource",
+   "ru": "История выбора при вводе",
+   "en": "Show choice history"
+  },
+  {
+   "class": "Resource",
+   "ru": "История данных",
+   "en": "Track versions"
+  },
+  {
+   "class": "Resource",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Resource",
+   "ru": "Максимальное значение",
+   "en": "Maximum value"
+  },
+  {
+   "class": "Resource",
+   "ru": "Маска",
+   "en": "Mask"
+  },
+  {
+   "class": "Resource",
+   "ru": "Минимальное значение",
+   "en": "Minimum value"
+  },
+  {
+   "class": "Resource",
+   "ru": "Многострочный режим",
+   "en": "Multiline mode"
+  },
+  {
+   "class": "Resource",
+   "ru": "ОбщиеФормы",
+   "en": "ОбщиеФормы"
+  },
+  {
+   "class": "Resource",
+   "ru": "Параметры выбора",
+   "en": "Filter by value"
+  },
+  {
+   "class": "Resource",
+   "ru": "Подсказка",
+   "en": "Tooltip"
+  },
+  {
+   "class": "Resource",
+   "ru": "Полнотекстовый поиск",
+   "en": "Full-text search"
+  },
+  {
+   "class": "Resource",
+   "ru": "Проверка заполнения",
+   "en": "Required field"
+  },
+  {
+   "class": "Resource",
+   "ru": "Расширенное редактирование",
+   "en": "Advanced edit"
+  },
+  {
+   "class": "Resource",
+   "ru": "Режим пароля",
+   "en": "Conceal value"
+  },
+  {
+   "class": "Resource",
+   "ru": "Создание при вводе",
+   "en": "Create items from drop-down list"
+  },
+  {
+   "class": "Resource",
+   "ru": "Строка",
+   "en": "Строка"
+  },
+  {
+   "class": "Resource",
+   "ru": "Тип",
+   "en": "Type"
+  },
+  {
+   "class": "Resource",
+   "ru": "Форма выбора",
+   "en": "Choice form"
+  },
+  {
+   "class": "Resource",
+   "ru": "Формат",
+   "en": "Format"
+  },
+  {
+   "class": "Resource",
+   "ru": "Формат редактирования",
+   "en": "Editing format"
+  },
+  {
+   "class": "Resource",
+   "ru": "Число(10, 0)",
+   "en": "Число(10, 0)"
+  },
+  {
+   "class": "Table",
+   "ru": "Быстрый выбор",
+   "en": "Show in drop-down list"
+  },
+  {
+   "class": "Table",
+   "ru": "Ввод по строке",
+   "en": "Attributes to search"
+  },
+  {
+   "class": "Table",
+   "ru": "Вводится на основании",
+   "en": "Generated based on"
+  },
+  {
+   "class": "Table",
+   "ru": "Вид таблицы",
+   "en": "Table type"
+  },
+  {
+   "class": "Table",
+   "ru": "Включать в содержание справки",
+   "en": "Include in help contents"
+  },
+  {
+   "class": "Table",
+   "ru": "ВнешниеИсточникиДанных",
+   "en": "ВнешниеИсточникиДанных"
+  },
+  {
+   "class": "Table",
+   "ru": "Выражение в источнике данных",
+   "en": "Expression in the data source"
+  },
+  {
+   "class": "Table",
+   "ru": "Документы",
+   "en": "Документы"
+  },
+  {
+   "class": "Table",
+   "ru": "Имя в источнике данных",
+   "en": "Name in data source"
+  },
+  {
+   "class": "Table",
+   "ru": "Использовать стандартные команды",
+   "en": "Use standard commands"
+  },
+  {
+   "class": "Table",
+   "ru": "История выбора при вводе",
+   "en": "Show choice history"
+  },
+  {
+   "class": "Table",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "Table",
+   "ru": "ОбщиеФормы",
+   "en": "ОбщиеФормы"
+  },
+  {
+   "class": "Table",
+   "ru": "Основная форма выбора",
+   "en": "Default choice form"
+  },
+  {
+   "class": "Table",
+   "ru": "Основная форма записи",
+   "en": "Default record form"
+  },
+  {
+   "class": "Table",
+   "ru": "Основная форма объекта",
+   "en": "Default object form"
+  },
+  {
+   "class": "Table",
+   "ru": "Основная форма списка",
+   "en": "Default list form"
+  },
+  {
+   "class": "Table",
+   "ru": "Поле update DBCfg",
+   "en": "Поле update DBCfg"
+  },
+  {
+   "class": "Table",
+   "ru": "Поле версии данных",
+   "en": "Data version field"
+  },
+  {
+   "class": "Table",
+   "ru": "Поле представления",
+   "en": "Fields of representation"
+  },
+  {
+   "class": "Table",
+   "ru": "Поле родителя",
+   "en": "Parent field"
+  },
+  {
+   "class": "Table",
+   "ru": "Поля блокировки данных",
+   "en": "Data lock fields"
+  },
+  {
+   "class": "Table",
+   "ru": "Поля ключа",
+   "en": "Fields of options"
+  },
+  {
+   "class": "Table",
+   "ru": "Пояснение",
+   "en": "Note"
+  },
+  {
+   "class": "Table",
+   "ru": "Представление записи",
+   "en": "Record presentation"
+  },
+  {
+   "class": "Table",
+   "ru": "Представление объекта",
+   "en": "Object presentation"
+  },
+  {
+   "class": "Table",
+   "ru": "Представление списка",
+   "en": "List presentation"
+  },
+  {
+   "class": "Table",
+   "ru": "Расширенное представление записи",
+   "en": "Extended record presentation"
+  },
+  {
+   "class": "Table",
+   "ru": "Расширенное представление объекта",
+   "en": "Extended object presentation"
+  },
+  {
+   "class": "Table",
+   "ru": "Расширенное представление списка",
+   "en": "Extended list presentation"
+  },
+  {
+   "class": "Table",
+   "ru": "Режим получения данных выбора при вводе по строке",
+   "en": "Suggestion display mode"
+  },
+  {
+   "class": "Table",
+   "ru": "Режим управления блокировкой данных",
+   "en": "Data lock control mode"
+  },
+  {
+   "class": "Table",
+   "ru": "Создание при вводе",
+   "en": "Create items from drop-down list"
+  },
+  {
+   "class": "Table",
+   "ru": "Способ поиска строки при вводе по строке",
+   "en": "Search mode"
+  },
+  {
+   "class": "Table",
+   "ru": "Способ редактирования",
+   "en": "Editing method"
+  },
+  {
+   "class": "Table",
+   "ru": "Только чтение",
+   "en": "Read-only"
+  },
+  {
+   "class": "Table",
+   "ru": "Уровень изоляции транзакций",
+   "en": "Translation isolation level"
+  },
+  {
+   "class": "Table",
+   "ru": "Характеристики",
+   "en": "Characteristics"
+  },
+  {
+   "class": "TabularSection",
+   "ru": "Длина номера строки",
+   "en": "Line number length"
+  },
+  {
+   "class": "TabularSection",
+   "ru": "Использование",
+   "en": "Use"
+  },
+  {
+   "class": "TabularSection",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "TabularSection",
+   "ru": "Подсказка",
+   "en": "Tooltip"
+  },
+  {
+   "class": "TabularSection",
+   "ru": "Проверка заполнения",
+   "en": "Required field"
+  },
+  {
+   "class": "Template",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "UrlTemplate",
+   "ru": "Комментарий",
+   "en": "Comment"
+  },
+  {
+   "class": "UrlTemplate",
+   "ru": "Шаблон",
+   "en": "Template"
+  }
+ ],
+ "standard_attributes": {
+  "StandardAttributes.Account": {
+   "ru": "Счет",
+   "en": "Account"
+  },
+  "StandardAttributes.ActionPeriod": {
+   "ru": "ПериодДействия",
+   "en": "Action Period"
+  },
+  "StandardAttributes.Active": {
+   "ru": "Активность",
+   "en": "Active"
+  },
+  "StandardAttributes.Balance": {
+   "ru": "Балансовый",
+   "en": "Balance"
+  },
+  "StandardAttributes.BaseDimension": {
+   "ru": "Базовое",
+   "en": "Base"
+  },
+  "StandardAttributes.BegOfActionPeriod": {
+   "ru": "ПериодДействияНачало",
+   "en": "Beg Of Action Period"
+  },
+  "StandardAttributes.BegOfBasePeriod": {
+   "ru": "БазовыйПериодНачало",
+   "en": "Beg Of Base Period"
+  },
+  "StandardAttributes.BinaryDataStorageLocationUse": {
+   "ru": "Использование хранения в хранилище двоичных данных"
+  },
+  "StandardAttributes.BinaryDataStorageLocationUseField": {
+   "ru": "Поле использования хранения в хранилище двоичных данных"
+  },
+  "StandardAttributes.BusinessProcess": {
+   "ru": "БизнесПроцесс",
+   "en": "Business Process"
+  },
+  "StandardAttributes.CalculationType": {
+   "ru": "ВидРасчета",
+   "en": "Calculation Type"
+  },
+  "StandardAttributes.ChoiceForm": {
+   "ru": "ФормаВыбора",
+   "en": "Choice Form"
+  },
+  "StandardAttributes.ChoiceHistoryOnInput": {
+   "ru": "ИсторияВыбораПриВводе",
+   "en": "Show choice history"
+  },
+  "StandardAttributes.ChoiceParameterLinks": {
+   "ru": "СвязиПараметровВыбора",
+   "en": "Filter by reference"
+  },
+  "StandardAttributes.ChoiceParameters": {
+   "ru": "ПараметрыВыбора",
+   "en": "Filter by value"
+  },
+  "StandardAttributes.Code": {
+   "ref": "Code"
+  },
+  "StandardAttributes.Completed": {
+   "ru": "Завершен",
+   "en": "Completed"
+  },
+  "StandardAttributes.CreateOnInput": {
+   "ru": "СозданиеПриВводе",
+   "en": "Create items from drop-down list"
+  },
+  "StandardAttributes.DataHistory": {
+   "ru": "ИсторияДанных",
+   "en": "Track versions"
+  },
+  "StandardAttributes.Date": {
+   "ru": "Дата",
+   "en": "Date"
+  },
+  "StandardAttributes.DeletionMark": {
+   "ref": "DeletionMark"
+  },
+  "StandardAttributes.Description": {
+   "ru": "Наименование",
+   "en": "Name"
+  },
+  "StandardAttributes.EditFormat": {
+   "ru": "ФорматРедактирования",
+   "en": "Edit Format"
+  },
+  "StandardAttributes.EndOfActionPeriod": {
+   "ru": "ПериодДействияКонец",
+   "en": "End Of Action Period"
+  },
+  "StandardAttributes.EndOfBasePeriod": {
+   "ru": "БазовыйПериодКонец",
+   "en": "End Of Base Period"
+  },
+  "StandardAttributes.Executed": {
+   "ru": "Выполнена",
+   "en": "Executed"
+  },
+  "StandardAttributes.ExtDimensionType": {
+   "ru": "ВидСубконто",
+   "en": "Ext Dimension Type"
+  },
+  "StandardAttributes.ExtendedEdit": {
+   "ru": "РасширенноеРедактирование",
+   "en": "Extended Edit"
+  },
+  "StandardAttributes.ExtendedPresentation": {
+   "ru": "Расширенное представление",
+   "en": "Extended presentation"
+  },
+  "StandardAttributes.FillChecking": {
+   "ru": "ПроверкаЗаполнения",
+   "en": "Fill Checking"
+  },
+  "StandardAttributes.FillFromFillingValue": {
+   "ru": "ЗаполнятьИзДанныхЗаполнения",
+   "en": "Autofill"
+  },
+  "StandardAttributes.FillValue": {
+   "ru": "ЗначениеЗаполнения",
+   "en": "Default value"
+  },
+  "StandardAttributes.Format": {
+   "ru": "Формат",
+   "en": "Format"
+  },
+  "StandardAttributes.FullTextSearch": {
+   "ru": "ПолнотекстовыйПоиск",
+   "en": "Full-text search"
+  },
+  "StandardAttributes.HeadTask": {
+   "ru": "ВедущаяЗадача",
+   "en": "Head Task"
+  },
+  "StandardAttributes.IsFolder": {
+   "ref": "IsFolder"
+  },
+  "StandardAttributes.LineNumber": {
+   "ru": "НомерСтроки",
+   "en": "Line Number"
+  },
+  "StandardAttributes.LinkByType": {
+   "ru": "СвязьПоТипу",
+   "en": "Link By Type"
+  },
+  "StandardAttributes.MarkNegatives": {
+   "ru": "ВыделятьОтрицательные",
+   "en": "Mark Negatives"
+  },
+  "StandardAttributes.Mask": {
+   "ru": "Маска",
+   "en": "Mask"
+  },
+  "StandardAttributes.MaxValue": {
+   "ru": "МаксимальноеЗначение",
+   "en": "Maximum value"
+  },
+  "StandardAttributes.MinValue": {
+   "ru": "МинимальноеЗначение",
+   "en": "Minimum value"
+  },
+  "StandardAttributes.MultiLine": {
+   "ru": "МногострочныйРежим",
+   "en": "Multiline mode"
+  },
+  "StandardAttributes.Number": {
+   "ru": "Номер",
+   "en": "Number"
+  },
+  "StandardAttributes.OffBalance": {
+   "ru": "Забалансовый",
+   "en": "Off Balance"
+  },
+  "StandardAttributes.Order": {
+   "ru": "Порядок",
+   "en": "Order"
+  },
+  "StandardAttributes.Parent": {
+   "ref": "Parent"
+  },
+  "StandardAttributes.PasswordMode": {
+   "ru": "РежимПароля",
+   "en": "Password Mode"
+  },
+  "StandardAttributes.Period": {
+   "ru": "Период",
+   "en": "Period"
+  },
+  "StandardAttributes.Posted": {
+   "ru": "Проведен",
+   "en": "Posted"
+  },
+  "StandardAttributes.Predefined": {
+   "ru": "Предопределенный",
+   "en": "Predefined"
+  },
+  "StandardAttributes.QuickChoice": {
+   "ru": "БыстрыйВыбор",
+   "en": "Show in drop-down list"
+  },
+  "StandardAttributes.RecordType": {
+   "ru": "ВидДвижения",
+   "en": "Record Type"
+  },
+  "StandardAttributes.Recorder": {
+   "ru": "Регистратор",
+   "en": "Recorder"
+  },
+  "StandardAttributes.Ref": {
+   "ref": "Ref"
+  },
+  "StandardAttributes.RegistrationPeriod": {
+   "ru": "ПериодРегистрации",
+   "en": "Registration Period"
+  },
+  "StandardAttributes.ReversingEntry": {
+   "ru": "Сторно",
+   "en": "Reversing Entry"
+  },
+  "StandardAttributes.RoutePoint": {
+   "ru": "ТочкаМаршрута",
+   "en": "Route Point"
+  },
+  "StandardAttributes.SentNo": {
+   "ru": "НомерОтправленного",
+   "en": "Sent No"
+  },
+  "StandardAttributes.Started": {
+   "ru": "Стартован",
+   "en": "Started"
+  },
+  "StandardAttributes.ThisNode": {
+   "ru": "ЭтотУзел",
+   "en": "This Node"
+  },
+  "StandardAttributes.ToolTip": {
+   "ru": "Подсказка",
+   "en": "Tooltip"
+  },
+  "StandardAttributes.TurnoversOnly": {
+   "ru": "ТолькоОбороты",
+   "en": "Turnovers Only"
+  },
+  "StandardAttributes.Type": {
+   "ref": "Type"
+  },
+  "StandardAttributes.TypeReductionMode": {
+   "ru": "РежимСокращенияТипа",
+   "en": "Type Reduction Mode"
+  }
+ }
+}

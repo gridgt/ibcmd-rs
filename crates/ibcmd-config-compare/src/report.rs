@@ -1,7 +1,7 @@
 //! The report tree: objects nested by ownership, properties nested by the
 //! platform's groups (`Стандартные реквизиты → Родитель → ФормаВыбора`).
 
-use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::sync::LazyLock;
 
 use ibcmd_apply_check::apply_check::{
@@ -13,12 +13,29 @@ use crate::labels::{Labels, NodeClass};
 use crate::values::Language;
 use crate::values::{event_presentation, is_localizable_tag};
 
-/// The platform's Russian names and defaults of the mobile application
+/// One mobile functionality's name in both report languages; the English
+/// wording is the internal token the platform prints.
+#[derive(Deserialize)]
+struct MobileFunctionality {
+    ru: String,
+    en: String,
+}
+
+impl MobileFunctionality {
+    fn get(&self, language: Language) -> &str {
+        match language {
+            Language::Russian => &self.ru,
+            Language::English => &self.en,
+        }
+    }
+}
+
+/// The platform's names and defaults of the mobile application
 /// functionalities.
 #[derive(Deserialize)]
 struct MobileFunctionalities {
     defaults: Vec<String>,
-    entries: Vec<(String, String)>,
+    entries: HashMap<String, MobileFunctionality>,
 }
 
 static MOBILE_FUNCTIONALITIES: LazyLock<MobileFunctionalities> = LazyLock::new(|| {
@@ -409,17 +426,11 @@ fn first_type(element: Option<&Element>) -> Option<&str> {
 /// value is invalid (`Ошибочное значение`) when nil or when the attribute's
 /// type cannot hold an empty value; an empty string keeps its `""` literal.
 fn value_prefix(language: Language) -> &'static str {
-    match language {
-        Language::Russian => "Значение",
-        Language::English => "Value",
-    }
+    crate::text::text("value", language)
 }
 
 fn invalid_value(language: Language) -> &'static str {
-    match language {
-        Language::Russian => "Ошибочное значение",
-        Language::English => "Erroneous value",
-    }
+    crate::text::text("invalid_value", language)
 }
 
 fn fill_value_display(
@@ -647,10 +658,7 @@ fn template_type_node(
     if variants.is_empty() {
         return None;
     }
-    let name = match language {
-        Language::Russian => "Тип макетов различается".to_owned(),
-        Language::English => "Template types differ".to_owned(),
-    };
+    let name = crate::text::text("template_types_differ", language).to_owned();
     Some(PropertyNode {
         name: name.clone(),
         change: Some(Property {
@@ -886,14 +894,8 @@ fn set_list_value(
                     ""
                 } else {
                     match value {
-                        "false" => match labels.kind_language() {
-                            Language::Russian => "Ложь",
-                            Language::English => "False",
-                        },
-                        "true" => match labels.kind_language() {
-                            Language::Russian => "Истина",
-                            Language::English => "True",
-                        },
+                        "false" => crate::text::text("no", labels.kind_language()),
+                        "true" => crate::text::text("yes", labels.kind_language()),
                         other => other.rsplit('.').next().unwrap_or(other),
                     }
                 };
@@ -967,14 +969,10 @@ fn use_purposes(element: Option<&Element>, object_kind: &str, language: Language
         .iter()
         .filter(|child| child.name == "Value")
         .map(|child| match child.text.trim() {
-            "PlatformApplication" => match language {
-                Language::Russian => "Приложение для платформы",
-                Language::English => "PC application",
-            },
-            "MobilePlatformApplication" => match language {
-                Language::Russian => "Приложение для мобильной платформы",
-                Language::English => "Mobile platform application",
-            },
+            "PlatformApplication" => crate::text::text("platform_application", language),
+            "MobilePlatformApplication" => {
+                crate::text::text("mobile_platform_application", language)
+            }
             other => other,
         })
         .filter(|name| !name.is_empty())
@@ -1401,7 +1399,7 @@ fn functionality_map(element: Option<&Element>) -> BTreeMap<String, bool> {
             map.insert(name.to_owned(), used);
         }
     }
-    for (name, _) in &MOBILE_FUNCTIONALITIES.entries {
+    for name in MOBILE_FUNCTIONALITIES.entries.keys() {
         let default = MOBILE_FUNCTIONALITIES.defaults.contains(name);
         map.entry(name.clone()).or_insert(default);
     }
@@ -1409,25 +1407,11 @@ fn functionality_map(element: Option<&Element>) -> BTreeMap<String, bool> {
 }
 
 fn functionalities_text(map: &BTreeMap<String, bool>, commas: bool, language: Language) -> String {
-    let english = matches!(language, Language::English);
-    let mut lines = vec![if english {
-        "Functionality:".to_owned()
-    } else {
-        "Функциональность:".to_owned()
-    }];
-    for (token, label) in &MOBILE_FUNCTIONALITIES.entries {
+    let mut lines = vec![crate::text::text("functionality", language).to_owned()];
+    for (token, entry) in &MOBILE_FUNCTIONALITIES.entries {
         let used = map.get(token).copied().unwrap_or(false);
-        let label = if english {
-            token.as_str()
-        } else {
-            label.as_str()
-        };
-        let value = match (english, used) {
-            (true, true) => "True",
-            (true, false) => "False",
-            (false, true) => "Истина",
-            (false, false) => "Ложь",
-        };
+        let label = entry.get(language);
+        let value = crate::text::text(if used { "yes" } else { "no" }, language);
         lines.push(format!("{label} = {value}"));
     }
     if commas {
@@ -1856,10 +1840,7 @@ fn choice_form_node(
         body_text: None,
     };
     Some(PropertyNode {
-        name: match labels.language() {
-            Language::Russian => "Форма выбора".to_owned(),
-            Language::English => "Choice form".to_owned(),
-        },
+        name: crate::text::text("choice_form", labels.language()).to_owned(),
         change: Some(group_property(object_kind, "ChoiceForm", Status::Changed)),
         variants: Vec::new(),
         children: vec![group],

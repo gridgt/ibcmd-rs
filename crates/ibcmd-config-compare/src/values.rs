@@ -64,53 +64,48 @@ impl Presentation {
     }
 }
 
-/// The measured enumeration vocabulary: property tag and XML token to the
-/// platform's presentation. Generated from the `/CompareCfg` reports in
-/// `openspec/changes/add-config-compare-report/evidence/matrix`; the key is
+/// The platform's presentation vocabularies, one file: the measured
+/// enumeration wording in both report languages, and the closed event and
+/// picture vocabularies. Generated from the `/CompareCfg` reports in
+/// `openspec/changes/add-config-compare-report/evidence/matrix`; a key is
 /// never an object kind or a test case.
-const ENUM_PRESENTATIONS: &str = include_str!("../data/enum-presentations.json");
-/// The same vocabulary in the platform's English report language.
-const ENUM_PRESENTATIONS_EN: &str = include_str!("../data/enum-presentations-en.json");
-/// EventSubscription's event names are a closed platform vocabulary.
-const EVENT_PRESENTATIONS: &str = include_str!("../data/event-presentations.json");
+const PRESENTATIONS_JSON: &str = include_str!("../data/presentations.json");
 /// The measured form of a property's value (`Значение:` or bare, quotes or
 /// not), keyed by owner class and XML tag. It is a type table, not a table of
 /// values.
 const PROPERTY_FORMS: &str = include_str!("../data/property-forms.json");
-/// The platform's Russian names of the standard pictures.
-const STANDARD_PICTURES: &str = include_str!("../data/standard-pictures.json");
 
+/// One enum member's measured wording. A report language measured on the
+/// platform has its own field; the other field is absent rather than borrowed.
 #[derive(Deserialize)]
-struct Vocabulary {
-    entries: HashMap<String, String>,
+struct Localized {
+    #[serde(default)]
+    ru: Option<String>,
+    #[serde(default)]
+    en: Option<String>,
 }
 
-static ENUMS: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
-    serde_json::from_str::<Vocabulary>(ENUM_PRESENTATIONS)
-        .expect("the bundled enumeration vocabulary is valid JSON")
-        .entries
-});
+#[derive(Deserialize)]
+struct Presentations {
+    enums: HashMap<String, Localized>,
+    events: HashMap<String, String>,
+    pictures: HashMap<String, String>,
+}
 
-static ENUMS_EN: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
-    serde_json::from_str::<Vocabulary>(ENUM_PRESENTATIONS_EN)
-        .expect("the bundled English enumeration vocabulary is valid JSON")
-        .entries
+static PRESENTATIONS: LazyLock<Presentations> = LazyLock::new(|| {
+    serde_json::from_str(PRESENTATIONS_JSON)
+        .expect("the bundled presentation vocabulary is valid JSON")
 });
 
 /// The properties measured as enumerations. A token of such a property is
 /// printed bare even when its own member is new; a token of a string property
 /// stays quoted.
 static ENUM_TAGS: LazyLock<HashSet<&'static str>> = LazyLock::new(|| {
-    ENUMS
+    PRESENTATIONS
+        .enums
         .keys()
         .filter_map(|key| key.split_once('|').map(|(tag, _)| tag))
         .collect()
-});
-
-static EVENTS: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
-    serde_json::from_str::<Vocabulary>(EVENT_PRESENTATIONS)
-        .expect("the bundled event vocabulary is valid JSON")
-        .entries
 });
 
 #[derive(Deserialize)]
@@ -124,19 +119,8 @@ static FORMS: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
         .forms
 });
 
-#[derive(Deserialize)]
-struct Pictures {
-    entries: HashMap<String, String>,
-}
-
-static PICTURES: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
-    serde_json::from_str::<Pictures>(STANDARD_PICTURES)
-        .expect("the bundled standard pictures are valid JSON")
-        .entries
-});
-
 fn standard_picture(name: &str) -> Option<&'static str> {
-    PICTURES.get(name).map(String::as_str)
+    PRESENTATIONS.pictures.get(name).map(String::as_str)
 }
 
 fn property_form(owner: &str, tag: &str) -> Option<&'static str> {
@@ -144,15 +128,15 @@ fn property_form(owner: &str, tag: &str) -> Option<&'static str> {
 }
 
 fn enum_presentation(tag: &str, token: &str, language: Language) -> Option<&'static str> {
-    let table = match language {
-        Language::Russian => &*ENUMS,
-        Language::English => &*ENUMS_EN,
-    };
-    table.get(&format!("{tag}|{token}")).map(String::as_str)
+    let entry = PRESENTATIONS.enums.get(&format!("{tag}|{token}"))?;
+    match language {
+        Language::Russian => entry.ru.as_deref(),
+        Language::English => entry.en.as_deref(),
+    }
 }
 
 pub fn event_presentation(token: &str) -> Option<&'static str> {
-    EVENTS.get(token).map(String::as_str)
+    PRESENTATIONS.events.get(token).map(String::as_str)
 }
 
 /// The presentation of a value the XML writes as a reference.
@@ -322,34 +306,22 @@ fn prefixed_owner(owner: &str) -> bool {
 }
 
 fn invalid_value(language: Language) -> &'static str {
-    match language {
-        Language::Russian => "Ошибочное значение",
-        Language::English => "Erroneous value",
-    }
+    crate::text::text("invalid_value", language)
 }
 
 fn no_picture(language: Language) -> &'static str {
-    match language {
-        Language::Russian => "Нет картинки",
-        Language::English => "No picture",
-    }
+    crate::text::text("no_picture", language)
 }
 
 fn empty_value(language: Language) -> &'static str {
-    match language {
-        Language::Russian => "Пустое значение",
-        Language::English => "Empty value",
-    }
+    crate::text::text("empty_value", language)
 }
 
 /// The platform's own wording for "the compatibility is not restricted":
 /// the report prints it when the configuration's mode equals the comparing
 /// platform's release.
 fn not_used(language: Language) -> &'static str {
-    match language {
-        Language::Russian => "Не используется",
-        Language::English => "None",
-    }
+    crate::text::text("not_used", language)
 }
 
 /// `Version8_3_27` -> `80327`; `None` for the legacy small codes and other
@@ -390,10 +362,10 @@ fn compatibility_presentation(
         return Some(not_used(language).to_owned());
     }
     let [major, minor, patch] = [packed / 10000, (packed / 100) % 100, packed % 100];
-    Some(match language {
-        Language::Russian => format!("Версия {major}.{minor}.{patch}"),
-        Language::English => format!("Version {major}.{minor}.{patch}"),
-    })
+    Some(format!(
+        "{} {major}.{minor}.{patch}",
+        crate::text::text("version_prefix", language)
+    ))
 }
 
 pub fn render(raw: &str, owner: &str, tag: &str, language: Language) -> Presentation {

@@ -1,7 +1,11 @@
 //! The platform's `/CompareCfg` text form. Every human-readable string comes
 //! from [`Texts`]; only the structural markers and the layout are code.
 
+use std::collections::HashMap;
 use std::fmt::Write;
+use std::sync::LazyLock;
+
+use serde::Deserialize;
 
 use crate::report::{Inline, ObjectNode, PropertyNode, Report, Status};
 use crate::values::{self, Form, Language};
@@ -129,277 +133,154 @@ impl Texts {
     }
 }
 
-pub static RUSSIAN_TEXTS: Texts = Texts {
-    platform_compatibility: None,
-    configuration: "Конфигурация",
-    language: Language::Russian,
-    object_changed: "Объект изменен",
-    order_changed: "Порядок объекта изменен",
-    values_differ: "Различаются значения",
-    set_values_differ: "Различается набор значений",
-    values_prefix: "Значения",
-    changed: "Изменено",
-    value: "Значение",
-    yes: "Истина",
-    no: "Ложь",
-    only_first_prefix: "Объект присутствует только ",
-    only_second_prefix: "Объект присутствует только ",
-    first_side: "Первая конфигурация",
-    second_side: "Вторая конфигурация",
-    first_side_legend: "в первой конфигурации",
-    second_side_legend: "во второй конфигурации",
-    object_module: "Модуль объекта",
-    manager_module: "Модуль менеджера",
-    record_set_module: "Модуль набора записей",
-    value_manager_module: "Модуль менеджера значения",
-    command_module: "Модуль команды",
-    ordinary_application_module: "Модуль обычного приложения",
-    managed_application_module: "Модуль приложения",
-    external_connection_module: "Модуль внешнего соединения",
-    session_module: "Модуль сеанса",
-    module: "Модуль",
-    schedule: "Расписание",
-    logo: "Логотип",
-    form: "Форма",
-    additional_indexes: "Дополнительные индексы",
-    picture: "Картинка",
-    help_topic: "Справочная информация",
-    template: "Макет",
-    style: "Стиль",
-    rights: "Права",
-    interface: "Интерфейс",
-    client_application_interface: "Интерфейс клиентского приложения",
-    home_page_work_area: "Рабочая область начальной страницы",
-    home_page_template: "Шаблон начальной страницы",
-    home_page_column: "Колонка",
-    interface_top: "Верх",
-    interface_left: "Лево",
-    standard_panel: "Стандартная панель",
-    standalone_configuration_content: "Состав автономной конфигурации",
-    table: "Таблица",
-    row_formats: "Форматы строк",
-    row_format_default: "Формат строк (Основной)",
-    column: "Колонка",
-    width: "Ширина",
-    graphical_schema_field: "Поле графической схемы",
-    properties: "Свойства",
-    use_grid: "Использовать сетку",
-    business_process_flowchart_points: "Точки карты маршрута бизнес-процесса",
-    package: "Пакет",
-    ws_definition: "WS-ссылка",
-    command_interface: "Командный интерфейс",
-    commands_visibility: "Видимость команд",
-    aggregates: "Агрегаты",
-    aggregate_elements: "Агрегаты регистра накопления",
-    elements_differ: "Элементы различаются",
-    by_default: "По умолчанию",
-    command: "Команда",
-};
+/// The report's wording, one entry per message with both languages side by
+/// side; the side names are per pairing. The four `Texts` values below are
+/// built from this one file.
+const MESSAGES_JSON: &str = include_str!("../data/messages.json");
+
+#[derive(Deserialize)]
+struct Bilingual {
+    ru: String,
+    en: String,
+}
+
+impl Bilingual {
+    fn get(&self, language: Language) -> &str {
+        match language {
+            Language::Russian => &self.ru,
+            Language::English => &self.en,
+        }
+    }
+}
+
+/// The side names of one pairing: the platform words the same report
+/// differently for `File` and for the main configuration.
+#[derive(Deserialize)]
+struct SideTexts {
+    first_side: String,
+    second_side: String,
+    first_side_legend: String,
+    second_side_legend: String,
+}
+
+#[derive(Deserialize)]
+struct PairSides {
+    ru: SideTexts,
+    en: SideTexts,
+}
+
+#[derive(Deserialize)]
+struct Messages {
+    messages: HashMap<String, Bilingual>,
+    sides: HashMap<String, PairSides>,
+}
+
+static MESSAGES: LazyLock<Messages> = LazyLock::new(|| {
+    serde_json::from_str(MESSAGES_JSON).expect("the bundled message vocabulary is valid JSON")
+});
+
+/// The report's wording of one message in the report language.
+pub fn text<'a>(name: &'a str, language: Language) -> &'a str {
+    MESSAGES
+        .messages
+        .get(name)
+        .map(|entry| entry.get(language))
+        .unwrap_or(name)
+}
+
+/// Builds one report's wording: the shared messages of the language and the
+/// side names of the pairing.
+fn build(language: Language, pair: &str) -> Texts {
+    let sides = MESSAGES
+        .sides
+        .get(pair)
+        .expect("the bundled side vocabulary names the pair");
+    let side = match language {
+        Language::Russian => &sides.ru,
+        Language::English => &sides.en,
+    };
+    Texts {
+        language,
+        platform_compatibility: None,
+        configuration: text("configuration", language),
+        object_changed: text("object_changed", language),
+        order_changed: text("order_changed", language),
+        values_differ: text("values_differ", language),
+        set_values_differ: text("set_values_differ", language),
+        values_prefix: text("values_prefix", language),
+        changed: text("changed", language),
+        value: text("value", language),
+        yes: text("yes", language),
+        no: text("no", language),
+        only_first_prefix: text("only_first_prefix", language),
+        only_second_prefix: text("only_second_prefix", language),
+        first_side: side.first_side.as_str(),
+        second_side: side.second_side.as_str(),
+        first_side_legend: side.first_side_legend.as_str(),
+        second_side_legend: side.second_side_legend.as_str(),
+        object_module: text("object_module", language),
+        manager_module: text("manager_module", language),
+        record_set_module: text("record_set_module", language),
+        value_manager_module: text("value_manager_module", language),
+        command_module: text("command_module", language),
+        ordinary_application_module: text("ordinary_application_module", language),
+        managed_application_module: text("managed_application_module", language),
+        external_connection_module: text("external_connection_module", language),
+        session_module: text("session_module", language),
+        module: text("module", language),
+        schedule: text("schedule", language),
+        logo: text("logo", language),
+        form: text("form", language),
+        additional_indexes: text("additional_indexes", language),
+        picture: text("picture", language),
+        help_topic: text("help_topic", language),
+        template: text("template", language),
+        style: text("style", language),
+        rights: text("rights", language),
+        interface: text("interface", language),
+        client_application_interface: text("client_application_interface", language),
+        home_page_work_area: text("home_page_work_area", language),
+        home_page_template: text("home_page_template", language),
+        home_page_column: text("home_page_column", language),
+        interface_top: text("interface_top", language),
+        interface_left: text("interface_left", language),
+        standard_panel: text("standard_panel", language),
+        standalone_configuration_content: text("standalone_configuration_content", language),
+        table: text("table", language),
+        row_formats: text("row_formats", language),
+        row_format_default: text("row_format_default", language),
+        column: text("column", language),
+        width: text("width", language),
+        graphical_schema_field: text("graphical_schema_field", language),
+        properties: text("properties", language),
+        use_grid: text("use_grid", language),
+        business_process_flowchart_points: text("business_process_flowchart_points", language),
+        package: text("package", language),
+        ws_definition: text("ws_definition", language),
+        command_interface: text("command_interface", language),
+        commands_visibility: text("commands_visibility", language),
+        aggregates: text("aggregates", language),
+        aggregate_elements: text("aggregate_elements", language),
+        elements_differ: text("elements_differ", language),
+        by_default: text("by_default", language),
+        command: text("command", language),
+    }
+}
+
+pub static RUSSIAN_TEXTS: LazyLock<Texts> =
+    LazyLock::new(|| build(Language::Russian, "first-second"));
 
 /// The platform's names when the main configuration is compared with a file.
-pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
-    platform_compatibility: None,
-    configuration: "Конфигурация",
-    language: Language::Russian,
-    object_changed: "Объект изменен",
-    order_changed: "Порядок объекта изменен",
-    values_differ: "Различаются значения",
-    set_values_differ: "Различается набор значений",
-    values_prefix: "Значения",
-    changed: "Изменено",
-    value: "Значение",
-    yes: "Истина",
-    no: "Ложь",
-    only_first_prefix: "Объект присутствует только ",
-    only_second_prefix: "Объект присутствует только ",
-    first_side: "Основная конфигурация",
-    second_side: "Файл",
-    first_side_legend: "в основной конфигурации",
-    second_side_legend: "в файле",
-    object_module: "Модуль объекта",
-    manager_module: "Модуль менеджера",
-    record_set_module: "Модуль набора записей",
-    value_manager_module: "Модуль менеджера значения",
-    command_module: "Модуль команды",
-    ordinary_application_module: "Модуль обычного приложения",
-    managed_application_module: "Модуль приложения",
-    external_connection_module: "Модуль внешнего соединения",
-    session_module: "Модуль сеанса",
-    module: "Модуль",
-    schedule: "Расписание",
-    logo: "Логотип",
-    form: "Форма",
-    additional_indexes: "Дополнительные индексы",
-    picture: "Картинка",
-    help_topic: "Справочная информация",
-    template: "Макет",
-    style: "Стиль",
-    rights: "Права",
-    interface: "Интерфейс",
-    client_application_interface: "Интерфейс клиентского приложения",
-    home_page_work_area: "Рабочая область начальной страницы",
-    home_page_template: "Шаблон начальной страницы",
-    home_page_column: "Колонка",
-    interface_top: "Верх",
-    interface_left: "Лево",
-    standard_panel: "Стандартная панель",
-    standalone_configuration_content: "Состав автономной конфигурации",
-    table: "Таблица",
-    row_formats: "Форматы строк",
-    row_format_default: "Формат строк (Основной)",
-    column: "Колонка",
-    width: "Ширина",
-    graphical_schema_field: "Поле графической схемы",
-    properties: "Свойства",
-    use_grid: "Использовать сетку",
-    business_process_flowchart_points: "Точки карты маршрута бизнес-процесса",
-    package: "Пакет",
-    ws_definition: "WS-ссылка",
-    command_interface: "Командный интерфейс",
-    commands_visibility: "Видимость команд",
-    aggregates: "Агрегаты",
-    aggregate_elements: "Агрегаты регистра накопления",
-    elements_differ: "Элементы различаются",
-    by_default: "По умолчанию",
-    command: "Команда",
-};
+pub static MAIN_VS_FILE_TEXTS: LazyLock<Texts> =
+    LazyLock::new(|| build(Language::Russian, "main-file"));
 
-/// The platform's English texts when two configurations are compared.
-pub static ENGLISH_TEXTS: Texts = Texts {
-    platform_compatibility: None,
-    configuration: "Configuration",
-    language: Language::English,
-    object_changed: "Object changed",
-    order_changed: "Object order changed",
-    values_differ: "Values differ",
-    set_values_differ: "Values set differs",
-    values_prefix: "Values",
-    changed: "Changed",
-    value: "Value",
-    yes: "True",
-    no: "False",
-    only_first_prefix: "Object available only ",
-    only_second_prefix: "Object available only ",
-    first_side: "First configuration",
-    second_side: "Second configuration",
-    first_side_legend: "in the first configuration",
-    second_side_legend: "in the second configuration",
-    object_module: "Object module",
-    manager_module: "Manager module",
-    record_set_module: "Record set module",
-    value_manager_module: "Value manager module",
-    command_module: "Command module",
-    ordinary_application_module: "Ordinary application module",
-    managed_application_module: "Application module",
-    external_connection_module: "External connection module",
-    session_module: "Session module",
-    module: "Module",
-    schedule: "Schedule",
-    logo: "Logo",
-    form: "Form",
-    additional_indexes: "Additional indexes",
-    picture: "Picture",
-    help_topic: "Help topic",
-    template: "Template",
-    style: "Style",
-    rights: "Rights",
-    interface: "Interface",
-    client_application_interface: "Client application interface",
-    home_page_work_area: "Home page work area",
-    home_page_template: "Home page template",
-    home_page_column: "Column",
-    interface_top: "Top",
-    interface_left: "Left",
-    standard_panel: "Standard panel",
-    standalone_configuration_content: "Standalone configuration content",
-    table: "Table",
-    row_formats: "Row formats",
-    row_format_default: "Row format (Default)",
-    column: "Column",
-    width: "Width",
-    graphical_schema_field: "Graphical schema field",
-    properties: "Properties",
-    use_grid: "Use grid",
-    business_process_flowchart_points: "Business process flowchart points",
-    package: "Package",
-    ws_definition: "WS reference",
-    command_interface: "Command interface",
-    commands_visibility: "Command visibility",
-    aggregates: "Aggregates",
-    aggregate_elements: "Accumulation register aggregates",
-    elements_differ: "Elements differ",
-    by_default: "By default",
-    command: "Command",
-};
+pub static ENGLISH_TEXTS: LazyLock<Texts> =
+    LazyLock::new(|| build(Language::English, "first-second"));
 
 /// The platform's English names when the main configuration is compared with
 /// a file.
-pub static ENGLISH_MAIN_VS_FILE_TEXTS: Texts = Texts {
-    platform_compatibility: None,
-    configuration: "Configuration",
-    language: Language::English,
-    object_changed: "Object changed",
-    order_changed: "Object order changed",
-    values_differ: "Values differ",
-    set_values_differ: "Values set differs",
-    values_prefix: "Values",
-    changed: "Changed",
-    value: "Value",
-    yes: "True",
-    no: "False",
-    only_first_prefix: "Object available only ",
-    only_second_prefix: "Object available only ",
-    first_side: "Main configuration",
-    second_side: "File",
-    first_side_legend: "in the main configuration",
-    second_side_legend: "in the file",
-    object_module: "Object module",
-    manager_module: "Manager module",
-    record_set_module: "Record set module",
-    value_manager_module: "Value manager module",
-    command_module: "Command module",
-    ordinary_application_module: "Ordinary application module",
-    managed_application_module: "Application module",
-    external_connection_module: "External connection module",
-    session_module: "Session module",
-    module: "Module",
-    schedule: "Schedule",
-    logo: "Logo",
-    form: "Form",
-    additional_indexes: "Additional indexes",
-    picture: "Picture",
-    help_topic: "Help topic",
-    template: "Template",
-    style: "Style",
-    rights: "Rights",
-    interface: "Interface",
-    client_application_interface: "Client application interface",
-    home_page_work_area: "Home page work area",
-    home_page_template: "Home page template",
-    home_page_column: "Column",
-    interface_top: "Top",
-    interface_left: "Left",
-    standard_panel: "Standard panel",
-    standalone_configuration_content: "Standalone configuration content",
-    table: "Table",
-    row_formats: "Row formats",
-    row_format_default: "Row format (Default)",
-    column: "Column",
-    width: "Width",
-    graphical_schema_field: "Graphical schema field",
-    properties: "Properties",
-    use_grid: "Use grid",
-    business_process_flowchart_points: "Business process flowchart points",
-    package: "Package",
-    ws_definition: "WS reference",
-    command_interface: "Command interface",
-    commands_visibility: "Command visibility",
-    aggregates: "Aggregates",
-    aggregate_elements: "Accumulation register aggregates",
-    elements_differ: "Elements differ",
-    by_default: "By default",
-    command: "Command",
-};
+pub static ENGLISH_MAIN_VS_FILE_TEXTS: LazyLock<Texts> =
+    LazyLock::new(|| build(Language::English, "main-file"));
 
 fn legend(texts: &Texts) -> String {
     format!(

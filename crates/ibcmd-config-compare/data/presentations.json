@@ -1,0 +1,899 @@
+{
+ "schema_version": 2,
+ "source": "platform /CompareCfg reports: enum presentations measured in both report languages; the event and picture vocabularies are closed and carry the measured Russian wording the report prints",
+ "enums": {
+  "AuthenticationSeparation|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "AuthenticationSeparation|Separate": {
+   "ru": "Разделять",
+   "en": "Split"
+  },
+  "AutoUse|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "AutoUse|Use": {
+   "ru": "Использовать",
+   "en": "Use"
+  },
+  "BinaryDataBlockStorageUseMode|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "BinaryDataBlockStorageUseMode|Use": {
+   "ru": "Использовать",
+   "en": "Use"
+  },
+  "BinaryDataStorageLocationUse|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "BinaryDataStorageLocationUse|Use": {
+   "ru": "Использовать",
+   "en": "Use"
+  },
+  "BinaryDataStorageMode|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "BinaryDataStorageMode|Use": {
+   "ru": "Использовать",
+   "en": "Use"
+  },
+  "Category|ActionsPanel": {
+   "ru": "Панель действий",
+   "en": "Actions panel"
+  },
+  "Category|FormCommandBar": {
+   "ru": "Командная панель формы",
+   "en": "Form command bar"
+  },
+  "Category|FormNavigationPanel": {
+   "ru": "Панель навигации формы",
+   "en": "Form navigation panel"
+  },
+  "Category|NavigationPanel": {
+   "ru": "Панель навигации",
+   "en": "Navigation panel"
+  },
+  "ChoiceDataGetModeOnInputByString|Background": {
+   "ru": "Фоновый",
+   "en": "Background"
+  },
+  "ChoiceDataGetModeOnInputByString|Directly": {
+   "ru": "Непосредственно",
+   "en": "Regular"
+  },
+  "ChoiceFoldersAndItems|Folders": {
+   "ru": "Группы",
+   "en": "Groups"
+  },
+  "ChoiceFoldersAndItems|FoldersAndItems": {
+   "ru": "Группы и элементы",
+   "en": "Groups and items"
+  },
+  "ChoiceFoldersAndItems|Items": {
+   "ru": "Элементы",
+   "en": "Items"
+  },
+  "ChoiceForm|empty": {
+   "ru": "Пустое значение",
+   "en": "Empty"
+  },
+  "ChoiceHistoryOnInput|Auto": {
+   "ru": "Авто",
+   "en": "Auto"
+  },
+  "ChoiceHistoryOnInput|DontUse": {
+   "ru": "Не использовать",
+   "en": "No"
+  },
+  "ChoiceHistoryOnInput|Use": {
+   "ru": null,
+   "en": "Yes"
+  },
+  "ChoiceMode|BothWays": {
+   "ru": "Обоими способами",
+   "en": "Both ways"
+  },
+  "ChoiceMode|FromForm": {
+   "ru": "Из формы",
+   "en": "Show in form"
+  },
+  "ChoiceMode|QuickChoice": {
+   "ru": "Быстрый выбор",
+   "en": "Show in drop-down list"
+  },
+  "CodeAllowedLength|Fixed": {
+   "ru": "Фиксированная",
+   "en": "Fixed-length"
+  },
+  "CodeAllowedLength|Variable": {
+   "ru": "Переменная",
+   "en": "Variable-length"
+  },
+  "CodeSeries|WholeCatalog": {
+   "ru": "Во всем справочнике",
+   "en": "Across catalog"
+  },
+  "CodeSeries|WholeCharacteristicKind": {
+   "ru": "Во всем плане видов характеристик",
+   "en": "In the entire chart of characteristic types"
+  },
+  "CodeSeries|WholeChartOfAccounts": {
+   "ru": "Во всем плане счетов",
+   "en": "In the entire chart of accounts"
+  },
+  "CodeSeries|WithinOwnerSubordination": {
+   "ru": "В пределах подчинения владельцу",
+   "en": "Within each owner"
+  },
+  "CodeSeries|WithinSubordination": {
+   "ru": "В пределах подчинения",
+   "en": "Within each parent"
+  },
+  "CodeType|Number": {
+   "ru": "Число",
+   "en": "Number"
+  },
+  "CodeType|String": {
+   "ru": "Строка",
+   "en": "String"
+  },
+  "CompatibilityMode|DontUse": {
+   "ru": "Не использовать",
+   "en": "None"
+  },
+  "CompatibilityMode|Version8_3_19": {
+   "ru": "Версия 8.3.19",
+   "en": "Version 8.3.19"
+  },
+  "CompatibilityMode|Version8_3_20": {
+   "ru": "Версия 8.3.20",
+   "en": "Version 8.3.20"
+  },
+  "CompatibilityMode|Version8_3_24": {
+   "ru": "Версия 8.3.24",
+   "en": "Version 8.3.24"
+  },
+  "CompatibilityMode|Version8_3_27": {
+   "ru": "Версия 8.3.27",
+   "en": "Version 8.3.27"
+  },
+  "CompatibilityMode|Version8_3_8": {
+   "ru": "Версия 8.3.8",
+   "en": "Version 8.3.8"
+  },
+  "CompatibilityMode|Version8_5_1": {
+   "ru": "Не использовать",
+   "en": "None"
+  },
+  "ConfigurationExtensionCompatibilityMode|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "ConfigurationExtensionCompatibilityMode|Version8_3_27": {
+   "ru": "Версия 8.3.27",
+   "en": "Version8 3 27"
+  },
+  "ConfigurationExtensionsSeparation|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "ConfigurationExtensionsSeparation|Separate": {
+   "ru": "Разделять",
+   "en": "Separate"
+  },
+  "CreateOnInput|Auto": {
+   "ru": "Авто",
+   "en": "Auto"
+  },
+  "CreateOnInput|DontUse": {
+   "ru": "Не использовать",
+   "en": "No"
+  },
+  "CreateOnInput|Use": {
+   "ru": "Использовать",
+   "en": "Yes"
+  },
+  "DataHistory|DontUse": {
+   "ru": "Не использовать",
+   "en": "No"
+  },
+  "DataHistory|Use": {
+   "ru": "Использовать",
+   "en": "Yes"
+  },
+  "DataLockControlMode|Automatic": {
+   "ru": "Автоматический",
+   "en": "Automatic"
+  },
+  "DataLockControlMode|AutomaticAndManaged": {
+   "ru": "Автоматический и управляемый",
+   "en": "Automatic and managed"
+  },
+  "DataLockControlMode|Managed": {
+   "ru": "Управляемый",
+   "en": "Managed"
+  },
+  "DataSeparation|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "DataSeparation|Separate": {
+   "ru": "Разделять",
+   "en": "Split"
+  },
+  "DatabaseTablespacesUseMode|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "DatabaseTablespacesUseMode|Use": {
+   "ru": "Использовать",
+   "en": "Use"
+  },
+  "DefaultPresentation|AsCode": {
+   "ru": "В виде кода",
+   "en": "As code"
+  },
+  "DefaultPresentation|AsDescription": {
+   "ru": "В виде наименования",
+   "en": "As description"
+  },
+  "DefaultPresentation|AsNumber": {
+   "ru": "В виде номера",
+   "en": "As number"
+  },
+  "DefaultRunMode|Auto": {
+   "ru": "Авто",
+   "en": "Auto"
+  },
+  "DefaultRunMode|ManagedApplication": {
+   "ru": "Управляемое приложение",
+   "en": "Managed Application"
+  },
+  "DefaultRunMode|OrdinaryApplication": {
+   "ru": "Обычное приложение",
+   "en": "Ordinary Application"
+  },
+  "DependenceOnCalculationTypes|OnActionPeriod": {
+   "ru": "По периоду действия",
+   "en": "On action period"
+  },
+  "DependenceOnCalculationTypes|OnRegistrationPeriod": {
+   "ru": "По периоду регистрации",
+   "en": "On registration period"
+  },
+  "EditType|BothWays": {
+   "ru": "Обоими способами",
+   "en": "Both ways"
+  },
+  "EditType|InDialog": {
+   "ru": "В диалоге",
+   "en": "In dialog box"
+  },
+  "EditType|InList": {
+   "ru": "В списке",
+   "en": "In list"
+  },
+  "ExtendedEdit|false": {
+   "ru": "Ложь",
+   "en": "False"
+  },
+  "ExtendedEdit|true": {
+   "ru": "Истина",
+   "en": "True"
+  },
+  "FillChecking|DontCheck": {
+   "ru": "Не проверять",
+   "en": "No"
+  },
+  "FillChecking|ShowError": {
+   "ru": "Выдавать ошибку",
+   "en": "Yes"
+  },
+  "FillFromFillingValue|false": {
+   "ru": "Ложь",
+   "en": "False"
+  },
+  "FillFromFillingValue|true": {
+   "ru": "Истина",
+   "en": "True"
+  },
+  "FillValue|empty": {
+   "ru": "Ошибочное значение",
+   "en": "Empty"
+  },
+  "FullTextSearchOnInputByString|DontUse": {
+   "ru": "Не использовать",
+   "en": "Off"
+  },
+  "FullTextSearchOnInputByString|Use": {
+   "ru": "Использовать",
+   "en": "On"
+  },
+  "FullTextSearch|DontUse": {
+   "ru": "Не использовать",
+   "en": "Off"
+  },
+  "FullTextSearch|Use": {
+   "ru": "Использовать",
+   "en": "On"
+  },
+  "HTTPMethod|Any": {
+   "ru": "Любой",
+   "en": "Any"
+  },
+  "HTTPMethod|CONNECT": {
+   "ru": "CONNECT",
+   "en": "CONNECT"
+  },
+  "HTTPMethod|COPY": {
+   "ru": "COPY",
+   "en": "COPY"
+  },
+  "HTTPMethod|DELETE": {
+   "ru": "DELETE",
+   "en": "DELETE"
+  },
+  "HTTPMethod|GET": {
+   "ru": "GET",
+   "en": "GET"
+  },
+  "HTTPMethod|HEAD": {
+   "ru": "HEAD",
+   "en": "HEAD"
+  },
+  "HTTPMethod|LOCK": {
+   "ru": "LOCK",
+   "en": "LOCK"
+  },
+  "HTTPMethod|MERGE": {
+   "ru": "MERGE",
+   "en": "MERGE"
+  },
+  "HTTPMethod|MKCOL": {
+   "ru": "MKCOL",
+   "en": "MKCOL"
+  },
+  "HTTPMethod|MOVE": {
+   "ru": "MOVE",
+   "en": "MOVE"
+  },
+  "HTTPMethod|OPTIONS": {
+   "ru": "OPTIONS",
+   "en": "OPTIONS"
+  },
+  "HTTPMethod|PATCH": {
+   "ru": "PATCH",
+   "en": "PATCH"
+  },
+  "HTTPMethod|POST": {
+   "ru": "POST",
+   "en": "POST"
+  },
+  "HTTPMethod|PROPFIND": {
+   "ru": "PROPFIND",
+   "en": "PROPFIND"
+  },
+  "HTTPMethod|PROPPATCH": {
+   "ru": "PROPPATCH",
+   "en": "PROPPATCH"
+  },
+  "HTTPMethod|PUT": {
+   "ru": "PUT",
+   "en": "PUT"
+  },
+  "HTTPMethod|TRACE": {
+   "ru": "TRACE",
+   "en": "TRACE"
+  },
+  "HTTPMethod|UNLOCK": {
+   "ru": "UNLOCK",
+   "en": "UNLOCK"
+  },
+  "HierarchyType|HierarchyFoldersAndItems": {
+   "ru": "Иерархия групп и элементов",
+   "en": "Group and item hierarchy"
+  },
+  "HierarchyType|HierarchyOfItems": {
+   "ru": "Иерархия элементов",
+   "en": "Item hierarchy"
+  },
+  "Indexing|DontIndex": {
+   "ru": "Не индексировать",
+   "en": "Do not index"
+  },
+  "Indexing|Index": {
+   "ru": "Индексировать",
+   "en": "Index"
+  },
+  "Indexing|IndexWithAdditionalOrder": {
+   "ru": "Индексировать с доп. упорядочиванием",
+   "en": "Index with extra field"
+  },
+  "InformationRegisterPeriodicity|Day": {
+   "ru": "В пределах дня",
+   "en": "Day"
+  },
+  "InformationRegisterPeriodicity|Month": {
+   "ru": "В пределах месяца",
+   "en": "Month"
+  },
+  "InformationRegisterPeriodicity|Nonperiodical": {
+   "ru": "Непериодический",
+   "en": "Nonperiodic"
+  },
+  "InformationRegisterPeriodicity|Quarter": {
+   "ru": "В пределах квартала",
+   "en": "Quarter"
+  },
+  "InformationRegisterPeriodicity|Second": {
+   "ru": "В пределах секунды",
+   "en": "Second"
+  },
+  "InformationRegisterPeriodicity|Year": {
+   "ru": "В пределах года",
+   "en": "Year"
+  },
+  "InterfaceCompatibilityMode|Taxi": {
+   "ru": "Такси",
+   "en": "Taxi"
+  },
+  "InterfaceCompatibilityMode|TaxiEnableVersion8_2": {
+   "ru": "Такси. Разрешить Версия 8.2",
+   "en": "Taxi. Version 8.2 allowed"
+  },
+  "InterfaceCompatibilityMode|Version8_2": {
+   "ru": "Версия 8.2",
+   "en": "Version 8.2"
+  },
+  "InterfaceCompatibilityMode|Version8_3_27": {
+   "ru": "Версия 8.3.27",
+   "en": "Version 8.3.27"
+  },
+  "MainClientApplicationWindowMode|Normal": {
+   "ru": "Обычный",
+   "en": "Normal"
+  },
+  "MainClientApplicationWindowMode|Workplace": {
+   "ru": "Рабочее место",
+   "en": "Workspace"
+  },
+  "MarkNegatives|false": {
+   "ru": "Ложь",
+   "en": "False"
+  },
+  "MarkNegatives|true": {
+   "ru": "Истина",
+   "en": "True"
+  },
+  "MaxValue|empty": {
+   "ru": "Ошибочное значение",
+   "en": "Empty"
+  },
+  "MessageDirection|Receive": {
+   "ru": "Получение",
+   "en": "Receiving"
+  },
+  "MessageDirection|Send": {
+   "ru": "Отправка",
+   "en": "Sending"
+  },
+  "MinValue|empty": {
+   "ru": "Ошибочное значение",
+   "en": "Empty"
+  },
+  "ModalityUseMode|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "ModalityUseMode|Use": {
+   "ru": "Использовать",
+   "en": "Use"
+  },
+  "ModalityUseMode|UseWithWarnings": {
+   "ru": "Использовать с предупреждениями",
+   "en": "Use with warnings"
+  },
+  "MoveBoundaryOnPosting|DontMove": {
+   "ru": "Не перемещать",
+   "en": "Do not move"
+  },
+  "MoveBoundaryOnPosting|Move": {
+   "ru": "Перемещать",
+   "en": "Move"
+  },
+  "MultiLine|false": {
+   "ru": "Ложь",
+   "en": "False"
+  },
+  "MultiLine|true": {
+   "ru": "Истина",
+   "en": "True"
+  },
+  "NumberAllowedLength|Fixed": {
+   "ru": "Фиксированная",
+   "en": "Fixed-length"
+  },
+  "NumberAllowedLength|Variable": {
+   "ru": "Переменная",
+   "en": "Variable-length"
+  },
+  "NumberPeriodicity|Day": {
+   "ru": "В пределах дня",
+   "en": "Day"
+  },
+  "NumberPeriodicity|Month": {
+   "ru": "В пределах месяца",
+   "en": "Month"
+  },
+  "NumberPeriodicity|Nonperiodical": {
+   "ru": "Непериодический",
+   "en": "Nonperiodic"
+  },
+  "NumberPeriodicity|Quarter": {
+   "ru": "В пределах квартала",
+   "en": "Quarter"
+  },
+  "NumberPeriodicity|Year": {
+   "ru": "В пределах года",
+   "en": "Year"
+  },
+  "NumberType|Number": {
+   "ru": "Число",
+   "en": "Number"
+  },
+  "NumberType|String": {
+   "ru": "Строка",
+   "en": "String"
+  },
+  "ObjectAutonumerationMode|AutoFree": {
+   "ru": "Освобождать автоматически",
+   "en": "Release automatically"
+  },
+  "ObjectAutonumerationMode|NotAutoFree": {
+   "ru": "Не освобождать автоматически",
+   "en": "Do not release automatically"
+  },
+  "OnMainServerUnavalableBehavior|Auto": {
+   "ru": "Авто",
+   "en": "Auto"
+  },
+  "OnMainServerUnavalableBehavior|DontChangeBehavior": {
+   "ru": "Не изменять поведение",
+   "en": "Do not change behavior"
+  },
+  "OnMainServerUnavalableBehavior|MakeDisable": {
+   "ru": "Отключать доступность",
+   "en": "Disable availability"
+  },
+  "ParameterUseMode|Multiple": {
+   "ru": "Множественный",
+   "en": "Multiple"
+  },
+  "ParameterUseMode|Single": {
+   "ru": "Одиночный",
+   "en": "Single"
+  },
+  "PasswordMode|false": {
+   "ru": "Ложь",
+   "en": "False"
+  },
+  "PasswordMode|true": {
+   "ru": "Истина",
+   "en": "True"
+  },
+  "Periodicity|Day": {
+   "ru": "День",
+   "en": "Day"
+  },
+  "Periodicity|Month": {
+   "ru": "Месяц",
+   "en": "Month"
+  },
+  "Periodicity|Quarter": {
+   "ru": "Квартал",
+   "en": "Quarter"
+  },
+  "Periodicity|Year": {
+   "ru": "Год",
+   "en": "Year"
+  },
+  "Picture|empty": {
+   "ru": "Нет картинки",
+   "en": "Empty"
+  },
+  "Posting|Allow": {
+   "ru": "Разрешить",
+   "en": "Enable"
+  },
+  "Posting|Deny": {
+   "ru": "Запретить",
+   "en": "Disable"
+  },
+  "PredefinedDataUpdate|Auto": {
+   "ru": "Авто",
+   "en": "Auto"
+  },
+  "PredefinedDataUpdate|AutoUpdate": {
+   "ru": "Обновлять автоматически",
+   "en": "Auto update"
+  },
+  "PredefinedDataUpdate|DontAutoUpdate": {
+   "ru": "Не обновлять автоматически",
+   "en": "Auto update off"
+  },
+  "QuickChoice|Auto": {
+   "ru": "Авто",
+   "en": "Auto"
+  },
+  "QuickChoice|DontUse": {
+   "ru": "Не использовать",
+   "en": "No"
+  },
+  "QuickChoice|Use": {
+   "ru": "Использовать",
+   "en": "Yes"
+  },
+  "RealTimePosting|Allow": {
+   "ru": "Разрешить",
+   "en": "Enable"
+  },
+  "RealTimePosting|Deny": {
+   "ru": "Запретить",
+   "en": "Disable"
+  },
+  "RegisterRecordsDeletion|AutoDelete": {
+   "ru": "Удалять автоматически",
+   "en": "Auto delete"
+  },
+  "RegisterRecordsDeletion|AutoDeleteOff": {
+   "ru": "Не удалять автоматически",
+   "en": "Auto delete off"
+  },
+  "RegisterRecordsDeletion|AutoDeleteOnUnpost": {
+   "ru": "Удалять автоматически при отмене проведения",
+   "en": "Auto delete on unpost"
+  },
+  "RegisterRecordsWritingOnPost|WriteModified": {
+   "ru": "Записывать модифицированные",
+   "en": "Write modified"
+  },
+  "RegisterRecordsWritingOnPost|WriteSelected": {
+   "ru": "Записывать выбранные",
+   "en": "Write selected"
+  },
+  "RegisterType|Balance": {
+   "ru": "Остатки",
+   "en": "Balance"
+  },
+  "RegisterType|Turnovers": {
+   "ru": "Обороты",
+   "en": "Turnovers"
+  },
+  "Representation|Auto": {
+   "ru": "Авто",
+   "en": "Auto"
+  },
+  "Representation|Picture": {
+   "ru": "Картинка",
+   "en": "Icon"
+  },
+  "Representation|PictureAndText": {
+   "ru": "Картинка и текст",
+   "en": "Icon and text"
+  },
+  "Representation|Text": {
+   "ru": "Текст",
+   "en": "Text"
+  },
+  "ReturnValuesReuse|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "ReturnValuesReuse|DuringRequest": {
+   "ru": "На время вызова",
+   "en": "During call"
+  },
+  "ReturnValuesReuse|DuringSession": {
+   "ru": "На время сеанса",
+   "en": "During session"
+  },
+  "ReuseSessions|AutoUse": {
+   "ru": "Использовать автоматически",
+   "en": "Use automatically"
+  },
+  "ReuseSessions|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "ReuseSessions|Use": {
+   "ru": "Использовать",
+   "en": "Use"
+  },
+  "ScriptVariant|English": {
+   "ru": "Английский",
+   "en": "English"
+  },
+  "ScriptVariant|Russian": {
+   "ru": "Русский",
+   "en": "Russian"
+  },
+  "SearchStringModeOnInputByString|AnyPart": {
+   "ru": "Любая часть",
+   "en": "Anywhere in line"
+  },
+  "SearchStringModeOnInputByString|Begin": {
+   "ru": "Начало",
+   "en": "At the beginning of line"
+  },
+  "SeparatedDataUse|Independently": {
+   "ru": "Независимо",
+   "en": "Independent"
+  },
+  "SeparatedDataUse|IndependentlyAndSimultaneously": {
+   "ru": "Независимо и совместно",
+   "en": "Independent and shared"
+  },
+  "SequenceFilling|AutoFill": {
+   "ru": "Заполнять автоматически",
+   "en": "Auto fill"
+  },
+  "SequenceFilling|AutoFillOff": {
+   "ru": "Не заполнять автоматически",
+   "en": "Auto fill off"
+  },
+  "SubordinationUse|ToFolders": {
+   "ru": "Группам",
+   "en": "To groups"
+  },
+  "SubordinationUse|ToFoldersAndItems": {
+   "ru": "Группам и элементам",
+   "en": "To groups and items"
+  },
+  "SubordinationUse|ToItems": {
+   "ru": "Элементам",
+   "en": "To items"
+  },
+  "SynchronousExtensionAndAddInCallUseMode|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "SynchronousExtensionAndAddInCallUseMode|Use": {
+   "ru": "Использовать",
+   "en": "Use"
+  },
+  "SynchronousPlatformExtensionAndAddInCallUseMode|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "SynchronousPlatformExtensionAndAddInCallUseMode|Use": {
+   "ru": "Использовать",
+   "en": "Use"
+  },
+  "SynchronousPlatformExtensionAndAddInCallUseMode|UseWithWarnings": {
+   "ru": "Использовать с предупреждениями",
+   "en": "Use with warnings"
+  },
+  "TableDataType|NonobjectData": {
+   "ru": "Необъектные данные",
+   "en": "Non-object data"
+  },
+  "TableDataType|ObjectData": {
+   "ru": "Объектные данные",
+   "en": "Object data"
+  },
+  "TableType|Expression": {
+   "ru": "Выражение",
+   "en": "Expression"
+  },
+  "TableType|Table": {
+   "ru": "Таблица",
+   "en": "Table"
+  },
+  "TaskNumberAutoPrefix|BusinessProcessNumber": {
+   "ru": "Номер бизнес-процесса",
+   "en": "Business process number"
+  },
+  "TaskNumberAutoPrefix|DontUse": {
+   "ru": "Не использовать",
+   "en": "None"
+  },
+  "TransactionsIsolationLevel|Auto": {
+   "ru": "Авто",
+   "en": "Auto"
+  },
+  "TransactionsIsolationLevel|ReadCommitted": {
+   "ru": "Чтение зафиксированных",
+   "en": "Read committed"
+  },
+  "TransactionsIsolationLevel|ReadUncommitted": {
+   "ru": "Чтение незафиксированных",
+   "en": "Read uncommitted"
+  },
+  "TransactionsIsolationLevel|RepeatableRead": {
+   "ru": "Повторяемое чтение",
+   "en": "Repeatable reads"
+  },
+  "TransactionsIsolationLevel|Serializable": {
+   "ru": "Упорядочиваемость",
+   "en": "Serializable"
+  },
+  "TransferDirection|In": {
+   "ru": "Входной",
+   "en": "Input"
+  },
+  "TransferDirection|Out": {
+   "ru": "Выходной",
+   "en": "Output"
+  },
+  "TypeReductionMode|DeleteData": {
+   "ru": "Удалять данные",
+   "en": "Delete data"
+  },
+  "TypeReductionMode|Deny": {
+   "ru": "Запрещать",
+   "en": "Prohibit"
+  },
+  "TypeReductionMode|TransformValues": {
+   "ru": "Преобразовывать значения",
+   "en": "Convert values"
+  },
+  "Type|Border": {
+   "ru": "Рамка",
+   "en": "Border"
+  },
+  "Type|Color": {
+   "ru": "Цвет",
+   "en": "Color"
+  },
+  "Type|Font": {
+   "ru": "Шрифт",
+   "en": "Font"
+  },
+  "UsersSeparation|DontUse": {
+   "ru": "Не использовать",
+   "en": "Do not use"
+  },
+  "UsersSeparation|Separate": {
+   "ru": "Разделять",
+   "en": "Split"
+  },
+  "Use|ForFolder": {
+   "ru": "Для группы",
+   "en": "For group"
+  },
+  "Use|ForItem": {
+   "ru": "Для элемента",
+   "en": "For item"
+  },
+  "WriteMode|Independent": {
+   "ru": "Независимый",
+   "en": "Independent"
+  },
+  "WriteMode|RecorderSubordinate": {
+   "ru": "Подчинение регистратору",
+   "en": "Recorder subordinate"
+  }
+ },
+ "events": {
+  "BeforeDelete": "ПередУдалением",
+  "BeforeWrite": "ПередЗаписью",
+  "FillCheckProcessing": "ОбработкаПроверкиЗаполнения",
+  "Filling": "ОбработкаЗаполнения",
+  "OnCopy": "ПриКопировании",
+  "OnSetNewNumber": "ПриУстановкеНовогоНомера",
+  "OnWrite": "ПриЗаписи",
+  "Posting": "ОбработкаПроведения",
+  "UndoPosting": "ОбработкаУдаленияПроведения"
+ },
+ "pictures": {
+  "StdPicture.DialogInformation": "ДиалогИнформация",
+  "StdPicture.DialogQuestion": "ДиалогВопрос",
+  "StdPicture.DialogStop": "ДиалогСтоп",
+  "StdPicture.Information": "Информация"
+ }
+}

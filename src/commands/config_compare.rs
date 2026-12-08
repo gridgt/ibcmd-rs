@@ -450,14 +450,14 @@ pub fn run(args: &ConfigCompareArgs) -> Result<()> {
         .map(platform_compatibility)
         .transpose()?;
     let (mut russian, mut english) = match args.sides {
-        Some(SidesArg::FirstSecond) => (RUSSIAN_TEXTS, ENGLISH_TEXTS),
-        Some(SidesArg::MainFile) => (MAIN_VS_FILE_TEXTS, ENGLISH_MAIN_VS_FILE_TEXTS),
+        Some(SidesArg::FirstSecond) => (*RUSSIAN_TEXTS, *ENGLISH_TEXTS),
+        Some(SidesArg::MainFile) => (*MAIN_VS_FILE_TEXTS, *ENGLISH_MAIN_VS_FILE_TEXTS),
         None if args.first_configuration_type == ConfigurationType::MainConfiguration
             && args.second_configuration_type == ConfigurationType::File =>
         {
-            (MAIN_VS_FILE_TEXTS, ENGLISH_MAIN_VS_FILE_TEXTS)
+            (*MAIN_VS_FILE_TEXTS, *ENGLISH_MAIN_VS_FILE_TEXTS)
         }
-        None => (RUSSIAN_TEXTS, ENGLISH_TEXTS),
+        None => (*RUSSIAN_TEXTS, *ENGLISH_TEXTS),
     };
     russian.platform_compatibility = platform;
     english.platform_compatibility = platform;
