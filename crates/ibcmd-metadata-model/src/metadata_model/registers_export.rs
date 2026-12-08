@@ -241,7 +241,7 @@ enum Tail {
     /// The empty vocabulary value means the property is absent in XML.
     OptionalCode(&'static str, &'static [(&'static str, i64)]),
     Reference(&'static str),
-    /// A `{1,<uuid>}` field-reference list: `<name>Kind.Name</name>`, empty
+    /// A `{1,<uuid>}` field-reference list: `<name>Kind.Name</name>`, absent
     /// when the uuid is nil (`BinaryDataStorageLocationUseField`).
     ReferenceList(&'static str),
     /// A property the older rows do not store: its XML default.
@@ -271,13 +271,10 @@ fn field(
             Tail::Flag(name) => flag(name, item(record, position)?)?,
             Tail::Code(name, table) => code(name, item(record, position)?, table)?,
             Tail::OptionalCode(name, table) => {
-                let mut element = code(name, item(record, position)?, table)?;
+                let element = code(name, item(record, position)?, table)?;
                 position += 1;
-                // A stored zero is the platform's `Use`: the comparison prints
-                // the word on both sides (`Использовать`).
-                if element.text.is_empty() && *name == "BinaryDataStorageLocationUse" {
-                    element.text = "Use".to_owned();
-                }
+                // A stored zero is the `Use` default and stays absent: the
+                // comparison reads it back from `comparison_defaults`.
                 if !element.text.is_empty() {
                     elements.push(element);
                 }
@@ -294,7 +291,11 @@ fn field(
                         names.push(value);
                     }
                 }
-                elements.push(leaf(name, names.join("|")));
+                // Value-triggered: an empty list is absent, not
+                // `<...Field/>` (the platform writes no empty one).
+                if !names.is_empty() {
+                    elements.push(leaf(name, names.join("|")));
+                }
                 position += 1;
                 continue;
             }
@@ -339,7 +340,12 @@ fn field_in_order(
                         names.push(value);
                     }
                 }
-                (*name, Some(leaf(name, names.join("|"))))
+                // Value-triggered: an empty list is absent, not
+                // `<...Field/>` (the platform writes no empty one).
+                (
+                    *name,
+                    (!names.is_empty()).then(|| leaf(name, names.join("|"))),
+                )
             }
             Tail::OptionalCode(name, table) => {
                 let element = code(name, item(record, position)?, table)?;

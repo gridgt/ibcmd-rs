@@ -155,6 +155,7 @@ const ROLES: &[(&str, &str, BodyRole)] = &[
     ("InformationRegister", "3", safe("AdditionalIndexes")),
     ("IntegrationService", "0", safe("Module")),
     ("Interface", "0", safe("Interface")),
+    ("Recalculation", "0", safe("RecordSetModule")),
     ("Report", "0", safe("ObjectModule")),
     ("Report", "1", safe("Help")),
     ("Report", "2", safe("ManagerModule")),

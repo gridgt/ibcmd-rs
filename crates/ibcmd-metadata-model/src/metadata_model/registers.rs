@@ -127,6 +127,14 @@ const JOURNAL_FORMS: &str = "ec81ad10-ca07-11d5-b9a5-0050bae0a95d";
 
 const SEQUENCE_DIMENSIONS: &str = "437488c0-35e2-11d6-a3c7-0050bae0a776";
 
+pub(crate) fn owned_command_collection(kind: &str) -> Option<&'static str> {
+    match kind {
+        ibcmd_schema::metadata_storage_facts::INFORMATION_REGISTER_KIND => Some(IR_COMMANDS),
+        ibcmd_schema::metadata_kind::DOCUMENT_JOURNAL_KIND => Some(JOURNAL_COMMANDS),
+        _ => None,
+    }
+}
+
 /// Existing canonical collection classes for body-owning register families.
 pub(crate) fn owned_body_classes(kind: &str) -> Option<Vec<(&'static str, &'static str)>> {
     let form = match kind {
@@ -137,7 +145,17 @@ pub(crate) fn owned_body_classes(kind: &str) -> Option<Vec<(&'static str, &'stat
         "DocumentJournal" => JOURNAL_FORMS,
         _ => return None,
     };
-    Some(vec![(form, "Form"), (TEMPLATES, "Template")])
+    let mut classes = vec![(form, "Form"), (TEMPLATES, "Template")];
+    if let Some(command) = owned_command_collection(kind) {
+        classes.push((command, ibcmd_schema::metadata_kind::COMMAND_KIND));
+    }
+    if kind == ibcmd_schema::metadata_kind::CALCULATION_REGISTER_KIND {
+        classes.push((
+            CALC_RECALCULATIONS,
+            ibcmd_schema::metadata_kind::RECALCULATION_KIND,
+        ));
+    }
+    Some(classes)
 }
 
 // ---------------------------------------------------------------------------
@@ -1468,14 +1486,20 @@ mod tests {
                 "{platform}"
             );
             // The pair ends the tail: the use code, then the field list
-            // (`{1,<uuid>}`; the fixture's slot is nil).
-            assert_eq!(
-                properties.children.last().unwrap().name,
-                "BinaryDataStorageLocationUseField"
+            // (`{1,<uuid>}`). The fixture's slot is nil, so the platform
+            // prints no field element at all (an empty one is absent).
+            assert!(
+                properties
+                    .child("BinaryDataStorageLocationUseField")
+                    .is_none(),
+                "{platform}"
             );
 
             first_resource(&mut row)[5] = Brace::num(0);
             let use_value = super::export::decode("InformationRegister", &row, &context).unwrap();
+            // A stored zero is the `Use` default: the platform prints no
+            // element for it, and the comparison reads the word back from
+            // `comparison_defaults`.
             assert_eq!(
                 use_value
                     .path(&[
@@ -1485,7 +1509,7 @@ mod tests {
                         "BinaryDataStorageLocationUse"
                     ])
                     .map(|element| element.text.trim()),
-                Some("Use")
+                None
             );
 
             first_resource(&mut row)[5] = Brace::num(2);
@@ -1539,6 +1563,7 @@ mod tests {
             );
             first_field(&mut row, IR_ATTRIBUTES)[5] = Brace::num(0);
             let use_value = super::export::decode("InformationRegister", &row, &context).unwrap();
+            // A stored zero is the `Use` default: it stays absent in XML.
             assert_eq!(
                 use_value
                     .path(&[
@@ -1548,7 +1573,7 @@ mod tests {
                         "BinaryDataStorageLocationUse"
                     ])
                     .map(|element| element.text.trim()),
-                Some("Use")
+                None
             );
         }
     }

@@ -1,6 +1,6 @@
 //! Compile extension XML sources and stage an overlay in `ConfigCASSave`.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
@@ -8,8 +8,15 @@ use std::process::Command;
 
 use anyhow::{Context, Result, anyhow, bail};
 use ibcmd_core::artifact::ProfileId;
-use ibcmd_core::storage::{MultipartIdentity, StorageImage, StoragePatch, StoragePatchOutcome};
-use ibcmd_xml::source_tree::{SourceEntry, SourceTree};
+use ibcmd_core::identity::ObjectUuid;
+use ibcmd_core::storage::{
+    MultipartIdentity, StorageImage, StorageKey, StoragePatch, StoragePatchEntry,
+    StoragePatchOutcome, StoragePatchTarget, StorageProvenance,
+};
+use ibcmd_xml::{
+    AttributeKind, XmlDocument, XmlNode, XmlReader,
+    source_tree::{SourceEntry, SourceTree},
+};
 use serde::Serialize;
 use sha1::Sha1;
 use sha2::{Digest, Sha256};
@@ -17,15 +24,21 @@ use uuid::Uuid;
 
 use crate::cli::{
     MssqlActivateStagedExtensionArgs, MssqlExtensionListArgs, MssqlExtensionListFormat,
-    MssqlLoadExtensionArgs,
+    MssqlLoadExtensionArgs, MssqlMainActivationModeArg,
 };
-use crate::compiler::bootstrap::{BootstrapCompileError, compile_extension_module_overlay};
+use crate::compiler::families::assets::{
+    SourceAssetCodec, SourceAssetRegistry, SourceAssetRoute, encode_source_module,
+};
 use crate::mssql_dump::cas::{CasHash, MssqlStorageTable, fetch_cas_storage_image_with_manifest};
+use crate::mssql_extension_activation::ExtensionActivationMode;
 use crate::mssql_extension_stage::{
     ConfigInfoIdentity, ExtensionRegistrySnapshot, ExtensionStagePlan, ExtensionStageRow,
     extension_namespace_prefix, prepare_extension_stage,
 };
 use crate::mssql_extensions::{MssqlExtensionInfo, list_extensions};
+use crate::mssql_platform_profile::{
+    MssqlNativePlatformProfile, verify_mssql_native_profile_for_extension_write,
+};
 use crate::profile_registry::load_bundled_profile_registry;
 use crate::sql::{ScriptVariables, SqlBackend, SqlExec, SqlOptions};
 
@@ -140,7 +153,7 @@ pub fn require_publishable_extension_registry(args: &MssqlLoadExtensionArgs) -> 
 
 pub fn load_extensions(args: &MssqlLoadExtensionArgs) -> Result<MssqlExtensionLoadReport> {
     args.platform_profile.require_extension_write_supported()?;
-    let profile_verification = crate::mssql_platform_profile::verify_mssql_native_profile(
+    let profile_verification = verify_mssql_native_profile_for_extension_write(
         args.platform_profile,
         crate::mssql_platform_profile::MssqlNativeProfileVerificationOptions {
             sqlcmd: args.sqlcmd.as_deref(),
@@ -392,13 +405,13 @@ pub fn load_extensions(args: &MssqlLoadExtensionArgs) -> Result<MssqlExtensionLo
 pub fn activate_staged_extension(
     args: &MssqlActivateStagedExtensionArgs,
 ) -> Result<MssqlExtensionActivationReport> {
-    args.platform_profile.require_extension_write_supported()?;
+    extension_activation_mode(args.platform_profile, args.mode)?;
     // An argument check costs nothing; the verification costs two rac calls
     // and a SQL probe (#409 F-6).
     if !args.allow_non_lab {
         bail!("direct extension writes require explicit --allow-non-lab");
     }
-    let profile_verification = crate::mssql_platform_profile::verify_mssql_native_profile(
+    let profile_verification = verify_mssql_native_profile_for_extension_write(
         args.platform_profile,
         crate::mssql_platform_profile::MssqlNativeProfileVerificationOptions {
             sqlcmd: args.sqlcmd.as_deref(),
@@ -419,18 +432,41 @@ pub fn activate_staged_extension(
     activate_staged_extension_verified(args, profile_verification)
 }
 
+pub(crate) fn extension_activation_mode(
+    profile: MssqlNativePlatformProfile,
+    mode: MssqlMainActivationModeArg,
+) -> Result<ExtensionActivationMode> {
+    profile.require_extension_write_supported()?;
+    match (profile, mode) {
+        (MssqlNativePlatformProfile::Platform8_3_27_2342, mode)
+            if mode != MssqlMainActivationModeArg::Online =>
+        {
+            bail!("8.3.27.2342 extension publication is measured only in online mode")
+        }
+        (MssqlNativePlatformProfile::Platform8_5_1_1150, mode)
+            if mode != MssqlMainActivationModeArg::Exclusive =>
+        {
+            bail!("8.5.1.1150 extension publication is measured only in exclusive mode")
+        }
+        (_, MssqlMainActivationModeArg::Exclusive) => Ok(ExtensionActivationMode::Exclusive),
+        (_, MssqlMainActivationModeArg::Online) => Ok(ExtensionActivationMode::Online),
+        (_, MssqlMainActivationModeArg::Live | MssqlMainActivationModeArg::Worker) => {
+            bail!("live/worker activation is not supported for extensions; use online or exclusive")
+        }
+    }
+}
+
 /// [`activate_staged_extension`] for a caller that has verified the platform
 /// profile of this same target already (`apply_source_change`, #409 F-6).
 pub(crate) fn activate_staged_extension_verified(
     args: &MssqlActivateStagedExtensionArgs,
     profile_verification: crate::mssql_platform_profile::MssqlNativeProfileVerification,
 ) -> Result<MssqlExtensionActivationReport> {
-    args.platform_profile.require_extension_write_supported()?;
-    if args.platform_profile
-        == crate::mssql_platform_profile::MssqlNativePlatformProfile::Platform8_5_1_1150
-        && args.mode != crate::cli::MssqlMainActivationModeArg::Exclusive
+    let mode = extension_activation_mode(args.platform_profile, args.mode)?;
+    if args.platform_profile == MssqlNativePlatformProfile::Platform8_3_27_2342
+        && !profile_verification.physical_database_binding_verified
     {
-        bail!("8.5.1.1150 extension publication is measured only in exclusive mode");
+        bail!("8.3.27.2342 extension publication requires physical registration verification");
     }
     if !args.allow_non_lab {
         bail!("direct extension writes require explicit --allow-non-lab");
@@ -477,20 +513,6 @@ pub(crate) fn activate_staged_extension_verified(
         .iter()
         .find(|item| item.name == args.extension)
         .ok_or_else(|| anyhow!("extension {:?} was not found", args.extension))?;
-    let mode = match args.mode {
-        crate::cli::MssqlMainActivationModeArg::Exclusive => {
-            crate::mssql_extension_activation::ExtensionActivationMode::Exclusive
-        }
-        crate::cli::MssqlMainActivationModeArg::Online => {
-            crate::mssql_extension_activation::ExtensionActivationMode::Online
-        }
-        crate::cli::MssqlMainActivationModeArg::Live => {
-            bail!("live activation is not supported for extensions; use online or exclusive")
-        }
-        crate::cli::MssqlMainActivationModeArg::Worker => {
-            bail!("worker activation is not supported for extensions; use online or exclusive")
-        }
-    };
     let namespace = extension_namespace_prefix(extension.physical_registry_id);
     let prefix = format!("{namespace}__");
     let selected_stage = crate::mssql_dump::fetch_extension_activation_rows(
@@ -592,6 +614,9 @@ pub(crate) fn activate_staged_extension_verified(
             MssqlStorageTable::ConfigCas,
             root,
         )?;
+        args.platform_profile
+            .require_extension_storage_format(active_manifest.identity().storage_format)
+            .context("active extension storage does not match the verified profile")?;
         let source_version =
             crate::platform::for_native_profile(args.platform_profile)?.xml_version();
         let schema = extension_transition_fallback(
@@ -1005,30 +1030,232 @@ fn module_overlay_patch(
     target_profile: &ibcmd_core::profile::EffectiveProfile,
     active: &StorageImage,
 ) -> Result<Option<StoragePatch>> {
-    match compile_extension_module_overlay(tree, target_profile) {
-        Ok(compilation) => {
-            let patch = compilation.into_patch();
-            let existing = active
-                .entries()
-                .iter()
-                .map(|entry| entry.logical_key().as_str())
-                .collect::<std::collections::BTreeSet<_>>();
-            for entry in patch.entries() {
-                let key = entry.target().key().as_str();
-                if !existing.contains(key) {
-                    bail!(
-                        "module body {key:?} has no row in the active extension; adding a body to an object that has none is a structural change"
-                    );
-                }
-            }
-            Ok(Some(patch))
+    let Some(patch) = compile_extension_module_overlay(tree, target_profile)? else {
+        return Ok(None);
+    };
+    let existing = active
+        .entries()
+        .iter()
+        .map(|entry| entry.logical_key().as_str())
+        .collect::<BTreeSet<_>>();
+    for entry in patch.entries() {
+        let key = entry.target().key().as_str();
+        if !existing.contains(key) {
+            bail!(
+                "module body {key:?} has no row in the active extension; adding a body to an object that has none is a structural change"
+            );
         }
-        // Something other than module bodies is selected.
-        Err(
-            BootstrapCompileError::UnconsumedSource { .. }
-            | BootstrapCompileError::UnsupportedAssetCodec { .. },
-        ) => Ok(None),
-        Err(error) => Err(error.into()),
+    }
+    Ok(Some(patch))
+}
+
+const EXPORT_MANIFEST_PATH: &str = "ConfigDumpInfo.xml";
+const EXPORT_MANIFEST_ROOT: &str = "ConfigDumpInfo";
+const EXPORT_MANIFEST_NAMESPACE: &str = "http://v8.1c.ru/8.3/xcf/dumpinfo";
+const OVERLAY_PATCH_RETENTION_FACTOR: usize = 64;
+
+struct OverlayMetadataSource {
+    owner_directory: String,
+    family: String,
+    uuid: ObjectUuid,
+}
+
+struct OverlayAssetSource {
+    source_index: usize,
+    owner_uuid: ObjectUuid,
+    route: &'static SourceAssetRoute,
+}
+
+/// Compiles a `.bsl`-only extension module overlay without decoding adopted
+/// metadata XML documents. Returns `Ok(None)` when the selection contains
+/// non-module assets or unconsumed files that require the full tree loader.
+fn compile_extension_module_overlay(
+    tree: &SourceTree,
+    target_profile: &ibcmd_core::profile::EffectiveProfile,
+) -> Result<Option<StoragePatch>> {
+    tree.validate()
+        .map_err(|source| anyhow!("source tree validation failed: {source}"))?;
+    if target_profile.storage_profile.is_none() {
+        bail!("target profile is missing storage_profile coordinate");
+    }
+
+    let mut metadata_sources = Vec::<OverlayMetadataSource>::new();
+    let mut consumed_indexes = BTreeSet::<usize>::new();
+    for (source_index, source) in tree.entries().iter().enumerate() {
+        let path = source.path().as_str();
+        if !path.to_ascii_lowercase().ends_with(".xml") {
+            continue;
+        }
+        let document = XmlReader::from_slice(source.bytes())
+            .map_err(|error| anyhow!("invalid XML in `{path}`: {error}"))?;
+        if classify_overlay_export_manifest(&document, path)? {
+            consumed_indexes.insert(source_index);
+            continue;
+        }
+        if document.root().name().local() != "MetaDataObject" {
+            continue;
+        }
+        let (family, uuid) = overlay_metadata_family_and_uuid(&document).ok_or_else(|| {
+            anyhow!(
+                "invalid metadata envelope in `{path}`: MetaDataObject must contain exactly one metadata element with a uuid"
+            )
+        })?;
+        consumed_indexes.insert(source_index);
+        if family == "Configuration" {
+            continue;
+        }
+        let owner_directory = path.strip_suffix(".xml").unwrap_or(path).to_owned();
+        metadata_sources.push(OverlayMetadataSource {
+            owner_directory,
+            family,
+            uuid,
+        });
+    }
+
+    let registry = SourceAssetRegistry;
+    let mut assets = Vec::<OverlayAssetSource>::new();
+    for (source_index, source) in tree.entries().iter().enumerate() {
+        if consumed_indexes.contains(&source_index) {
+            continue;
+        }
+        let path = source.path().as_str();
+        let mut matches = Vec::<(ObjectUuid, &'static SourceAssetRoute)>::new();
+        for owner in &metadata_sources {
+            let Some(relative) = path
+                .strip_prefix(&owner.owner_directory)
+                .and_then(|rest| rest.strip_prefix('/'))
+            else {
+                continue;
+            };
+            if let Some(route) = registry.route_by_relative_path(&owner.family, relative) {
+                matches.push((owner.uuid, route));
+            }
+        }
+        matches.sort_by_key(|(uuid, route)| (*uuid, route.suffix()));
+        matches.dedup();
+        match matches.as_slice() {
+            [] => return Ok(None),
+            [(owner_uuid, route)] => assets.push(OverlayAssetSource {
+                source_index,
+                owner_uuid: *owner_uuid,
+                route,
+            }),
+            _ => {
+                let candidates = matches
+                    .iter()
+                    .map(|(uuid, route)| format!("{uuid}{}", route.suffix()))
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                bail!("ambiguous source route for `{path}`: {candidates}");
+            }
+        }
+    }
+    assets.sort_by(|left, right| {
+        let left_key = format!("{}{}", left.owner_uuid, left.route.suffix());
+        let right_key = format!("{}{}", right.owner_uuid, right.route.suffix());
+        left_key.cmp(&right_key)
+    });
+
+    let mut compiled = BTreeMap::<String, StoragePatchEntry>::new();
+    for asset in &assets {
+        let source = &tree.entries()[asset.source_index];
+        if !matches!(asset.route.codec(), SourceAssetCodec::Module) {
+            return Ok(None);
+        }
+        let bytes = encode_source_module(source.bytes()).map_err(|error| {
+            anyhow!(
+                "failed to encode module asset `{}`: {error}",
+                source.path().as_str()
+            )
+        })?;
+        let key = StorageKey::new(&format!("{}{}", asset.owner_uuid, asset.route.suffix()))
+            .map_err(|error| anyhow!("invalid storage key: {error}"))?;
+        let provenance = StorageProvenance::new(&format!(
+            "extension-overlay:module:{}:{}",
+            asset.route.owner_family(),
+            asset.route.relative_path()
+        ))
+        .map_err(|error| anyhow!("invalid storage provenance: {error}"))?;
+        let entry = StoragePatchEntry::new(
+            StoragePatchTarget::new(key, MultipartIdentity::single(), provenance),
+            StoragePatchOutcome::compiled(bytes)
+                .map_err(|error| anyhow!("invalid patch outcome: {error}"))?,
+        );
+        let entry_key = entry.target().key().as_str().to_owned();
+        if compiled.insert(entry_key.clone(), entry).is_some() {
+            bail!("duplicate storage target `{entry_key}` in module overlay");
+        }
+    }
+
+    let patch_retained_budget = tree
+        .entries()
+        .iter()
+        .map(|entry| entry.bytes().len())
+        .sum::<usize>()
+        .saturating_mul(OVERLAY_PATCH_RETENTION_FACTOR);
+    let patch = StoragePatch::with_retained_byte_limit(
+        compiled.into_values().collect(),
+        patch_retained_budget,
+    )
+    .map_err(|source| anyhow!("failed to build overlay patch: {source}"))?;
+    patch
+        .preflight()
+        .map_err(|source| anyhow!("overlay patch preflight failed: {source}"))?;
+    Ok(Some(patch))
+}
+
+fn overlay_metadata_family_and_uuid(document: &XmlDocument) -> Option<(String, ObjectUuid)> {
+    let mut elements = document.root().children().iter().filter_map(|node| {
+        if let XmlNode::Element(element) = node {
+            Some(element)
+        } else {
+            None
+        }
+    });
+    let element = elements.next()?;
+    if elements.next().is_some() {
+        return None;
+    }
+    let uuid = element
+        .attributes()
+        .iter()
+        .find_map(|attribute| match attribute.kind() {
+            AttributeKind::Ordinary(name) if name.prefix().is_none() && name.local() == "uuid" => {
+                Some(attribute.value())
+            }
+            _ => None,
+        })?;
+    Some((
+        element.name().local().to_owned(),
+        ObjectUuid::parse(uuid).ok()?,
+    ))
+}
+
+fn classify_overlay_export_manifest(document: &XmlDocument, path: &str) -> Result<bool> {
+    let reserved_path = path == EXPORT_MANIFEST_PATH;
+    let root = document.root();
+    let prefix = root.name().prefix();
+    let ns = root
+        .attributes()
+        .iter()
+        .find_map(|attribute| match attribute.kind() {
+            AttributeKind::Namespace(declared) if declared.as_deref() == prefix => {
+                Some(attribute.value())
+            }
+            _ => None,
+        });
+    let manifest_root =
+        root.name().local() == EXPORT_MANIFEST_ROOT && ns == Some(EXPORT_MANIFEST_NAMESPACE);
+    match (reserved_path, manifest_root) {
+        (true, true) => Ok(true),
+        (false, false) => Ok(false),
+        (true, false) => bail!(
+            "`{EXPORT_MANIFEST_PATH}` is reserved for the export inventory manifest, but this document's root element is `{}`",
+            root.name().raw()
+        ),
+        (false, true) => bail!(
+            "export inventory manifest root `{{{EXPORT_MANIFEST_NAMESPACE}}}{EXPORT_MANIFEST_ROOT}` is only allowed at `{EXPORT_MANIFEST_PATH}`"
+        ),
     }
 }
 
@@ -1372,6 +1599,23 @@ fn resolve_password(args: &MssqlLoadExtensionArgs) -> Result<Option<String>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn exact_2342_extension_publication_requires_online() {
+        let profile = MssqlNativePlatformProfile::Platform8_3_27_2342;
+        assert_eq!(
+            extension_activation_mode(profile, MssqlMainActivationModeArg::Online).unwrap(),
+            ExtensionActivationMode::Online,
+        );
+        for mode in [
+            MssqlMainActivationModeArg::Exclusive,
+            MssqlMainActivationModeArg::Live,
+            MssqlMainActivationModeArg::Worker,
+        ] {
+            let refusal = extension_activation_mode(profile, mode).unwrap_err();
+            assert!(refusal.to_string().contains("measured only in online mode"));
+        }
+    }
 
     #[test]
     fn final_admission_code_only_proof_never_queries_structural_capabilities() {

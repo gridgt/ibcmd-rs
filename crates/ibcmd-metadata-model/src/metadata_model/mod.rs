@@ -41,6 +41,7 @@ pub mod external_data_source;
 pub mod external_data_source_children;
 #[doc(hidden)]
 pub mod external_data_source_children_compile;
+mod external_data_source_children_inverse;
 pub mod objects;
 pub mod registers;
 pub mod root;

@@ -69,6 +69,19 @@ pub fn root_configuration_uuid(row: &Brace) -> Result<String> {
     Ok(atom(item(items, 1)?)?.to_ascii_lowercase())
 }
 
+/// Bind the module-group owner to the configuration descriptor named by `root`.
+#[doc(hidden)]
+pub fn configuration_module_group(row: &Brace, configuration: &str) -> Result<String> {
+    let root = read_row(row)?;
+    if root.uuid != configuration {
+        bail!("configuration descriptor identity mismatch");
+    }
+    root.contained
+        .into_iter()
+        .find_map(|(class, id)| (class == super::MODULE_GROUP_CLASS_ID).then_some(id))
+        .ok_or_else(|| anyhow!("configuration descriptor lacks its module group"))
+}
+
 fn read_row(row: &Brace) -> Result<RootRow<'_>> {
     let items = list(row)?;
     if atom(item(items, 0)?)? != "2" {
@@ -696,9 +709,11 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     }
 
     // The constants `root.rs` writes.
-    let nil = NIL_UUID;
-    let _ = nil;
-    for (index, expected) in [(20, "{0,0}"), (42, "\"\"")] {
+    // Fields the decoder reads itself are not constants; only the fields no
+    // reader models stay pinned to the evidenced all-default value. Field 52
+    // (`StandaloneConfigurationRestrictionRoles`) is decoded below and may be
+    // the older one-member `{0}` or `{0,0}`, so it is not pinned here.
+    for (index, expected) in [(20, "{0,0}"), (42, "\"\""), (49, "1")] {
         expect(t, index, expected)?;
     }
     match shape {
@@ -752,32 +767,71 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     }
     let compatibility = version_text(compat_26);
     // The extension compatibility the platform prints: its own edition for
-    // an older tuple, an ordinary V76, and the staged V68 row (a filled 2.20
-    // tree with 80327 in 26 and 80501 in 43 exports Version8_3_27 from the
-    // 8.3.27 platform, i.e. the reader's edition).
-    let extension_compatibility = if shape < own_shape || shape == ConfigurationShape::V76 || staged
-    {
-        // Ordinary V76 at stored 80327/80327 still prints 80501 when read
-        // by 8.5 (native 8.5.1.1529). The reader edition is independent of
-        // the stored compatibility used by the inverse compiler.
-        platform.compatibility_mode()
-    } else {
-        compatibility.clone()
-    };
+    // ordinary V67/V68/V76 configurations (matching native 8.3.27.2214 and
+    // 8.5.1.1529), preserving field 43 on staged split-compatibility rows.
+    let extension_compatibility =
+        if staged && shape == own_shape && shape == ConfigurationShape::V68 {
+            version_text(compat_43)
+        } else {
+            platform.compatibility_mode()
+        };
 
-    // Default roles; field 12 keeps the first of them.
-    let role_refs = reference_list(t, 39, context)?;
-    if let Some((_, name)) = role_refs
-        .iter()
-        .find(|(_, name)| !name.starts_with("Role."))
-    {
-        bail!("a default role is not a role reference: {name}");
+    // Default roles (field 39; field 12 keeps the first of them) and
+    // Configuration <Content> (field 27). Both store design-time reference lists.
+    let read_design_time_references =
+        |index: usize, label: &str| -> Result<(Vec<String>, Vec<String>)> {
+            let node = list(item(t, index)?)?;
+            if number(item(node, 0)?)? != 0 {
+                bail!("the {label} list does not open with 0");
+            }
+            let count = usize::try_from(number(item(node, 1)?)?)
+                .map_err(|_| anyhow!("the {label} list declares a negative item count"))?;
+            if node.len() != 2 + count {
+                bail!(
+                    "the {label} list declares {count} items and holds {}",
+                    node.len() - 2
+                );
+            }
+            let mut resolved = Vec::with_capacity(count);
+            let mut uuids = Vec::with_capacity(count);
+            for entry in &node[2..] {
+                let fields = list(entry)?;
+                if fields.len() != 3 {
+                    bail!(
+                        "a {label} entry has {} fields instead of 3: {}",
+                        fields.len(),
+                        short(entry)
+                    );
+                }
+                if string(item(fields, 0)?)? != "#"
+                    || atom(item(fields, 1)?)? != DESIGN_TIME_REFERENCE_CLASS_ID
+                {
+                    bail!(
+                        "a {label} entry is not a design-time reference: {}",
+                        short(entry)
+                    );
+                }
+                let target = list(item(fields, 2)?)?;
+                if target.len() != 2 || number(item(target, 0)?)? != 1 {
+                    bail!("a {label} reference does not open with 1");
+                }
+                let uuid = atom(item(target, 1)?)?.to_ascii_lowercase();
+                let name = reference_name(&uuid, &context.names)?;
+                uuids.push(uuid);
+                resolved.push(name);
+            }
+            Ok((resolved, uuids))
+        };
+    let (roles, role_uuids) = read_design_time_references(39, "default roles")?;
+    for (uuid, name) in role_uuids.iter().zip(&roles) {
+        if !name.starts_with("Role.") {
+            bail!("default role {uuid} is {name}");
+        }
     }
-    let roles: Vec<String> = role_refs.iter().map(|(_, name)| name.clone()).collect();
-    let main_role = role_refs
-        .first()
-        .map_or(NIL_UUID, |(uuid, _)| uuid.as_str());
+    let main_role = role_uuids.first().map_or(NIL_UUID, String::as_str);
     expect(t, 12, main_role)?;
+
+    let (content_refs, _) = read_design_time_references(27, "content")?;
 
     // Use purposes.
     let purposes = list(item(t, 33)?)?;
@@ -1118,7 +1172,13 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
         "URLExternalDataStorage",
         nil_or_reference(t, 55, "SettingsStorage", context)?,
     ));
-    push(reference_element("Content", t, 27, context)?);
+    push(
+        el("Content").children(
+            content_refs
+                .into_iter()
+                .map(|item| leaf("xr:Item", item).attr("type", "xr:MDObjectRef")),
+        ),
+    );
     push(leaf(
         "DefaultReportForm",
         nil_or_reference(t, 30, "CommonForm", context)?,
@@ -1295,8 +1355,8 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
             t,
             17,
             &[
-                ("Managed", "1"),
                 ("Automatic", "0"),
+                ("Managed", "1"),
                 ("AutomaticAndManaged", "2"),
             ],
         )?,
@@ -1306,7 +1366,7 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     }
     push(leaf(
         "ObjectAutonumerationMode",
-        code(t, 19, &[("NotAutoFree", "1"), ("AutoFree", "0")])?,
+        code(t, 19, &[("AutoFree", "0"), ("NotAutoFree", "1")])?,
     ));
     push(leaf("ModalityUseMode", code(t, 36, &modes)?));
     push(leaf(
@@ -1548,6 +1608,17 @@ mod tests {
             "<ConfigurationExtensionCompatibilityMode>Version8_3_27</ConfigurationExtensionCompatibilityMode>"
         ));
         assert_eq!(exported.replace("Version8_3_24", "Version8_3_27"), xml);
+        // A non-staged V68 row storing an older compatibility in both fields 26
+        // and 43 still prints the reading platform's edition for
+        // ConfigurationExtensionCompatibilityMode (matching native 8.3.27.2214).
+        let older_v68 = text.replace("80327", "80321");
+        assert_ne!(older_v68, text);
+        let exported_older =
+            export_descriptor("Configuration", older_v68.as_bytes(), &context).unwrap();
+        assert!(exported_older.contains("<CompatibilityMode>Version8_3_21</CompatibilityMode>"));
+        assert!(exported_older.contains(
+            "<ConfigurationExtensionCompatibilityMode>Version8_3_27</ConfigurationExtensionCompatibilityMode>"
+        ));
         // Legacy `Version8_1` stores `1` in field 26 while field 43 keeps the
         // platform's extension compatibility mode.
         let staged_v81 = text.replacen("80327", "1", 1);
@@ -1606,6 +1677,40 @@ mod tests {
         let expected = staged.replace(&format!(",1,{language_uuid}}}"), ",0}");
         assert_ne!(expected, staged);
         assert_eq!(grafted, expected.as_bytes());
+
+        // Round-trip DataLockControlMode (`Automatic`, `AutomaticAndManaged`),
+        // ObjectAutonumerationMode (`AutoFree`), and non-empty `<Content>`.
+        for (lock_mode, autonum, content) in [
+            (
+                "Automatic",
+                "AutoFree",
+                "\t\t\t<Content>\r\n\t\t\t\t<xr:Item xsi:type=\"xr:MDObjectRef\">Language.Русский</xr:Item>\r\n\t\t\t</Content>",
+            ),
+            ("AutomaticAndManaged", "NotAutoFree", "\t\t\t<Content/>"),
+        ] {
+            let variant = xml
+                .replace(
+                    "<DataLockControlMode>Managed</DataLockControlMode>",
+                    &format!("<DataLockControlMode>{lock_mode}</DataLockControlMode>"),
+                )
+                .replace(
+                    "<ObjectAutonumerationMode>NotAutoFree</ObjectAutonumerationMode>",
+                    &format!("<ObjectAutonumerationMode>{autonum}</ObjectAutonumerationMode>"),
+                )
+                .replace("\t\t\t<Content/>", content);
+            assert_ne!(variant, xml);
+            let compiled = compile_descriptor(
+                "Configuration",
+                &path,
+                variant.as_bytes(),
+                &descriptor_context,
+            )
+            .unwrap();
+            assert_eq!(
+                export_descriptor("Configuration", &compiled, &context).unwrap(),
+                variant
+            );
+        }
     }
 
     #[test]

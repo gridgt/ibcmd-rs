@@ -33,6 +33,14 @@ pub fn comparison_default(kind: &str, property: &str) -> Option<PropertyDefault>
             Schema::Block(_) => None,
         };
     }
+    // The modern attribute tail stores the storage-location pair explicitly;
+    // its default is `Use` with an empty field list, so an older record that
+    // omits the pair compares equal to a newer one that materializes it.
+    match property {
+        "BinaryDataStorageLocationUse" => return Some(PropertyDefault::Text("Use")),
+        "BinaryDataStorageLocationUseField" => return Some(PropertyDefault::Empty),
+        _ => {}
+    }
     Some(match (kind, property) {
         ("Form" | "CommonForm", "UseInInterfaceCompatibilityMode") => {
             PropertyDefault::Text(FORM_INTERFACE_COMPATIBILITY_DEFAULT)
@@ -85,6 +93,22 @@ mod tests {
                 comparison_default("Report", name),
                 Some(PropertyDefault::Empty),
                 "{name}"
+            );
+        }
+    }
+
+    #[test]
+    fn the_attribute_storage_location_pair_defaults_to_use_and_empty() {
+        for kind in ["Catalog", "Document", "InformationRegister"] {
+            assert_eq!(
+                comparison_default(kind, "BinaryDataStorageLocationUse"),
+                Some(PropertyDefault::Text("Use")),
+                "{kind}"
+            );
+            assert_eq!(
+                comparison_default(kind, "BinaryDataStorageLocationUseField"),
+                Some(PropertyDefault::Empty),
+                "{kind}"
             );
         }
     }

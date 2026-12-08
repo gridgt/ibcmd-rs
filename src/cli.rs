@@ -2190,6 +2190,9 @@ pub struct ManagedWorkerCliArgs {
     pub managed_worker_last: Option<u16>,
     #[arg(long, requires = "managed_worker_parent")]
     pub managed_timeout_seconds: Option<u64>,
+    /// Total budget for initial cluster creation and administrator checks.
+    #[arg(long, requires = "managed_worker_parent", value_parser = clap::value_parser!(u64).range(1..=900))]
+    pub managed_startup_timeout_seconds: Option<u64>,
     /// SQL login used only by the new 1C registration; independent of --sql-user.
     #[arg(long, requires = "managed_worker_parent")]
     pub managed_registration_user: Option<String>,
@@ -2207,6 +2210,19 @@ pub struct MssqlActivateStagedMainArgs {
     #[command(flatten)]
     pub managed_worker: ManagedWorkerCliArgs,
 
+    /// Require the managed thin-client lab observer before and after worker handoff.
+    /// The observer module must retry a blocked append-open with the original poll.
+    #[arg(long, requires = "managed_worker_parent")]
+    pub managed_observe_thin_client: bool,
+
+    /// Keep a fresh owned ONLINE publication available for an explicit keep/undo decision on stdin.
+    #[arg(
+        long,
+        requires = "managed_worker_parent",
+        conflicts_with = "managed_observe_thin_client"
+    )]
+    pub retain_for_undo: bool,
+
     /// Experimental idle-only split/continue checkpoint; already-staged activation only.
     /// Source apply refuses this option before any external process or staging.
     #[arg(long)]
@@ -2223,8 +2239,7 @@ pub struct MssqlActivateStagedMainArgs {
     /// native database (sqlcmd -C).
     #[arg(long)]
     pub sqlcmd_trust_cert: bool,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
+    /// External SQL Server runner for exclusive activation.
     #[arg(long)]
     pub sqlcmd: Option<PathBuf>,
     /// The bcp.exe of the --sqlcmd path (default: the one beside sqlcmd).
@@ -2425,8 +2440,7 @@ pub struct MssqlApplySourceChangeArgs {
     /// this build or its release) the XML format is this build's.
     #[arg(long)]
     pub platform_profile: MssqlNativePlatformProfile,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
+    /// External SQL Server runner for main exclusive or extension activation.
     #[arg(long)]
     pub sqlcmd: Option<PathBuf>,
     /// The bcp.exe of the --sqlcmd path (default: the one beside sqlcmd).
@@ -2486,10 +2500,12 @@ pub struct MssqlApplySourceChangeArgs {
     pub cluster_id: Option<Uuid>,
     #[arg(long, required_unless_present = "managed_worker_parent")]
     pub infobase_id: Option<Uuid>,
-    /// Legacy compatibility option; direct SQL verification ignores it.
+    /// Infobase administrator used to confirm the physical registration for
+    /// 8.3.27.2342 ONLINE configuration-module source changes.
     #[arg(long)]
     pub infobase_user: Option<String>,
-    /// Legacy compatibility option; direct SQL verification ignores it.
+    /// Infobase administrator password for the 8.3.27.2342 registration check.
+    /// The local native RAC utility receives this value as an argument.
     #[arg(long)]
     pub infobase_pwd: Option<String>,
     /// Watch the selected source closure and activate every stable save.
@@ -2722,6 +2738,17 @@ pub struct VersionsBlobPatchArgs {
     pub no_standard_entries: bool,
 }
 
+#[derive(Debug, Clone, Args)]
+pub struct StageSqlOptions {
+    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
+    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
+    #[arg(long)]
+    pub sqlcmd: Option<PathBuf>,
+    /// Accept the SQL Server certificate without validating its chain.
+    #[arg(long)]
+    pub trust_server_certificate: bool,
+}
+
 #[derive(Debug, Args)]
 pub struct MssqlStageCommonModuleArgs {
     /// SQL Server name.
@@ -2745,10 +2772,8 @@ pub struct MssqlStageCommonModuleArgs {
     /// BSL module body file.
     #[arg(long)]
     pub text: PathBuf,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -2780,10 +2805,8 @@ pub struct MssqlStageCommonModulesArgs {
     /// Common module change in the form `<metadata-uuid>=<path-to-Module.bsl>`.
     #[arg(long = "module", required = true)]
     pub modules: Vec<String>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -2818,10 +2841,8 @@ pub struct MssqlStageCommonModuleMetadataArgs {
     /// Common module XML file.
     #[arg(long)]
     pub xml: PathBuf,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -2859,10 +2880,8 @@ pub struct MssqlStageCommonModuleObjectArgs {
     /// BSL module body file. Defaults to sibling <module-name>\Ext\Module.bsl.
     #[arg(long)]
     pub text: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -2894,10 +2913,8 @@ pub struct MssqlStageCommonModuleObjectsArgs {
     /// Common module XML files. Each sibling <module-name>\Ext\Module.bsl is loaded too.
     #[arg(long = "xml", required = true)]
     pub xmls: Vec<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -2932,10 +2949,8 @@ pub struct MssqlStageMetadataObjectsArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -2967,10 +2982,8 @@ pub struct MssqlStageSourceMetadataObjectsArgs {
     /// Root folder with XML sources to scan.
     #[arg(long)]
     pub source_root: PathBuf,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3002,10 +3015,8 @@ pub struct MssqlStageSourceCommonModuleObjectsArgs {
     /// Root folder with XML sources to scan.
     #[arg(long)]
     pub source_root: PathBuf,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3133,10 +3144,8 @@ pub struct MssqlStageExchangePlanObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3162,10 +3171,8 @@ pub struct MssqlStageBusinessProcessObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3191,10 +3198,8 @@ pub struct MssqlStageDocumentJournalObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3220,10 +3225,8 @@ pub struct MssqlStageReportObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3249,10 +3252,8 @@ pub struct MssqlStageDataProcessorObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3278,10 +3279,8 @@ pub struct MssqlStageCatalogObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3307,10 +3306,8 @@ pub struct MssqlStageInformationRegisterObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3336,10 +3333,8 @@ pub struct MssqlStageScheduledJobObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3365,10 +3360,8 @@ pub struct MssqlStageXdtopackageObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3394,10 +3387,8 @@ pub struct MssqlStageRoleObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3423,10 +3414,8 @@ pub struct MssqlStageConstantObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3452,10 +3441,8 @@ pub struct MssqlStageDefinedTypeObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3481,10 +3468,8 @@ pub struct MssqlStageSessionParameterObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3510,10 +3495,8 @@ pub struct MssqlStageSettingsStorageObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3539,10 +3522,8 @@ pub struct MssqlStageFunctionalOptionObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3568,10 +3549,8 @@ pub struct MssqlStageFunctionalOptionsParameterObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3597,10 +3576,8 @@ pub struct MssqlStageEventSubscriptionObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3626,10 +3603,8 @@ pub struct MssqlStageHTTPServiceObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3655,10 +3630,8 @@ pub struct MssqlStageWebServiceObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3684,10 +3657,8 @@ pub struct MssqlStageCommonAttributeObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3713,10 +3684,8 @@ pub struct MssqlStageLanguageObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3742,10 +3711,8 @@ pub struct MssqlStageStyleItemObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3771,10 +3738,8 @@ pub struct MssqlStageStyleObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3800,10 +3765,8 @@ pub struct MssqlStageBotObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3829,10 +3792,8 @@ pub struct MssqlStageDocumentNumeratorObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3858,10 +3819,8 @@ pub struct MssqlStageIntegrationServiceObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3887,10 +3846,8 @@ pub struct MssqlStageSequenceObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3916,10 +3873,8 @@ pub struct MssqlStageWSReferenceObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3945,10 +3900,8 @@ pub struct MssqlStageTaskObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -3974,10 +3927,8 @@ pub struct MssqlStageSubsystemObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4003,10 +3954,8 @@ pub struct MssqlStageCommandGroupObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4032,10 +3981,8 @@ pub struct MssqlStageEnumObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4061,10 +4008,8 @@ pub struct MssqlStageDocumentObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4090,10 +4035,8 @@ pub struct MssqlStageFilterCriteriaObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4119,10 +4062,8 @@ pub struct MssqlStageAccountingRegisterObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4148,10 +4089,8 @@ pub struct MssqlStageAccumulationRegisterObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4177,10 +4116,8 @@ pub struct MssqlStageCalculationRegisterObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4206,10 +4143,8 @@ pub struct MssqlStageChartOfCharacteristicTypesObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4235,10 +4170,8 @@ pub struct MssqlStageChartOfAccountsObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4264,10 +4197,8 @@ pub struct MssqlStageChartOfCalculationTypesObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4293,10 +4224,8 @@ pub struct MssqlStageChartOfCalculationRegistersObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4322,10 +4251,8 @@ pub struct MssqlStageCommonCommandObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4351,10 +4278,8 @@ pub struct MssqlStageCommonFormObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4380,10 +4305,8 @@ pub struct MssqlStageCommonPictureObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -4409,10 +4332,8 @@ pub struct MssqlStageCommonTemplateObjectArgs {
     /// Root folder with full XML sources, used to resolve metadata references.
     #[arg(long)]
     pub source_root: Option<PathBuf>,
-    /// Run this sqlcmd.exe (and bcp.exe) instead of the built-in SQL Server
-    /// client, as ibcmd-rs 0.2 did; for scripts that still pass it.
-    #[arg(long)]
-    pub sqlcmd: Option<PathBuf>,
+    #[command(flatten)]
+    pub backend: StageSqlOptions,
     /// Required confirmation: delete existing ConfigSave rows first.
     #[arg(long)]
     pub replace_config_save: bool,
@@ -5949,6 +5870,7 @@ mod tests {
 
         match cli.command {
             Commands::MssqlStageCommonModuleObject(args) => {
+                assert!(!args.backend.trust_server_certificate);
                 assert_eq!(args.server, "sql03");
                 assert_eq!(args.sql_user.as_deref(), Some("module-user"));
                 assert_eq!(args.sql_pwd.as_deref(), Some("module-secret"));
@@ -5970,6 +5892,7 @@ mod tests {
         let cli = Cli::parse_from([
             "ibcmd-rs",
             "mssql-stage-task-object",
+            "--trust-server-certificate",
             "--database",
             "TestDb",
             "--xml",
@@ -5980,6 +5903,7 @@ mod tests {
 
         match cli.command {
             Commands::MssqlStageTaskObject(args) => {
+                assert!(args.backend.trust_server_certificate);
                 assert_eq!(args.database, "TestDb");
                 assert_eq!(args.xml, PathBuf::from(r"Tasks\ЗадачаИсполнителя.xml"));
                 assert!(args.replace_config_save);

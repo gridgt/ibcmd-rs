@@ -1572,7 +1572,7 @@ const WEB_PARAMETERS: &str = "b78a00b2-2260-4ef5-a70c-17889cfee695";
 const TRANSFER_DIRECTIONS: &[(&str, i64)] = &[("In", 0), ("Out", 1), ("InOut", 2)];
 
 /// The default namespace of a metadata document; a bare QName resolves into it.
-const MD_CLASSES_NAMESPACE: &str = "http://v8.1c.ru/8.3/MDClasses";
+pub(crate) const MD_CLASSES_NAMESPACE: &str = "http://v8.1c.ru/8.3/MDClasses";
 
 const DATA_LOCK_CONTROL_MODES: &[(&str, i64)] =
     &[("Automatic", 0), ("Managed", 1), ("AutomaticAndManaged", 2)];

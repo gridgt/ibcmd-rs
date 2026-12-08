@@ -10,13 +10,20 @@ mod common_commands;
 mod constants;
 mod declared_separation;
 mod enumerations;
+mod existing_enum_order;
+pub use existing_enum_order::{
+    EnumOrderProjection, EnumOrderRequest, EnumOrderTransition, project_existing_enum_order,
+};
+mod external_sources;
 mod functional_options;
 mod generated_types;
 mod information_registers;
+mod nested_external_sources;
 mod physical;
 mod registry_only;
 mod resources;
 mod seeds;
+mod subsystems;
 mod type_dependencies;
 
 pub use declared_separation::{DeclaredSeparator, MissingSeparationPhysicalLifecycle};
@@ -37,6 +44,7 @@ use ibcmd_restructure::service_cache::{
     self as protocol, CATALOG_KIND, COMMON_MODULE_KIND, COMMON_PICTURE_KIND, COMMON_TEMPLATE_KIND,
     DOCUMENT_KIND, ENUM_KIND, ENUM_VALUE_KIND, LANGUAGE_KIND,
     command_service_cache::COMMON_COMMAND_KIND, configuration_rows,
+    subsystem_service_cache::SUBSYSTEM_KIND,
 };
 use uuid::Uuid;
 
@@ -50,6 +58,7 @@ use crate::restructure::names::{DbNames, deflate};
 use crate::restructure::schema::{DbSchema, PhysicalTable};
 use crate::si::NewRecord;
 use ibcmd_restructure::brace::parse_row_strict;
+use ibcmd_restructure::schema::external_data_source_layout as external_layout;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BootstrapProfile {
@@ -58,11 +67,15 @@ pub enum BootstrapProfile {
 }
 
 impl BootstrapProfile {
-    fn context(self, compatibility: u32) -> Result<ExportContext> {
-        let (version, newest) = match self {
+    fn version_and_newest(self) -> (&'static str, u32) {
+        match self {
             Self::Platform83 => ("2.20", 80327),
             Self::Platform85 => ("2.21", 80501),
-        };
+        }
+    }
+
+    fn context(self, compatibility: u32) -> Result<ExportContext> {
+        let (version, newest) = self.version_and_newest();
         ensure!(
             compatibility <= newest,
             "configuration compatibility {compatibility} is newer than selected platform {newest}"
@@ -191,6 +204,24 @@ fn normalized<'a>(
 /// physical schema or caches are not implemented is refused before a plan is
 /// returned; callers must not substitute promotion-only success for that error.
 pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<BootstrapPlan> {
+    plan_with_retained_external_sources(input, options, false)
+}
+
+/// Reconstruct the complete known external-source service graph for held
+/// PostgreSQL recovery. The caller must bind the resulting schema and every
+/// registry row to the retained prospective records before publication.
+pub fn plan_postgres_recovery(
+    input: &BootstrapInput,
+    options: &BootstrapOptions,
+) -> Result<BootstrapPlan> {
+    plan_with_retained_external_sources(input, options, true)
+}
+
+fn plan_with_retained_external_sources(
+    input: &BootstrapInput,
+    options: &BootstrapOptions,
+    retained_external_sources: bool,
+) -> Result<BootstrapPlan> {
     ensure!(
         input.active_rows.is_empty(),
         "bootstrap requires an empty Config"
@@ -199,7 +230,7 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
     let params = normalized("Params", &input.params)?;
     let files = normalized("Files", &input.files)?;
     let schema = DbSchema::parse_strict(&input.schema)?;
-    validate_schema_census(&schema)?;
+    let schema_names = validate_schema_census(&schema)?;
     let names = DbNames::parse_strict(
         &ibcmd_restructure::configuration_service::inflate_complete_row(
             params
@@ -235,6 +266,12 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
     ensure!(
         !files.contains_key(&protocol::MOBILE_VERSIONS.to_ascii_lowercase()),
         "bootstrap found an existing mobile generation"
+    );
+    ensure!(
+        !files
+            .keys()
+            .any(|name| external_sources::is_registry_file(name)),
+        "bootstrap found an existing external source registry"
     );
     for service in [
         configuration_rows::ROOT,
@@ -287,8 +324,44 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
     )?;
     let versions = inflate_complete_row(staged[configuration_rows::VERSIONS])
         .context("ConfigSave.versions")?;
-    parse_versions_plain(&versions)?
-        .validate_initial_inventory(&staged.keys().cloned().collect())?;
+    let staged_versions = parse_versions_plain(&versions)?;
+    staged_versions.validate_initial_inventory(&staged.keys().cloned().collect())?;
+    if root_facts
+        .children
+        .iter()
+        .any(|(kind, objects)| kind == external_layout::KIND && !objects.is_empty())
+    {
+        let (_, measured_compatibility) = options.profile.version_and_newest();
+        ensure!(
+            root_facts.compatibility == measured_compatibility,
+            "unmeasured external source compatibility {} on {:?}",
+            root_facts.compatibility,
+            options.profile
+        );
+        let measured_cohort = root_facts.children.iter().all(|(kind, objects)| {
+            objects.is_empty()
+                || matches!(
+                    kind.as_str(),
+                    LANGUAGE_KIND
+                        | COMMON_MODULE_KIND
+                        | CATALOG_KIND
+                        | DOCUMENT_KIND
+                        | external_layout::KIND
+                )
+        });
+        ensure!(
+            measured_cohort,
+            "external source first publication has an unmeasured metadata cohort"
+        );
+        ensure!(
+            !names.entries.iter().any(|entry| entry
+                .kind
+                .eq_ignore_ascii_case(external_layout::PARAMETERS_TABLE_KIND))
+                && !schema_names
+                    .contains(&external_layout::PARAMETERS_TABLE_KIND.to_ascii_lowercase()),
+            "bootstrap found an existing external parameter relation"
+        );
+    }
     let declared = declared_separation::inspect(&root_facts, &staged)?;
     if !declared.is_empty() {
         return Err(MissingSeparationPhysicalLifecycle {
@@ -299,6 +372,7 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
     let mut identities =
         BTreeSet::from([wire_uuid(&uuid)?, wire_uuid(&root_facts.module_group_uuid)?]);
     let mut qualified_names = BTreeSet::new();
+    let mut staged_external_graphs = BTreeMap::new();
     for (kind, objects) in &root_facts.children {
         let supported_kind = matches!(
             kind.as_str(),
@@ -318,7 +392,8 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
             let blob = staged
                 .get(object)
                 .with_context(|| format!("ConfigSave has no {kind} descriptor {object}"))?;
-            let tree = parse_row_strict(&inflate_complete_row(blob)?)?;
+            let row = inflate_complete_row(blob)?;
+            let tree = parse_row_strict(&row)?;
             let names = object_names(kind, &tree)?;
             ensure!(
                 names.uuid == *object,
@@ -426,6 +501,41 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
                         "duplicate qualified metadata name {name}"
                     );
                 }
+            } else if kind == external_layout::KIND {
+                if retained_external_sources
+                    && let Some(graph) = nested_external_sources::index_staged_graph(
+                        &row,
+                        &names,
+                        &staged,
+                        &mut identities,
+                        &mut qualified_names,
+                        &mut context.names,
+                    )?
+                {
+                    ensure!(
+                        staged_external_graphs
+                            .insert(object.clone(), graph)
+                            .is_none(),
+                        "duplicate staged external-source graph"
+                    );
+                }
+            } else if kind == SUBSYSTEM_KIND {
+                ensure!(
+                    names.children.is_empty(),
+                    "nested metadata is outside the first-application scope"
+                );
+                let full_name = names.full_name.clone();
+                context.names.add(&names);
+                subsystems::index_nested(
+                    &tree,
+                    &full_name,
+                    &staged,
+                    &mut identities,
+                    &mut qualified_names,
+                    &mut context.names,
+                    0,
+                )?;
+                continue;
             } else {
                 ensure!(
                     names.children.is_empty(),
@@ -443,6 +553,15 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
             context.names.add(&names);
         }
     }
+    if !staged_external_graphs.is_empty() {
+        ensure!(
+            root_facts
+                .children
+                .iter()
+                .any(|(kind, owners)| { kind == external_layout::KIND && owners.len() == 1 }),
+            "unmeasured retained external-source owner census"
+        );
+    }
     context.names.validate_unique_logical_names()?;
     decode_object("Configuration", &root, &context)
         .context("invalid initial configuration descriptor")?;
@@ -455,9 +574,16 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
         flags: (u8::from(root_facts.include_help_in_contents), 0),
     }];
     let mut classes = vec![seeds::CONFIGURATION_CLASS.to_owned()];
-    let mut registry_only_headers =
-        registry_only::verify(&root, &root_facts.children, &staged, &context)?;
+    let mut registry_only_headers = registry_only::verify(
+        &root,
+        &root_facts.children,
+        &staged,
+        &staged_external_graphs,
+        &context,
+    )?;
     let mut generated_owners = Vec::new();
+    let mut external_owners = Vec::new();
+    let mut external_graphs = Vec::new();
     let mut constants = Vec::new();
     let mut functional_options = Vec::new();
     let mut physical_objects = Vec::new();
@@ -467,6 +593,7 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
     let mut accumulation_registers = Vec::new();
     let mut command_groups = Vec::new();
     let mut common_commands = Vec::new();
+    let mut all_subsystems = Vec::new();
     let mut descriptors = BTreeSet::from([uuid.clone()]);
     let mut kinds = BTreeMap::from([(
         root_facts.module_group_uuid.clone(),
@@ -502,12 +629,45 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
                     header
                 }
                 kind if registry_only::admitted(kind) => {
+                    if kind == SUBSYSTEM_KIND {
+                        subsystems::collect_tree(
+                            &object,
+                            &uuid,
+                            &mut registry_only_headers,
+                            &mut descriptors,
+                            &mut kinds,
+                            &mut classes,
+                            &mut records,
+                            &mut all_subsystems,
+                            0,
+                        )?;
+                        continue;
+                    }
                     let verified = registry_only_headers
                         .remove(&object)
                         .context("registry-only owner lacks its verified descriptor")?;
                     if let Some(generated) = verified.generated {
                         generated_owners.try_reserve(1)?;
                         generated_owners.push(generated);
+                    }
+                    if let Some(external) = verified.external {
+                        external_owners.try_reserve(1)?;
+                        external_owners.push(external);
+                    }
+                    if let Some(graph) = verified.external_graph {
+                        records.extend(
+                            graph.records(
+                                &uuid,
+                                class_by_kind
+                                    .get(kind)
+                                    .with_context(|| format!("root has no class for {kind}"))?,
+                                &mut classes,
+                                &mut descriptors,
+                                &mut kinds,
+                            )?,
+                        );
+                        external_graphs.push(graph);
+                        continue;
                     }
                     if let Some(constant) = verified.constant {
                         flags.1 = u8::from(constant.use_standard_commands);
@@ -650,6 +810,14 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
             let route = SourceAssetRegistry
                 .route_by_suffix(kind, suffix)
                 .with_context(|| format!("staged row {name} is not a declared asset of {kind}"))?;
+            if kind == SUBSYSTEM_KIND && route.role() == SourceAssetRole::CommandInterface {
+                ibcmd_compiler_families::compiler::bodies::command_interface::validate_command_interface_body(
+                    staged[name],
+                )
+                .with_context(|| format!("invalid command interface {name}"))?;
+                asset_rows.push(name.clone());
+                continue;
+            }
             let admitted = matches!(
                 route.role(),
                 SourceAssetRole::Module
@@ -691,6 +859,14 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
     crate::si::parse(&registry).context("generated initial registry has invalid record framing")?;
     service.insert(seeds::REGISTRY, registry);
     let command_group_help = command_groups::add(&mut service, &command_groups, &common_commands)?;
+    if !all_subsystems.is_empty() {
+        service.insert(
+            protocol::CACHE_C40AAFD6,
+            subsystems::content_cache(&all_subsystems)?,
+        );
+    }
+    let subsystem_help = subsystems::help_entries(&all_subsystems);
+    let subsystem_explanations = subsystems::explanations(&all_subsystems);
     if !functional_options.is_empty() {
         let registered = records
             .iter()
@@ -730,6 +906,10 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
             information_registers: &information_registers,
             accumulation_registers: &accumulation_registers,
             command_group_help: &command_group_help,
+            external_owners: &external_owners,
+            external_graphs: &external_graphs,
+            subsystem_help: &subsystem_help,
+            subsystem_explanations: &subsystem_explanations,
         },
         names,
         schema,
@@ -797,10 +977,15 @@ pub fn plan(input: &BootstrapInput, options: &BootstrapOptions) -> Result<Bootst
         name: protocol::SI_VERSIONS.into(),
         bytes: versions.into_bytes(),
     });
-    let files = vec![ServiceRow {
+    let mut files = vec![ServiceRow {
         name: protocol::MOBILE_VERSIONS.into(),
         bytes: format!("\u{feff}{{1,{}}}", options.mobile_generation).into_bytes(),
     }];
+    files.extend(external_sources::files(
+        &external_owners,
+        &staged_versions.generation,
+    )?);
+    nested_external_sources::apply_owner_states(&mut files, &external_graphs, &physical.names)?;
     Ok(BootstrapPlan {
         schema: physical.schema,
         names: physical.names,
@@ -827,7 +1012,7 @@ fn wire_uuid(value: &str) -> Result<Uuid> {
     Ok(uuid)
 }
 
-fn validate_schema_census(schema: &DbSchema) -> Result<()> {
+fn validate_schema_census(schema: &DbSchema) -> Result<BTreeSet<String>> {
     let mut names = BTreeSet::new();
     for position in 0..schema.len() {
         let view = schema.view(position)?;
@@ -836,7 +1021,7 @@ fn validate_schema_census(schema: &DbSchema) -> Result<()> {
             "initial schema contains an empty or duplicate table name"
         );
     }
-    Ok(())
+    Ok(names)
 }
 
 /// Validate framing without interpreting, regenerating or altering payload bytes.

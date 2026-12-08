@@ -305,6 +305,14 @@ fn value_line(
     localized: bool,
     texts: &Texts,
 ) -> String {
+    // A property the stored descriptor omits reads as its comparison default:
+    // the platform prints that default (`Использовать`), not an empty value.
+    let value = value.or_else(|| {
+        match ibcmd_schema::comparison_defaults::comparison_default(owner, property) {
+            Some(ibcmd_schema::comparison_defaults::PropertyDefault::Text(text)) => Some(text),
+            _ => None,
+        }
+    });
     // A standard attribute's own properties use the attribute value forms.
     let standard_attribute = owner.starts_with("StandardAttribute");
     let standard_bare = standard_attribute;

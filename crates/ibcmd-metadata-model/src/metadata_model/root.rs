@@ -457,6 +457,11 @@ const SECTIONS: [Section; 7] = [
     },
 ];
 
+/// The seven section class UUIDs in canonical Configuration row order.
+pub fn section_class_ids() -> [&'static str; 7] {
+    std::array::from_fn(|i| SECTIONS[i].class_id)
+}
+
 /// The class uuid of the section that holds the configuration's own
 /// properties; its contained object is the managed-application module group
 /// that the configuration's modules, help and interface assets are stored
@@ -472,7 +477,7 @@ fn configuration(object: &ObjectXml<'_>, context: &DescriptorContext) -> Result<
     let properties = object.properties()?;
     let compatibility = compatibility_of(properties)?;
     let shape = configuration_shape(object, context)?;
-    let contained = contained_objects(object.element)?;
+    let contained = contained_objects(object.element, &object.uuid);
     let children = child_objects(object, context)?;
 
     // Every child kind must have a slot in this shape.
@@ -578,27 +583,42 @@ fn configuration(object: &ObjectXml<'_>, context: &DescriptorContext) -> Result<
 }
 
 /// `<xr:ContainedObject>` pairs: (class id, object id).
-fn contained_objects(element: &Element) -> Result<Vec<(String, String)>> {
-    let info = element
-        .child("InternalInfo")
-        .ok_or_else(|| anyhow!("Configuration has no <InternalInfo>"))?;
-    Ok(info
-        .children_named("ContainedObject")
-        .map(|contained| {
-            (
-                contained
-                    .child_text("ClassId")
-                    .unwrap_or_default()
-                    .trim()
-                    .to_ascii_lowercase(),
-                contained
-                    .child_text("ObjectId")
-                    .unwrap_or_default()
-                    .trim()
-                    .to_ascii_lowercase(),
-            )
+///
+/// When `<InternalInfo>` is present, its `<xr:ContainedObject>` entries are
+/// used verbatim and every section class must appear there. When a minimal
+/// hand-authored `Configuration.xml` omits `<InternalInfo>`, deterministic
+/// section identities are derived from the configuration UUID and section class
+/// UUID so base-free bootstrap remains reproducible.
+fn contained_objects(element: &Element, config_uuid: &str) -> Vec<(String, String)> {
+    if let Some(info) = element.child("InternalInfo") {
+        return info
+            .children_named("ContainedObject")
+            .map(|contained| {
+                (
+                    contained
+                        .child_text("ClassId")
+                        .unwrap_or_default()
+                        .trim()
+                        .to_ascii_lowercase(),
+                    contained
+                        .child_text("ObjectId")
+                        .unwrap_or_default()
+                        .trim()
+                        .to_ascii_lowercase(),
+                )
+            })
+            .collect();
+    }
+    SECTIONS
+        .iter()
+        .map(|section| {
+            let derived = ibcmd_compiler_families::compiler::identity::derive_generation_uuid_v8(
+                b"configuration-contained-object",
+                &[config_uuid.as_bytes(), section.class_id.as_bytes()],
+            );
+            (section.class_id.to_owned(), derived.to_string())
         })
-        .collect())
+        .collect()
 }
 
 /// `<ChildObjects>` by kind, uuids in document order.
@@ -779,6 +799,9 @@ fn properties_tuple(
 ) -> Result<Brace> {
     let p = object.properties()?;
     // Properties no corpus shows at another value: accepted at that value only.
+    // These properties are modeled by this branch's encoder (their values are
+    // read from the XML and written to their own slots), so they are not
+    // pinned to the all-default value here.
     if shape != ConfigurationShape::V76 {
         // The compact direct model must also refuse non-default values.
         // Public descriptor compilation independently checks expanded names
@@ -812,6 +835,7 @@ fn properties_tuple(
     }
 
     let roles = default_roles(p, context)?;
+    let content_refs = content_items(p, context)?;
     let functionalities = mobile_functionalities(p)?;
     let mut permissions = permissions_of(&functionalities);
     let mut legacy_permissions = legacy_permissions_of(&functionalities);
@@ -838,19 +862,27 @@ fn properties_tuple(
     permissions.extend(legacy_messages.keys().copied());
     legacy_permissions.extend(legacy_messages.keys().copied());
     let compatibility_brace = Brace::num(compatibility as i64);
-    // Field 43 is the separate `ConfigurationExtensionCompatibilityMode`
-    // (measured on a filled 2.20 tree: 80327 in field 26 and 80501 in 43 when
-    // the XML names both). An extension root without `CompatibilityMode`
-    // falls back to its own extension mode.
+    // Field 43 is the separate `ConfigurationExtensionCompatibilityMode`.
+    // A tree may name the saving platform's own edition; the stored field then
+    // keeps the configuration's compatibility (the platform prints its own
+    // edition implicitly, and the native V76 pair stores the same value in 26
+    // and 43). A tree naming another edition keeps it: the measured 2.20 pair
+    // is 80327 in field 26 and 80501 in 43. An extension root without
+    // `CompatibilityMode` falls back to its own extension mode.
     let extension_compatibility_text = text_of(p, "ConfigurationExtensionCompatibilityMode");
     let extension_compatibility = if extension_compatibility_text.is_empty() {
         compatibility
     } else {
-        pack_version(extension_compatibility_text).ok_or_else(|| {
+        let named = pack_version(extension_compatibility_text).ok_or_else(|| {
             anyhow!(
                 "Configuration <ConfigurationExtensionCompatibilityMode> {extension_compatibility_text:?} is not VersionX_Y_Z"
             )
-        })?
+        })?;
+        if named == context.platform().compatibility_packed() {
+            compatibility
+        } else {
+            named
+        }
     };
     let extension_compatibility_brace = Brace::num(extension_compatibility as i64);
     validate_interface_edition(p, &context.version)?;
@@ -897,7 +929,7 @@ fn properties_tuple(
         Brace::str(text_of(p, "Vendor")),
         Brace::str(text_of(p, "Version")),
         Brace::str(text_of(p, "UpdateCatalogAddress")),
-        // 17 .. 21
+        // 17: `DataLockControlMode` (measured on native 8.3.27.2214 and 8.5.1.1529).
         enum_of(
             p,
             "DataLockControlMode",
@@ -906,7 +938,8 @@ fn properties_tuple(
         )?,
         // 18: the additional full-text search dictionaries (measured with a
         // filled root: the platform stores the Constant list in field 18).
-        reference_property(p, "AdditionalFullTextSearchDictionaries", context, shape)?,
+        reference_property(p, "AdditionalFullTextSearchDictionaries", context)?,
+        // 19: `ObjectAutonumerationMode` (measured on native 8.3.27.2214 and 8.5.1.1529).
         enum_of(
             p,
             "ObjectAutonumerationMode",
@@ -934,8 +967,9 @@ fn properties_tuple(
         reference(p, "FormDataSettingsStorage", "SettingsStorage", context)?,
         // 26
         compatibility_brace,
-        // 27
-        reference_property(p, "Content", context, shape)?,
+        // 27: `<Content>` (design-time metadata object references, measured on
+        // native 8.3.27.2214 and 8.5.1.1529).
+        design_time_references_list(&content_refs),
         // 28, 29
         flag_of(p, "UseManagedFormInOrdinaryApplication")?,
         flag_of(p, "UseOrdinaryFormInManagedApplication")?,
@@ -967,7 +1001,7 @@ fn properties_tuple(
         // 38
         interface_8_3,
         // 39
-        roles_list(&roles),
+        design_time_references_list(&roles),
         // 40
         permission_table(&permissions, functionalities.contains(&40)),
         // 41
@@ -1042,7 +1076,7 @@ fn properties_tuple(
         // 51
         permission_flags(&legacy_permissions, &legacy_messages, shape),
         // 52
-        reference_property(p, "StandaloneConfigurationRestrictionRoles", context, shape)?,
+        reference_property(p, "StandaloneConfigurationRestrictionRoles", context)?,
         // 53
         functionality_table(&functionalities, shape, &messages),
         // 54 .. 58
@@ -1220,14 +1254,38 @@ fn default_roles(p: &Element, context: &DescriptorContext) -> Result<Vec<String>
         .collect()
 }
 
-/// `{0,<n>,{"#",<design-time reference>,{1,<role>}}...}`
-fn roles_list(roles: &[String]) -> Brace {
-    let mut items = vec![Brace::num(0), Brace::num(roles.len() as i64)];
-    for role in roles {
+fn content_items(p: &Element, context: &DescriptorContext) -> Result<Vec<String>> {
+    let Some(content) = p.child("Content") else {
+        return Ok(Vec::new());
+    };
+    if !content.text.trim().is_empty() {
+        bail!("Configuration Content holds unexpected direct text");
+    }
+    let items: Vec<_> = content.children_named("Item").collect();
+    if items.len() != content.children.len() {
+        bail!("Configuration Content holds an unexpected child element");
+    }
+    items
+        .into_iter()
+        .map(|item| {
+            let text = item.text.trim();
+            context
+                .index
+                .uuid_of(text)
+                .map(str::to_owned)
+                .ok_or_else(|| anyhow!("Configuration Content: {text} is not in the tree"))
+        })
+        .collect()
+}
+
+/// `{0,<n>,{"#",<design-time reference>,{1,<uuid>}}...}`
+fn design_time_references_list(uuids: &[String]) -> Brace {
+    let mut items = vec![Brace::num(0), Brace::num(uuids.len() as i64)];
+    for uuid in uuids {
         items.push(brace_list![
             Brace::str("#"),
             Brace::atom(DESIGN_TIME_REFERENCE_CLASS_ID),
-            brace_list![Brace::num(1), Brace::uuid(role)],
+            brace_list![Brace::num(1), Brace::uuid(uuid)],
         ]);
     }
     Brace::List(items)
@@ -1240,17 +1298,12 @@ fn reference_property(
     p: &Element,
     name: &str,
     context: &DescriptorContext,
-    shape: ConfigurationShape,
 ) -> Result<Brace> {
     let Some(element) = p.child(name) else {
-        // The 8.5 (V76) root stores an absent reference list as `{0,0}`, the
-        // older V68 root as the one-member `{0}`: both sides are measured by
-        // the compiled-root tests, which pin 61 and 77 tuple members.
-        return Ok(if shape == ConfigurationShape::V76 {
-            roles_list(&[])
-        } else {
-            brace_list![Brace::num(0)]
-        });
+        // An absent reference list is the two-member `{0,0}` in every measured
+        // root tuple, V68 and V76 alike (the native 8.3.27.2214 reference's
+        // `{68,...}` stores `{0,0}` at fields 18 and 52).
+        return Ok(design_time_references_list(&[]));
     };
     let mut refs = Vec::new();
     for item in element.children_named("Item") {
@@ -1260,7 +1313,7 @@ fn reference_property(
             .ok_or_else(|| anyhow!("Configuration <{name}> item {text:?} is not Kind.Name"))?;
         refs.push(resolve(text, kind, context).with_context(|| format!("Configuration <{name}>"))?);
     }
-    Ok(roles_list(&refs))
+    Ok(design_time_references_list(&refs))
 }
 
 /// `{<n>,{"#",<mobile application URL class>,{0,<url>,<android>,<ios>,<windows>}}...}`

@@ -1229,39 +1229,31 @@ pub fn extract_standalone_metadata_source_xml(
     expected_path: &Path,
     source_version: InfobaseConfigSourceVersion,
 ) -> Option<(PathBuf, Vec<u8>)> {
-    let object_refs = BTreeMap::new();
-    let object_ref_indexes = MetadataObjectReferenceIndexes::from_legacy(&object_refs);
-    let form_kind = if expected_path.starts_with("CommonForms") {
-        "CommonForm"
-    } else {
-        "Form"
-    };
-    let form_refs = BTreeMap::from([(
-        uuid.to_owned(),
-        FormSourceReference {
-            relative_path: expected_path.to_path_buf(),
-            kind: form_kind,
-        },
-    )]);
-    extract_metadata_source_xml_with_recalculation_refs_with_object_ref_resolutions(
-        blob,
+    use ibcmd_metadata_model::metadata_model::export::export_standalone_form_descriptor;
+    use ibcmd_metadata_model::metadata_model::index::kind_of_collection;
+    use ibcmd_metadata_model::metadata_model::objects::parts::Compat;
+
+    let first_folder = expected_path.iter().next().and_then(|s| s.to_str());
+    let parent_folder = expected_path
+        .parent()
+        .and_then(Path::file_name)
+        .and_then(|s| s.to_str());
+    let form_kind = first_folder
+        .and_then(kind_of_collection)
+        .filter(|kind| *kind == ibcmd_schema::configuration_root::COMMON_FORM_KIND)
+        .or_else(|| parent_folder.and_then(kind_of_collection))?;
+    let inflated = inflate_raw_deflate(blob).ok()?;
+    let [major, minor, patch] =
+        ibcmd_platform_spec::platform::of_xml_dialect(source_version.as_str()).release();
+    let xml = export_standalone_form_descriptor(
+        form_kind,
         uuid,
-        &BTreeMap::new(),
-        &BTreeSet::new(),
-        &object_refs,
-        &object_ref_indexes.resolutions,
-        &object_refs,
-        &object_refs,
-        &BTreeMap::new(),
-        &BTreeMap::new(),
-        &BTreeMap::new(),
-        &form_refs,
-        &BTreeMap::new(),
-        &BTreeMap::new(),
-        source_version,
-        &MetadataTypeSetLeafIndex::new(),
+        &inflated,
+        source_version.as_str(),
+        Compat(major, minor, patch),
     )
-    .map(|extracted| (extracted.relative_path, extracted.xml))
+    .ok()?;
+    Some((expected_path.to_path_buf(), xml))
 }
 pub use moxel_entry::{MoxelChartSeriesAutomaticName, try_extract_moxel_spreadsheet_xml};
 #[doc(hidden)]
@@ -2588,21 +2580,16 @@ pub fn dump_config_with(
     args: &MssqlDumpConfigArgs,
     hooks: DumpHooks,
 ) -> Result<MssqlDumpConfigReport> {
-    dump_config_with_options(args, hooks, None, None)
+    dump_config_with_options(args, hooks, None)
 }
 
-/// Validate an editor's selected map without changing the renderer that the
-/// same selection uses for observational reads. The extra indexes prove values
-/// and completeness; their presence alone does not enable another writer.
-/// SQL main readers previously converted the whole overlay, so their original
-/// writer eligibility remains unfiltered even when conversion is now selected.
+/// Validate an editor's selected map using the model exporter.
 #[doc(hidden)]
 pub fn dump_config_with_selected_validation(
     args: &MssqlDumpConfigArgs,
     hooks: DumpHooks,
-    originally_unfiltered: bool,
 ) -> Result<MssqlDumpConfigReport> {
-    dump_config_with_options(args, hooks, Some(originally_unfiltered), None)
+    dump_config_with_options(args, hooks, None)
 }
 
 /// Point reads validate only the descriptor actually returned, on the same raw
@@ -2612,15 +2599,13 @@ pub fn dump_config_with_descriptor_validation(
     args: &MssqlDumpConfigArgs,
     hooks: DumpHooks,
     path: &str,
-    originally_unfiltered: bool,
 ) -> Result<MssqlDumpConfigReport> {
-    dump_config_with_options(args, hooks, Some(originally_unfiltered), Some(path))
+    dump_config_with_options(args, hooks, Some(path))
 }
 
 fn dump_config_with_options(
     args: &MssqlDumpConfigArgs,
     hooks: DumpHooks,
-    editor_writer_scope: Option<bool>,
     requested_descriptor: Option<&str>,
 ) -> Result<MssqlDumpConfigReport> {
     if args.chart_series_names != MoxelChartSeriesAutomaticName::Stored
@@ -2654,7 +2639,7 @@ fn dump_config_with_options(
         &args.database,
         args.runtime_journal.as_deref(),
     )?;
-    match dump_config_inner(args, hooks, editor_writer_scope, requested_descriptor) {
+    match dump_config_inner(args, hooks, requested_descriptor) {
         Ok(report) => {
             subprocess_journal.finish_passed()?;
             Ok(report)
@@ -2771,7 +2756,6 @@ mod object_selector_tests {
 fn dump_config_inner(
     args: &MssqlDumpConfigArgs,
     hooks: DumpHooks,
-    editor_writer_scope: Option<bool>,
     requested_descriptor: Option<&str>,
 ) -> Result<MssqlDumpConfigReport> {
     // Lab aid: `IBCMD_RS_EXTENSION_MODE=1` runs this export as an extension
@@ -2967,7 +2951,6 @@ fn dump_config_inner(
             source_version,
             args.chart_series_names,
             args.collect_all_source_asset_diagnostics,
-            model_export::requested(args.model_export, args.legacy_export),
             hooks.sink.clone(),
             args.main_configuration && !args.include_config_save,
             args.rows_dir.is_some() && role == MssqlConfigurationTableRole::Current,
@@ -2975,7 +2958,6 @@ fn dump_config_inner(
                 .as_ref()
                 .filter(|_| role == MssqlConfigurationTableRole::Current),
             hooks.object_recursion.is_some() && !args.objects.is_empty(),
-            editor_writer_scope,
             requested_descriptor,
         )?;
         let mut dumped = dumped;
@@ -3234,14 +3216,12 @@ pub fn export_staged_state(
             source_version,
             MoxelChartSeriesAutomaticName::Stored,
             false,
-            model_export::requested(false, false),
             Some(sink),
             // The state is the rows of the memory, not a database's tables.
             false,
             false,
             None,
             false,
-            None,
             None,
         )
     };
@@ -4079,44 +4059,6 @@ fn export_entry_note(notes: Option<&Vec<(String, String)>>, outputs: &[String]) 
     (!notes.is_empty()).then(|| notes.join("; "))
 }
 
-#[allow(dead_code)]
-#[expect(
-    clippy::too_many_arguments,
-    reason = "moved verbatim in #559; cleanup later"
-)]
-fn dump_table_rows_eager(
-    sql: &crate::sql::SqlExec,
-    database: &str,
-    inventory_plan: MssqlExportInventoryPlan,
-    selected_file_names: &BTreeSet<String>,
-    output_dir: &Path,
-    write_binary_rows: bool,
-    inflate: bool,
-    extract_module_text: bool,
-    extract_metadata_xml: bool,
-) -> Result<DumpedTable> {
-    let table = inventory_plan.role().sql_name();
-    let (inventory_scope, source_asset_scope) = inventory_scopes(inventory_plan);
-    let rows = fetch_rows(sql, database, table, selected_file_names)?;
-    dump_table_rows_with_options_mode(
-        output_dir,
-        table,
-        rows,
-        write_binary_rows,
-        inflate,
-        extract_module_text,
-        extract_metadata_xml,
-        InfobaseConfigSourceVersion::V2_20,
-        inventory_scope,
-        source_asset_scope,
-        false,
-        false,
-        inventory_plan.config_dump_info_eligible(),
-        None,
-        None,
-    )
-}
-
 #[derive(Default)]
 struct DumpedTable {
     rows: Vec<MssqlDumpRowManifest>,
@@ -4941,10 +4883,51 @@ fn dump_table_rows_with_options_mode(
     } else {
         output
     };
+    let active_extension = extension::active();
+    let model_export = if extract_metadata_xml {
+        let plan = model_export::ModelPlan::new_with_options(
+            &rows,
+            metadata_texts,
+            source_version,
+            foreign.is_some(),
+        );
+        if plan.has_descriptors() {
+            let predefined_names = plan.predefined_body_file_names();
+            let predefined_rows: Vec<ConfigRow> = rows
+                .iter()
+                .filter(|row| predefined_names.contains(&row.file_name))
+                .cloned()
+                .collect();
+            let legacy = model_export::LegacyNames {
+                object_refs: &object_refs,
+                type_index: &type_index,
+                form_refs: &form_refs,
+                template_refs: &template_refs,
+            };
+            let complete = plan.names_from_rows_alone(metadata_texts);
+            match model_export::ModelExport::build(
+                plan,
+                &rows,
+                metadata_texts,
+                &predefined_rows,
+                (!complete || foreign.is_some()).then_some(&legacy),
+                foreign,
+                active_extension.as_deref(),
+            ) {
+                Ok(built) => Some(built),
+                Err(_) if continue_on_row_error => None,
+                Err(error) => return Err(error),
+            }
+        } else {
+            None
+        }
+    } else {
+        None
+    };
     let context = DumpRowContext {
         output: &output,
-        fail_on_model_fallback: false,
-        model_export: None,
+        fail_on_model_fallback: model_export.is_some() && model_export::fail_on_fallback(),
+        model_export: model_export.as_ref(),
         eds_export: eds_export.as_ref(),
         type_set_leaves: &type_set_leaves,
         output_dir,
@@ -5017,6 +5000,7 @@ fn dump_table_rows_with_options_mode(
     let mut source_asset_rows = 0;
     let mut source_asset_completeness = SourceAssetCompletenessReport::default();
     let mut metadata_extraction_diagnostics = BTreeMap::new();
+    let mut model_fallbacks = BTreeMap::new();
     let mut failed_rows = Vec::new();
     for (row, dumped) in rows.iter().zip(dumped_rows) {
         let dumped = match dumped {
@@ -5039,7 +5023,21 @@ fn dump_table_rows_with_options_mode(
         if let Some(diagnostic) = dumped.metadata_xml_diagnostic {
             metadata_extraction_diagnostics.insert(row.file_name.clone(), diagnostic);
         }
+        if let Some(reason) = dumped.model_fallback {
+            model_fallbacks.insert(row.file_name.clone(), reason);
+        }
         manifests.push(dumped.manifest);
+    }
+    if !model_fallbacks.is_empty() {
+        let failures = model_fallbacks
+            .into_iter()
+            .map(|(name, reason)| format!("{name}: {reason}"))
+            .collect::<Vec<_>>();
+        bail!(
+            "metadata model refused {} descriptor rows:\n{}",
+            failures.len(),
+            failures.join("\n")
+        );
     }
     if let Some(extension) = extension::active() {
         for (file_name, diagnostic) in &metadata_extraction_diagnostics {
@@ -5310,13 +5308,11 @@ fn dump_table_rows_streamed(
     source_version: InfobaseConfigSourceVersion,
     chart_series_names: MoxelChartSeriesAutomaticName,
     collect_all_source_asset_diagnostics: bool,
-    model_export: bool,
     sink: Option<Arc<dyn FileSink>>,
     main_configuration: bool,
     empty_configuration_from_rows: bool,
     incremental: Option<&incremental::IncrementalExport>,
     selected_object_export: bool,
-    editor_writer_scope: Option<bool>,
     requested_descriptor: Option<&str>,
 ) -> Result<DumpedTable> {
     let table = inventory_plan.role().sql_name();
@@ -5591,14 +5587,18 @@ fn dump_table_rows_streamed(
                 &file_names,
                 selected_metadata_texts,
             ));
-    let broad_metadata_indexes_without_command_refs =
-        selected_object_export || requested_descriptor.is_some() || natural_broad_metadata_indexes;
+    let selected_has_descriptor_rows = !inventory_only
+        && extract_metadata_xml
+        && selected_metadata_texts
+            .iter()
+            .any(|row| !row.file_name.contains('.'));
+    let broad_metadata_indexes_without_command_refs = selected_object_export
+        || requested_descriptor.is_some()
+        || selected_has_descriptor_rows
+        || natural_broad_metadata_indexes;
     let mut selected_configuration_body_rows = Vec::new();
-    if !(if editor_writer_scope.is_some() {
-        natural_broad_metadata_indexes
-    } else {
-        broad_metadata_indexes_without_command_refs
-    }) && extract_metadata_xml
+    if !broad_metadata_indexes_without_command_refs
+        && extract_metadata_xml
         && selected_configuration_index_needs
             .is_some_and(|needs| needs.command_refs || needs.metadata_refs)
     {
@@ -5618,12 +5618,7 @@ fn dump_table_rows_streamed(
     if selected_command_interface_refs.is_none() {
         broad_metadata_indexes = true;
     }
-    let model_writer_enabled = model_export
-        && editor_writer_scope.is_none_or(|originally_unfiltered| {
-            originally_unfiltered
-                || natural_broad_metadata_indexes
-                || selected_command_interface_refs.is_none()
-        });
+    let model_writer_enabled = extract_metadata_xml;
     if broad_metadata_indexes && !selected_file_names.is_empty() {
         let metadata_fetch_started = Instant::now();
         metadata_rows = fetch_metadata_rows(sql, database, table)?;
@@ -5894,11 +5889,8 @@ fn dump_table_rows_streamed(
     // a run that fetched part of it stays legacy.
     let plan_started = Instant::now();
     let plan_cpu = process_cpu_ms();
-    let model_plan = (!inventory_only
-        && (model_export || selected_object_export || requested_descriptor.is_some())
-        && extract_metadata_xml
-        && broad_metadata_indexes)
-        .then(|| {
+    let model_plan =
+        (!inventory_only && extract_metadata_xml && broad_metadata_indexes).then(|| {
             model_export::ModelPlan::new(&metadata_rows, &index_metadata_texts, source_version)
         });
     // The shadow check runs the legacy converters too, so it keeps what
@@ -6681,12 +6673,15 @@ fn dump_table_rows_streamed(
             template_refs: &template_refs,
         };
         let complete = plan.names_from_rows_alone(&index_metadata_texts);
+        let active_extension = extension::active();
         let model = model_export::ModelExport::build(
             plan,
             &metadata_rows,
             &index_metadata_texts,
             &predefined_rows,
             (!complete).then_some(&legacy),
+            None,
+            active_extension.as_deref(),
         )?;
         timings.prepare_model_index_ms += elapsed_ms(started);
         cpu_add(&mut timings, "prepare.model_index", model_cpu);
@@ -7457,7 +7452,7 @@ fn collect_root_family_kinds(text: &str, kinds: &mut BTreeMap<String, &'static s
     };
     if fields.len() >= 2
         && let Some(kind) =
-            ibcmd_compiler::compiler::root::configuration_family_kind(fields[0].trim())
+            ibcmd_metadata_model::metadata_model::export::names::root_class_kind(fields[0].trim())
         && fields[1].trim().parse::<usize>().ok() == Some(fields.len() - 2)
     {
         for child in &fields[2..] {
@@ -8711,15 +8706,20 @@ fn parse_business_process_flowchart_text(
 /// and declared item count on success so callers that go on to do the full
 /// parse do not have to re-split the text.
 fn flowchart_grammar_fields(text: &str) -> Option<(Vec<&str>, usize)> {
+    use ibcmd_schema::graphical_scheme;
     let fields = split_1c_braced_fields(text, 0)?;
-    if fields.first()?.trim() != "5" {
+    if fields.first()?.trim() != graphical_scheme::BODY_MARKER {
         return None;
     }
-    let item_count = fields.get(2)?.trim().parse::<usize>().ok()?;
+    let item_count = fields
+        .get(graphical_scheme::ITEM_COUNT)?
+        .trim()
+        .parse::<usize>()
+        .ok()?;
     // The record closes with one numeric field after the item pairs -- the
     // scheme's id counter; all seven evidenced flowcharts carry it and it is
     // not part of the exported XML.
-    let trailer_index = item_count.checked_mul(2)?.checked_add(3)?;
+    let trailer_index = graphical_scheme::item_counter_index(item_count)?;
     if fields.len() != trailer_index.checked_add(1)? {
         return None;
     }
@@ -8791,18 +8791,21 @@ fn parse_flowchart_scheme(
     text: &str,
     object_refs: &BTreeMap<String, String>,
 ) -> Option<FlowchartScheme> {
+    use ibcmd_schema::graphical_scheme;
     let outer = split_1c_braced_fields(text, 0)?;
     if outer.len() != 1 {
         return None;
     }
     let fields = split_1c_braced_fields(outer.first()?, 0)?;
-    if fields.first()?.trim() != "1" {
+    if fields.first()?.trim() != graphical_scheme::SCHEME_MARKER {
         return None;
     }
     let back_color = parse_flowchart_color(fields.get(1)?, object_refs)?;
     let grid_enabled = parse_1c_bool_field(Some(fields.get(2)?))?;
-    let grid_horizontal_step = parse_flowchart_number(fields.get(3)?)?;
-    let grid_vertical_step = parse_flowchart_number(fields.get(4)?)?;
+    let grid_horizontal_step =
+        parse_flowchart_number(fields.get(graphical_scheme::HORIZONTAL_GRID_STEP)?)?;
+    let grid_vertical_step =
+        parse_flowchart_number(fields.get(graphical_scheme::VERTICAL_GRID_STEP)?)?;
     let draw_grid_mode = match fields.get(5)?.trim() {
         "0" => "None",
         "3" => "Lines",
@@ -12718,6 +12721,9 @@ struct ConfigurationProperties {
     reports_user_settings_storage: Option<ConfigurationRootReference>,
     reports_variants_storage: Option<ConfigurationRootReference>,
     form_data_settings_storage: Option<ConfigurationRootReference>,
+    /// `<Content>`, decoded from tuple field 27 on the CF-container decode
+    /// path and emitted by the evidenced branch of the writer.
+    content: Vec<String>,
     /// The three default report forms, decoded from tuple fields 30/31/32.
     /// Populated only by the CF-container decode path, and emitted only by
     /// the evidenced branch of the writer that owns that span.
@@ -38554,7 +38560,8 @@ fn format_configuration_source_xml(
     );
     if evidenced.is_some() {
         let policy = ibcmd_schema::configuration_properties_evidenced_default_block_policy();
-        insert.push_str(policy.storage_and_content_segment());
+        insert.push_str(policy.storage_before_content_segment());
+        push_content_items_xml(&mut insert, &properties.content);
         for (name, reference) in [
             ("DefaultReportForm", &properties.default_report_form),
             (
@@ -38686,7 +38693,16 @@ fn format_configuration_source_xml(
     }
     if let Some(evidenced) = evidenced {
         let policy = ibcmd_schema::configuration_properties_evidenced_default_block_policy();
-        insert.push_str(policy.data_lock_and_object_autonumeration_segment());
+        push_optional_simple_property_xml(
+            &mut insert,
+            "DataLockControlMode",
+            Some(evidenced.data_lock_control_mode_xml),
+        );
+        push_optional_simple_property_xml(
+            &mut insert,
+            "ObjectAutonumerationMode",
+            Some(evidenced.object_autonumeration_mode_xml),
+        );
         insert.push_str(&format!(
             "\t\t\t<ModalityUseMode>{}</ModalityUseMode>\r\n\
 \t\t\t<SynchronousPlatformExtensionAndAddInCallUseMode>{}</SynchronousPlatformExtensionAndAddInCallUseMode>\r\n\
@@ -38782,6 +38798,21 @@ fn insert_configuration_root_child_objects_xml(
     }
     children.push_str("\t\t</ChildObjects>\r\n");
     xml.insert_str(index, &children);
+}
+
+fn push_content_items_xml(properties: &mut String, content: &[String]) {
+    if content.is_empty() {
+        properties.push_str("\t\t\t<Content/>\r\n");
+    } else {
+        properties.push_str("\t\t\t<Content>\r\n");
+        for reference in content {
+            properties.push_str(&format!(
+                "\t\t\t\t<xr:Item xsi:type=\"xr:MDObjectRef\">{}</xr:Item>\r\n",
+                escape_xml_text(reference)
+            ));
+        }
+        properties.push_str("\t\t\t</Content>\r\n");
+    }
 }
 
 fn push_optional_simple_property_xml(xml: &mut String, name: &str, value: Option<&str>) {
@@ -38963,18 +38994,7 @@ fn format_subsystem_source_xml(
         } else {
             properties.push_str("\t\t\t<Picture/>\r\n");
         }
-        if subsystem.content.is_empty() {
-            properties.push_str("\t\t\t<Content/>\r\n");
-        } else {
-            properties.push_str("\t\t\t<Content>\r\n");
-            for reference in &subsystem.content {
-                properties.push_str(&format!(
-                    "\t\t\t\t<xr:Item xsi:type=\"xr:MDObjectRef\">{}</xr:Item>\r\n",
-                    escape_xml_text(reference)
-                ));
-            }
-            properties.push_str("\t\t\t</Content>\r\n");
-        }
+        push_content_items_xml(&mut properties, &subsystem.content);
         xml.insert_str(offset, &properties);
     }
     if let Some(offset) = xml.find("\t</Subsystem>") {

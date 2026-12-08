@@ -666,8 +666,9 @@ fn root_prefix(uri: &str) -> Option<&'static str> {
     .find(|prefix| standard_namespace(prefix) == Some(uri))
 }
 
-/// `{0,"namespace","name"}` -> an XDTO type element: a root prefix when the
-/// root declares the namespace, else `d<depth>p1` declared on the element
+/// `{0,"namespace","name"}` -> an XDTO type element: a bare name for the
+/// document's default `MDClasses` namespace, a root prefix when the root
+/// declares the namespace, else `d<depth>p1` declared on the element
 /// (`depth` is its 1-based element depth).
 fn xdto_type(qname: &str, node: &Brace, depth: usize) -> Result<Element> {
     let fields = list(node)?;
@@ -675,6 +676,12 @@ fn xdto_type(qname: &str, node: &Brace, depth: usize) -> Result<Element> {
     let name = string(item(fields, 2)?)?;
     if uri.is_empty() && name.is_empty() {
         return Ok(el(qname));
+    }
+    // An unprefixed QName lives in the default namespace, which a metadata
+    // document declares as `MDClasses` (`<XDTOValueType>XDTOValueType2`
+    // measured on the all21 web-service parameter).
+    if uri == super::MD_CLASSES_NAMESPACE {
+        return Ok(leaf(qname, name));
     }
     Ok(match root_prefix(uri) {
         Some(prefix) => leaf(qname, format!("{prefix}:{name}")),

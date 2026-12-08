@@ -86,10 +86,11 @@ and `verify-change` / `review-change` to each integrated increment.
 - [x] 7e (#875). Read the checked effective main configuration generation
   identifier on File, PostgreSQL and MSSQL without export or modification.
   Preserve complete physical admission and complete real SQL acceptance.
-- [ ] 7f (#882). Implement the documented declarative separator inventory on
+- [x] 7f (#882). Implement the documented declarative separator inventory on
   all three backends and both profiles with protected read-only admission,
   exact metadata identity and refusal tests. Native stdout serialization
   and wider state acceptance remain separate. [Design](design-data-separation-list.md).
+  [Live SQL reader controls](evidence/sql-separator-reader-controls-882-20261208.md).
 - [x] 7g (#880). Publish changes of existing ordinary modules on File and
   PostgreSQL with exact held snapshots and retained application records.
   Measured native counted-prefix inventory compatibility and live PostgreSQL
@@ -244,6 +245,12 @@ MSSQL profile). The remaining wider lifecycle and backend tasks stay open.
   [evidence](evidence/existing-catalog-postgres-817-20261207.md).
   Other structural cohorts and universal host-crash recovery remain out
   of scope; this does not complete #817.
+- [x] 7ao (#817). Publish an isolated permutation of existing EnumValue
+  identities in a closed File database on 8.3.27.2214 and 8.5.1.1529.
+  Verify the generated ordinal relation, Registry and XDTO, the previous
+  generation backup, the inverse and the settled repeat.
+  [Design](design-existing-file-enum-order.md).
+  [Evidence](evidence/existing-file-enum-order.md).
 - [ ] 8a. Run create → import/load → apply → export → modify → apply →
   export → repeat on disposable File/PostgreSQL/MSSQL bases for 8.3.27
   and 8.5.1, with candidate PATH excluding native tools. Check schema,

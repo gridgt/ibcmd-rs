@@ -3645,7 +3645,7 @@ pub(super) enum PredefinedItemData {
         off_balance: bool,
         order: String,
         accounting_flags: Vec<PredefinedFlag>,
-        ext_dimension_types: Vec<PredefinedExtDimensionType>,
+        ext_dimension_types: Option<Vec<PredefinedExtDimensionType>>,
     },
     Calculation {
         action_period_is_base: bool,
@@ -3851,6 +3851,19 @@ pub(super) fn format_accumulation_register_aggregates_xml(
                     aggregate.periodicity_code
                 )
             })?;
+        // An aggregate without dimensions has no children: the platform
+        // self-closes the element (`<Dimensions/>`) instead of opening it.
+        if aggregate.dimensions.is_empty() {
+            xml.push_str(&format!(
+                "\t<Aggregate id=\"{}\">\r\n\
+\t\t<Use>{}</Use>\r\n\
+\t\t<Periodicity>{}</Periodicity>\r\n\
+\t\t<Dimensions/>\r\n",
+                aggregate.id, use_token, periodicity_token
+            ));
+            xml.push_str("\t</Aggregate>\r\n");
+            continue;
+        }
         xml.push_str(&format!(
             "\t<Aggregate id=\"{}\">\r\n\
 \t\t<Use>{}</Use>\r\n\
@@ -4771,39 +4784,50 @@ fn parse_predefined_dynamic_flags(
         .collect()
 }
 
-fn parse_predefined_ext_dimension_types(value: &str) -> Option<Vec<PredefinedExtDimensionType>> {
+fn parse_predefined_ext_dimension_types(
+    value: &str,
+) -> Option<Option<Vec<PredefinedExtDimensionType>>> {
+    use ibcmd_schema::source_asset_storage_facts::PredefinedExtDimensionStorage;
+
     let outer = split_1c_braced_fields(value, 0)?;
-    if outer.first()?.trim() != r##""#""## {
-        return None;
-    }
-    let payload = split_1c_braced_fields(outer.get(2)?, 0)?;
-    if payload.first()?.trim() != "9" {
-        return None;
-    }
-    let (schema, item_list) = parse_predefined_rowset_schema(payload.get(1)?, payload.get(2)?)?;
-    let list_fields = split_1c_braced_fields(item_list, 0)?;
-    let count = list_fields.get(1)?.trim().parse::<usize>().ok()?;
-    let items = list_fields
-        .iter()
-        .skip(2)
-        .take(count)
-        .map(|item| {
-            let (fields, child_list) = parse_predefined_item_fields(item)?;
-            if child_list.is_some() {
+    match PredefinedExtDimensionStorage::parse_tag(outer.first()?.trim())? {
+        PredefinedExtDimensionStorage::Undefined => (outer.len() == 1).then_some(None),
+        PredefinedExtDimensionStorage::TypedValue => {
+            let payload = split_1c_braced_fields(outer.get(2)?, 0)?;
+            if payload.first()?.trim() != "9" {
                 return None;
             }
-            Some(PredefinedExtDimensionType {
-                item_uuid: parse_predefined_uuid_value(predefined_rowset_item_value(
-                    &fields, &schema, 0,
-                )?)?,
-                turnover: parse_predefined_bool_value(predefined_rowset_item_value(
-                    &fields, &schema, 1,
-                )?)?,
-                accounting_flags: parse_predefined_dynamic_flags(&fields, &schema, &[0, 1])?,
-            })
-        })
-        .collect::<Option<Vec<_>>>()?;
-    (items.len() == count).then_some(items)
+            let (schema, item_list) =
+                parse_predefined_rowset_schema(payload.get(1)?, payload.get(2)?)?;
+            let list_fields = split_1c_braced_fields(item_list, 0)?;
+            let count = list_fields.get(1)?.trim().parse::<usize>().ok()?;
+            let items = list_fields
+                .iter()
+                .skip(2)
+                .take(count)
+                .map(|item| {
+                    let (fields, child_list) = parse_predefined_item_fields(item)?;
+                    if child_list.is_some() {
+                        return None;
+                    }
+                    Some(PredefinedExtDimensionType {
+                        item_uuid: parse_predefined_uuid_value(predefined_rowset_item_value(
+                            &fields, &schema, 0,
+                        )?)?,
+                        turnover: parse_predefined_bool_value(predefined_rowset_item_value(
+                            &fields, &schema, 1,
+                        )?)?,
+                        accounting_flags: parse_predefined_dynamic_flags(
+                            &fields,
+                            &schema,
+                            &[0, 1],
+                        )?,
+                    })
+                })
+                .collect::<Option<Vec<_>>>()?;
+            (items.len() == count).then_some(Some(items))
+        }
+    }
 }
 
 fn parse_calculation_predefined_rowset(
@@ -5078,7 +5102,7 @@ mod predefined_code_tests {
                 off_balance: false,
                 order: String::new(),
                 accounting_flags: Vec::new(),
-                ext_dimension_types: Vec::new(),
+                ext_dimension_types: Some(Vec::new()),
             },
             "ChartOfCalculationTypes" => PredefinedItemData::Calculation {
                 action_period_is_base: false,
@@ -5097,7 +5121,7 @@ mod predefined_code_tests {
             children: Vec::new(),
         };
         let chart_names = ChartOfAccountsPredefinedNames {
-            ext_dimension_types_owner: "ChartOfCharacteristicTypes.Субконто".to_string(),
+            ext_dimension_types_owner: Some("ChartOfCharacteristicTypes.Субконто".to_string()),
             accounting_flags: Vec::new(),
             ext_dimension_accounting_flags: Vec::new(),
         };
@@ -5264,7 +5288,7 @@ pub(super) fn format_help_xml(pages: &[HelpPage]) -> String {
 /// data has to spell out: the two flag collections in declaration order, and
 /// the chart of characteristic types its ext dimensions come from.
 pub(super) struct ChartOfAccountsPredefinedNames {
-    ext_dimension_types_owner: String,
+    ext_dimension_types_owner: Option<String>,
     accounting_flags: Vec<(String, String)>,
     ext_dimension_accounting_flags: Vec<(String, String)>,
 }
@@ -5407,13 +5431,9 @@ pub(super) fn push_predefined_item_xml(
                 PredefinedAccountType::Passive => "Passive",
                 PredefinedAccountType::ActivePassive => "ActivePassive",
             };
-            xml.push_str(&format!(
-                "{tab}\t<AccountType>{account_type}</AccountType>\r\n\
-{tab}\t<OffBalance>{}</OffBalance>\r\n\
-{tab}\t<Order>{}</Order>\r\n",
-                xml_bool(*off_balance),
-                escape_xml_text(order),
-            ));
+            push_predefined_text_element(xml, &tab, "AccountType", account_type);
+            push_predefined_text_element(xml, &tab, "OffBalance", xml_bool(*off_balance));
+            push_predefined_text_element(xml, &tab, "Order", order);
             let chart_names = chart_names.with_context(|| {
                 format!(
                     "predefined account {} without its chart's declared names",
@@ -5427,13 +5447,15 @@ pub(super) fn push_predefined_item_xml(
                 accounting_flags,
                 indent + 1,
             )?;
-            push_predefined_ext_dimension_types_xml(
-                xml,
-                ext_dimension_types,
-                chart_names,
-                predefined_item_refs,
-                indent + 1,
-            )?;
+            if let Some(ext_dimension_types) = ext_dimension_types {
+                push_predefined_ext_dimension_types_xml(
+                    xml,
+                    ext_dimension_types,
+                    chart_names,
+                    predefined_item_refs,
+                    indent + 1,
+                )?;
+            }
         }
         (
             PredefinedItemData::Calculation {
@@ -5553,6 +5575,9 @@ fn push_predefined_flags_xml(
     }
 
     if declared.is_empty() {
+        xml.push_str(
+            &ibcmd_schema::source_asset_storage_facts::empty_xml_element_line(indent, element_name),
+        );
         return Ok(());
     }
     let tab = "\t".repeat(indent);
@@ -5583,18 +5608,24 @@ fn push_predefined_ext_dimension_types_xml(
 
     xml.push_str(&format!("{tab}<ExtDimensionTypes>\r\n"));
     for ext_dimension_type in ext_dimension_types {
+        let owner = chart_names
+            .ext_dimension_types_owner
+            .as_deref()
+            .with_context(|| {
+                format!(
+                    "predefined ext dimension type {} without its chart's ext dimension types owner",
+                    ext_dimension_type.item_uuid
+                )
+            })?;
         // Scoped to the chart's own `<ExtDimensionTypes>` owner: a predefined
         // item uuid is unique only inside its owner, and `uh` stores
         // `23114858-dd43-4912-aa6c-cf52cfa4b660` under two charts of
         // characteristic types at once.
-        let key = metadata_owner_value_reference_key(
-            &chart_names.ext_dimension_types_owner,
-            &ext_dimension_type.item_uuid,
-        );
+        let key = metadata_owner_value_reference_key(owner, &ext_dimension_type.item_uuid);
         let reference = predefined_item_refs.get(&key).with_context(|| {
             format!(
-                "missing predefined item reference for ext dimension type {} of {}",
-                ext_dimension_type.item_uuid, chart_names.ext_dimension_types_owner
+                "missing predefined item reference for ext dimension type {} of {owner}",
+                ext_dimension_type.item_uuid
             )
         })?;
         xml.push_str(&format!(
@@ -5697,7 +5728,7 @@ mod chart_of_accounts_predefined_tests {
 
     fn names(declared: &[(&str, &str)]) -> ChartOfAccountsPredefinedNames {
         ChartOfAccountsPredefinedNames {
-            ext_dimension_types_owner: "ChartOfCharacteristicTypes.Субконто".to_string(),
+            ext_dimension_types_owner: Some("ChartOfCharacteristicTypes.Субконто".to_string()),
             accounting_flags: declared
                 .iter()
                 .map(|(uuid, name)| {
@@ -5815,6 +5846,87 @@ mod chart_of_accounts_predefined_tests {
 
         assert!(
             error.contains("out of its owner's declaration order"),
+            "{error}"
+        );
+    }
+
+    #[test]
+    fn undefined_ext_dimension_types_omits_element_and_self_closes_empty_order_and_flags() {
+        let schema = format!(
+            "{{9,\
+{{0,\"\",{{\"Pattern\",{{\"#\",{ITEM_TYPE}}}}},\"\",0}},\
+{{1,\"\",{{\"Pattern\",{{\"S\"}}}},\"\",0}},\
+{{2,\"\",{{\"Pattern\",{{\"S\",9,1}}}},\"\",0}},\
+{{3,\"\",{{\"Pattern\",{{\"S\",25,1}}}},\"\",0}},\
+{{4,\"\",{{\"Pattern\",{{\"N\"}}}},\"\",0}},\
+{{5,\"\",{{\"Pattern\",{{\"B\"}}}},\"\",0}},\
+{{6,\"\",{{\"Pattern\"}},\"\",0}},\
+{{10000,\"\",{{\"Pattern\",{{\"S\"}}}},\"\",0}},\
+{{20000,\"\",{{\"Pattern\",{{\"N\"}}}},\"\",0}}}}"
+        );
+        let rowset = format!(
+            "{{2,9,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,10000,8,20000,\
+{{1,1,{{2,0,8,{{\"#\",{ITEM_TYPE},{{1,00000000-0000-0000-0000-000000000000}}}},{{\"S\",\"Счета\"}},{{\"S\",\"\"}},{{\"S\",\"\"}},{{\"N\",0}},{{\"B\",0}},{{\"U\"}},{{\"S\",\"\"}},1,\
+{{1,1,{{2,1,9,{{\"#\",{ITEM_TYPE},{{1,{ACCOUNT}}}}},{{\"S\",\"CovAccount\"}},{{\"S\",\"01\"}},{{\"S\",\"CovAccount\"}},{{\"N\",0}},{{\"B\",0}},{{\"U\"}},{{\"S\",\"\"}},{{\"N\",0}},0}}}}}}}},-1,1}}"
+        );
+        let items = parse_account_predefined_rowset(&schema, &rowset)
+            .expect("rowset with undefined col 6 must decode");
+        let chart_names = ChartOfAccountsPredefinedNames {
+            ext_dimension_types_owner: None,
+            accounting_flags: Vec::new(),
+            ext_dimension_accounting_flags: Vec::new(),
+        };
+        let xml = format_predefined_data_xml(
+            predefined_data_source_model("ChartOfAccounts").unwrap(),
+            &items,
+            &BTreeMap::new(),
+            &BTreeMap::new(),
+            Some(&chart_names),
+        )
+        .unwrap();
+
+        assert!(xml.contains("\t\t<Order/>\r\n"), "{xml}");
+        assert!(xml.contains("\t\t<AccountingFlags/>\r\n"), "{xml}");
+        assert!(!xml.contains("ExtDimensionTypes"), "{xml}");
+    }
+
+    #[test]
+    fn non_empty_ext_dimension_types_without_owner_refuses_export() {
+        let item = PredefinedItem {
+            id: ACCOUNT.to_string(),
+            name: "Account".to_string(),
+            code: PredefinedItemCode::Text("01".to_string()),
+            description: "Account".to_string(),
+            data: PredefinedItemData::Account {
+                account_type: PredefinedAccountType::Active,
+                off_balance: false,
+                order: String::new(),
+                accounting_flags: Vec::new(),
+                ext_dimension_types: Some(vec![PredefinedExtDimensionType {
+                    item_uuid: FLAG_ONE.to_string(),
+                    turnover: false,
+                    accounting_flags: Vec::new(),
+                }]),
+            },
+            children: Vec::new(),
+        };
+        let chart_names = ChartOfAccountsPredefinedNames {
+            ext_dimension_types_owner: None,
+            accounting_flags: Vec::new(),
+            ext_dimension_accounting_flags: Vec::new(),
+        };
+        let error = format_predefined_data_xml(
+            predefined_data_source_model("ChartOfAccounts").unwrap(),
+            &[item],
+            &BTreeMap::new(),
+            &BTreeMap::new(),
+            Some(&chart_names),
+        )
+        .unwrap_err()
+        .to_string();
+
+        assert!(
+            error.contains("without its chart's ext dimension types owner"),
             "{error}"
         );
     }

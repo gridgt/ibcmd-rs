@@ -1183,10 +1183,22 @@ fn binary_storage_tail(
             references.push(name);
         }
     }
-    Ok(vec![
-        leaf("BinaryDataStorageLocationUse", word),
-        leaf("BinaryDataStorageLocationUseField", references.join("|")),
-    ])
+    // `Use` is the default and the platform omits it. The field element is
+    // value-triggered too: an empty list is absent, not `<...Field/>`
+    // (measured on the all21 platform export: 0 empty elements in 6147
+    // files). The comparison reads the omitted word back from
+    // `comparison_defaults`.
+    let mut extra = Vec::new();
+    if word != "Use" {
+        extra.push(leaf("BinaryDataStorageLocationUse", word));
+    }
+    if !references.is_empty() {
+        extra.push(leaf(
+            "BinaryDataStorageLocationUseField",
+            references.join("|"),
+        ));
+    }
+    Ok(extra)
 }
 
 /// An attribute-like child: its wrapper's own slots and the shared body.
