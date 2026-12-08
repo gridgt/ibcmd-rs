@@ -446,6 +446,14 @@ pub fn render_for_platform(
             value.rsplit(':').next().unwrap_or(value).to_owned(),
         );
     }
+    if tag == "XDTOReturningValueType" && !value.is_empty() {
+        // The platform names an operation's return type by its local XDTO
+        // name (`string`, `decimal`), not by the prefixed QName.
+        return Presentation::new(
+            Form::Bare,
+            value.rsplit(':').next().unwrap_or(value).to_owned(),
+        );
+    }
     if tag == "ChoiceParameters" {
         return if standard_attribute {
             Presentation::new(Form::Nothing, "")
@@ -507,6 +515,11 @@ pub fn render_for_platform(
         }
         if is_number(value) {
             return Presentation::new(Form::Prefixed, value);
+        }
+        // A boolean fill value: the platform prints the word, not the token
+        // (`Значение: Истина`, measured on an accounting flag's fill value).
+        if value == "true" || value == "false" {
+            return Presentation::new(Form::Boolean(value == "true"), "");
         }
         if value.starts_with('<')
             || (value.contains('.')

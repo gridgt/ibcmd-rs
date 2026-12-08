@@ -207,7 +207,7 @@ pub struct Variant {
 
 /// A line of a structured property that is not a value pair: the platform
 /// prints the change next to the name, without the property's value block.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Inline {
     /// `Имя Различаются значения`.
@@ -216,6 +216,9 @@ pub enum Inline {
     ValuesNested,
     /// `- Имя Объект присутствует только ...`.
     Presence(Status),
+    /// A line printed as stored, with neither the property dash nor a
+    /// marker: the `< Ложь` / `> Истина` pair under a command's visibility.
+    Raw(String),
     /// `-->Имя`: a marker line without the property dash, as a body group
     /// (`***Шаблон начальной страницы`) prints its members.
     Marker(Status),
@@ -365,6 +368,34 @@ fn is_list_element(tag: &str) -> bool {
         tag,
         "item" | "value" | "Value" | "Item" | "LinkItem" | "Link" | "Ref" | "content"
     )
+}
+
+/// The presentation of a `ValueList` property's first item: its
+/// `xsi:type` local name, with the platform's word for `KeyAndValue`.
+fn value_list_type(element: Option<&Element>, tag: &str) -> Option<String> {
+    let list = element?.path(&["Properties", tag])?;
+    // The model's own decoder writes prefixed names (`xr:Item`, `xr:Value`)
+    // and `xsi:type` attributes; a parsed XML tree writes the local names.
+    fn local_name(element: &Element) -> &str {
+        element.name.rsplit(':').next().unwrap_or(&element.name)
+    }
+    let item = list
+        .children
+        .iter()
+        .find(|child| local_name(child) == "Item")?;
+    let value = item
+        .children
+        .iter()
+        .find(|child| local_name(child) == "Value")?;
+    let type_name = value
+        .attr("type")
+        .or_else(|| value.attr("xsi:type"))?
+        .trim();
+    let local = type_name.rsplit(':').next().unwrap_or(type_name);
+    Some(match local {
+        "KeyAndValue" => "КлючИЗначение".to_owned(),
+        other => other.to_owned(),
+    })
 }
 
 fn first_type(element: Option<&Element>) -> Option<&str> {
@@ -796,7 +827,10 @@ fn list_node(
     after: Option<&Element>,
     labels: &dyn Labels,
 ) -> Option<PropertyNode> {
-    let tag = if object_kind == "CommonAttribute" || object_kind == "FunctionalOption" {
+    let tag = if matches!(
+        object_kind,
+        "CommonAttribute" | "FunctionalOption" | "Subsystem" | "FilterCriterion" | "ExchangePlan"
+    ) {
         "Content"
     } else if object_kind == "WebService" {
         "XDTOPackages"
@@ -1039,6 +1073,18 @@ pub fn content_group(kind: &str, language: Language) -> (&'static str, &'static 
         "Style" => ("Стили", "Стиль"),
         "Language" => ("Языки", "Язык"),
         "CommonTemplate" => ("ОбщиеМакеты", "ОбщийМакет"),
+        "InformationRegister" => ("РегистрыСведений", "РегистрСведений"),
+        "AccumulationRegister" => ("РегистрыНакопления", "РегистрНакопления"),
+        "AccountingRegister" => ("РегистрыБухгалтерии", "РегистрБухгалтерии"),
+        "CalculationRegister" => ("РегистрыРасчета", "РегистрРасчета"),
+        "DocumentJournal" => ("ЖурналыДокументов", "ЖурналДокументов"),
+        "Sequence" => ("Последовательности", "Последовательность"),
+        "Enum" => ("Перечисления", "Перечисление"),
+        "FilterCriterion" => ("КритерииОтбора", "КритерийОтбора"),
+        "DocumentNumerator" => ("НумераторыДокументов", "НумераторДокументов"),
+        "SessionParameter" => ("ПараметрыСеанса", "ПараметрСеанса"),
+        "Report" => ("Отчеты", "Отчет"),
+        "DataProcessor" => ("Обработки", "Обработка"),
         _ => ("Прочие", "Объект"),
     }
 }
@@ -1843,13 +1889,82 @@ const FORM_REFERENCE_TAGS: &[&str] = &[
     "DefaultListForm",
     "DefaultChoiceForm",
     "DefaultRecordAddForm",
+    "DefaultFolderForm",
+    "DefaultFolderChoiceForm",
+    "DefaultForm",
+    "DefaultSaveForm",
+    "DefaultLoadForm",
+    "DefaultSettingsForm",
+    "DefaultVariantForm",
+    "DefaultReportForm",
+    "DefaultReportSettingsForm",
+    "DefaultReportVariantForm",
+    "DefaultSearchForm",
+    "DefaultDynamicListSettingsForm",
+    "DefaultConstantForm",
+    "DefaultConstantsForm",
+    "DefaultDataHistoryChangeHistoryForm",
+    "DefaultDataHistoryVersionDataForm",
+    "DefaultDataHistoryVersionDifferencesForm",
+    "DefaultCollaborationSystemUsersChoiceForm",
+    "AuxiliaryForm",
+    "AuxiliaryObjectForm",
+    "AuxiliaryListForm",
+    "AuxiliaryChoiceForm",
+    "AuxiliaryRecordForm",
+    "AuxiliaryFolderForm",
+    "AuxiliaryFolderChoiceForm",
+    "AuxiliarySaveForm",
+    "AuxiliaryLoadForm",
+    "AuxiliarySettingsForm",
 ];
 
 const FIELD_REFERENCE_TAGS: &[&str] = &["ParentField", "PresentationField", "DataVersionField"];
 
 const FIELD_LIST_TAGS: &[&str] = &["KeyFields", "DataLockFields", "InputByString"];
 
-const OBJECT_REFERENCE_TAGS: &[&str] = &["BasedOn"];
+const OBJECT_REFERENCE_TAGS: &[&str] = &[
+    "BasedOn",
+    "ExtDimensionTypes",
+    "BinaryDataStorageLocationUseField",
+    "Owners",
+    "Numerator",
+    "Location",
+    "RegisterRecordsMap",
+    "DocumentMap",
+    "References",
+    "DataSeparationUse",
+    "DataSeparationValue",
+    "ConditionalSeparation",
+    "Documents",
+    "RegisteredDocuments",
+    "MainDataCompositionSchema",
+    "SettingsStorage",
+    "VariantsStorage",
+    "AccountingFlag",
+    "ExtDimensionAccountingFlag",
+    "CharacteristicExtValues",
+    "ChartOfAccounts",
+    "ChartOfCalculationTypes",
+    "BaseCalculationTypes",
+    "ScheduleDate",
+    "ScheduleValue",
+    "ScheduleLink",
+    "Task",
+    "AddressingDimension",
+    "MainAddressingAttribute",
+    "Addressing",
+    "CurrentPerformer",
+];
+
+/// A reference-list tag that only one kind means that way: the same tag is an
+/// enumeration elsewhere (`Use` is `ForItem`/`ForFolder` on attributes).
+fn kind_reference_tags(object_kind: &str) -> &'static [&'static str] {
+    match object_kind {
+        "FunctionalOptionsParameter" => &["Use"],
+        _ => &[],
+    }
+}
 
 /// A property the platform's `Full` report hides but its `Brief` report names
 /// as changed (`UnfilledParentValue` of an external data source table).
@@ -1909,6 +2024,50 @@ fn side_variants(before: Vec<String>, after: Vec<String>) -> Vec<Variant> {
 
 /// A property whose value is a reference list: the property node, the groups
 /// the platform makes of the referenced kinds, and one leaf per reference.
+/// One object-reference tag rendered as the platform's group of groups.
+fn single_reference_node(
+    changes: &[Change],
+    object_kind: &str,
+    before: Option<&Element>,
+    after: Option<&Element>,
+    labels: &dyn Labels,
+    tag: &str,
+) -> Option<PropertyNode> {
+    if !mentions_tag(changes, tag) {
+        return None;
+    }
+    let mut groups = BTreeMap::<String, (Vec<String>, Vec<String>)>::new();
+    for (element, second) in [(before, false), (after, true)] {
+        let mut texts = property_children(element, tag);
+        if texts.is_empty() {
+            let single = property_text(element, tag);
+            if !single.is_empty() {
+                texts = single.split('|').map(str::to_owned).collect();
+            }
+        }
+        for text in texts {
+            let Some((kind, _)) = text.split_once('.') else {
+                continue;
+            };
+            let (group, _) = content_group(kind, labels.kind_language());
+            let entry = groups.entry(group.to_owned()).or_default();
+            let leaf = reference_path(&text, labels);
+            if second {
+                entry.1.push(leaf);
+            } else {
+                entry.0.push(leaf);
+            }
+        }
+    }
+    grouped_references(
+        object_kind,
+        tag,
+        node_label(object_kind, tag, labels),
+        groups,
+        labels,
+    )
+}
+
 fn grouped_references(
     owner: &str,
     tag: &str,
@@ -2003,9 +2162,6 @@ fn reference_nodes(
     after: Option<&Element>,
     labels: &dyn Labels,
 ) -> Vec<PropertyNode> {
-    if !EXTERNAL_DATA_SOURCE_KINDS.contains(&object_kind) {
-        return Vec::new();
-    }
     let mut nodes = Vec::new();
     // A form reference (`DefaultListForm`) is grouped by the form's kind.
     for tag in FORM_REFERENCE_TAGS {
@@ -2018,9 +2174,10 @@ fn reference_nodes(
             let Some((kind, name)) = text.split_once('.') else {
                 continue;
             };
-            let (group, singular) = content_group(kind, labels.kind_language());
+            let (group, _) = content_group(kind, labels.kind_language());
             let entry = groups.entry(group.to_owned()).or_default();
-            let leaf = format!("{singular}.{name}");
+            let leaf = reference_path(&text, labels);
+            let _ = name;
             if second {
                 entry.1.push(leaf);
             } else {
@@ -2071,6 +2228,18 @@ fn reference_nodes(
             nodes.push(node);
         }
     }
+    // A reference list that only one kind carries (`Use` of a functional
+    // options parameter) is a reference list for that kind alone.
+    for tag in kind_reference_tags(object_kind) {
+        nodes.extend(single_reference_node(
+            changes,
+            object_kind,
+            before,
+            after,
+            labels,
+            tag,
+        ));
+    }
     // A field list (`KeyFields`) prints one `Поле <name>` leaf per field.
     for tag in FIELD_LIST_TAGS {
         if !mentions_tag(changes, tag) {
@@ -2081,12 +2250,42 @@ fn reference_nodes(
         for (element, leaves) in [(before, &mut before_leaves), (after, &mut after_leaves)] {
             for text in property_children(element, tag) {
                 let name = text.rsplit('.').next().unwrap_or(&text);
-                let leaf = field_presentation(element, name, labels)
-                    .unwrap_or_else(|| format!("{} {name}", labels.kind("Field")));
+                let leaf = if text.contains(".StandardAttribute.") {
+                    let specific = labels.standard_attribute(object_kind, name);
+                    if specific == name {
+                        labels.standard_attribute("Attribute", name).to_owned()
+                    } else {
+                        specific.to_owned()
+                    }
+                } else {
+                    field_presentation(element, name, labels)
+                        .unwrap_or_else(|| format!("{} {name}", labels.kind("Field")))
+                };
                 leaves.push(leaf);
             }
         }
-        let variants = side_variants(before_leaves, after_leaves);
+        // A field list keeps the stored order: the platform prints the
+        // fields in the order the configuration lists them
+        // (`Наименование` before `Код`), not sorted.
+        let mut variants = Vec::new();
+        for name in before_leaves
+            .iter()
+            .filter(|name| !after_leaves.contains(name))
+        {
+            variants.push(Variant {
+                status: Status::FirstOnly,
+                name: name.clone(),
+            });
+        }
+        for name in after_leaves
+            .iter()
+            .filter(|name| !before_leaves.contains(name))
+        {
+            variants.push(Variant {
+                status: Status::SecondOnly,
+                name: name.clone(),
+            });
+        }
         if variants.is_empty() {
             continue;
         }
@@ -2106,13 +2305,21 @@ fn reference_nodes(
         }
         let mut groups = BTreeMap::<String, (Vec<String>, Vec<String>)>::new();
         for (element, second) in [(before, false), (after, true)] {
-            for text in property_children(element, tag) {
+            let mut texts = property_children(element, tag);
+            if texts.is_empty() {
+                let single = property_text(element, tag);
+                if !single.is_empty() {
+                    texts = single.split('|').map(str::to_owned).collect();
+                }
+            }
+            for text in texts {
                 let Some((kind, name)) = text.split_once('.') else {
                     continue;
                 };
-                let (group, singular) = content_group(kind, labels.kind_language());
+                let (group, _) = content_group(kind, labels.kind_language());
                 let entry = groups.entry(group.to_owned()).or_default();
-                let leaf = format!("{singular}.{name}");
+                let leaf = reference_path(&text, labels);
+                let _ = name;
                 if second {
                     entry.1.push(leaf);
                 } else {
@@ -2159,14 +2366,14 @@ fn properties_of(
                         .path
                         .iter()
                         .any(|segment| segment.name == "StandardAttributes"))
-                && !(EXTERNAL_DATA_SOURCE_KINDS.contains(&object_kind)
-                    && change.path.iter().any(|segment| {
-                        let name = segment.name.as_str();
-                        FORM_REFERENCE_TAGS.contains(&name)
-                            || FIELD_REFERENCE_TAGS.contains(&name)
-                            || FIELD_LIST_TAGS.contains(&name)
-                            || OBJECT_REFERENCE_TAGS.contains(&name)
-                    }))
+                && !change.path.iter().any(|segment| {
+                    let name = segment.name.as_str();
+                    FORM_REFERENCE_TAGS.contains(&name)
+                        || FIELD_REFERENCE_TAGS.contains(&name)
+                        || FIELD_LIST_TAGS.contains(&name)
+                        || OBJECT_REFERENCE_TAGS.contains(&name)
+                        || kind_reference_tags(object_kind).contains(&name)
+                })
         })
         .cloned()
         .collect::<Vec<_>>();
@@ -2572,6 +2779,14 @@ fn properties_of(
                     labels,
                 )),
             )
+        } else if tag == "Headers" {
+            // A `Headers` value list prints the type of its first item
+            // (`КлючИЗначение` for `v8:KeyAndValue`), an empty side as a
+            // blank line.
+            (
+                Some(value_list_type(before, &tag).unwrap_or_default()),
+                Some(value_list_type(after, &tag).unwrap_or_default()),
+            )
         } else if tag == "UsePurposes" {
             (
                 Some(use_purposes(before, object_kind, labels.language())),
@@ -2590,6 +2805,35 @@ fn properties_of(
                 ChangeOp::Reordered => (None, None),
             }
         };
+        // A standard attribute that appears or disappears is a marker leaf
+        // under `Стандартные реквизиты` (`- -->ВидДвижения`): the platform
+        // prints no value pair for it.
+        let standard_attributes = labels.property(object_kind, "StandardAttributes");
+        let attribute_element = change.path.iter().any(|segment| {
+            segment.name == "StandardAttribute" && segment.label.as_deref() == Some(tag.as_str())
+        });
+        if attribute_element
+            && !matches!(change.op, ChangeOp::Modified { .. })
+            && groups.iter().any(|group| group == standard_attributes)
+            && first.as_deref().unwrap_or_default().is_empty()
+            && second.as_deref().unwrap_or_default().is_empty()
+        {
+            insert_property(
+                &mut nodes,
+                &groups,
+                Property {
+                    name: name.clone(),
+                    owner: owner.clone(),
+                    xml_name: tag.clone(),
+                    status,
+                    group_only: true,
+                    localized: false,
+                    first: None,
+                    second: None,
+                },
+            );
+            continue;
+        }
         let value_tag = tag.clone();
         let event_first = first.clone();
         let event_second = second.clone();
@@ -2631,25 +2875,6 @@ fn properties_of(
                 },
             );
         }
-    }
-    if object_kind == "AccountingRegister"
-        && changes.iter().any(|change| {
-            change
-                .path
-                .iter()
-                .any(|segment| segment.name == "PeriodAdjustmentLength")
-        })
-    {
-        nodes.push(PropertyNode {
-            name: labels
-                .property(object_kind, "StandardAttributes")
-                .to_owned(),
-            change: None,
-            variants: Vec::new(),
-            children: Vec::new(),
-            inline: None,
-            body_text: None,
-        });
     }
     // A group and a direct change of the same property (a localized block
     // that the diff also reaches through its items) would print twice; the
@@ -2889,7 +3114,7 @@ fn configuration_name(diff: &TreeDiff) -> Option<String> {
 }
 
 pub fn build_report(diff: &TreeDiff, labels: &dyn Labels) -> Report {
-    build_report_with_sides(diff, labels, true)
+    build_report_with_sides(diff, labels, true, &BTreeSet::new())
 }
 
 /// [`build_report`] for the report's side pairing: `main-file` prints the
@@ -2898,6 +3123,7 @@ pub fn build_report_with_sides(
     diff: &TreeDiff,
     labels: &dyn Labels,
     sides_main_file: bool,
+    body_names: &BTreeSet<String>,
 ) -> Report {
     // The platform's report does not compare `UnfilledParentValue` in either
     // side pairing; the option stays for the callers that ask for `main-file`.
@@ -3024,6 +3250,9 @@ pub fn build_report_with_sides(
             && properties.is_empty()
             && !object.order_changed
             && !parents_with_children.contains(&object.name)
+            // A body the platform prints keeps the header (the service's
+            // module changed even when its first added child is invisible).
+            && !body_names.contains(&object.name)
         {
             continue;
         }

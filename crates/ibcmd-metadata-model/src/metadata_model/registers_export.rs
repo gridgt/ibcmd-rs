@@ -241,6 +241,9 @@ enum Tail {
     /// The empty vocabulary value means the property is absent in XML.
     OptionalCode(&'static str, &'static [(&'static str, i64)]),
     Reference(&'static str),
+    /// A `{1,<uuid>}` field-reference list: `<name>Kind.Name</name>`, empty
+    /// when the uuid is nil (`BinaryDataStorageLocationUseField`).
+    ReferenceList(&'static str),
     /// A property the older rows do not store: its XML default.
     Default(&'static str, &'static str),
 }
@@ -268,14 +271,33 @@ fn field(
             Tail::Flag(name) => flag(name, item(record, position)?)?,
             Tail::Code(name, table) => code(name, item(record, position)?, table)?,
             Tail::OptionalCode(name, table) => {
-                let element = code(name, item(record, position)?, table)?;
+                let mut element = code(name, item(record, position)?, table)?;
                 position += 1;
+                // A stored zero is the platform's `Use`: the comparison prints
+                // the word on both sides (`Использовать`).
+                if element.text.is_empty() && *name == "BinaryDataStorageLocationUse" {
+                    element.text = "Use".to_owned();
+                }
                 if !element.text.is_empty() {
                     elements.push(element);
                 }
                 continue;
             }
             Tail::Reference(name) => reference(name, item(record, position)?, context)?,
+            Tail::ReferenceList(name) => {
+                let fields = list(item(record, position)?)?;
+                let count = number(item(fields, 0)?)? as usize;
+                let mut names = Vec::new();
+                for index in 1..=count {
+                    let value = reference_name(atom(item(fields, index)?)?, &context.names)?;
+                    if !value.is_empty() {
+                        names.push(value);
+                    }
+                }
+                elements.push(leaf(name, names.join("|")));
+                position += 1;
+                continue;
+            }
         };
         elements.push(element);
         position += 1;
@@ -307,6 +329,18 @@ fn field_in_order(
             }
             Tail::Flag(name) => (*name, Some(flag(name, item(record, position)?)?)),
             Tail::Code(name, table) => (*name, Some(code(name, item(record, position)?, table)?)),
+            Tail::ReferenceList(name) => {
+                let fields = list(item(record, position)?)?;
+                let count = number(item(fields, 0)?)? as usize;
+                let mut names = Vec::new();
+                for index in 1..=count {
+                    let value = reference_name(atom(item(fields, index)?)?, &context.names)?;
+                    if !value.is_empty() {
+                        names.push(value);
+                    }
+                }
+                (*name, Some(leaf(name, names.join("|"))))
+            }
             Tail::OptionalCode(name, table) => {
                 let element = code(name, item(record, position)?, table)?;
                 (*name, (!element.text.is_empty()).then_some(element))
@@ -707,6 +741,7 @@ fn information_register(row: &Brace, context: &ExportContext) -> Result<Element>
             "BinaryDataStorageLocationUse",
             BINARY_DATA_STORAGE_LOCATION_USE,
         ));
+        plain_tail.push(Tail::ReferenceList("BinaryDataStorageLocationUseField"));
     }
     let mut children = Vec::new();
     children.extend(children_of(&row, IR_RESOURCES, |record| {

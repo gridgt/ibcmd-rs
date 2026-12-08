@@ -1162,6 +1162,33 @@ const INDEXING: &[(&str, i64)] = &[
 const ATTRIBUTE_USE: &[(&str, i64)] = &[("ForItem", 0), ("ForFolder", 1), ("ForFolderAndItem", 2)];
 const USE: &[(&str, i64)] = &[("DontUse", 0), ("Use", 1)];
 
+/// The modern attribute tail's binary-storage pair: the use code (`0` Use,
+/// `1` DontUse) and the `{1,<uuid>}` field reference the platform stores.
+fn binary_storage_tail(
+    use_code: &Brace,
+    fields: &Brace,
+    names: &crate::metadata_model::export::NameIndex,
+) -> Result<Vec<Element>> {
+    let word = match atom(use_code)?.trim() {
+        "0" => "Use",
+        "1" => "DontUse",
+        other => bail!("unknown BinaryDataStorageLocationUse code {other}"),
+    };
+    let list = list(fields)?;
+    let count = number(item(list, 0)?)?;
+    let mut references = Vec::new();
+    for index in 1..=count {
+        let name = reference_name(atom(item(list, index as usize)?)?, names)?;
+        if !name.is_empty() {
+            references.push(name);
+        }
+    }
+    Ok(vec![
+        leaf("BinaryDataStorageLocationUse", word),
+        leaf("BinaryDataStorageLocationUseField", references.join("|")),
+    ])
+}
+
 /// An attribute-like child: its wrapper's own slots and the shared body.
 fn attribute(
     tag: &str,
@@ -1175,15 +1202,14 @@ fn attribute(
     let body = item(record, 1)?;
     let head = attribute_header(body)?;
     let mut tail: HashMap<&str, Element> = HashMap::new();
+    let mut extra: Vec<Element> = Vec::new();
     let mut indexing = |value: &Brace| -> Result<()> {
         tail.insert("Indexing", leaf("Indexing", code_text(value, INDEXING)?));
         Ok(())
     };
     match wrapper {
         AttributeWrapper::Bare => {}
-        AttributeWrapper::Plain(_)
-        | AttributeWrapper::PlainModern(_)
-        | AttributeWrapper::TabularSection => {
+        AttributeWrapper::Plain(_) | AttributeWrapper::TabularSection => {
             indexing(item(record, 2)?)?;
             tail.insert(
                 "FullTextSearch",
@@ -1194,7 +1220,18 @@ fn attribute(
                 leaf("DataHistory", code_text(item(record, 4)?, USE)?),
             );
         }
-        AttributeWrapper::Hierarchical(_) | AttributeWrapper::HierarchicalModern(_) => {
+        AttributeWrapper::PlainModern(_) => {
+            indexing(item(record, 2)?)?;
+            tail.insert(
+                "FullTextSearch",
+                leaf("FullTextSearch", code_text(item(record, 3)?, USE)?),
+            );
+            tail.insert(
+                "DataHistory",
+                leaf("DataHistory", code_text(item(record, 4)?, USE)?),
+            );
+        }
+        AttributeWrapper::Hierarchical(_) => {
             indexing(item(record, 2)?)?;
             tail.insert(
                 "Use",
@@ -1208,6 +1245,28 @@ fn attribute(
                 "DataHistory",
                 leaf("DataHistory", code_text(item(record, 5)?, USE)?),
             );
+        }
+        AttributeWrapper::HierarchicalModern(_) => {
+            indexing(item(record, 2)?)?;
+            tail.insert(
+                "Use",
+                leaf("Use", code_text(item(record, 3)?, ATTRIBUTE_USE)?),
+            );
+            tail.insert(
+                "FullTextSearch",
+                leaf("FullTextSearch", code_text(item(record, 4)?, USE)?),
+            );
+            tail.insert(
+                "DataHistory",
+                leaf("DataHistory", code_text(item(record, 5)?, USE)?),
+            );
+            // `HierarchicalModern` ends the tail with the binary-storage pair:
+            // slot 6 is `BinaryDataStorageLocationUse`, slot 7 the
+            // `{1,<field uuid>}` the platform keeps (measured on the
+            // BinaryStorageUse pair and the all21 catalogs).
+            if record.len() >= 8 {
+                extra = binary_storage_tail(item(record, 6)?, item(record, 7)?, &context.names)?;
+            }
         }
         AttributeWrapper::Addressing(_) => {
             indexing(item(record, 2)?)?;
@@ -1234,13 +1293,14 @@ fn attribute(
             );
         }
     }
-    let mut ordered = Vec::with_capacity(tail_order.len());
+    let mut ordered = Vec::with_capacity(tail_order.len() + extra.len());
     for name in tail_order {
         ordered.push(
             tail.remove(name)
                 .ok_or_else(|| anyhow!("attribute wrapper has no <{name}>"))?,
         );
     }
+    ordered.extend(extra);
     let properties = attribute_properties(body, with_fill, ordered, owner, context)?;
     Ok(el(tag).attr("uuid", head.uuid).child(properties))
 }

@@ -237,6 +237,8 @@ impl Labels for English {
                 | "DimensionTable"
                 | "Function"
                 | "ExternalDataSource"
+                | "AccountingFlag"
+                | "ExtDimensionAccountingFlag"
         ) {
             if let Some(name) = STANDARD_ATTRIBUTE_PROPERTIES_EN
                 .iter()
@@ -451,6 +453,24 @@ const PROPERTIES: &[(&str, &str, &str)] = &[
     ("CommonForm", "UsePurposes", "Назначения использования"),
     ("EventSubscription", "Source", "Источник"),
     ("ChartOfAccounts", "Type", "Вид"),
+    ("Table", "DefaultObjectForm", "Основная форма объекта"),
+    ("Table", "DefaultListForm", "Основная форма списка"),
+    ("Table", "DefaultChoiceForm", "Основная форма выбора"),
+    ("Table", "DefaultRecordForm", "Основная форма записи"),
+    ("Table", "DefaultForm", "Основная форма"),
+    ("Table", "DefaultFolderForm", "Основная форма группы"),
+    ("Table", "DefaultFolderChoiceForm", "Основная форма выб. группы"),
+    ("Table", "DefaultSaveForm", "Основная форма сохранения"),
+    ("Table", "DefaultLoadForm", "Основная форма загрузки"),
+    ("Table", "AuxiliaryForm", "Дополнительная форма"),
+    ("Table", "AuxiliaryObjectForm", "Дополнительная форма объекта"),
+    ("Table", "AuxiliaryListForm", "Дополнительная форма списка"),
+    ("Table", "AuxiliaryChoiceForm", "Дополнительная форма выбора"),
+    ("Table", "AuxiliaryRecordForm", "Дополнительная форма записи"),
+    ("Table", "AuxiliaryFolderForm", "Дополнительная форма группы"),
+    ("Table", "AuxiliaryFolderChoiceForm", "Дополнительная форма выб. группы"),
+    ("Table", "AuxiliarySaveForm", "Дополнительная форма сохранения"),
+    ("Table", "AuxiliaryLoadForm", "Дополнительная форма загрузки"),
     ("StandardTabularSection", "Predefined", "Предопределенное"),
     ("Attribute", "TurnoversOnly", "ТолькоОбороты"),
     ("Attribute", "OffBalance", "Забалансовый"),
@@ -459,6 +479,56 @@ const PROPERTIES: &[(&str, &str, &str)] = &[
     ("ChartOfAccounts", "StandardTabularSections", "Стандартные табличные части"),
     ("ChartOfCalculationTypes", "StandardTabularSections", "Стандартные табличные части"),
     ("Attribute", "Description", "Наименование"),
+    ("Attribute", "BinaryDataStorageLocationUseField", "Поле использования хранения в хранилище двоичных данных"),
+    ("Resource", "BinaryDataStorageLocationUseField", "Поле использования хранения в хранилище двоичных данных"),
+    ("Attribute", "BinaryDataStorageLocationUse", "Использование хранения в хранилище двоичных данных"),
+    ("Resource", "BinaryDataStorageLocationUse", "Использование хранения в хранилище двоичных данных"),
+    ("Catalog", "Owners", "Владельцы"),
+    ("Document", "Numerator", "Нумератор"),
+    ("FunctionalOption", "Location", "Хранение"),
+    ("Dimension", "RegisterRecordsMap", "Соответствие реквизитам движений"),
+    ("Dimension", "DocumentMap", "Соответствие реквизитам документов"),
+    ("Column", "References", "Ссылки"),
+    ("CommonAttribute", "DataSeparationUse", "Использование разделения данных"),
+    ("CommonAttribute", "DataSeparationValue", "Значение разделения данных"),
+    ("CommonAttribute", "ConditionalSeparation", "Условное разделение"),
+    ("CommonAttribute", "DataSeparation", "Разделение данных"),
+    ("FunctionalOptionsParameter", "Use", "Использование"),
+    ("ExchangePlan", "IncludeConfigurationExtensions", "Включать расширения конфигурации"),
+    ("WebSocketClient", "Headers", "Заголовки"),
+    ("InformationRegister", "MainFilterOnPeriod", "Основной отбор по периоду"),
+    ("InformationRegister", "DefaultRecordForm", "Форма редакт. записи"),
+    ("InformationRegister", "AuxiliaryRecordForm", "Доп. форма редакт. записи"),
+    ("ExternalDataSource", "DefaultRecordForm", "Основная форма записи"),
+    ("ExternalDataSource", "AuxiliaryRecordForm", "Дополнительная форма записи"),
+    ("Report", "DefaultSettingsForm", "Основная форма настроек"),
+    ("Report", "AuxiliarySettingsForm", "Дополнительная форма настроек"),
+    ("Report", "DefaultVariantForm", "Основная форма варианта"),
+    ("Report", "MainDataCompositionSchema", "Основная схема компоновки данных"),
+    ("Report", "SettingsStorage", "Хранилище настроек"),
+    ("Report", "VariantsStorage", "Хранилище вариантов"),
+    ("DocumentJournal", "RegisteredDocuments", "Регистрируемые документы"),
+    ("Sequence", "Documents", "Документы, входящие в последовательность"),
+    ("Sequence", "RegisterRecords", "Движения, влияющие на последовательность"),
+    ("WebService", "XDTOReturningValueType", "Тип возвращаемого значения"),
+    ("InformationRegister", "WriteMode", "Режим записи"),
+    ("Dimension", "UseInTotals", "Использование в итогах"),
+    ("AccumulationRegister", "RegisterType", "Вид регистра"),
+    ("AccountingRegister", "RegisterType", "Вид регистра"),
+    ("AccountingRegister", "AccountingFlag", "Признак учета"),
+    ("AccountingRegister", "ExtDimensionAccountingFlag", "Признак учета субконто"),
+    ("ChartOfCharacteristicTypes", "CharacteristicExtValues", "Дополнительные значения характеристик"),
+    ("AccountingRegister", "ChartOfAccounts", "План счетов"),
+    ("CalculationRegister", "ChartOfCalculationTypes", "План видов расчета"),
+    ("CalculationRegister", "ScheduleDate", "Дата графика"),
+    ("CalculationRegister", "ScheduleValue", "Значение графика"),
+    ("CalculationRegister", "ScheduleLink", "Связь с графиком"),
+    ("BusinessProcess", "Task", "Задачи"),
+    ("Task", "AddressingDimension", "Измерение адресации"),
+    ("Task", "MainAddressingAttribute", "Основной реквизит адресации"),
+    ("Task", "Addressing", "Адресация"),
+    ("Task", "CurrentPerformer", "Текущий исполнитель"),
+    ("Table", "TableDataType", "Тип данных таблицы внешнего источника данных"),
     ("Attribute", "Predefined", "Предопределенный"),
     ("Attribute", "Order", "Порядок"),
     ("Attribute", "Ref", "Ссылка"),
@@ -1804,6 +1874,30 @@ const STANDARD_ATTRIBUTE_PROPERTIES_EN: &[(&str, &str)] = &[
     ("UsePurposes", "Use purposes"),
 ];
 
+/// The labels a tag carries across every owner, when they all agree: a tag
+/// missing from the kind's own table (`BasedOn`, `DataLockFields`) still has
+/// one measured name.
+static UNIQUE_TAGS: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| {
+    let mut seen = HashMap::<&str, (&str, bool)>::new();
+    for (_, tag, label) in PROPERTIES {
+        match seen.get(tag) {
+            Some((other, _)) if other != label => {
+                if let Some(entry) = seen.get_mut(tag) {
+                    entry.1 = true;
+                }
+            }
+            Some(_) => {}
+            None => {
+                seen.insert(tag, (label, false));
+            }
+        }
+    }
+    seen.into_iter()
+        .filter(|(_, (_, conflicted))| !*conflicted)
+        .map(|(tag, (label, _))| (tag, label))
+        .collect()
+});
+
 impl Labels for Russian {
     fn kind<'a>(&self, tag: &'a str) -> &'a str {
         match tag {
@@ -1890,7 +1984,14 @@ impl Labels for Russian {
     fn property<'a>(&self, owner: &str, tag: &'a str) -> &'a str {
         let owner = if owner.starts_with("StandardAttribute") {
             "Attribute"
-        } else if matches!(owner, "Attribute" | "TabularAttribute" | "TabularSection") {
+        } else if matches!(
+            owner,
+            "Attribute"
+                | "TabularAttribute"
+                | "TabularSection"
+                | "AccountingFlag"
+                | "ExtDimensionAccountingFlag"
+        ) {
             if let Some(label) = STANDARD_ATTRIBUTE_PROPERTIES
                 .iter()
                 .find_map(|(name, label)| (*name == tag).then_some(*label))
@@ -1909,6 +2010,7 @@ impl Labels for Russian {
                     .iter()
                     .find_map(|(name, label)| (*name == tag).then_some(*label))
             })
+            .or_else(|| UNIQUE_TAGS.get(tag).copied())
             .unwrap_or(tag)
     }
 
@@ -1918,6 +2020,22 @@ impl Labels for Russian {
         // already names its kind, and the attribute table holds them.
         if class.is_standard() {
             return self.property(owner, tag);
+        }
+        // A chart of accounts' `ExtDimensionTypes` property heads a reference
+        // list whose label is written in words (`Виды субконто`), while the
+        // standard tabular section of the same tag keeps the one-word name
+        // (`ВидыСубконто`) through the table above.
+        if class == NodeClass::Object && owner == "ChartOfAccounts" && tag == "ExtDimensionTypes" {
+            return "Виды субконто";
+        }
+        // The same for a chart of calculation types: the property is
+        // `Базовые планы видов расчета`, the standard tabular section of the
+        // same tag keeps `БазовыеВидыРасчета`.
+        if class == NodeClass::Object
+            && owner == "ChartOfCalculationTypes"
+            && tag == "BaseCalculationTypes"
+        {
+            return "Базовые планы видов расчета";
         }
         // A register's addressing attribute is an ordinary attribute for the
         // platform, even though its XML tag is its own.

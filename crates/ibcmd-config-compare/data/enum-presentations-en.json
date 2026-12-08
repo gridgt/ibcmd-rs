@@ -212,6 +212,16 @@
   "Use|ForItem": "For item",
   "UsersSeparation|DontUse": "Do not use",
   "UsersSeparation|Separate": "Split",
-  "ChoiceHistoryOnInput|Use": "Yes"
+  "ChoiceHistoryOnInput|Use": "Yes",
+  "BinaryDataStorageLocationUse|Use": "Use",
+  "BinaryDataStorageLocationUse|DontUse": "Do not use",
+  "DataSeparation|Separate": "Split",
+  "DataSeparation|DontUse": "Do not use",
+  "TableDataType|ObjectData": "Object data",
+  "TableDataType|NonobjectData": "Non-object data",
+  "RegisterType|Balance": "Balance",
+  "RegisterType|Turnovers": "Turnovers",
+  "WriteMode|Independent": "Independent",
+  "WriteMode|RecorderSubordinate": "Recorder subordinate"
  }
 }

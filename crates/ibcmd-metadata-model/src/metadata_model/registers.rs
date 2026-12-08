@@ -288,12 +288,16 @@ impl<'a> Field<'a> {
 
 /// `0,{1,<nil>}`: the tail modern non-dimension fields carry.
 fn storage_tail(items: &mut Vec<Brace>) {
-    storage_tail_with_location(items, Brace::num(0));
+    storage_tail_with_location(items, Brace::num(0), Brace::nil_uuid());
 }
 
-fn storage_tail_with_location(items: &mut Vec<Brace>, location_use: Brace) {
+/// `<use>,{1,<field uuid>}`: the modern tail's binary-storage pair. The field
+/// names the attribute whose value tells the platform where to keep the blob
+/// (`BinaryDataStorageLocationUseField`); a nil uuid stores the pair's
+/// default.
+fn storage_tail_with_location(items: &mut Vec<Brace>, location_use: Brace, location_field: Brace) {
     items.push(location_use);
-    items.push(brace_list![Brace::num(1), Brace::nil_uuid()]);
+    items.push(brace_list![Brace::num(1), location_field]);
 }
 
 fn fields<'a>(object: &ObjectXml<'a>, tag: &'a str) -> Result<Vec<Field<'a>>> {
@@ -420,6 +424,7 @@ impl InformationRegister {
                         field.text("BinaryDataStorageLocationUse"),
                         BINARY_DATA_STORAGE_LOCATION_USE,
                     )?,
+                    field.reference(context, "BinaryDataStorageLocationUseField")?,
                 );
             }
             resources.push(wrap(items));
@@ -441,6 +446,7 @@ impl InformationRegister {
                         field.text("BinaryDataStorageLocationUse"),
                         BINARY_DATA_STORAGE_LOCATION_USE,
                     )?,
+                    field.reference(context, "BinaryDataStorageLocationUseField")?,
                 );
             }
             attributes.push(wrap(items));
@@ -1461,22 +1467,25 @@ mod tests {
                 Some("DontUse"),
                 "{platform}"
             );
+            // The pair ends the tail: the use code, then the field list
+            // (`{1,<uuid>}`; the fixture's slot is nil).
             assert_eq!(
                 properties.children.last().unwrap().name,
-                "BinaryDataStorageLocationUse"
+                "BinaryDataStorageLocationUseField"
             );
 
             first_resource(&mut row)[5] = Brace::num(0);
-            let absent = super::export::decode("InformationRegister", &row, &context).unwrap();
-            assert!(
-                absent
+            let use_value = super::export::decode("InformationRegister", &row, &context).unwrap();
+            assert_eq!(
+                use_value
                     .path(&[
                         "ChildObjects",
                         "Resource",
                         "Properties",
                         "BinaryDataStorageLocationUse"
                     ])
-                    .is_none()
+                    .map(|element| element.text.trim()),
+                Some("Use")
             );
 
             first_resource(&mut row)[5] = Brace::num(2);
@@ -1529,16 +1538,17 @@ mod tests {
                 Some("DontUse")
             );
             first_field(&mut row, IR_ATTRIBUTES)[5] = Brace::num(0);
-            let absent = super::export::decode("InformationRegister", &row, &context).unwrap();
-            assert!(
-                absent
+            let use_value = super::export::decode("InformationRegister", &row, &context).unwrap();
+            assert_eq!(
+                use_value
                     .path(&[
                         "ChildObjects",
                         "Attribute",
                         "Properties",
                         "BinaryDataStorageLocationUse"
                     ])
-                    .is_none()
+                    .map(|element| element.text.trim()),
+                Some("Use")
             );
         }
     }

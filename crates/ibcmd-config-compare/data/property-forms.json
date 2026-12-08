@@ -431,6 +431,7 @@
     "WebSocketClient|UseOSAuthentication": "prefixed",
     "WebSocketClient|UseOSProxy": "prefixed",
     "WebSocketClient|User": "quoted",
-    "XDTOPackage|Namespace": "quoted"
+    "XDTOPackage|Namespace": "quoted",
+    "WebSocketClient|Headers": "bare"
   }
 }

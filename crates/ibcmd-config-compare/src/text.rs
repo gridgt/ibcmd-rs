@@ -84,6 +84,15 @@ pub struct Texts {
     pub properties: &'static str,
     pub use_grid: &'static str,
     pub business_process_flowchart_points: &'static str,
+    pub package: &'static str,
+    pub ws_definition: &'static str,
+    pub command_interface: &'static str,
+    pub commands_visibility: &'static str,
+    pub aggregates: &'static str,
+    pub aggregate_elements: &'static str,
+    pub elements_differ: &'static str,
+    pub by_default: &'static str,
+    pub command: &'static str,
 }
 
 impl Texts {
@@ -113,6 +122,8 @@ impl Texts {
             "HomePageWorkArea" => self.home_page_work_area,
             "StandaloneConfigurationContent" => self.standalone_configuration_content,
             "FormLayout" => self.form,
+            "Package" => self.package,
+            "WSDefinition" => self.ws_definition,
             _ => return None,
         })
     }
@@ -174,6 +185,15 @@ pub static RUSSIAN_TEXTS: Texts = Texts {
     properties: "Свойства",
     use_grid: "Использовать сетку",
     business_process_flowchart_points: "Точки карты маршрута бизнес-процесса",
+    package: "Пакет",
+    ws_definition: "WS-ссылка",
+    command_interface: "Командный интерфейс",
+    commands_visibility: "Видимость команд",
+    aggregates: "Агрегаты",
+    aggregate_elements: "Агрегаты регистра накопления",
+    elements_differ: "Элементы различаются",
+    by_default: "По умолчанию",
+    command: "Команда",
 };
 
 /// The platform's names when the main configuration is compared with a file.
@@ -233,6 +253,15 @@ pub static MAIN_VS_FILE_TEXTS: Texts = Texts {
     properties: "Свойства",
     use_grid: "Использовать сетку",
     business_process_flowchart_points: "Точки карты маршрута бизнес-процесса",
+    package: "Пакет",
+    ws_definition: "WS-ссылка",
+    command_interface: "Командный интерфейс",
+    commands_visibility: "Видимость команд",
+    aggregates: "Агрегаты",
+    aggregate_elements: "Агрегаты регистра накопления",
+    elements_differ: "Элементы различаются",
+    by_default: "По умолчанию",
+    command: "Команда",
 };
 
 /// The platform's English texts when two configurations are compared.
@@ -292,6 +321,15 @@ pub static ENGLISH_TEXTS: Texts = Texts {
     properties: "Properties",
     use_grid: "Use grid",
     business_process_flowchart_points: "Business process flowchart points",
+    package: "Package",
+    ws_definition: "WS reference",
+    command_interface: "Command interface",
+    commands_visibility: "Command visibility",
+    aggregates: "Aggregates",
+    aggregate_elements: "Accumulation register aggregates",
+    elements_differ: "Elements differ",
+    by_default: "By default",
+    command: "Command",
 };
 
 /// The platform's English names when the main configuration is compared with
@@ -352,6 +390,15 @@ pub static ENGLISH_MAIN_VS_FILE_TEXTS: Texts = Texts {
     properties: "Properties",
     use_grid: "Use grid",
     business_process_flowchart_points: "Business process flowchart points",
+    package: "Package",
+    ws_definition: "WS reference",
+    command_interface: "Command interface",
+    commands_visibility: "Command visibility",
+    aggregates: "Aggregates",
+    aggregate_elements: "Accumulation register aggregates",
+    elements_differ: "Elements differ",
+    by_default: "By default",
+    command: "Command",
 };
 
 fn legend(texts: &Texts) -> String {
@@ -380,6 +427,11 @@ fn value_line(
     // A standard attribute's own properties use the attribute value forms.
     let standard_attribute = owner.starts_with("StandardAttribute");
     let standard_bare = standard_attribute;
+    // A `Headers` value list with no item prints a blank line, not a
+    // presentation: measured on the WebSocketClient pair.
+    if property == "Headers" && !standard_attribute && value.unwrap_or("").is_empty() {
+        return String::new();
+    }
     // A property that exists on one side only is rendered by the same form
     // rule as an empty value: a string is `""`, a reference is
     // `Пустое значение`, a list is blank.
@@ -492,7 +544,7 @@ fn render_property(
         return;
     }
     let tabs = "\t".repeat(depth);
-    if let Some(inline) = node.inline {
+    if let Some(inline) = &node.inline {
         match inline {
             Inline::Values => {
                 let _ = writeln!(out, "{tabs}{} {}", node.name, texts.values_differ);
@@ -512,10 +564,23 @@ fn render_property(
             Inline::Marker(status) => {
                 let _ = writeln!(out, "{tabs}{}{}", status.marker(), node.name);
             }
+            Inline::Raw(text) => {
+                let _ = writeln!(out, "{tabs}{text}");
+            }
         }
         return;
     }
     if let Some(body) = &node.body_text {
+        if body.silent {
+            return;
+        }
+        if body.verbatim {
+            let _ = writeln!(out, "{tabs}- {}", node.name);
+            for line in &body.lines {
+                let _ = writeln!(out, "{line}");
+            }
+            return;
+        }
         if let Some(marker) = body.marker {
             let _ = writeln!(out, "{tabs}- {}{}", marker.marker(), node.name);
         } else if matches!(report_type, ReportType::Brief) || body.always_brief {

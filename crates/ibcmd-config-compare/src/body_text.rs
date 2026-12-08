@@ -42,6 +42,13 @@ pub struct BodyTextInfo {
     pub always_brief: bool,
     /// Print only `- <--Язык` / `- -->Язык` (a help page on one side only).
     pub marker: Option<crate::report::Status>,
+    /// Print `- Имя` with no status and every line exactly as stored. The
+    /// platform's aggregate block names its collection on an unindented line
+    /// and lists the elements below it.
+    pub verbatim: bool,
+    /// Print nothing at all: the platform keeps the object header and omits
+    /// the body line (a rights body the file side alone carries).
+    pub silent: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -434,8 +441,22 @@ fn cut_tag<'a>(text: &'a str, name: &str) -> Option<(&'a str, &'a str)> {
     Some((&rest[..=end], &rest[end + 1..]))
 }
 
+/// The document without a leading `<!DOCTYPE …>` declaration.
+fn strip_doctype(text: &str) -> &str {
+    let lower = text.get(..9).unwrap_or_default().to_ascii_lowercase();
+    if lower != "<!doctype" {
+        return text;
+    }
+    match text.find('>') {
+        Some(end) => &text[end + 1..],
+        None => text,
+    }
+}
+
 /// An existing HTML document as the compared lines: `<html>` and `<body>` are
-/// their own lines, the rest keeps the source line breaks.
+/// their own lines, then the body is split at the source line breaks and
+/// before every block-level opening tag — the platform's help comparison
+/// gives `<p>` and `<div>` a line each (all21 help pages).
 fn html_document(text: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut rest = text;
@@ -448,9 +469,39 @@ fn html_document(text: &str) -> Vec<String> {
         rest = after;
     }
     let rest = rest.strip_prefix('\n').unwrap_or(rest);
-    out.extend(rest.split('\n').map(str::to_owned));
+    out.extend(split_html_lines(rest));
     if out.last().is_some_and(String::is_empty) {
         out.pop();
+    }
+    out
+}
+
+/// Splits HTML body text into the platform's lines: at every newline and
+/// before each block-level opening tag.
+fn split_html_lines(text: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut current = String::new();
+    let mut index = 0;
+    while index < text.len() {
+        let rest = &text[index..];
+        if rest.starts_with('\n') {
+            out.push(std::mem::take(&mut current));
+            index += 1;
+            continue;
+        }
+        if rest.starts_with('<') && !current.is_empty() && is_block_tag(rest) {
+            out.push(std::mem::take(&mut current));
+            continue;
+        }
+        let mut chars = rest.chars();
+        let Some(ch) = chars.next() else {
+            break;
+        };
+        current.push(ch);
+        index += ch.len_utf8();
+    }
+    if !current.is_empty() {
+        out.push(current);
     }
     out
 }
@@ -468,7 +519,10 @@ pub fn help_lines(bytes: Option<&[u8]>) -> Vec<String> {
         return Vec::new();
     }
     let document = source.join("\n");
-    let trimmed = document.trim_start();
+    // A saved help page starts with a `<!DOCTYPE …>` declaration; the
+    // document the platform compares does not (measured on the all21 help
+    // pages, whose first compared line is the `<p>` after `<body>`).
+    let trimmed = strip_doctype(document.trim_start());
     if cut_tag(trimmed, "html").is_some() {
         return html_document(trimmed);
     }
@@ -870,6 +924,15 @@ mod tests {
             properties: "",
             use_grid: "",
             business_process_flowchart_points: "",
+            package: "",
+            ws_definition: "",
+            command_interface: "",
+            commands_visibility: "",
+            aggregates: "",
+            aggregate_elements: "",
+            elements_differ: "",
+            by_default: "",
+            command: "",
         };
         let diff = diff(Some(&text(&["A"])), Some(&text(&["B"])));
         assert_eq!(

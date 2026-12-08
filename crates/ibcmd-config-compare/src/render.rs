@@ -104,6 +104,8 @@ fn help_marker(body: &BodyNode, language: &str, status: Status) -> PropertyNode 
             lines: Vec::new(),
             always_brief: false,
             marker: Some(status),
+            verbatim: false,
+            silent: false,
         }),
     }
 }
@@ -158,6 +160,8 @@ fn render_help(
                         lines: body_text::render(&diff, texts),
                         always_brief: false,
                         marker: None,
+                        verbatim: false,
+                        silent: false,
                     }),
                 }
             }
@@ -198,16 +202,22 @@ pub fn render_body(
     old: &ConfigurationObjects,
     new: &ConfigurationObjects,
     texts: &Texts,
+    labels: &dyn crate::Labels,
     brief: bool,
 ) -> Option<PropertyNode> {
     if body.role == "HomePageWorkArea" {
         return render_home_page_work_area(body, old, new, texts, brief);
     }
-    if body.role == "Rights"
-        && !brief
-        && let Some(node) = render_rights(body, old, new, texts)
-    {
-        return Some(node);
+    if body.role == "Rights" && !brief {
+        // A rights body only the file side carries prints no line at all: the
+        // platform keeps the object header and drops the `Права` line
+        // (measured on `Role_2431e801` of the all21 pair).
+        let old_file = body_file(old, body, "Rights.xml");
+        let new_file = body_file(new, body, "Rights.xml");
+        if old_file.is_none() || new_file.is_none() {
+            return Some(silent_body_node());
+        }
+        return Some(render_rights(body, old, new, texts).unwrap_or_else(silent_body_node));
     }
     if body.role == "ClientApplicationInterface"
         && !brief
@@ -218,6 +228,15 @@ pub fn render_body(
     if body.role == "StandaloneConfigurationContent" {
         return render_standalone_content(body, old, new, texts, brief);
     }
+    if body.role == "Content" {
+        return render_exchange_plan_content(body, old, new, labels, texts);
+    }
+    if body.role == "CommandInterface" {
+        return render_command_interface(body, old, new, texts);
+    }
+    if body.role == "Aggregates" {
+        return render_aggregates(body, old, new, texts);
+    }
     if matches!(
         body.role.as_str(),
         "AdditionalIndexes"
@@ -227,6 +246,8 @@ pub fn render_body(
             | "Interface"
             | "ClientApplicationInterface"
             | "FormLayout"
+            | "Package"
+            | "WSDefinition"
     ) {
         return body_node(
             body,
@@ -234,6 +255,8 @@ pub fn render_body(
                 lines: Vec::new(),
                 always_brief: true,
                 marker: None,
+                verbatim: false,
+                silent: false,
             },
             texts,
             brief,
@@ -252,6 +275,8 @@ pub fn render_body(
                     lines: Vec::new(),
                     always_brief: true,
                     marker: None,
+                    verbatim: false,
+                    silent: false,
                 },
                 texts,
                 brief,
@@ -271,6 +296,8 @@ pub fn render_body(
                 // The platform prints the header line only, in `Full` too.
                 always_brief: true,
                 marker: None,
+                verbatim: false,
+                silent: false,
             },
             texts,
             brief,
@@ -300,6 +327,8 @@ pub fn render_body(
             lines: body_text::render(&diff, texts),
             always_brief: false,
             marker: None,
+            verbatim: false,
+            silent: false,
         },
         texts,
         brief,
@@ -322,6 +351,8 @@ fn render_home_page_work_area(
                 lines: Vec::new(),
                 always_brief: true,
                 marker: None,
+                verbatim: false,
+                silent: false,
             },
             texts,
             brief,
@@ -630,6 +661,346 @@ fn rights_group(name: &str, children: Vec<PropertyNode>, role: &str) -> Property
     }
 }
 
+/// A body the platform keeps as a header without any line under it.
+fn silent_body_node() -> PropertyNode {
+    PropertyNode {
+        name: String::new(),
+        change: None,
+        variants: Vec::new(),
+        children: Vec::new(),
+        inline: None,
+        body_text: Some(BodyTextInfo {
+            lines: Vec::new(),
+            always_brief: true,
+            marker: None,
+            verbatim: false,
+            silent: true,
+        }),
+    }
+}
+
+/// One reference leaf of a structured body: `- <--Справочник.X`.
+fn marker_leaf(name: String, xml_name: &str, status: Status) -> PropertyNode {
+    PropertyNode {
+        name: name.clone(),
+        change: Some(Property {
+            name,
+            owner: "Body".to_owned(),
+            xml_name: xml_name.to_owned(),
+            status,
+            // A group-only leaf prints the status marker before its name
+            // (`- <--Справочник.X`); the plain value branch ignores it.
+            group_only: true,
+            localized: false,
+            first: None,
+            second: None,
+        }),
+        variants: Vec::new(),
+        children: Vec::new(),
+        inline: None,
+        body_text: None,
+    }
+}
+
+/// The exchange plan's `Ext/Content.xml` as `***Состав` > kind group > leaf.
+fn render_exchange_plan_content(
+    body: &BodyNode,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    labels: &dyn crate::Labels,
+    _texts: &Texts,
+) -> Option<PropertyNode> {
+    let old_refs = body_file(old, body, "Content.xml")
+        .map(|bytes| body_views::exchange_plan_content(&bytes))
+        .unwrap_or_default();
+    let new_refs = body_file(new, body, "Content.xml")
+        .map(|bytes| body_views::exchange_plan_content(&bytes))
+        .unwrap_or_default();
+    if old_refs.is_empty() && new_refs.is_empty() {
+        return None;
+    }
+    let mut groups = BTreeMap::<String, (Vec<String>, Vec<String>)>::new();
+    for (references, second) in [(&old_refs, false), (&new_refs, true)] {
+        for reference in references {
+            let Some((kind, name)) = reference.split_once('.') else {
+                continue;
+            };
+            let group = content_group(kind, labels.kind_language()).0.to_owned();
+            let leaf = format!("{}.{name}", labels.kind(kind));
+            let entry = groups.entry(group).or_default();
+            if second {
+                entry.1.push(leaf);
+            } else {
+                entry.0.push(leaf);
+            }
+        }
+    }
+    let mut children = Vec::new();
+    for (group, (before, after)) in groups {
+        let mut leaves = Vec::new();
+        for name in before.iter().filter(|name| !after.contains(name)) {
+            leaves.push(marker_leaf(name.clone(), "Content", Status::FirstOnly));
+        }
+        for name in after.iter().filter(|name| !before.contains(name)) {
+            leaves.push(marker_leaf(name.clone(), "Content", Status::SecondOnly));
+        }
+        if !leaves.is_empty() {
+            children.push(rights_group(&group, leaves, "Content"));
+        }
+    }
+    if children.is_empty() {
+        return None;
+    }
+    let name = labels.property("ExchangePlan", "Content").to_owned();
+    Some(rights_group(&name, children, "Content"))
+}
+
+/// The synonym of a metadata object the body's command names, in the report's
+/// language; the object's own name is the fallback.
+fn object_synonym(
+    objects: &ConfigurationObjects,
+    canonical: &str,
+    language: Language,
+) -> Option<String> {
+    let object = objects.objects.values().find(|o| o.name == canonical)?;
+    let synonym = object.element.path(&["Properties", "Synonym"])?;
+    let pairs = synonym.localized();
+    let preferred = match language {
+        Language::Russian => "ru",
+        Language::English => "en",
+    };
+    pairs
+        .iter()
+        .find(|(lang, _)| lang == preferred)
+        .or_else(|| pairs.first())
+        .map(|(_, text)| text.clone())
+        .filter(|text| !text.is_empty())
+}
+
+/// The presentation the platform prints after a command's owner. Only the
+/// `Create` command was measured to carry one (`: создать`); `OpenList`
+/// prints the owner alone.
+fn command_presentation(language: Language, command: &str) -> Option<&'static str> {
+    match (language, command) {
+        (Language::Russian, "Create") => Some("создать"),
+        (Language::English, "Create") => Some("create"),
+        _ => None,
+    }
+}
+
+/// A subsystem's `Ext/CommandInterface.xml`: `***Командный интерфейс` >
+/// `***Видимость команд` > one leaf per command whose visibility changed.
+fn render_command_interface(
+    body: &BodyNode,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    texts: &Texts,
+) -> Option<PropertyNode> {
+    let old_bytes = body_file(old, body, "CommandInterface.xml");
+    let new_bytes = body_file(new, body, "CommandInterface.xml");
+    // A one-sided body compares against no commands at all, and its leaves
+    // carry no visibility child: the platform names the whole change once.
+    let both_sides = old_bytes.is_some() && new_bytes.is_some();
+    let old_commands = old_bytes
+        .as_deref()
+        .map(body_views::command_interface_commands)
+        .unwrap_or_default();
+    let new_commands = new_bytes
+        .as_deref()
+        .map(body_views::command_interface_commands)
+        .unwrap_or_default();
+    let mut leaves = Vec::new();
+    for command in &old_commands {
+        if new_commands.iter().any(|other| other.name == command.name) {
+            continue;
+        }
+        leaves.push(command_leaf(
+            &command.name,
+            Status::FirstOnly,
+            None,
+            old,
+            new,
+            texts,
+        ));
+    }
+    for command in &new_commands {
+        if old_commands.iter().any(|other| other.name == command.name) {
+            continue;
+        }
+        let child = both_sides.then(|| {
+            rights_group(
+                texts.by_default,
+                vec![
+                    raw_line(format!("< {}", texts.no)),
+                    raw_line(format!(
+                        "> {}",
+                        if command.common.unwrap_or(false) {
+                            texts.yes
+                        } else {
+                            texts.no
+                        }
+                    )),
+                ],
+                "CommandInterface",
+            )
+        });
+        leaves.push(command_leaf(
+            &command.name,
+            Status::SecondOnly,
+            child,
+            old,
+            new,
+            texts,
+        ));
+    }
+    if leaves.is_empty() {
+        return None;
+    }
+    let visibility = rights_group(texts.commands_visibility, leaves, "CommandInterface");
+    Some(rights_group(
+        texts.command_interface,
+        vec![visibility],
+        "CommandInterface",
+    ))
+}
+
+fn raw_line(text: String) -> PropertyNode {
+    PropertyNode {
+        name: String::new(),
+        change: None,
+        variants: Vec::new(),
+        children: Vec::new(),
+        inline: Some(Inline::Raw(text)),
+        body_text: None,
+    }
+}
+
+fn command_leaf(
+    name: &str,
+    status: Status,
+    child: Option<PropertyNode>,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    texts: &Texts,
+) -> PropertyNode {
+    let segments = name.split('.').collect::<Vec<_>>();
+    let owner = segments
+        .get(..2)
+        .map(|pair| pair.join("."))
+        .unwrap_or_else(|| name.to_owned());
+    let command = segments.last().copied().unwrap_or(name);
+    let owner_name = owner.rsplit('.').next().unwrap_or(owner.as_str());
+    let presentation = object_synonym(old, &owner, texts.language)
+        .or_else(|| object_synonym(new, &owner, texts.language))
+        .unwrap_or_else(|| owner_name.to_owned());
+    let mut label = format!("{} - {presentation}", texts.command);
+    if let Some(suffix) = command_presentation(texts.language, command) {
+        label.push_str(&format!(": {suffix}"));
+    }
+    PropertyNode {
+        name: label,
+        change: Some(Property {
+            name: String::new(),
+            owner: "CommandInterface".to_owned(),
+            xml_name: "Command".to_owned(),
+            status,
+            group_only: true,
+            localized: false,
+            first: None,
+            second: None,
+        }),
+        variants: Vec::new(),
+        children: child.into_iter().collect(),
+        inline: None,
+        body_text: None,
+    }
+}
+
+/// The presentation of an aggregate's periodicity:
+/// `(Авто)`, `(День)`, ...
+fn periodicity_word(language: Language, value: &str) -> String {
+    let word = match (language, value) {
+        (Language::Russian, "Auto") => "Авто",
+        (Language::Russian, "Day") => "День",
+        (Language::Russian, "Month") => "Месяц",
+        (Language::Russian, "Quarter") => "Квартал",
+        (Language::Russian, "HalfYear") => "Полугодие",
+        (Language::Russian, "Year") => "Год",
+        (Language::Russian, "Nonperiodical") => "Непериодический",
+        (Language::English, other) => return other.to_owned(),
+        (Language::Russian, other) => return other.to_owned(),
+    };
+    word.to_owned()
+}
+
+/// An accumulation register's `Ext/Aggregates.xml`: the platform names the
+/// collection on an unindented line and lists `(periodicity)` elements.
+/// Every observed block sits under a top-level register, so the elements keep
+/// the platform's absolute four-tab indent.
+fn render_aggregates(
+    body: &BodyNode,
+    old: &ConfigurationObjects,
+    new: &ConfigurationObjects,
+    texts: &Texts,
+) -> Option<PropertyNode> {
+    let old_periodicities = body_file(old, body, "Aggregates.xml")
+        .map(|bytes| body_views::aggregate_periodicities(&bytes))
+        .unwrap_or_default();
+    let new_periodicities = body_file(new, body, "Aggregates.xml")
+        .map(|bytes| body_views::aggregate_periodicities(&bytes))
+        .unwrap_or_default();
+    let present = |values: &[String]| -> BTreeSet<String> {
+        values
+            .iter()
+            .map(|value| format!("({})", periodicity_word(texts.language, value)))
+            .collect()
+    };
+    let old_set = present(&old_periodicities);
+    let new_set = present(&new_periodicities);
+    if old_set == new_set {
+        return None;
+    }
+    let mut lines = vec![format!(
+        "{} - {}",
+        texts.aggregate_elements, texts.elements_differ
+    )];
+    for name in new_set.difference(&old_set) {
+        lines.push(format!(
+            "\t\t\t\t- {name} - {}{}",
+            texts.only_second_prefix, texts.second_side_legend
+        ));
+    }
+    for name in old_set.difference(&new_set) {
+        lines.push(format!(
+            "\t\t\t\t- {name} - {}{}",
+            texts.only_first_prefix, texts.first_side_legend
+        ));
+    }
+    Some(PropertyNode {
+        name: texts.aggregates.to_owned(),
+        change: Some(Property {
+            name: String::new(),
+            owner: "Body".to_owned(),
+            xml_name: "Aggregates".to_owned(),
+            status: Status::Changed,
+            group_only: true,
+            localized: false,
+            first: None,
+            second: None,
+        }),
+        variants: Vec::new(),
+        children: Vec::new(),
+        inline: None,
+        body_text: Some(BodyTextInfo {
+            lines,
+            always_brief: false,
+            marker: None,
+            verbatim: true,
+            silent: false,
+        }),
+    })
+}
+
 /// The client application interface as `Full` prints it: the top and left
 /// panels, each side's standard panels marked with its side.
 fn render_client_interface(
@@ -707,6 +1078,8 @@ fn render_standalone_content(
                 lines: Vec::new(),
                 always_brief: true,
                 marker: None,
+                verbatim: false,
+                silent: false,
             },
             texts,
             brief,
@@ -1044,7 +1417,7 @@ pub fn attach_body_text(report: &mut Report, bodies: &[(BodyNode, PropertyNode)]
         } else {
             body.object.clone()
         };
-        attach_body_property(report, &full, property.clone(), body.role == "Module");
+        let attached = attach_body_property(report, &full, property.clone(), body.role == "Module");
     }
 }
 
@@ -1078,6 +1451,7 @@ mod tests {
             &ConfigurationObjects::default(),
             &ConfigurationObjects::default(),
             &RUSSIAN_TEXTS,
+            &crate::Russian,
             false,
         )
         .expect("a schedule node");

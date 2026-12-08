@@ -1571,6 +1571,9 @@ const WEB_PARAMETERS: &str = "b78a00b2-2260-4ef5-a70c-17889cfee695";
 
 const TRANSFER_DIRECTIONS: &[(&str, i64)] = &[("In", 0), ("Out", 1), ("InOut", 2)];
 
+/// The default namespace of a metadata document; a bare QName resolves into it.
+const MD_CLASSES_NAMESPACE: &str = "http://v8.1c.ru/8.3/MDClasses";
+
 const DATA_LOCK_CONTROL_MODES: &[(&str, i64)] =
     &[("Automatic", 0), ("Managed", 1), ("AutomaticAndManaged", 2)];
 
@@ -1597,9 +1600,15 @@ impl XdtoType {
             .find(|(declared, _)| declared == prefix)
             .map(|(_, uri)| uri.as_str())
             .or_else(|| standard_namespace(prefix))
+            .map(str::to_string)
+            // A bare name is a QName in the document's default namespace. A
+            // metadata document's default namespace is `MDClasses`, which the
+            // platform stores for `<XDTOValueType>XDTOValueType2</...>`
+            // (measured on the all21 web-service parameter).
+            .or_else(|| prefix.is_empty().then(|| MD_CLASSES_NAMESPACE.to_string()))
             .ok_or_else(|| anyhow!("undeclared XML prefix in {value:?}"))?;
         Ok(Self {
-            namespace: namespace.to_string(),
+            namespace,
             name: name.to_string(),
         })
     }

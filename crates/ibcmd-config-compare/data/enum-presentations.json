@@ -212,6 +212,16 @@
     "Use|ForFolder": "Для группы",
     "Use|ForItem": "Для элемента",
     "UsersSeparation|DontUse": "Не использовать",
-    "UsersSeparation|Separate": "Разделять"
+    "UsersSeparation|Separate": "Разделять",
+    "BinaryDataStorageLocationUse|Use": "Использовать",
+    "BinaryDataStorageLocationUse|DontUse": "Не использовать",
+    "DataSeparation|Separate": "Разделять",
+    "DataSeparation|DontUse": "Не использовать",
+    "WriteMode|Independent": "Независимый",
+    "WriteMode|RecorderSubordinate": "Подчинение регистратору",
+    "RegisterType|Balance": "Остатки",
+    "RegisterType|Turnovers": "Обороты",
+    "TableDataType|ObjectData": "Объектные данные",
+    "TableDataType|NonobjectData": "Необъектные данные"
   }
 }

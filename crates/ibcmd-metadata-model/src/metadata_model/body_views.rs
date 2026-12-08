@@ -253,12 +253,90 @@ pub fn rights(bytes: &[u8]) -> Option<RightsView> {
     })
 }
 
+/// One command of `Ext/CommandInterface.xml`: the reference the file spells
+/// (`Catalog.X.StandardCommand.OpenList`) and its `Common` visibility.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CommandVisibility {
+    pub name: String,
+    /// `Some(true)`/`Some(false)` when the file states `<xr:Common>`, `None`
+    /// when it omits the flag.
+    pub common: Option<bool>,
+}
+
+/// The commands `Ext/CommandInterface.xml` lists, in the file's order.
+pub fn command_interface_commands(bytes: &[u8]) -> Vec<CommandVisibility> {
+    let Ok(document) = XmlReader::from_slice(bytes) else {
+        return Vec::new();
+    };
+    let Some(list) = child(document.root(), "CommandsVisibility") else {
+        return Vec::new();
+    };
+    children_named(list, "Command")
+        .into_iter()
+        .filter_map(|command| {
+            let name = attribute_of(command, "name")?.trim().to_owned();
+            if name.is_empty() {
+                return None;
+            }
+            let common = child(command, "Visibility")
+                .and_then(|visibility| child(visibility, "Common"))
+                .map(|value| text_of(value).trim() == "true");
+            Some(CommandVisibility { name, common })
+        })
+        .collect()
+}
+
+/// The entries of `Ext/Content.xml` (an exchange plan's composition), as the
+/// body spells them: `Catalog.X`, `Document.Y`.
+pub fn exchange_plan_content(bytes: &[u8]) -> Vec<String> {
+    let Ok(document) = XmlReader::from_slice(bytes) else {
+        return Vec::new();
+    };
+    children_named(document.root(), "Item")
+        .into_iter()
+        .filter_map(|item| child(item, "Metadata").map(text_of))
+        .map(|text| text.trim().to_owned())
+        .filter(|text| text.contains('.') && !text.starts_with('.'))
+        .collect()
+}
+
+/// The periodicities of `Ext/Aggregates.xml`, in the file's order: `Auto`,
+/// `Day`, `Month`, ...
+pub fn aggregate_periodicities(bytes: &[u8]) -> Vec<String> {
+    let Ok(document) = XmlReader::from_slice(bytes) else {
+        return Vec::new();
+    };
+    children_named(document.root(), "Aggregate")
+        .into_iter()
+        .map(|aggregate| {
+            child(aggregate, "Periodicity")
+                .map(text_of)
+                .unwrap_or_else(|| "Auto".to_owned())
+                .trim()
+                .to_owned()
+        })
+        .collect()
+}
+
 /// The first element child with the local name `local`.
 fn child<'a>(element: &'a XmlElement, local: &str) -> Option<&'a XmlElement> {
     element.children().iter().find_map(|node| match node {
         XmlNode::Element(child) if child.name().local() == local => Some(child),
         _ => None,
     })
+}
+
+/// The value of the first ordinary attribute with the local name `local`.
+fn attribute_of<'a>(element: &'a XmlElement, local: &str) -> Option<&'a str> {
+    element
+        .attributes()
+        .iter()
+        .find_map(|attribute| match attribute.kind() {
+            ibcmd_xml::AttributeKind::Ordinary(name) if name.local() == local => {
+                Some(attribute.value())
+            }
+            _ => None,
+        })
 }
 
 /// The element children with the local name `local`.

@@ -661,7 +661,9 @@ impl<'a> Obj<'a> {
                 history()?
             ],
             AttributeWrapper::HierarchicalModern(version) => {
-                let [zero, tail] = modern_tail();
+                // `{v,body,Indexing,Use,FullTextSearch,DataHistory,
+                // <binary storage use>,{1,<field uuid>}}`, the measured
+                // catalog tail (`BinaryStorageUse` pair).
                 brace_list![
                     num(version),
                     body,
@@ -669,8 +671,8 @@ impl<'a> Obj<'a> {
                     usage()?,
                     full_text()?,
                     history()?,
-                    zero,
-                    tail
+                    binary_storage_use(properties)?,
+                    binary_storage_field(properties, |reference| self.resolve(reference))?
                 ]
             }
             AttributeWrapper::TabularSection => {
@@ -964,6 +966,35 @@ fn number_of(properties: &Element, name: &str) -> Result<Brace> {
     Ok(num(value))
 }
 
+/// The storage-location use code of an XML attribute: `Use`/absent -> 0,
+/// `DontUse` -> 1 (the values the platform stores in the modern tail).
+fn binary_storage_use(properties: &Element) -> Result<Brace> {
+    let Some(text) = properties.child_text("BinaryDataStorageLocationUse") else {
+        return Ok(num(0));
+    };
+    lookup(&[("Use", 0), ("DontUse", 1)], text.trim())
+        .map(num)
+        .ok_or_else(|| anyhow!("<BinaryDataStorageLocationUse> value {text:?} is not mapped"))
+}
+
+/// The `{1,<uuid>}` field list of an XML attribute's storage location: a
+/// missing or empty property stores the nil uuid.
+fn binary_storage_field(
+    properties: &Element,
+    resolve: impl Fn(&str) -> Result<String>,
+) -> Result<Brace> {
+    let reference = properties
+        .child_text("BinaryDataStorageLocationUseField")
+        .unwrap_or_default()
+        .trim();
+    let uuid = if reference.is_empty() {
+        Brace::nil_uuid()
+    } else {
+        Brace::uuid(&resolve(reference)?)
+    };
+    Ok(brace_list![num(1), uuid])
+}
+
 fn code_of(properties: &Element, name: &str, table: &[(&str, i64)]) -> Result<Brace> {
     if crate::metadata_model::absent_on_adopted(properties, name) {
         return table
@@ -1133,7 +1164,10 @@ fn standard_attribute_bag(obj: &Obj<'_>, attribute: &Element) -> Result<Brace> {
             "3b10624f-1e3d-495d-8093-25225efc5313",
             nested(
                 "502b7765-f89c-4fd0-924f-0a28d3dc09b7",
-                code("TypeReductionMode", &[("TransformValues", 0), ("Deny", 2)])?,
+                code(
+                    "TypeReductionMode",
+                    &[("TransformValues", 0), ("DeleteData", 1), ("Deny", 2)],
+                )?,
             ),
         );
     }

@@ -415,12 +415,13 @@ pub fn build_report_for(
         selection.is_none_or(|selection| selection.contains(&localized_name(name, kinds)))
     };
     let brief = options.report_type == crate::text::ReportType::Brief;
-    let bodies = if options.bodies {
+    let mut bodies = if options.bodies {
         crate::diff_bodies(old, new)
             .into_iter()
             .filter(|body| keep(&body.object))
             .filter_map(|body| {
-                crate::render::render_body(&body, old, new, texts, brief).map(|text| (body, text))
+                crate::render::render_body(&body, old, new, texts, &vocabulary, brief)
+                    .map(|text| (body, text))
             })
             .collect::<Vec<_>>()
     } else {
@@ -429,15 +430,19 @@ pub fn build_report_for(
     // In `Brief` the platform names a form's change once: `Форма` stands for
     // the module, the layout, or both. Keep the layout body (a single line)
     // and drop the module one when the same form has both.
-    let bodies = if brief {
+    let mut bodies = if brief {
         merge_brief_form_bodies(bodies)
     } else {
         bodies
     };
-    let body_nodes = bodies
+    let mut body_nodes = bodies
         .iter()
         .map(|(body, _)| body.clone())
         .collect::<Vec<_>>();
+    let body_name_set = body_nodes
+        .iter()
+        .map(|body| body.object.clone())
+        .collect::<std::collections::BTreeSet<_>>();
     let mut diff = ibcmd_apply_check::apply_check::diff_objects_by(old, new, options.mapping);
     if options.mapping == ibcmd_apply_check::apply_check::MappingRule::ByObjectIds {
         crate::add_mapping_reference_changes(old, new, &mut diff);
@@ -446,6 +451,28 @@ pub fn build_report_for(
     crate::expand_inline_children(&mut diff);
     diff.objects.retain(|object| keep(&object.name));
     if options.bodies {
+        // The platform prints a template whose type changed as the type group
+        // alone (`***Тип макетов различается`), without the layout body.
+        let type_changed = diff
+            .objects
+            .iter()
+            .filter(|object| {
+                object.changes.iter().any(|change| {
+                    change
+                        .path
+                        .iter()
+                        .any(|segment| segment.name == "TemplateType")
+                })
+            })
+            .map(|object| object.name.clone())
+            .collect::<std::collections::BTreeSet<_>>();
+        if !type_changed.is_empty() {
+            bodies.retain(|(body, _)| {
+                !(body.role == "Template" && type_changed.contains(&body.object))
+            });
+            body_nodes
+                .retain(|body| !(body.role == "Template" && type_changed.contains(&body.object)));
+        }
         add_body_only_objects(&mut diff, old, new, &body_nodes);
     }
     add_missing_ancestors(&mut diff, old, new);
@@ -460,7 +487,8 @@ pub fn build_report_for(
     // order, not alphabetically. Sort last: a parent added for a changed
     // child takes its ranked place too.
     crate::order::sort_by_configuration_order(&mut diff, old, new);
-    let mut report = crate::build_report_with_sides(&diff, &vocabulary, options.sides_main_file);
+    let mut report =
+        crate::build_report_with_sides(&diff, &vocabulary, options.sides_main_file, &body_name_set);
     // The platform prints the configuration's own name even when its root
     // descriptor did not change; the diff alone does not carry it.
     if let Some(name) = crate::configuration_name(old) {
