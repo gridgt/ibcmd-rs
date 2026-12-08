@@ -5730,16 +5730,18 @@ enum MetadataBodyFamily {
     ObjectModules,
     NestedCommandModules,
     CommandInterface,
+    Interface,
     AdditionalIndexes,
 }
 
 impl MetadataBodyFamily {
-    const ALL: [Self; 6] = [
+    const ALL: [Self; 7] = [
         Self::KindBody,
         Self::Help,
         Self::ObjectModules,
         Self::NestedCommandModules,
         Self::CommandInterface,
+        Self::Interface,
         Self::AdditionalIndexes,
     ];
 
@@ -5750,6 +5752,7 @@ impl MetadataBodyFamily {
             Self::ObjectModules => "object modules",
             Self::NestedCommandModules => "nested command modules",
             Self::CommandInterface => "command interface",
+            Self::Interface => "interface",
             Self::AdditionalIndexes => "additional indexes",
         }
     }
@@ -5813,6 +5816,7 @@ fn prepare_metadata_body_family(
         MetadataBodyFamily::CommandInterface => {
             prepare_command_interface_body_row(sql, database, xml_path, properties, source, axes)
         }
+        MetadataBodyFamily::Interface => prepare_interface_body_row(xml_path, properties),
         MetadataBodyFamily::AdditionalIndexes => {
             prepare_additional_indexes_body_row(sql, database, xml_path, properties, axes)
         }
@@ -7508,6 +7512,31 @@ fn prepare_command_interface_body_row(
         path: body_path,
         blob: packed.blob,
         blob_sha256: packed.output_sha256,
+    }])
+}
+
+/// An `Interface` keeps its body as the raw-deflated `.0` row; the platform
+/// exports the inflated bytes as `Interfaces/<Name>/Ext/Interface.bin`.
+fn prepare_interface_body_row(
+    xml_path: &Path,
+    properties: &SimpleMetadataXmlProperties,
+) -> Result<Vec<PreparedMetadataBodyStage>> {
+    if properties.kind != "Interface" {
+        return Ok(Vec::new());
+    }
+    let body_path = infer_interface_body_path(xml_path);
+    if !source_listing::exists(&body_path) {
+        return Ok(Vec::new());
+    }
+    let bytes = fs::read(&body_path)
+        .with_context(|| format!("failed to read Interface binary {}", body_path.display()))?;
+    let blob = crate::module_blob::deflate_raw(&bytes)
+        .with_context(|| format!("failed to pack Interface {}", body_path.display()))?;
+    Ok(vec![PreparedMetadataBodyStage {
+        blob_sha256: hex_sha256(&blob),
+        body_id: format!("{}.0", properties.uuid),
+        path: body_path,
+        blob,
     }])
 }
 
@@ -11122,6 +11151,12 @@ fn infer_command_interface_body_path(xml: &Path, owner_family: &str) -> PathBuf 
     SourceAssetRegistry
         .source_path(xml, owner_family, SourceAssetRole::CommandInterface)
         .expect("command-interface suffix is returned only for a registered route")
+}
+
+fn infer_interface_body_path(xml: &Path) -> PathBuf {
+    SourceAssetRegistry
+        .source_path(xml, "Interface", SourceAssetRole::Interface)
+        .expect("interface route is registered")
 }
 
 fn infer_additional_indexes_body_path(xml: &Path) -> PathBuf {

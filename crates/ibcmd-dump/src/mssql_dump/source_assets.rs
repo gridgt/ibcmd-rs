@@ -272,6 +272,18 @@ pub(super) fn dynamic_source_asset(
     }
 
     let owner = context.body_owners.get(owner_uuid)?;
+    if let Some(route) = ibcmd_compiler_families::compiler::families::assets::SourceAssetRegistry
+        .route_by_suffix(&owner.kind, suffix)
+        .filter(|route| {
+            route.role()
+                == ibcmd_compiler_families::compiler::families::assets::SourceAssetRole::Interface
+        })
+    {
+        return Some(SourceAsset {
+            primary_path: owner.object_path.join(route.relative_path()),
+            kind: SourceAssetKind::InflatedBinary,
+        });
+    }
     if let Some(asset) = dynamic_owner_bound_source_asset(
         &row_id,
         owner,

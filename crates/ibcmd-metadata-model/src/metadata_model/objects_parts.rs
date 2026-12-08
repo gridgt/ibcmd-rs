@@ -362,7 +362,7 @@ impl<'a> Obj<'a> {
                     .map(Element::localized)
                     .unwrap_or_default()
                     .into_iter()
-                    .filter(|(lang, _)| !lang.is_empty())
+                    .filter(|(lang, content)| !lang.is_empty() || !content.trim().is_empty())
                     .collect::<Vec<_>>();
                 let mut loc = vec![Brace::num(pairs.len() as i64)];
                 for (lang, content) in pairs {

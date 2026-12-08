@@ -1562,6 +1562,28 @@ pub(super) fn standalone_child_reference(
     {
         return Some(reference);
     }
+    // A URLTemplate's identity is not unique across HTTPServices: the same
+    // child UUID names `URLTemplate_1` under many owners, so the global name
+    // index cannot say which owner this header belongs to. Resolve it from the
+    // row's own template list.
+    if owner_kind == "HTTPService" {
+        for template in parse_http_service_url_templates_from_text(text, owner_uuid) {
+            if template.header.uuid == child.uuid {
+                return Some(format!(
+                    "HTTPService.{owner_name}.URLTemplate.{}",
+                    template.header.name
+                ));
+            }
+            for method in template.methods {
+                if method.header.uuid == child.uuid {
+                    return Some(format!(
+                        "HTTPService.{owner_name}.URLTemplate.{}.Method.{}",
+                        template.header.name, method.header.name
+                    ));
+                }
+            }
+        }
+    }
     if owner_kind == "InformationRegister"
         && let Some(tag) = register_child_object_tag(owner_kind, text, marker_start)
     {
@@ -1569,6 +1591,31 @@ pub(super) fn standalone_child_reference(
     }
     if is_offset_inside_metadata_object_code(text, marker_start, 9) {
         return Some(format!("{owner_kind}.{owner_name}.Command.{}", child.name));
+    }
+    if owner_kind == "WebService" {
+        // A parameter's identity is not unique across web services. The
+        // webservice record itself opens with `{1,` too, so pick the innermost
+        // enclosing header that is neither the owner nor the parameter: that is
+        // the Operation the parameter belongs to.
+        let mut operation = None;
+        for (header, marker) in nested_headers_with_offsets_from_text(text, owner_uuid, |_| true) {
+            if marker >= marker_start || header.uuid == child.uuid || header.uuid == owner_uuid {
+                continue;
+            }
+            if let Some((start, end, _)) =
+                super::innermost_metadata_object_fields_around_header(text, marker, &header.uuid)
+                && start < marker_start
+                && marker_start < end
+            {
+                operation = Some(header);
+            }
+        }
+        if let Some(operation) = operation {
+            return Some(format!(
+                "WebService.{owner_name}.Operation.{}.Parameter.{}",
+                operation.name, child.name
+            ));
+        }
     }
     if owner_kind == "WebService" && is_offset_inside_metadata_object_code(text, marker_start, 1) {
         return Some(format!("WebService.{owner_name}.Operation.{}", child.name));

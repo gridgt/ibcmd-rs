@@ -105,6 +105,7 @@ pub enum SourceAssetRole {
     Help,
     Package,
     CommandInterface,
+    Interface,
     Splash,
     Logo,
     ParentConfigurations,
@@ -211,6 +212,9 @@ const ROUTES: &[SourceAssetRoute] = &[
     route!("WebService", Module, ".0", "Ext/Module.bsl", Module),
     route!("Bot", Module, ".1", "Ext/Module.bsl", Module),
     route!("IntegrationService", Module, ".0", "Ext/Module.bsl", Module),
+    // An Interface keeps its body in a `.0` row; the platform exports the
+    // inflated bytes as `Ext/Interface.bin` beside the descriptor.
+    route!("Interface", Interface, ".0", "Ext/Interface.bin", RawBinary),
     // External data source children carry their modules in their own rows;
     // the suffixes differ per kind and were measured on the CF corpus. The
     // family names come from the schema crate, as for the WebSocket client.

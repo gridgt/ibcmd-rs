@@ -14667,7 +14667,12 @@ fn innermost_metadata_object_fields_around_header<'a>(
 }
 
 fn is_http_service_url_template_text(value: &str) -> bool {
-    value.starts_with('/') || value.contains('{') || value == "*"
+    // The first string of a URLTemplate record is the URL pattern: `/...`,
+    // `*`, `{...}`, or a plain word such as `Template2` in the all21 corpus.
+    // A method candidate is excluded by its own `is_method` flag, so any
+    // non-empty pattern identifies a template here; the role name is always
+    // the header's own name.
+    !value.trim().is_empty()
 }
 
 fn http_service_method_from_code(value: &str) -> Option<&'static str> {
