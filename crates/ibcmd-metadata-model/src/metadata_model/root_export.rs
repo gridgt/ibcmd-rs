@@ -751,9 +751,16 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
     // (2 and 80307 in the ir supply, dumped by 8.3.27 as 8.2.13 and 8.3.27),
     // so the two fields are not expected to agree there.
     let older_v66 = shape == ConfigurationShape::V66;
+    // A row saved by a newer platform keeps the configuration's own
+    // compatibility in field 26 and the saver's edition in field 43; the shape
+    // need not equal the saver's own layout (an 8.5.1 platform keeps a
+    // compatibility-8.3.27 configuration in the `{68}` shape and still stores
+    // 80501 in 43).
     let staged = compat_43 > compat_26
-        && shape == own_shape
-        && matches!(shape, ConfigurationShape::V68 | ConfigurationShape::V76);
+        && matches!(
+            shape,
+            ConfigurationShape::V67 | ConfigurationShape::V68 | ConfigurationShape::V76
+        );
     if compat_26 != compat_43 && !staged && !older_v66 {
         bail!(
             "Configuration fields 26 and 43 hold {compat_26} and {compat_43}; no corpus shows which one the platform prints"
@@ -766,11 +773,11 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
         );
     }
     let compatibility = version_text(compat_26);
-    // The extension compatibility the platform prints: its own edition for
-    // ordinary V67/V68/V76 configurations (matching native 8.3.27.2214 and
-    // 8.5.1.1529), preserving field 43 on staged split-compatibility rows.
+    // The extension compatibility the platform prints: field 43 on a split row
+    // (the saver's edition), otherwise its own edition for ordinary
+    // V67/V68/V76 configurations (matching native 8.3.27.2214 and 8.5.1.1529).
     let extension_compatibility =
-        if staged && shape == own_shape && shape == ConfigurationShape::V68 {
+        if staged && shape == ConfigurationShape::V68 && compat_43 != compat_26 {
             version_text(compat_43)
         } else {
             platform.compatibility_mode()
@@ -835,8 +842,9 @@ pub(crate) fn decode(row: &Brace, context: &ExportContext) -> Result<Element> {
 
     // Use purposes.
     let purposes = list(item(t, 33)?)?;
-    let purpose_count = number(item(purposes, 0)?)? as usize;
-    if purposes.len() != 1 + purpose_count {
+    let purpose_count = usize::try_from(number(item(purposes, 0)?)?)
+        .map_err(|_| anyhow!("negative use purpose count"))?;
+    if purpose_count.checked_add(1) != Some(purposes.len()) {
         bail!(
             "the use purposes declare {purpose_count} and hold {}",
             purposes.len() - 1

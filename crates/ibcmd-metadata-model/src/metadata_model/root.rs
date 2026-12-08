@@ -862,27 +862,23 @@ fn properties_tuple(
     permissions.extend(legacy_messages.keys().copied());
     legacy_permissions.extend(legacy_messages.keys().copied());
     let compatibility_brace = Brace::num(compatibility as i64);
-    // Field 43 is the separate `ConfigurationExtensionCompatibilityMode`.
-    // A tree may name the saving platform's own edition; the stored field then
-    // keeps the configuration's compatibility (the platform prints its own
-    // edition implicitly, and the native V76 pair stores the same value in 26
-    // and 43). A tree naming another edition keeps it: the measured 2.20 pair
-    // is 80327 in field 26 and 80501 in 43. An extension root without
-    // `CompatibilityMode` falls back to its own extension mode.
+    // Field 43 is the edition that saved the root row. A tree names it
+    // (`ConfigurationExtensionCompatibilityMode`); when the element is absent
+    // the platform still stores its own edition on import, so a main
+    // configuration gets the platform's packed edition. An extension root has
+    // no `CompatibilityMode`; its extension mode is the same value in both
+    // fields.
     let extension_compatibility_text = text_of(p, "ConfigurationExtensionCompatibilityMode");
-    let extension_compatibility = if extension_compatibility_text.is_empty() {
-        compatibility
-    } else {
-        let named = pack_version(extension_compatibility_text).ok_or_else(|| {
+    let extension_compatibility = if !extension_compatibility_text.is_empty() {
+        pack_version(extension_compatibility_text).ok_or_else(|| {
             anyhow!(
                 "Configuration <ConfigurationExtensionCompatibilityMode> {extension_compatibility_text:?} is not VersionX_Y_Z"
             )
-        })?;
-        if named == context.platform().compatibility_packed() {
-            compatibility
-        } else {
-            named
-        }
+        })?
+    } else if p.child("CompatibilityMode").is_some() {
+        context.platform().compatibility_packed()
+    } else {
+        compatibility
     };
     let extension_compatibility_brace = Brace::num(extension_compatibility as i64);
     validate_interface_edition(p, &context.version)?;
@@ -1294,11 +1290,7 @@ fn design_time_references_list(uuids: &[String]) -> Brace {
 /// `{0,<n>,{"#",<design-time reference>,{1,<uuid>}}...}` for an arbitrary
 /// `Kind.Name` reference-list property (`Content`, the full-text dictionaries,
 /// the standalone restriction roles).
-fn reference_property(
-    p: &Element,
-    name: &str,
-    context: &DescriptorContext,
-) -> Result<Brace> {
+fn reference_property(p: &Element, name: &str, context: &DescriptorContext) -> Result<Brace> {
     let Some(element) = p.child(name) else {
         // An absent reference list is the two-member `{0,0}` in every measured
         // root tuple, V68 and V76 alike (the native 8.3.27.2214 reference's
