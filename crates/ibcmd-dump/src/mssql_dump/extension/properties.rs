@@ -117,7 +117,7 @@ pub(crate) fn meaning(element: &str, guid: &str) -> Option<Meaning> {
             PropertyWithState("DefaultObjectForm")
         }
         (
-            "Catalog" | "Document" | "InformationRegister" | "ExchangePlan",
+            "Catalog" | "Document" | "InformationRegister" | "ExchangePlan" | "Task",
             ExtensionControlledFormPropertyIds::INFORMATION_REGISTER_DEFAULT_LIST_FORM,
         ) => PropertyWithState("DefaultListForm"),
         ("Catalog" | "Document", "b69601f6-4cf6-11d4-9415-008048da11f9") => {
@@ -136,7 +136,38 @@ pub(crate) fn meaning(element: &str, guid: &str) -> Option<Meaning> {
         }
         ("CommandGroup", "a6284a90-aa5c-4d44-80e6-b7d30b01ae78") => Property("Category"),
         ("Document", "60643a07-120a-4a63-9dba-67369c0f0145") => Property("NumberType"),
-        ("Document", "490eb6bd-24c4-4943-82aa-d0c4b666861b") => Property("NumberLength"),
+        ("Document" | "Task", "490eb6bd-24c4-4943-82aa-d0c4b666861b") => {
+            Property("NumberLength")
+        }
+        // A real 8.5 extension (`TEST123/ВсеДочерниеВалидная3`) lists these ids
+        // on the other reference kinds too.
+        ("BusinessProcess", "e0084c38-04d3-4089-a4f0-40735edd1528") => Property("Task"),
+        ("AccountingRegister", "48a45237-e4f6-4b7a-91d7-c63bc5d023d5") => {
+            Property("ChartOfAccounts")
+        }
+        ("AccountingRegister", "49a60f90-8cea-4f00-b542-d284509e6eee") => {
+            Property("Correspondence")
+        }
+        ("ChartOfAccounts" | "ChartOfCharacteristicTypes", "37f2fa9d-b276-11d4-9435-004095e12fc7") => {
+            Property("CodeLength")
+        }
+        (
+            "ChartOfAccounts"
+                | "ChartOfCalculationTypes"
+                | "ChartOfCharacteristicTypes"
+                | "Task",
+            "37f2fa9f-b276-11d4-9435-004095e12fc7",
+        ) => Property("DescriptionLength"),
+        // An accounting register's dimension and resource balance flag.
+        ("Dimension" | "Resource", "3ea6b350-4e3e-431e-a01b-42c34ee6d55c") => {
+            Property("Balance")
+        }
+        ("ChartOfCharacteristicTypes", "bf9cc511-eb2a-48b6-a666-7afb78b83f36") => {
+            Property("CodeAllowedLength")
+        }
+        ("DocumentJournal", "ed852bb0-0b24-11d6-b9b8-0050bae0a95d") => {
+            Property("RegisteredDocuments")
+        }
         ("Document", "c6c9689d-2978-42e8-863f-0280c6a85b56") => Property("NumberAllowedLength"),
         ("Form", "32e087ab-1491-49b6-aba7-43571b41ac2b") => Block("Form"),
         ("Form", "e3331ed0-3854-478d-b6b5-4f14acdd6edb") => Property("FormType"),
@@ -388,10 +419,13 @@ pub fn guid_for(element: &str, name: &str) -> Option<&'static str> {
         "353c5ce0-0b3c-11d6-a3c7-0050bae0a776",
         "3e8c558e-64b4-405d-8ad3-7faf63b866ba",
         "3e58c91f-9aaa-4f42-8999-4baf33907b75",
+        "3ea6b350-4e3e-431e-a01b-42c34ee6d55c",
         "93a0e223-71ec-4c9d-8020-a62842ce0560",
         "98eafc16-765b-49e5-95c7-1f2a20625a01",
         "a6284a90-aa5c-4d44-80e6-b7d30b01ae78",
         "b69601f3-4cf6-11d4-9415-008048da11f9",
+        "e0084c38-04d3-4089-a4f0-40735edd1528",
+        "ed852bb0-0b24-11d6-b9b8-0050bae0a95d",
         "b69601f5-4cf6-11d4-9415-008048da11f9",
         "b69601f6-4cf6-11d4-9415-008048da11f9",
         "07ddee68-6fc0-4b88-9616-7792446d12b8",
@@ -413,6 +447,8 @@ pub fn guid_for(element: &str, name: &str) -> Option<&'static str> {
         "436af77a-e846-4084-818b-740a3378518e",
         "482411f7-457f-4889-a7c9-9adbfb1c7bd4",
         "490eb6bd-24c4-4943-82aa-d0c4b666861b",
+        "48a45237-e4f6-4b7a-91d7-c63bc5d023d5",
+        "49a60f90-8cea-4f00-b542-d284509e6eee",
         "4b2a2bcf-a845-41ba-a03d-05b09a2c6c11",
         "60643a07-120a-4a63-9dba-67369c0f0145",
         "6275a02e-96f0-4347-975a-2d661e6a0675",

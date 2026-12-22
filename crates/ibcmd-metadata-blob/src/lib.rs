@@ -505,6 +505,15 @@ impl MetadataSourceContext {
         self.external_metadata_source = Some(Arc::new(Self::new(root)));
     }
 
+    /// The root of the main configuration this context resolves names in,
+    /// when one was supplied. An extension compiler reads an adopted object's
+    /// own XML from there.
+    pub fn external_metadata_root(&self) -> Option<&Path> {
+        self.external_metadata_source
+            .as_deref()
+            .map(|source| source.source_root.as_path())
+    }
+
     /// Preload derived compiler inputs without adding them to the source tree.
     pub fn add_preloaded_inputs(&mut self, files: &BTreeMap<PathBuf, Arc<Vec<u8>>>) {
         if !files.is_empty() {

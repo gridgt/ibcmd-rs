@@ -46,6 +46,23 @@ struct Spec {
 
 const REFERENCE_TAIL: &[&str] = &["Indexing", "FullTextSearch", "DataHistory"];
 
+/// The stored properties an adopted child takes from the base. It is only part
+/// of the child's tail: `Indexing` and `Use` stay at their zero (the platform
+/// writes `DontIndex`/`ForItem` whatever the base says), and the body is the
+/// extension's own XML. `FullTextSearch` and `DataHistory` are inherited, as is
+/// a tabular section's line-number length.
+pub(super) fn adopted_inherited_tail(tag: &str) -> &'static [&'static str] {
+    match tag {
+        "Attribute" => &["FullTextSearch", "DataHistory"],
+        // `AddressingDimension` is the extension's own choice; the platform
+        // does not inherit the base task's dimension.
+        "AddressingAttribute" => &["FullTextSearch", "DataHistory"],
+        "AccountingFlag" | "ExtDimensionAccountingFlag" => &["DataHistory"],
+        "TabularSection" => &["LineNumberLength"],
+        _ => &[],
+    }
+}
+
 fn spec(kind: &str) -> Result<Spec> {
     let reference = |properties, children| Spec {
         properties,

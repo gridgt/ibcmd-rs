@@ -7,7 +7,6 @@ use std::sync::Arc;
 
 use anyhow::{Context, Result, bail};
 
-use crate::legacy_version::InfobaseConfigSourceVersion;
 use crate::metadata_model::{
     DescriptorContext,
     index::ConfigIndex,
@@ -16,7 +15,13 @@ use crate::metadata_model::{
 };
 use crate::mssql_dump::extension::{BaseIndexProvider, ResolvedIndexes};
 
-pub(crate) fn read(root: &Path, version: InfobaseConfigSourceVersion) -> Result<ResolvedIndexes> {
+/// Read the main configuration an extension extends.
+///
+/// The base tree keeps its own XML dialect: an extension dumped by 8.5.1
+/// (`2.21`) may extend a configuration dumped by 8.3.27 (`2.20`). The dialect
+/// only selects layout tables for the base's own index, so the base's version
+/// is the one used here; the extension's dump version is not a constraint.
+pub(crate) fn read(root: &Path) -> Result<ResolvedIndexes> {
     let root = std::fs::canonicalize(root).context("resolve the main configuration source")?;
     let path = root.join("Configuration.xml");
     let bytes = std::fs::read(&path)
@@ -30,14 +35,10 @@ pub(crate) fn read(root: &Path, version: InfobaseConfigSourceVersion) -> Result<
     {
         bail!("--base-source must be a main configuration XML dump, not an extension");
     }
-    if document.version() != Some(version.as_str()) {
-        bail!(
-            "--base-source XML version {:?} differs from {}",
-            document.version(),
-            version.as_str()
-        );
-    }
-    let context = DescriptorContext::new(&root, version.as_str())?;
+    let base_version = document
+        .version()
+        .context("--base-source Configuration.xml has no XML dialect version")?;
+    let context = DescriptorContext::new(&root, base_version)?;
     let index = &context.index;
     let mut type_index = BTreeMap::new();
     let mut object_refs = BTreeMap::new();
@@ -55,8 +56,14 @@ pub(crate) fn read(root: &Path, version: InfobaseConfigSourceVersion) -> Result<
     {
         insert(&mut object_refs, &entry.uuid, entry.full_name.clone())?;
     }
+    // Child UUIDs are not globally unique in a main configuration: an
+    // HTTPService's `URLTemplate_1` and a WebService's `Parameter_1` repeat
+    // under every owner. Such an id cannot name one object; drop it from the
+    // index instead of refusing the whole base. A reference that truly needs
+    // it then fails by name, never by silently picking another owner.
+    let mut ambiguous_children = BTreeSet::new();
     for (name, id) in &index.children {
-        insert(&mut object_refs, id, name.clone())?;
+        insert_child(&mut object_refs, id, name.clone(), &mut ambiguous_children)?;
     }
     let mut form_sources = BTreeMap::new();
     for entry in index
@@ -202,6 +209,32 @@ fn insert(map: &mut BTreeMap<String, String>, id: &str, name: String) -> Result<
     Ok(())
 }
 
+/// [`insert`] for a child object: the same id under two full names is an
+/// owner-local duplicate, not a broken base.
+fn insert_child(
+    map: &mut BTreeMap<String, String>,
+    id: &str,
+    name: String,
+    ambiguous: &mut BTreeSet<String>,
+) -> Result<()> {
+    if !is_uuid(id) {
+        bail!("invalid main-configuration reference UUID {id}");
+    }
+    let key = id.to_ascii_lowercase();
+    if ambiguous.contains(&key) {
+        return Ok(());
+    }
+    if let Some(previous) = map.get(&key) {
+        if previous != &name {
+            map.remove(&key);
+            ambiguous.insert(key);
+        }
+        return Ok(());
+    }
+    map.insert(key, name);
+    Ok(())
+}
+
 pub(crate) fn install(index: &mut ConfigIndex, base: &ResolvedIndexes) -> Result<()> {
     for (id, pattern) in &base.constant_type_patterns {
         if let Some(previous) = index
@@ -284,7 +317,7 @@ mod tests {
     fn reads_catalog_fields_from_the_base_source_by_object_id() {
         let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("tests/fixtures/1c-fixtures/coverage/8.3.27.2214/extensions/combined-real-world/input/base");
-        let indexes = read(&base, InfobaseConfigSourceVersion::V2_20).unwrap();
+        let indexes = read(&base).unwrap();
         let (uuid, _) = indexes
             .object_refs
             .iter()

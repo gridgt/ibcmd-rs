@@ -52,6 +52,17 @@ fn uuid(value: &str) -> Result<String> {
 }
 
 pub(crate) fn compile(object: &ObjectXml<'_>, context: &DescriptorContext) -> Result<Brace> {
+    // An adopted external data source was dumped as a sparse source: only the
+    // properties the extension controls are in its XML, so the strict native
+    // shape the decoder requires is not what the row was built from.
+    if object
+        .properties()?
+        .child_text("ObjectBelonging")
+        .map(str::trim)
+        == Some("Adopted")
+    {
+        return compile_adopted(object, context);
+    }
     // Decoded host-owned DOMs have the established writer's own bindings.
     // Original source compilation instead retains its admitted envelope and
     // calls compile_admitted directly, without losing inherited namespaces.
@@ -141,6 +152,72 @@ pub(crate) fn compile_admitted(
         functions,
     }
     .to_brace())
+}
+
+/// A sparse adopted row: `{1,{2,{0,<header>},<Manager ids>,<Tables ids>,
+/// <Cubes ids>,0,<lock mode>},3,{<cubes>},{<formulas>},{<tables>}}`, with only
+/// the adopted and own children. The platform stores the base's lock mode and
+/// no base child rows.
+fn compile_adopted(object: &ObjectXml<'_>, context: &DescriptorContext) -> Result<Brace> {
+    let properties = object.properties()?;
+    let (manager_type, manager_value) = super::simple::generated_ids(object.element, "Manager")?;
+    let (tables_type, tables_value) =
+        super::simple::generated_ids(object.element, "TablesManager")?;
+    let (cubes_type, cubes_value) =
+        super::simple::generated_ids(object.element, "CubesManager")?;
+    let lock_mode = schema::data_lock_code(
+        properties
+            .child_text("DataLockControlMode")
+            .unwrap_or_default(),
+    )
+    .ok_or_else(|| anyhow!("ExternalDataSource unknown DataLockControlMode"))?;
+    let owner = object.name.clone();
+    let mut cubes = Vec::new();
+    let mut tables = Vec::new();
+    let mut functions = Vec::new();
+    for child in object
+        .child_objects()
+        .map(|children| children.children.as_slice())
+        .unwrap_or_default()
+    {
+        match child.name.as_str() {
+            "Cube" => cubes.push(resolve_member("Cube", &owner, child, context)?),
+            "Table" => tables.push(resolve_member("Table", &owner, child, context)?),
+            "Function" => functions.push(inline_function_record(child, context)?),
+            other => bail!("ExternalDataSource unknown child <{other}>"),
+        }
+    }
+    Ok(brace_list![
+        Brace::num(1),
+        brace_list![
+            Brace::atom(schema::RECORD_CODE),
+            brace_list![
+                Brace::num(0),
+                super::md_base(&object.uuid, properties)
+            ],
+            manager_type,
+            manager_value,
+            tables_type,
+            tables_value,
+            cubes_type,
+            cubes_value,
+            Brace::num(0),
+            Brace::num(lock_mode),
+        ],
+        Brace::num(3),
+        collection(
+            child_schema::ROOT_CUBES_COLLECTION,
+            cubes.into_iter().map(|id| Brace::uuid(&id)),
+        ),
+        collection(
+            child_schema::ROOT_FORMULAS_COLLECTION,
+            functions.into_iter(),
+        ),
+        collection(
+            child_schema::ROOT_TABLES_COLLECTION,
+            tables.into_iter().map(|id| Brace::uuid(&id)),
+        ),
+    ])
 }
 
 /// A `<Cube>`/`<Table>` child names a separate descriptor row by its name.

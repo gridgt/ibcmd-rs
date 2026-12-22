@@ -57,7 +57,7 @@ pub(crate) fn export_packed_cf_archive_with_base(
     base_source: Option<&Path>,
 ) -> Result<StorageImageSourceExportReport> {
     let base = base_source
-        .map(|root| base_context::read(root, source_version))
+        .map(|root| base_context::read(root))
         .transpose()?;
     export_packed_cf_archive_with_reference_index(
         archive,

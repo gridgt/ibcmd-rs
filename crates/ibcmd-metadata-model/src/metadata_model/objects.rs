@@ -90,6 +90,15 @@ pub fn owned_body_classes(kind: &str) -> Option<Vec<(&'static str, &'static str)
     super::registers::owned_body_classes(kind).or_else(|| super::simple::owned_body_classes(kind))
 }
 
+/// The stored properties an adopted child inherits from the main
+/// configuration. They are the child's tail minus the two slots the platform
+/// always zeroes (`Indexing`, `Use`); its body, and those two slots, come from
+/// the extension's own XML. Empty for a child kind with nothing to inherit.
+#[doc(hidden)]
+pub fn adopted_inherited_tail(tag: &str) -> &'static [&'static str] {
+    export::adopted_inherited_tail(tag)
+}
+
 /// A command's descriptor lives inside its typed parent's collection.
 #[doc(hidden)]
 pub fn owned_command_id<'a>(parent_kind: &str, class: &str, item: &'a Brace) -> Option<&'a str> {

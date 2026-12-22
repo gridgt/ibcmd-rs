@@ -653,10 +653,7 @@ fn load_onto_base_with_context(
 ) -> std::result::Result<LoadReport, LoadError> {
     let main = if let Some(source) = main_source {
         crate::extension::base_context::require_separate_destination(source, output)?;
-        Some(crate::extension::base_context::read(
-            source,
-            source_version,
-        )?)
+        Some(crate::extension::base_context::read(source)?)
     } else {
         None
     };

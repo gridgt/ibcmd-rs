@@ -88,7 +88,7 @@ pub(crate) fn patch_with_context_in(
     scratch_parent: Option<&Path>,
 ) -> Result<Compilation> {
     let base = base_source
-        .map(|root| super::base_context::read(root, version))
+        .map(|root| super::base_context::read(root))
         .transpose()?;
     let prepared = adopted_type_witness::prepare(root, extension_source, base.as_ref(), version)?;
     let overrides = prepared.overrides;
@@ -246,6 +246,14 @@ pub(crate) fn compile_descriptor(
     let doc = MetadataXml::parse(xml)?;
     let original = doc.object()?;
     let mut element = original.clone();
+    // An adopted object's stored row is the main configuration's own row: its
+    // XML carries only the properties the extension controls, and the platform
+    // keeps every other stored value as the base has it.
+    if is_adopted(original)
+        && let Some(base) = base_object_element(kind, original, path, context)?
+    {
+        inherit_from_base(&mut element, &base, kind);
+    }
     normalize_values(&mut element);
     fill_uncontrolled(&mut element);
     if kind == "Language" && element.path(&["Properties", "LanguageCode"]).is_none() {
@@ -322,9 +330,17 @@ pub(crate) fn compile_descriptor(
         fields[49] = Brace::flag(
             p.child_text("KeepMappingToExtendedConfigurationObjectsByIDs") == Some("true"),
         );
+        // Field 2 is the main configuration's own prefix; the extension's
+        // `<NamePrefix>` is field 42, as the platform stores it.
+        fields[2] = Brace::str("");
         if p.child_text("DefaultRunMode") == Some("Auto") {
             fields[21] = Brace::num(2);
         }
+    }
+    if kind == "Role" {
+        // An extension's role extends the base rights: the platform zeroes
+        // the row's three right flags, whatever the role's XML carries.
+        *at_mut(&mut row, &[1, 2])? = Brace::num(0);
     }
     replace_headers(&mut row, &headers)?;
     Ok(serialize_row(&row))
@@ -361,6 +377,10 @@ fn normalize_values(e: &mut Element) {
         e.name = name;
     }
 }
+/// The header's extended-object property. The platform lists it first, ahead
+/// of the controlled properties, whatever its own state.
+const EXTENDED_OBJECT_PROPERTY: &str = "9595ddd6-e72c-47ad-a156-672db811628c";
+
 fn state_guid(kind: &str, name: &str) -> Result<&'static str> {
     guid_for(kind, name).ok_or_else(|| {
         anyhow!("{kind} property {name} has no evidenced extension property identifier")
@@ -377,7 +397,15 @@ fn collect_headers(
                 .attr("uuid")
                 .context("adopted object uuid")?
                 .to_ascii_lowercase();
-            let mut states = BTreeMap::<String, u8>::new();
+            let mut states = Vec::<(String, u8)>::new();
+            // The same property may be listed from the XML and again as an
+            // `InternalInfo` state; the later, more specific state wins.
+            let set_state = |states: &mut Vec<(String, u8)>, id: String, state: u8| {
+                match states.iter_mut().find(|(known, _)| *known == id) {
+                    Some(slot) => slot.1 = state,
+                    None => states.push((id, state)),
+                }
+            };
             let fixed_root = [
                 "Synonym",
                 "ConfigurationExtensionPurpose",
@@ -402,7 +430,19 @@ fn collect_headers(
                 {
                     continue;
                 }
-                states.insert(state_guid(&e.name, &prop.name)?.to_owned(), 2);
+                // A reference list the extension fills is *extended* (state
+                // 3), not merely controlled: the platform adds its items to
+                // the base object's list (a filter criterion's `Content`).
+                let state = if prop.children.iter().any(|child| child.name == "Item") {
+                    3
+                } else {
+                    2
+                };
+                set_state(
+                    &mut states,
+                    state_guid(&e.name, &prop.name)?.to_owned(),
+                    state,
+                );
             }
             let mut widened = Vec::new();
             if let Some(info) = e.child("InternalInfo") {
@@ -419,7 +459,7 @@ fn collect_headers(
                             "740eb5f6-e214-4e30-aefa-f15bab91c688",
                             "3035a9db-d6b2-450e-8b22-4430577f8dab",
                         ] {
-                            states.insert(id.into(), 3);
+                            set_state(&mut states, id.into(), 3);
                         }
                         continue;
                     }
@@ -442,7 +482,7 @@ fn collect_headers(
                         }
                         other => bail!("unsupported extension property state {other}"),
                     };
-                    states.insert(id.into(), code);
+                    set_state(&mut states, id.into(), code);
                     if state == "MultiState" {
                         let prop = p.child(name).context("extended property")?;
                         let value = prop
@@ -468,6 +508,34 @@ fn collect_headers(
                         }
                     }
                 }
+            }
+            // The extended object comes first; the controlled properties
+            // follow, extended (state 3) before merely controlled, and a tie
+            // is stored in ascending property-id order (measured on the real
+            // `ВсеДочерниеВалидная3` extensions).
+            states.sort_by(|(a, a_state), (b, b_state)| {
+                let lead = |id: &str| id == EXTENDED_OBJECT_PROPERTY;
+                lead(b).cmp(&lead(a))
+                    .then(b_state.cmp(a_state))
+                    .then(a.cmp(b))
+            });
+            if e.name == "Configuration" {
+                // The root's controlled properties have a fixed stored order,
+                // measured on an 8.5.1 extension: the default roles, extended
+                // rather than merely controlled, come last.
+                let order = [
+                    super::root::DEFAULT_RUN_MODE,
+                    super::root::USE_PURPOSES,
+                    super::root::DEFAULT_LANGUAGE,
+                    super::root::INTERFACE_COMPATIBILITY_MODE,
+                    super::root::DEFAULT_ROLES,
+                ];
+                states.sort_by_key(|(id, _)| {
+                    order
+                        .iter()
+                        .position(|candidate| *candidate == id.as_str())
+                        .unwrap_or(order.len())
+                });
             }
             let mut tail = vec![Brace::num(1), Brace::num(states.len() as i64)];
             for (id, state) in states {
@@ -529,6 +597,225 @@ pub(crate) fn is_adopted(object: &Element) -> bool {
         .is_some_and(|property| property.text.trim() == "Adopted")
 }
 
+/// The main-configuration object an adopted descriptor extends, read from the
+/// base source the extension was resolved against. A dump lays an adopted
+/// object out at the same relative path in both trees, so that path is tried
+/// first; a reference lookup covers a renamed owner. `None` without a base
+/// source, or when the base tree has no such object: the descriptor then stays
+/// base-free, as before.
+fn base_object_element(
+    kind: &str,
+    object: &Element,
+    source: &Path,
+    context: &DescriptorContext,
+) -> Result<Option<Element>> {
+    let Some(root) = context.source.external_metadata_root() else {
+        return Ok(None);
+    };
+    let mut candidates = Vec::new();
+    if let Ok(relative) = source.strip_prefix(&context.root) {
+        candidates.push(root.join(relative));
+    }
+    if kind == "Configuration" {
+        // The main configuration's root is not a collection entry.
+        candidates.push(root.join("Configuration.xml"));
+    } else if let Some(base_uuid) = object
+        .path(&["Properties", "ExtendedConfigurationObject"])
+        .map(|property| property.text.trim().to_ascii_lowercase())
+    {
+        if let Some(full_name) = context
+            .source
+            .external_objects()
+            .iter()
+            .find_map(|(name, id)| id.eq_ignore_ascii_case(&base_uuid).then_some(name))
+            && let Some((base_kind, name)) = full_name.split_once('.')
+            && let Some(folder) = crate::metadata_model::index::collection_of_kind(base_kind)
+        {
+            let path = root.join(folder).join(format!("{name}.xml"));
+            if !candidates.contains(&path) {
+                candidates.push(path);
+            }
+        }
+    }
+    for path in candidates {
+        match std::fs::read(&path) {
+            Ok(bytes) => return Ok(Some(MetadataXml::parse(&bytes)?.object()?.clone())),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(error) => {
+                return Err(error)
+                    .with_context(|| format!("read main configuration {}", path.display()));
+            }
+        }
+    }
+    Ok(None)
+}
+
+/// Fill the properties an adopted object inherits from the main configuration
+/// and the tails of its adopted children. The extension's own XML is
+/// authoritative wherever it carries a value; a child the extension does not
+/// adopt stays out of the row, because the platform stores only the adopted
+/// and own children.
+fn inherit_from_base(target: &mut Element, base: &Element, kind: &str) {
+    let (Some(base_properties), Some(at)) = (
+        base.child("Properties"),
+        target
+            .children
+            .iter()
+            .position(|child| child.name == "Properties"),
+    ) else {
+        return;
+    };
+    for property in &base_properties.children {
+        if !inherits_from_base(kind, &property.name)
+            || target.children[at].child(&property.name).is_some()
+        {
+            continue;
+        }
+        target.children[at].children.push(property.clone());
+    }
+    let (Some(base_children), Some(at)) = (
+        base.child("ChildObjects"),
+        target
+            .children
+            .iter()
+            .position(|child| child.name == "ChildObjects"),
+    ) else {
+        return;
+    };
+    for child in &mut target.children[at].children {
+        let tail = crate::metadata_model::objects::adopted_inherited_tail(&child.name);
+        if tail.is_empty() {
+            continue;
+        }
+        let Some(counterpart) = matching_child(base_children, child) else {
+            continue;
+        };
+        inherit_child(child, counterpart, tail);
+    }
+}
+
+/// The base's counterpart of a child: the same element kind under the same
+/// name. An adopted child keeps the base name, and an owner may hold several
+/// children of one kind.
+fn matching_child<'a>(base: &'a Element, child: &Element) -> Option<&'a Element> {
+    let name = child.path(&["Properties", "Name"])?.text.as_str();
+    base.children.iter().find(|candidate| {
+        candidate.name == child.name
+            && candidate
+                .path(&["Properties", "Name"])
+                .is_some_and(|property| property.text == name)
+    })
+}
+
+/// Inherit an adopted child's tail from the base and descend into the
+/// children of a tabular section. The child's body is the extension's own:
+/// the platform rewrites it from the extension XML alone.
+fn inherit_child(target: &mut Element, base: &Element, tail: &[&str]) {
+    if let (Some(base_properties), Some(at)) = (
+        base.child("Properties"),
+        target
+            .children
+            .iter()
+            .position(|child| child.name == "Properties"),
+    ) {
+        for property in &base_properties.children {
+            if !tail.contains(&property.name.as_str())
+                || target.children[at].child(&property.name).is_some()
+            {
+                continue;
+            }
+            target.children[at].children.push(property.clone());
+        }
+    }
+    let (Some(base_children), Some(at)) = (
+        base.child("ChildObjects"),
+        target
+            .children
+            .iter()
+            .position(|child| child.name == "ChildObjects"),
+    ) else {
+        return;
+    };
+    for child in &mut target.children[at].children {
+        let nested = crate::metadata_model::objects::adopted_inherited_tail(&child.name);
+        if nested.is_empty() {
+            continue;
+        }
+        let Some(counterpart) = matching_child(base_children, child) else {
+            continue;
+        };
+        inherit_child(child, counterpart, nested);
+    }
+}
+
+/// Stored properties an adopted object takes from the main configuration when
+/// its own XML omits them. The identity, the synonym, the derived standard
+/// blocks and the branches that name other metadata objects stay the
+/// extension's own: the platform stores an empty or nil value there rather
+/// than the base's, because the base's object does not exist in the extension.
+fn inherits_from_base(kind: &str, property: &str) -> bool {
+    if matches!(
+        property,
+        "ObjectBelonging"
+            | "Name"
+            | "Synonym"
+            | "Comment"
+            | "ExtendedConfigurationObject"
+            | "StandardAttributes"
+            | "StandardTabularSections"
+            // The platform stores the empty fill value on an adopted attribute
+            // even when the base declares `xsi:nil`; the extension's Type is
+            // what its row carries.
+            | "FillValue"
+    ) {
+        return false;
+    }
+    match crate::metadata_model::objects::layout(kind) {
+        Some(layout) => !layout.slots.iter().any(|slot| match slot {
+            crate::metadata_model::objects::parts::Slot::Reference(name)
+            | crate::metadata_model::objects::parts::Slot::References(name) => {
+                *name == property
+            }
+            _ => false,
+        }),
+        // A family without a measured slot table (`FilterCriterion`, `Language`,
+        // `ExternalDataSource`, ...) inherits its scalar properties too. Only
+        // the branches that name another metadata object stay the extension's
+        // own: the base's object does not exist in the extension.
+        None => !names_metadata_object(property),
+    }
+}
+
+/// Properties whose stored value points at another metadata object. An adopted
+/// object keeps its own value (usually nil) for them; the platform does not
+/// copy the base's reference into the extension.
+fn names_metadata_object(property: &str) -> bool {
+    matches!(
+        property,
+        "DefaultForm"
+            | "AuxiliaryForm"
+            | "DefaultObjectForm"
+            | "DefaultListForm"
+            | "DefaultChoiceForm"
+            | "DefaultFolderForm"
+            | "DefaultFolderChoiceForm"
+            | "AuxiliaryObjectForm"
+            | "AuxiliaryListForm"
+            | "AuxiliaryChoiceForm"
+            | "AuxiliaryVariantForm"
+            | "DefaultRecordForm"
+            | "DefaultStyle"
+            | "DefaultSearchForm"
+            | "Task"
+            | "Owner"
+            | "Addressing"
+            | "MainAddressingAttribute"
+            | "CurrentPerformer"
+            | "ChartOfAccounts"
+            | "ChartOfCalculationTypes"
+    )
+}
+
 /// The absent fields of an adopted object are not checks on its base object.
 /// Fill those private encoder inputs from the kind's typed slot definitions;
 /// only the original XML determines which properties the header controls.
@@ -555,7 +842,20 @@ fn fill_uncontrolled(e: &mut Element) {
                     ("CodeLength", "9"),
                     ("DescriptionLength", "25"),
                     ("CodeAllowedLength", "Variable"),
+                    // The platform's own defaults for an adopted plan whose
+                    // main-configuration counterpart is missing.
+                    ("UseStandardCommands", "true"),
+                    ("EditType", "InDialog"),
+                    ("ChoiceMode", "BothWays"),
+                    ("DefaultPresentation", "AsDescription"),
+                    ("DataLockControlMode", "Managed"),
+                    ("FullTextSearch", "Use"),
+                    ("CreateOnInput", "DontUse"),
+                    ("SearchStringModeOnInputByString", "Begin"),
+                    ("FullTextSearchOnInputByString", "DontUse"),
+                    ("ChoiceDataGetModeOnInputByString", "Directly"),
                 ],
+                "FilterCriterion" => &[("UseStandardCommands", "true")],
                 "CommonModule" => &[("ReturnValuesReuse", "DontUse")],
                 "CommandGroup" => &[("Representation", "Auto")],
                 "CommonAttribute" => &[
@@ -841,6 +1141,35 @@ pub(crate) fn verify_source(
     Ok(())
 }
 
+/// `~First~Second` (a 8.5 bilingual spelling of one member) → `First`; the
+/// platform's export writes the first spelling. `None` when the bytes hold no
+/// pair or are not UTF-8.
+fn first_bilingual_spelling(xml: &[u8]) -> Option<Vec<u8>> {
+    let text = std::str::from_utf8(xml).ok()?;
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    let mut changed = false;
+    while let Some(start) = rest.find('~') {
+        out.push_str(&rest[..start]);
+        let after = &rest[start + 1..];
+        let Some(middle) = after.find('~') else {
+            out.push('~');
+            out.push_str(after);
+            rest = "";
+            break;
+        };
+        out.push_str(&after[..middle]);
+        let tail = &after[middle + 1..];
+        let end = tail
+            .find(|character: char| character == '~' || character == '<')
+            .unwrap_or(tail.len());
+        rest = &tail[end..];
+        changed = true;
+    }
+    out.push_str(rest);
+    changed.then(|| out.into_bytes())
+}
+
 fn form_source_roundtrip_matches(
     root: &Path,
     relative: &str,
@@ -851,10 +1180,16 @@ fn form_source_roundtrip_matches(
     use ibcmd_xml::{equal_ignoring_source_formatting, source_defaults};
     use std::borrow::Cow;
 
-    if equal_ignoring_source_formatting(expected, actual) {
+    // An 8.5 source can spell a form data path as `~Name~ЛокализованноеИмя`
+    // (both spellings of the same member); the platform's own export keeps the
+    // first one, so compare against that.
+    let mut expected = match first_bilingual_spelling(expected) {
+        Some(collapsed) => Cow::Owned(collapsed),
+        None => Cow::Borrowed(expected),
+    };
+    if equal_ignoring_source_formatting(&expected, actual) {
         return Ok(true);
     }
-    let mut expected = Cow::Borrowed(expected);
     if descriptors.source.has_external_form_sources()
         && let Some(owner) = relative.strip_suffix("/Ext/Form.xml")
     {
@@ -978,6 +1313,58 @@ mod tests {
         let encoded = format!("{header:?}");
         assert!(encoded.contains("5e3c8a23-7453-4785-a338-2c0d78700e74"));
         assert!(encoded.contains("ac8f7099-e6c4-4a11-aa97-26105d03cfbc"));
+    }
+
+    #[test]
+    fn adopted_object_inherits_base_values_but_not_references_or_blocks() {
+        let base = MetadataXml::parse(
+            br#"<MetaDataObject><BusinessProcess uuid="20000000-0000-4000-8000-000000000002"><Properties><Name>BP</Name><Comment/><UseStandardCommands>true</UseStandardCommands><NumberLength>9</NumberLength><Task>30000000-0000-4000-8000-000000000003</Task><StandardAttributes><StandardAttribute name="Code"/></StandardAttributes></Properties><ChildObjects><TabularSection uuid="40000000-0000-4000-8000-000000000004"><Properties><Name>TS</Name><LineNumberLength>9</LineNumberLength><Format>ignored</Format></Properties><ChildObjects><Attribute uuid="50000000-0000-4000-8000-000000000005"><Properties><Name>A</Name><FullTextSearch>Use</FullTextSearch><DataHistory>Use</DataHistory><Indexing>Index</Indexing><Format>ignored</Format></Properties></Attribute></ChildObjects></TabularSection></ChildObjects></BusinessProcess></MetaDataObject>"#,
+        )
+        .unwrap();
+        let adopted = MetadataXml::parse(
+            br#"<MetaDataObject><BusinessProcess uuid="10000000-0000-4000-8000-000000000001"><Properties><ObjectBelonging>Adopted</ObjectBelonging><Name>BP</Name><Comment/><ExtendedConfigurationObject>20000000-0000-4000-8000-000000000002</ExtendedConfigurationObject></Properties><ChildObjects><TabularSection uuid="60000000-0000-4000-8000-000000000006"><Properties><ObjectBelonging>Adopted</ObjectBelonging><Name>TS</Name><Comment/><ExtendedConfigurationObject>40000000-0000-4000-8000-000000000004</ExtendedConfigurationObject></Properties><ChildObjects><Attribute uuid="70000000-0000-4000-8000-000000000007"><Properties><ObjectBelonging>Adopted</ObjectBelonging><Name>A</Name><Comment/><ExtendedConfigurationObject>50000000-0000-4000-8000-000000000005</ExtendedConfigurationObject></Properties></Attribute></ChildObjects></TabularSection></ChildObjects></BusinessProcess></MetaDataObject>"#,
+        )
+        .unwrap();
+        let mut target = adopted.object().unwrap().clone();
+        inherit_from_base(
+            &mut target,
+            base.object().unwrap(),
+            "BusinessProcess",
+        );
+        let properties = target.child("Properties").unwrap();
+        assert_eq!(properties.child_text("UseStandardCommands"), Some("true"));
+        assert_eq!(properties.child_text("NumberLength"), Some("9"));
+        // A reference to another metadata object is not inherited, and neither
+        // is a derived standard-attribute block.
+        assert!(properties.child("Task").is_none());
+        assert!(properties.child("StandardAttributes").is_none());
+        let section = target.child("ChildObjects").unwrap();
+        let section = section.children_named("TabularSection").next().unwrap();
+        // A tabular section keeps only its line-number length; its body (and
+        // `Format`) stays the extension's own.
+        assert_eq!(
+            section
+                .path(&["Properties", "LineNumberLength"])
+                .map(|value| value.text.as_str()),
+            Some("9")
+        );
+        assert!(
+            section
+                .path(&["Properties", "Format"])
+                .is_none()
+        );
+        let attribute = section
+            .children_named("ChildObjects")
+            .next()
+            .unwrap()
+            .children_named("Attribute")
+            .next()
+            .unwrap();
+        let attribute = attribute.child("Properties").unwrap();
+        assert_eq!(attribute.child_text("FullTextSearch"), Some("Use"));
+        assert_eq!(attribute.child_text("DataHistory"), Some("Use"));
+        // The platform zeroes `Indexing` whatever the base says.
+        assert!(attribute.child("Indexing").is_none());
     }
 
     #[test]

@@ -170,7 +170,7 @@ fn verify_cfe_source(
     scratch: &Path,
 ) -> Result<()> {
     let context = base
-        .map(|path| crate::extension::base_context::read(path, archive.version))
+        .map(|path| crate::extension::base_context::read(path))
         .transpose()?;
     let stage = crate::mssql::empty_stage::prepare_empty_stage_with_base(
         root,

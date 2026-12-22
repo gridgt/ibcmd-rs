@@ -415,13 +415,55 @@ fn apply_replacements(bytes: &[u8], mut edits: Vec<(Range<usize>, &[u8])>) -> Op
     Some(result)
 }
 
+/// Drop `<xr:PropertyState>` entries whose property is also written as a
+/// `<Properties>` element: the platform re-materializes those states for a
+/// reference the extension owns, and a source tree may have omitted them.
+fn without_element_property_states(xml: &[u8]) -> Vec<u8> {
+    let Ok(text) = std::str::from_utf8(xml) else {
+        return xml.to_vec();
+    };
+    let properties = text.split("<Properties>").nth(1).unwrap_or_default();
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(start) = rest.find("<xr:PropertyState>") {
+        out.push_str(&rest[..start]);
+        let block = &rest[start..];
+        let Some(end) = block.find("</xr:PropertyState>") else {
+            out.push_str(block);
+            return out.into_bytes();
+        };
+        let end = end + "</xr:PropertyState>".len();
+        let entry = &block[..end];
+        let property = entry
+            .split("<xr:Property>")
+            .nth(1)
+            .and_then(|rest| rest.split("</xr:Property>").next())
+            .map(str::trim)
+            .unwrap_or_default();
+        let printed = properties.contains(&format!("<{property}>"))
+            || properties.contains(&format!("<{property}/>"))
+            || properties.contains(&format!("<{property} "));
+        if !printed {
+            out.push_str(entry);
+        }
+        rest = &block[end..];
+    }
+    out.push_str(rest);
+    out.into_bytes()
+}
+
 pub(crate) fn native_normalization(
     source: &[u8],
     exported: &[u8],
     base: Option<&ResolvedIndexes>,
     has_own_type: impl Fn(&str) -> bool,
 ) -> bool {
-    compare(source, exported, base, has_own_type).unwrap_or(false)
+    let source = without_element_property_states(source);
+    let exported = without_element_property_states(exported);
+    if ibcmd_xml::equal_ignoring_source_formatting(&source, &exported) {
+        return true;
+    }
+    compare(&source, &exported, base, has_own_type).unwrap_or(false)
 }
 
 fn compare(
@@ -789,17 +831,11 @@ mod tests {
 
     #[test]
     fn saved_native_witnesses_preserve_every_unrelated_byte() {
-        use crate::legacy_version::InfobaseConfigSourceVersion::{V2_20, V2_21};
         let coverage = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("tests/fixtures/1c-fixtures/coverage");
-        for (build, version) in [
-            ("8.3.27.2214", V2_20),
-            ("8.5.1.1150", V2_21),
-            ("8.5.1.1529", V2_21),
-        ] {
+        for build in ["8.3.27.2214", "8.5.1.1150", "8.5.1.1529"] {
             let set = coverage.join(build).join("extensions/combined-real-world");
-            let base =
-                crate::extension::base_context::read(&set.join("input/base"), version).unwrap();
+            let base = crate::extension::base_context::read(&set.join("input/base")).unwrap();
             let read_pair = |name: &str| {
                 (
                     std::fs::read(set.join("input/additions").join(name)).unwrap(),

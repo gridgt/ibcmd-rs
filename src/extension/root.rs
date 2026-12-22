@@ -17,11 +17,11 @@ use crate::{external::brace, legacy_version::InfobaseConfigSourceVersion};
 
 /// The root's controllable properties by the uuid its header lists them
 /// under (one probe each).
-const DEFAULT_RUN_MODE: &str = "c6c6cdec-9de1-431f-b17a-e442eebf86c1";
-const USE_PURPOSES: &str = "da648ef9-2f12-418f-8e2f-8956bc10a66f";
-const DEFAULT_ROLES: &str = "6a447e3f-d9d7-4c97-a239-87e3fe6d8055";
-const DEFAULT_LANGUAGE: &str = "15e3462b-bc9b-40cd-9d9f-dc0922f84560";
-const INTERFACE_COMPATIBILITY_MODE: &str = "cbd1f1ed-72d3-4da3-bd02-c643d9595b7d";
+pub(crate) const DEFAULT_RUN_MODE: &str = "c6c6cdec-9de1-431f-b17a-e442eebf86c1";
+pub(crate) const USE_PURPOSES: &str = "da648ef9-2f12-418f-8e2f-8956bc10a66f";
+pub(crate) const DEFAULT_ROLES: &str = "6a447e3f-d9d7-4c97-a239-87e3fe6d8055";
+pub(crate) const DEFAULT_LANGUAGE: &str = "15e3462b-bc9b-40cd-9d9f-dc0922f84560";
+pub(crate) const INTERFACE_COMPATIBILITY_MODE: &str = "cbd1f1ed-72d3-4da3-bd02-c643d9595b7d";
 /// Fixtures `adopted/props_*` (both, then each alone).
 const MODALITY_USE_MODE: &str = "3a5cca5c-0675-43df-80ca-2cf5163335f2";
 const COMPATIBILITY_MODE: &str = "161bc4c0-4cc0-4382-a045-f58f25e24783";
